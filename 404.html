@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönlendiriliyor... | SDMİM</title>
+  <script>
+    (function() {
+      var rawPath = window.location.pathname;
+      var clean = decodeURIComponent(rawPath).replace(/^\/+|\/+$/g, '').toLowerCase();
+      
+      var pageMap = {
+        '': 'index.html',
+        'index': 'index.html',
+        'projeler': 'projeler.html',
+        'dogal-yapi-projeleri': 'dogal-yapi-projeleri.html',
+        'dogal-yapilar': 'dogal-yapilar.html',
+        'ic-mekan-projeleri': 'ic-mekan-projeleri.html',
+        'mimari-projeler': 'mimari-projeler.html',
+        'hakkimizda': 'hakkimizda.html',
+        'iletisim': 'iletisim-contact.html',
+        'iletisim-contact': 'iletisim-contact.html',
+        'haberler': 'haberler.html',
+        'blog': 'blog.html'
+      };
+
+      var projects = [
+        'adana-ticaret-odasi','agvada-ev','ah-evi','aidata-ofis','ankara-koy-konaklari-tip-1',
+        'ankara-koy-konaklari-tip-2','ankara-koy-konaklari-tip-3','ankara-koy-konaklari','apartman-c1',
+        'arpaemini-camisi','asilsoy-evi','avlu-evi','besiktasta-kafe','corlu-festival-alani',
+        'corlu-tarim-muzesi','dascilar-evi','dis-hekimi-kliniği','dis-hekimi-klinigi','doga-oteli-junior-suit-oda',
+        'doga-oteli-restorani','ergani-tarim-mudurlugu','fas-restorasyon','ganada-klinik','ganada-okul',
+        'hamidiye-kulliyesi','hamiyet-evleri','hea-kulliye','kahvehane','kavacik-dilim-borek','kemalpasada-ev',
+        'kerpic-bungalov','kerpic-ev','kerpic-kulliye','kocalar-evi','kursunlar-evi','malatyada-mahalle',
+        'malatyada-okul','mantikut-tayr-bahcesi','samanlik-ev','semt-evi','senkoy-evi','sislide-konut-ve-ofis',
+        'tanzanyada-cami','toprak-ev-2','toprak-ev','toprak-ofis','ucgen-ev','yildiz-evi','yurtalan-evi'
+      ];
+
+      var posts = [
+        '10-adımda-doğal-ve-güzel-bir-ev-sahibi-olmak',
+        'afetzedeler-i-çi-n-alternati-f-bi-rmesken-modeli-1',
+        'alternatif-bir-yapı-malzemesi-olarak-toprak',
+        'ev-ve-mimari',
+        'katılımcı-belediye-için-katılımcı-bir-halk-gerek',
+        'kerpic-toprak-yapilar-evler-hakkinda-merak-edilenler',
+        'kerpiç-yapı-malzemelerinin-atası',
+        'mimar-olmayan-bir-mimar-nail-çakırhan',
+        'mistik-bir-eko-köy-auroville-e-yolculuk',
+        'modern-toprak-kerpic-binalar',
+        'neden-doğal-ev-sık-sorulan-sorular',
+        'turgut-cansever'
+      ];
+
+      var target = null;
+
+      if (pageMap[clean]) {
+        target = '/' + pageMap[clean];
+      } else if (clean.indexOf('projeler/') === 0) {
+        var sub = clean.replace('projeler/', '').replace('.html', '');
+        target = '/projeler/' + sub + '.html';
+      } else if (clean.indexOf('post/') === 0) {
+        var pSub = clean.replace('post/', '').replace('.html', '');
+        target = '/post/' + pSub + '.html';
+      } else if (projects.indexOf(clean) !== -1 || projects.indexOf(clean.replace('.html', '')) !== -1) {
+        var pName = clean.replace('.html', '');
+        target = '/projeler/' + pName + '.html';
+      } else {
+        for (var i = 0; i < posts.length; i++) {
+          if (clean.indexOf(posts[i]) !== -1 || posts[i].indexOf(clean) !== -1) {
+            target = '/post/' + posts[i] + '.html';
+            break;
+          }
+        }
+      }
+
+      if (target) {
+        window.location.replace(target);
+      } else {
+        window.location.replace('/');
+      }
+    })();
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #faf9f6; color: #222; text-align: center; }
+    .box { padding: 40px; background: #fff; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); max-width: 480px; }
+    h1 { font-size: 20px; font-weight: 500; margin-bottom: 12px; }
+    p { font-size: 14px; color: #666; margin-bottom: 20px; }
+    a { display: inline-block; padding: 10px 24px; background: #de5021; color: #fff; text-decoration: none; border-radius: 4px; font-size: 13px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>SDMİM Sayfası Açılıyor</h1>
+    <p>Talep ettiğiniz sayfaya aktarılıyorsunuz...</p>
+    <a href="/">Ana Sayfaya Git</a>
+  </div>
+</body>
+</html>
