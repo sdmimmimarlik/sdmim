@@ -505,7 +505,6 @@
 
   <!-- Başlık -->
   <header class="imece-header">
-    <img src="images/imc-logo.jpg" alt="İMC Amblemi" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--altin-vurgu); margin-bottom: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">
     <h1 style="font-size: 2.4rem; letter-spacing: 3px; font-weight: 700; margin-bottom: 4px;">İMC</h1>
     <p style="font-size: 1.15rem; font-weight: 500; color: #f2eee8; margin-bottom: 4px;">Kolektif Mesken ve İmece Haritası</p>
     <p style="font-size: 0.9rem; color: #dfd7cc; letter-spacing: 0.5px;">Birlikte Düşünme, Birlikte İnşa Etme Platformu • SDMIM</p>
@@ -652,31 +651,74 @@
             </select>
           </div>
 
+          <!-- Katkı & Zanaat Kabiliyeti -->
           <div class="form-group">
-            <label>Müşterek İmar Sofrasına Katkınız (Çoklu Seçim):</label>
-            <div class="checkbox-group">
+            <label>Müşterek İmar Sofrasına Katkı ve Zanaatiniz (Çoklu Seçim):</label>
+            <div class="checkbox-grid-2">
               <label class="checkbox-label">
                 <input type="checkbox" name="katki" value="Finansman / Bütçe">
-                Finansman / Bütçe (Payımı koyarım)
+                Finansman / Bütçe Payı
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="katki" value="Bedenî Emek (İmece)">
-                Bedenî Emek (Şantiyede bizzat çalışırım)
+                <input type="checkbox" name="katki" value="Bedenî Emek (Şantiye)">
+                Bedenî Emek (Bizzat çalışma)
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="katki" value="Meslekî Zanaat">
-                Meslekî / Teknik Zanaat (Tesisat, marangozluk, mühendislik)
+                <input type="checkbox" name="katki" value="Ahşap / Marangozluk">
+                Ahşap / Marangozluk
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="katki" value="Sıhhi Tesisat / Elektrik">
+                Tesisat / Elektrik Donanımı
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="katki" value="Toprak / Kerpiç / Sıva">
+                Toprak, Kerpiç & Sıva
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="katki" value="Permakültür / Bahçe">
+                Bahçe, Toprak & Permakültür
               </label>
             </div>
           </div>
 
+          <!-- Müstakil Altyapı ve Enerji -->
+          <div class="form-group">
+            <label>Müstakil Altyapı ve Enerji Tasavvurunuz (Varsa):</label>
+            <div class="checkbox-grid-2">
+              <label class="checkbox-label">
+                <input type="checkbox" name="enerji" value="Güneş Enerjisi (Off-Grid GES)">
+                Güneş Enerjisi (Off-Grid GES)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="enerji" value="Isı Pompası / Fıtrî Isınma">
+                Isı Pompası / İklimlendirme
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="enerji" value="Kuzine / Kitle Sobası">
+                Kuzine / Kitle Sobası
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="enerji" value="Yağmur Hasadı & Kuyu">
+                Yağmur Hasadı & Kuyu Suyu
+              </label>
+            </div>
+          </div>
+
+          <!-- Komşuluk Tercihi ve Serbest Meram -->
           <div class="form-group">
             <label for="neighborhoodPref">Komşuluk ve Hayat Ritmi Tercihi *</label>
             <select id="neighborhoodPref" required>
               <option value="" disabled selected>Seçiniz</option>
               <option value="Sakin, geleneksel aile ve yüksek mahremiyet">Sakin, geleneksel aile hayatı ve yüksek mahremiyet</option>
-              <option value="Açık, ekolojik ve ortak üretime dayalı">Açık, ekolojik ve ortak üretime dayalı muhit</option>
+              <option value="Açık, fıtrî ve müşterek üretime dayalı">Açık, fıtrî ve müşterek üretime dayalı muhit</option>
             </select>
+          </div>
+
+          <div class="form-group">
+            <label for="lifestyleNotes">Hayat Tasavvurunuz ve Eklemek İstedikleriniz (İsteğe Bağlı):</label>
+            <textarea id="lifestyleNotes" rows="3" placeholder="Nasıl bir muhit ve komşuluk iklimi arzuluyorsunuz? Aileniz, çocuklarınız veya toprağa dair müşterek dertleriniz hakkında eklemek istediklerinizi birkaç samimi cümleyle yazabilirsiniz..."></textarea>
+            <span class="field-hint">Bu not haritada rumuzunuza tıklandığında potansiyel komşularınızca okunacaktır.</span>
           </div>
 
           <div class="contract-box">
@@ -803,7 +845,9 @@
         target: "Çanakkale / Ayvacık (Ahmetçe)",
         lat: 39.60, lng: 26.40,
         household: "3-4 Kişi",
-        katki: "Bütçe + Bedenî Emek",
+        katki: "Bütçe + Bedenî Emek (Ahşap)",
+        enerji: "Off-Grid GES + Kuyu",
+        not: "Sessiz, fıtrî ve çocukların toprakla büyüyeceği bir avlu hayal ediyoruz.",
         arsa: "Birlikte arsa alımına açık",
         komsu: "Sakin geleneksel mahremiyet"
       },
@@ -812,7 +856,9 @@
         target: "Ankara / Güdül (Tahtacıörencik)",
         lat: 40.21, lng: 32.24,
         household: "4 Kişi",
-        katki: "Zanaat (Ahşap/Marangoz) + Bedenî Emek",
+        katki: "Zanaat (Ahşap/Marangozluk) + Bedenî Emek",
+        enerji: "Kuzine / Kitle Sobası + GES",
+        not: "Arsamız var, kerpiç ve ahşap yapı tecrübemizle komşularımıza omuz verebiliriz.",
         arsa: "Arsam var, imece arıyorum",
         komsu: "Sakin geleneksel aile"
       },
@@ -821,9 +867,11 @@
         target: "Balıkesir / Havran (Fazlıca)",
         lat: 39.55, lng: 27.09,
         household: "2 Kişi",
-        katki: "Bütçe Payı",
+        katki: "Bütçe Payı + Permakültür",
+        enerji: "Isı Pompası + Yağmur Hasadı",
+        not: "Zeytinlik içinde müşterek fıtrî tarım ve tabii yapı birliği.",
         arsa: "Birlikte arsa alımına açık",
-        komsu: "Fıtrî & Ortak Üretim"
+        komsu: "Fıtrî & Müşterek Üretim"
       },
       {
         rumuz: "#FıtriMesken",
@@ -831,6 +879,8 @@
         lat: 36.96, lng: 28.68,
         household: "3 Kişi",
         katki: "Bedenî Emek + Bütçe",
+        enerji: "Güneş Enerjisi (GES)",
+        not: "Narenciye bahçesi içinde kerpiç ev kuracak komşular arıyoruz.",
         arsa: "Birlikte arsa alımına açık",
         komsu: "Sakin aile muhiti"
       },
@@ -839,7 +889,9 @@
         target: "Almanya / Köln → Konya / Beyşehir",
         lat: 37.87, lng: 32.48,
         household: "4 Kişi",
-        katki: "Finansman + Zanaat",
+        katki: "Finansman + Tesisat Zanaati",
+        enerji: "Güneş Enerjisi + Isı Pompası",
+        not: "Memlekete kalıcı dönüş niyetindeyiz; sıhhi tesisat ustasıyım.",
         arsa: "Birlikte arsa arıyor",
         komsu: "Geleneksel sakin muhit"
       }
@@ -900,8 +952,10 @@
           <div class="map-popup-item"><strong>Hedef Bölge:</strong> ${pt.target}</div>
           <div class="map-popup-item"><strong>Hane Nüfusu:</strong> ${pt.household}</div>
           <div class="map-popup-item"><strong>Arsa Durumu:</strong> ${pt.arsa}</div>
-          <div class="map-popup-item"><strong>Katkı Modeli:</strong> ${pt.katki}</div>
+          <div class="map-popup-item"><strong>Katkı & Zanaat:</strong> ${pt.katki}</div>
+          ${pt.enerji ? `<div class="map-popup-item"><strong>Enerji/Altyapı:</strong> ${pt.enerji}</div>` : ''}
           <div class="map-popup-item"><strong>Komşuluk:</strong> ${pt.komsu}</div>
+          ${pt.not ? `<div class="map-popup-item" style="font-style:italic; border-top:1px dashed #dcd5c9; padding-top:6px; margin-top:6px; color:#5a3e2b;">"${pt.not}"</div>` : ''}
           <a href="javascript:void(0)" onclick="sendIntent('${pt.rumuz}')" class="map-popup-btn">Müşterek Niyet İlet</a>
         `;
 
