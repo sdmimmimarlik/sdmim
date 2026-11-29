@@ -37,20 +37,67 @@
     .imece-header {
       background: var(--toprak-koyu);
       color: #fff;
-      padding: 24px 20px;
-      text-align: center;
+      padding: 26px 20px;
       border-bottom: 4px solid var(--altin-vurgu);
     }
-    .imece-header h1 {
-      margin: 0 0 8px 0;
-      font-size: 1.8rem;
-      letter-spacing: 1px;
-      font-weight: 600;
+    .imece-hero-flex {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      max-width: 720px;
+      margin: 0 auto;
     }
-    .imece-header p {
-      margin: 0;
+    .imece-hero-text {
+      text-align: left;
+    }
+    .imece-hero-text h1 {
+      margin: 0 0 4px 0;
+      font-size: 2.3rem;
+      letter-spacing: 3px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .imece-hero-text .hero-sub {
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: #f2eee8;
+      margin: 0 0 4px 0;
+      line-height: 1.3;
+    }
+    .imece-hero-text .hero-tag {
+      font-size: 0.88rem;
       color: #dfd7cc;
-      font-size: 1rem;
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+    .imece-hero-img-box {
+      flex-shrink: 0;
+    }
+    .imece-hero-img-box img {
+      width: 124px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+    }
+    @media (max-width: 580px) {
+      .imece-hero-flex {
+        flex-direction: column-reverse;
+        gap: 16px;
+        text-align: center;
+      }
+      .imece-hero-text {
+        text-align: center;
+      }
+      .imece-hero-img-box img {
+        width: 100px;
+        margin: 0 auto;
+      }
     }
     .nav-back {
       display: inline-block;
@@ -534,11 +581,17 @@
   </header>
 
   <!-- İMC Bölüm Başlığı -->
-  <div class="imece-header" style="text-align:center; padding:30px 20px;">
-    <img src="images/imc-ev.jpg" alt="İMC Mesken Çizimi" width="80" height="80" style="width:80px; height:80px; object-fit:contain; border-radius:8px; margin-bottom:12px; display:inline-block; background:#fff; padding:3px; box-shadow:0 2px 10px rgba(0,0,0,0.12);">
-    <h1 style="font-size: 2.3rem; letter-spacing: 3px; font-weight: 700; margin:0 0 6px 0;">İMC</h1>
-    <p style="font-size: 1.15rem; font-weight: 600; color: #f2eee8; margin:0 0 4px 0;">Birlikte İmar, Birlikte İnşa</p>
-    <p style="font-size: 0.88rem; color: #dfd7cc; letter-spacing: 0.5px; margin:0;">Kolektif Mesken Hareketi • SDMIM</p>
+  <div class="imece-header">
+    <div class="imece-hero-flex">
+      <div class="imece-hero-text">
+        <h1>İMC</h1>
+        <p class="hero-sub">Birlikte İmar, Birlikte İnşa</p>
+        <p class="hero-tag">Kolektif Mesken Hareketi • SDMIM</p>
+      </div>
+      <div class="imece-hero-img-box">
+        <img src="images/imc-ev-kirpilmis.png" alt="İMC Saf Mesken Çizimi" width="124" height="102">
+      </div>
+    </div>
   </div>
 
   <div class="container">
