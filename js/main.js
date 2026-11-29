@@ -1,5 +1,20 @@
 // SDMIM Main Client Script
 document.addEventListener('DOMContentLoaded', () => {
+  // Image Protection Shield (Sağ tık ve sürükleme engeli)
+  document.addEventListener('contextmenu', (e) => {
+    if (e.target.tagName === 'IMG' || e.target.closest('.gallery-item') || e.target.closest('.lightbox-modal') || e.target.closest('.home-circles')) {
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  document.addEventListener('dragstart', (e) => {
+    if (e.target.tagName === 'IMG') {
+      e.preventDefault();
+      return false;
+    }
+  });
+
   // Mobile touch support for hover circles
   const touchCircles = document.querySelectorAll('.about-circle-wrapper, .home-circle-card');
   touchCircles.forEach(card => {

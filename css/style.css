@@ -1538,3 +1538,17 @@ textarea.form-control {
   flex-shrink: 0;
 }
 
+/* Görsel Koruma Kalkanı (Seçim ve Sürükleme Kısıtlaması) */
+img,
+.gallery-item img,
+.lightbox-modal img,
+.project-card-image img {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+
