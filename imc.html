@@ -386,6 +386,26 @@
       background: var(--toprak-orta);
     }
 
+    .safety-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f4f6f8;
+      border: 1px solid #d9e2ec;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #334e68;
+      line-height: 1.45;
+      text-align: left;
+    }
+    .safety-note svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #243b53;
+    }
+
     /* Popup Stilleri */
     .leaflet-popup-content-wrapper {
       border-radius: 8px;
@@ -451,6 +471,144 @@
       font-size: 3rem;
       color: var(--yesil-vurgu);
       margin-bottom: 12px;
+    }
+
+    /* KVKK & Mahremiyet Aydınlatma Modal */
+    #kvkk-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(16, 42, 67, 0.75);
+      backdrop-filter: blur(3px);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .kvkk-modal-content {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.25);
+      border: 1px solid var(--kenarlik);
+      overflow: hidden;
+      animation: modalFadeIn 0.25s ease-out;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .kvkk-modal-header {
+      background: var(--toprak-koyu);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--altin-vurgu);
+    }
+    .kvkk-modal-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .kvkk-close-btn {
+      background: transparent;
+      border: none;
+      color: #dfd7cc;
+      font-size: 1.6rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+      transition: color 0.2s;
+    }
+    .kvkk-close-btn:hover {
+      color: #fff;
+    }
+    .kvkk-modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--yazi-renk);
+    }
+    .kvkk-modal-body h4 {
+      margin: 18px 0 6px 0;
+      color: var(--toprak-koyu);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 4px;
+    }
+    .kvkk-modal-body h4:first-child {
+      margin-top: 0;
+    }
+    .kvkk-modal-body p {
+      margin: 0 0 10px 0;
+    }
+    .kvkk-modal-body ul {
+      margin: 0 0 12px 18px;
+      padding: 0;
+    }
+    .kvkk-modal-body li {
+      margin-bottom: 6px;
+    }
+    .kvkk-modal-body code {
+      background: #f0ebe4;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: var(--toprak-koyu);
+    }
+    .kvkk-modal-footer {
+      padding: 14px 24px;
+      background: #faf8f5;
+      border-top: 1px solid var(--kenarlik);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .consent-box {
+      background: #faf8f5;
+      border: 1px solid var(--kenarlik);
+      padding: 14px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+    .consent-box label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--yazi-renk);
+      line-height: 1.5;
+    }
+    .consent-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--toprak-koyu);
+      cursor: pointer;
+    }
+    .consent-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: #102a43;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .consent-link:hover {
+      color: var(--altin-vurgu);
     }
 
     /* İMC Manifestosu ve Açıklama Bölümü */
@@ -556,14 +714,14 @@
       <a href="index.html" class="logo-brand">SDMIM</a>
       <div class="header-meta">
         <div class="social-strip">
-          <a href="https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA" target="_blank" rel="noopener" aria-label="YouTube"><img src="images/youtube.png" alt="YouTube"></a>
-          <a href="https://www.instagram.com/sdmim_/" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram.png" alt="Instagram"></a>
-          <a href="https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="images/linkedin.png" alt="LinkedIn"></a>
-          <a href="https://twitter.com/sdmim" target="_blank" rel="noopener" aria-label="Twitter"><img src="images/twitter.png" alt="Twitter"></a>
-          <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook.png" alt="Facebook"></a>
+          <a href="https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA" target="_blank" rel="noopener" aria-label="YouTube"><img src="images/youtube.png" alt="YouTube" loading="lazy" draggable="false"></a>
+          <a href="https://www.instagram.com/sdmim_/" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram.png" alt="Instagram" loading="lazy" draggable="false"></a>
+          <a href="https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="images/linkedin.png" alt="LinkedIn" loading="lazy" draggable="false"></a>
+          <a href="https://twitter.com/sdmim" target="_blank" rel="noopener" aria-label="Twitter"><img src="images/twitter.png" alt="Twitter" loading="lazy" draggable="false"></a>
+          <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook.png" alt="Facebook" loading="lazy" draggable="false"></a>
         </div>
         <span class="lang-selector">TR</span>
-        <a href="http://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA"><img src="images/zisofa.png" alt="ZISOFA Logo"></a>
+        <a href="http://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA"><img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false"></a>
       </div>
     </div>
     <nav class="header-nav" aria-label="Ana Menü">
@@ -589,7 +747,7 @@
         <p class="hero-tag">Kolektif Mesken Hareketi • SDMIM</p>
       </div>
       <div class="imece-hero-img-box">
-        <img src="images/imc-ev-kirpilmis.png" alt="İMC Saf Mesken Çizimi" width="124" height="102">
+        <img src="images/imc-ev-kirpilmis.png" alt="İMC Saf Mesken Çizimi" width="124" height="102" loading="lazy" draggable="false">
       </div>
     </div>
   </div>
@@ -801,14 +959,32 @@
           <div class="form-group">
             <label for="lifestyleNotes">Hayat Tasavvurunuz ve Eklemek İstedikleriniz (İsteğe Bağlı):</label>
             <textarea id="lifestyleNotes" rows="3" placeholder="Nasıl bir muhit ve komşuluk iklimi arzuluyorsunuz? Aileniz, çocuklarınız veya toprağa dair müşterek dertleriniz hakkında eklemek istediklerinizi birkaç samimi cümleyle yazabilirsiniz..."></textarea>
-            <span class="field-hint">Bu not haritada rumuzunuza tıklandığında potansiyel komşularınızca okunacaktır.</span>
+            <span class="field-hint">Bu not haritada rumuzunuza tıklandığında müstakbel komşularınızca okunacaktır.</span>
           </div>
 
-          <div class="contract-box">
-            <strong>Komşuluk Ahitnamesi:</strong> Aile mahremiyetine hürmet edeceğimi, toprağı ve tabiatı kirletmeyeceğimi, spekülasyon ve fırsatçılıktan uzak durup imece ahlakına riayet edeceğimi beyan ederim.
+          <div class="consent-box">
+            <label for="consentAgree">
+              <input type="checkbox" id="consentAgree" required>
+              <span>
+                <strong>İMC Mahremiyet Esaslarını ve Komşuluk Ahitnamesini</strong> okudum, kabul ediyorum. Şahsî irtibat bilgilerimin üçüncü şahıslara açılmaksızın şifreli kasada korunacağını, havza komşularıyla temasın karşılıklı muvafakat ve İMC Koordinasyon Masası süzgecinde sağlanacağını, aile mahremiyetine hürmet edeceğimi, toprağı kirletmeyip imece ahlakına riayet edeceğimi beyan ederim.
+                <br>
+                <a href="javascript:void(0)" class="consent-link" onclick="openKvkkModal()">
+                  ↳ İMC Mahremiyet, Emniyet ve Şahsî Verilerin Korunması Aydınlatma Metnini İncele
+                </a>
+              </span>
+            </label>
           </div>
 
           <button type="submit" class="btn-submit">İMC Haritasında Yerimi Al</button>
+
+          <div class="safety-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <div>
+              <strong>Emniyet ve Mahremiyet Güvencesi:</strong> İrtibat bilgileriniz şifreli kasada mahfuz tutulur ve üçüncü şahıslara açılmaz. İMC hiçbir merhalede para, kapora yahut hisse bedeli talep etmez; gayriresmî malî taleplere itibar etmeyiniz.
+            </div>
+          </div>
         </form>
       </div>
     </div>
@@ -895,6 +1071,15 @@
 
       </div>
 
+      <div class="safety-note" style="max-width: 860px; margin: 32px auto 24px auto; background: #faf8f5; border: 1px solid #e0d8cd; color: #554d45;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div>
+          <strong>Emniyet ve Mahremiyet Hatırlatması:</strong> İMC, kâr gayesi gütmeyen fikrî ve mimarî bir dayanışma hareketidir. Sistem hiçbir merhalede para, fon, kapora veya hisse bedeli talep etmez; fertlerin irtibat bilgileri kamuya veya üçüncü şahıslara açılmaz. İMC namına malî talepte bulunan gayriresmî temaslara itibar edilmemelidir.
+        </div>
+      </div>
+
       <div style="text-align: center; border-top: 1px dashed #ddd; padding-top: 20px;">
         <p style="font-size: 0.95rem; color: var(--toprak-orta); margin-bottom: 8px;">
           <strong>Haritada yerinizi alın; fıtrî ve huzurlu mesken muhitlerimizi dayanışmayla birlikte inşa edelim.</strong>
@@ -914,6 +1099,58 @@
         Lütfen e-posta kutunuzu kontrol ediniz. Gönderdiğimiz onay bağına tıkladığınızda rumuzunuz haritada aktif olacaktır.
       </p>
       <button onclick="closeModal()" class="btn-submit" style="margin-top:16px;">Tamam</button>
+    </div>
+  </div>
+
+  <!-- İMC Mahremiyet, Emniyet ve Şahsî Verilerin Korunması Aydınlatma Modalı -->
+  <div id="kvkk-modal" role="dialog" aria-modal="true" aria-labelledby="kvkk-title">
+    <div class="kvkk-modal-content">
+      <div class="kvkk-modal-header">
+        <h3 id="kvkk-title">İMC HAREKETİ | Mahremiyet ve Aydınlatma Metni</h3>
+        <button type="button" class="kvkk-close-btn" onclick="closeKvkkModal()" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="kvkk-modal-body">
+        <h4>1. Veri Sorumlusu ve Fikrî Himaye</h4>
+        <p>
+          İMC (Kolektif Mesken ve İmece Haritası); kâr gayesi gütmeyen, toprağa ve fıtrata hürmet eden müstakil mesken niyetlerini bir araya getiren fikrî ve mimarî bir dayanışma hareketidir. 6698 sayılı Kişisel Verilerin Korunması Kanunu tahtında veri sorumluluğu, İMC Koordinasyon Masası ve <strong>SDMIM Mimarlık (Dr. Mimar Serkan Duman)</strong> himayesindedir.
+        </p>
+
+        <h4>2. Toplanan Şahsî Veriler ve Hukukî Sebep</h4>
+        <p>
+          İştirak formunda beyan ettiğiniz <strong>Ad-Soyad, Telefon Numarası ve E-Posta Adresi</strong> (ve isteğe bağlı olarak paylaştığınız rumuz, havza tercihi, meslek/zanaat vasfı ve hayat tasavvuru notu); 6698 sayılı Kanun’un 5. maddesinde belirtilen meşru menfaat ve açık muvafakat hukuku çerçevesinde işlenmektedir.
+        </p>
+
+        <h4>3. Verilerin İşlenme Maksatları (Gayesi)</h4>
+        <p>Toplanan veriler münhasıran şu gayeler doğrultusunda işlenir:</p>
+        <ul>
+          <li>Fıtrî, doğal ve toprak mesken edinme niyetlerinin havza bazında tespiti ve müşterek iktisadî ölçeğin fizibilitesi,</li>
+          <li>Sistemin ciddiyetini zedeleyecek sahte, mükerrer, spekülatif veya gayriciddi kayıtların elenmesi,</li>
+          <li>Aynı havzada yer arayan fertlerin, İMC Mimarî Koordinasyon Masası süzgecinde ve karşılıklı rıza zemininde bir araya getirilmesi.</li>
+        </ul>
+
+        <h4>4. Şifreli Kasa ve Üçüncü Şahıslara Kesin Kapalılık</h4>
+        <p>
+          Adınız, telefon numaranız ve e-posta adresiniz <strong>şifreli kasada mahfuz tutulur; umuma açık haritada, web sitesinde veya internet ortamında KESİNLİKLE ilan edilmez.</strong> Verileriniz hiçbir ticari gayrimenkul firması, emlak komisyoncusu, pazarlama şirketi veya finans kuruluşu ile paylaşılmaz; satılmaz, devredilmez.
+        </p>
+
+        <h4>5. Havza İçi İrtibat Usulü (Koordinasyon Masası Modeli)</h4>
+        <p>
+          Haritada katılımcılar yalnızca seçtikleri <strong>Rumuz</strong> ve temsilî havza noktasıyla görünür. Katılımcılar arasında alenî telefon paylaşımı yapılmaz. Temas talepleri İMC Koordinasyon Masası teftişinde toplanır; her iki tarafın karşılıklı rızası ve muvafakati alınmadıkça hiçbir irtibat bilgisi diğer tarafa açılmaz.
+        </p>
+
+        <h4>6. Malî Güvence ve İmece Ahlakı</h4>
+        <p>
+          İMC mecrası kâr gayeli bir ticari yapı veya gayrimenkul havuzu değildir. İMC hiçbir merhalede kimseden para, fon, hisse bedeli, kapora veya bağış talep etmez; gayriresmî malî taleplere itibar edilmemelidir.
+        </p>
+
+        <h4>7. Verilerin Muhafazası ve Silinme Hakkı (Kanun m. 11)</h4>
+        <p>
+          Her katılımcı dilediği vakit sistemden ayrılma hakkına sahiptir. <code>imece@sdmim.com</code> yahut <code>sdmimmimarlik@gmail.com</code> adresine tek bir talep ileterek kaydının şifreli kasadan tamamen silinmesini ve rumuzunun haritadan kaldırılmasını isteyebilir. Talep derhal yerine getirilir.
+        </p>
+      </div>
+      <div class="kvkk-modal-footer">
+        <button type="button" class="btn-submit" onclick="closeKvkkModal()" style="width:auto; padding:10px 24px; font-size:0.9rem;">Okudum, Anladım</button>
+      </div>
     </div>
   </div>
 
@@ -1051,6 +1288,12 @@
     // Form Gönderimi
     function handleFormSubmit(e) {
       e.preventDefault();
+
+      const consent = document.getElementById('consentAgree');
+      if (!consent || !consent.checked) {
+        alert("Lütfen İMC Mahremiyet Esaslarını ve Komşuluk Ahitnamesini onaylayınız.");
+        return;
+      }
       
       const email = document.getElementById('email').value;
       const rumuz = document.getElementById('rumuz').value;
@@ -1068,6 +1311,30 @@
       document.getElementById('success-modal').style.display = 'none';
       document.getElementById('imece-form').reset();
     }
+
+    function openKvkkModal() {
+      document.getElementById('kvkk-modal').style.display = 'flex';
+    }
+
+    function closeKvkkModal() {
+      document.getElementById('kvkk-modal').style.display = 'none';
+    }
+
+    window.addEventListener('click', function(event) {
+      const kvkk = document.getElementById('kvkk-modal');
+      if (event.target === kvkk) {
+        kvkk.style.display = 'none';
+      }
+    });
+
+    window.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        const kvkk = document.getElementById('kvkk-modal');
+        if (kvkk && kvkk.style.display === 'flex') {
+          kvkk.style.display = 'none';
+        }
+      }
+    });
 
     function sendIntent(targetRumuz) {
       alert(targetRumuz + " rumuzlu üyeye tanışma ve müşterek niyet talebiniz şifreli olarak iletilmiştir. Karşı taraf onayladığında sizinle irtibat kurulacaktır.");
