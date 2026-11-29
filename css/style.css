@@ -271,6 +271,120 @@ img {
   background-color: var(--color-terracotta);
 }
 
+/* =========================================================
+   İMC MENÜ VE ROZET STİLLERİ
+   ========================================================= */
+.nav-imc-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  background: #fbf9f5;
+  border: 1px solid #dcd5c9;
+  padding: 3px 10px 3px 5px !important;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: all 0.2s ease !important;
+}
+
+.nav-imc-pill::after {
+  display: none !important;
+}
+
+.nav-imc-pill:hover {
+  background: #102a43;
+  border-color: #102a43;
+  color: #ffffff !important;
+}
+
+.nav-imc-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.nav-imc-title {
+  font-weight: 700 !important;
+  color: #102a43;
+  letter-spacing: 0.8px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.nav-imc-pill:hover .nav-imc-title {
+  color: #ffffff !important;
+}
+
+.nav-imc-label {
+  font-size: 11px;
+  background: #334e68;
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  line-height: 1.1;
+}
+
+.nav-imc-pill:hover .nav-imc-label {
+  background: #c29547;
+  color: #102a43;
+}
+
+/* Ana Sayfa İMC Rozeti (Sağ Alt Köşe) */
+.home-imc-badge {
+  position: fixed;
+  bottom: 25px;
+  right: 30px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #dfd7cc;
+  padding: 6px 14px 6px 8px;
+  border-radius: 28px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.home-imc-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  border-color: #102a43;
+}
+
+.home-imc-badge img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #dfd7cc;
+}
+
+.home-imc-badge-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-imc-tag {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: #102a43;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.home-imc-sub {
+  font-size: 11px;
+  color: #627d98;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
 /* Mobile Nav Toggle */
 .menu-toggle {
   display: none;

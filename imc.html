@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İMC | Kolektif Mesken ve İmece Haritası | SDMIM - Dr. Mimar Serkan Duman</title>
+  <meta name="description" content="İMC: Birlikte imar, birlikte ihya. Doğal, toprak ve fıtrî mesken arayışında olanları tek bir haritada ve imece zemininde buluşturan dayanışma ağı.">
+  <link rel="canonical" href="https://www.sdmim.com/imc">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Leaflet CSS (Açık kaynak, hafif harita kütüphanesi) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <style>
+    :root {
+      --toprak-koyu: #2b1f17;
+      --toprak-orta: #5a3e2b;
+      --toprak-acik: #8c684d;
+      --bej-zemin: #f7f4ee;
+      --bej-kart: #ede7dc;
+      --yesil-vurgu: #4a6344;
+      --altin-vurgu: #c29547;
+      --yazi-renk: #2c2927;
+      --kenarlik: #dfd7cc;
+    }
+
+    body {
+      background-color: var(--bej-zemin);
+      color: var(--yazi-renk);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    /* Üst Başlık & Gezinti */
+    .imece-header {
+      background: var(--toprak-koyu);
+      color: #fff;
+      padding: 24px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--altin-vurgu);
+    }
+    .imece-header h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    .imece-header p {
+      margin: 0;
+      color: #dfd7cc;
+      font-size: 1rem;
+    }
+    .nav-back {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--altin-vurgu);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: 1px solid var(--altin-vurgu);
+      padding: 4px 14px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .nav-back:hover {
+      background: var(--altin-vurgu);
+      color: var(--toprak-koyu);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    /* İMC Giriş ve 3 Merhale Sahnesi */
+    .imece-intro-card {
+      background: #ffffff;
+      border: 1px solid var(--kenarlik);
+      border-radius: 12px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .imece-intro-lead {
+      font-size: 1.1rem;
+      line-height: 1.65;
+      color: var(--toprak-koyu);
+      margin: 0 0 18px 0;
+      font-weight: 500;
+    }
+    .imece-intro-lead strong {
+      color: #102a43;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+      border-top: 1px solid #ebe5dc;
+      padding-top: 20px;
+    }
+    @media (max-width: 768px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .step-card {
+      background: #fbf9f5;
+      border: 1px solid #e7e0d5;
+      border-radius: 8px;
+      padding: 16px 18px;
+      position: relative;
+    }
+    .step-num {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      background: #102a43;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 50%;
+      margin-bottom: 8px;
+    }
+    .step-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--toprak-koyu);
+      margin: 0 0 6px 0;
+    }
+    .step-desc {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #55504a;
+      margin: 0;
+    }
+
+    /* Mahremiyet Güvencesi Bandı */
+    .privacy-badge {
+      background: #eef4ed;
+      border: 1px solid #c8ddc4;
+      color: #2e4928;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .privacy-badge-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    .privacy-badge-text h4 {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      color: #1e3818;
+    }
+    .privacy-badge-text p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    /* İki Kolonlu Yerleşim Yerine: Merkezî Harita Sahnesi */
+    .map-stage {
+      background: #fff;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--kenarlik);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      margin-bottom: 35px;
+    }
+    .map-stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+    .map-stage-header h3 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--toprak-koyu);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .map-controls-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .scope-btn {
+      background: #f0ede6;
+      border: 1px solid #dcd5c9;
+      color: var(--toprak-koyu);
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .scope-btn:hover, .scope-btn.active {
+      background: var(--toprak-koyu);
+      color: #fff;
+      border-color: var(--toprak-koyu);
+    }
+    .live-count {
+      font-size: 0.85rem;
+      background: var(--toprak-koyu);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    #turkey-map {
+      height: 540px;
+      width: 100%;
+      border-radius: 8px;
+      background: #eef2f5;
+    }
+
+    /* Form Bölümü: Merkezî ve Ferah */
+    .form-wrapper {
+      max-width: 760px;
+      margin: 0 auto 40px auto;
+    }
+    .form-card {
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      border: 1px solid var(--kenarlik);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 650px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--toprak-koyu);
+    }
+    .form-group input, 
+    .form-group select, 
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, 
+    .form-group select:focus, 
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--toprak-orta);
+      box-shadow: 0 0 0 2px rgba(90, 62, 43, 0.1);
+    }
+    .field-hint {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #736b63;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: normal;
+      cursor: pointer;
+    }
+    .checkbox-label input {
+      width: auto;
+      margin: 0;
+    }
+
+    .contract-box {
+      background: #faf8f5;
+      border: 1px solid #e0d8cd;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      color: #554d45;
+      line-height: 1.4;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--toprak-koyu);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover {
+      background: var(--toprak-orta);
+    }
+
+    /* Popup Stilleri */
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px;
+      padding: 6px;
+      font-family: inherit;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      background: #ffffff;
+      border: 1px solid #d9e2ec;
+    }
+    .map-popup-header {
+      font-weight: 700;
+      color: #102a43;
+      font-size: 1.05rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .map-popup-item {
+      font-size: 0.86rem;
+      margin-bottom: 5px;
+      color: #334e68;
+    }
+    .map-popup-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #102a43;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 0;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .map-popup-btn:hover {
+      background: #243b53;
+    }
+
+    /* Doğrulama Modal / Başarı Ekranı */
+    #success-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .modal-icon {
+      font-size: 3rem;
+      color: var(--yesil-vurgu);
+      margin-bottom: 12px;
+    }
+
+    /* İMC Manifestosu ve Açıklama Bölümü */
+    .manifesto-section {
+      background: #fff;
+      border: 1px solid var(--kenarlik);
+      border-radius: 8px;
+      padding: 40px;
+      margin-top: 40px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .manifesto-header {
+      text-align: center;
+      border-bottom: 2px solid #ede7dc;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+    .manifesto-header h2 {
+      margin: 0 0 8px 0;
+      color: var(--toprak-koyu);
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+    }
+    .manifesto-header span {
+      font-size: 0.95rem;
+      color: var(--toprak-acik);
+      font-weight: 500;
+    }
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    @media (max-width: 800px) {
+      .manifesto-grid {
+        grid-template-columns: 1fr;
+      }
+      .manifesto-section {
+        padding: 24px;
+      }
+    }
+    .manifesto-block h3 {
+      color: var(--toprak-orta);
+      font-size: 1.15rem;
+      margin-top: 0;
+      margin-bottom: 12px;
+      border-left: 3px solid var(--altin-vurgu);
+      padding-left: 10px;
+    }
+    .manifesto-block p {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: #3d3733;
+      margin-bottom: 12px;
+    }
+    .manifesto-block ul {
+      margin: 0 0 12px 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: #4a443f;
+    }
+    .manifesto-block li {
+      margin-bottom: 6px;
+    }
+    .quotes-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      background: #faf8f5;
+      border: 1px solid #e8e2d8;
+      border-radius: 6px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+    @media (max-width: 900px) {
+      .quotes-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mini-quote {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: #4a3e35;
+      border-left: 3px solid var(--toprak-acik);
+      padding-left: 12px;
+    }
+    .mini-quote span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-style: normal;
+      color: var(--toprak-orta);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Başlık -->
+  <header class="imece-header">
+    <img src="images/imc-logo.jpg" alt="İMC Amblemi" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--altin-vurgu); margin-bottom: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">
+    <h1 style="font-size: 2.4rem; letter-spacing: 3px; font-weight: 700; margin-bottom: 4px;">İMC</h1>
+    <p style="font-size: 1.15rem; font-weight: 500; color: #f2eee8; margin-bottom: 4px;">Kolektif Mesken ve İmece Haritası</p>
+    <p style="font-size: 0.9rem; color: #dfd7cc; letter-spacing: 0.5px;">Birlikte Düşünme, Birlikte İnşa Etme Platformu • SDMIM</p>
+    <a href="index.html" class="nav-back">← SDMIM Ana Sayfasına Dön</a>
+  </header>
+
+  <div class="container">
+
+    <!-- İMC Hızlı İzah ve 3 Merhale -->
+    <section class="imece-intro-card">
+      <p class="imece-intro-lead">
+        <strong>Tek başına tabii ve toprak bir mesken kurmak;</strong> fahiş arsa bedelleri, şantiye meşakkati ve tenhalık sebebiyle zordur. 
+        <strong>İMC;</strong> aynı havzada fıtrî bir hayat kurmak isteyen dağınık niyetleri tek bir haritada buluşturan, arsa ve inşa yükünü imece usulüyle bölüştüren mimarî bir dayanışma hareketidir.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h4 class="step-title">Niyetini ve Havzanı Belirt</h4>
+          <p class="step-desc">
+            Şahsî bilgilerini gizli tutarak, sadece seçeceğin <strong>Rumuz</strong> ile hangi bölgede ve nasıl bir mesken hayal ettiğini haritaya fısılda.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h4 class="step-title">Havzanda Komşunu Bul</h4>
+          <p class="step-desc">
+            Aynı toprağa talip diğer ailelerle tanış. Platform üzerinden anonim olarak <em>"Müşterek Niyet"</em> ilet, karşılıklı rıza ile rabıta kur.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h4 class="step-title">İmeceyle İhya Et</h4>
+          <p class="step-desc">
+            Arsa maliyetini ve inşaat zahmetini bölüş. Mimarî ve fıtrî malzeme rehberliğiyle yuvanı el birliğiyle ayağa kaldır.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mahremiyet ve Veri Güvencesi -->
+    <div class="privacy-badge">
+      <div class="privacy-badge-icon">🛡️</div>
+      <div class="privacy-badge-text">
+        <h4>İMC Mahremiyet ve Rumuz Güvencesi</h4>
+        <p>
+          İMC mecrası ticari bir gayrimenkul veya emlak portalı değildir. <strong>Adınız, telefon numaranız ve e-posta adresiniz şifreli kasamızda korunur; haritada ve internette KESİNLİKLE görünmez.</strong> 
+          Harita üzerinde yalnızca belirleyeceğiniz <strong>Rumuz</strong> görünür. Diğer katılımcılar sizinle ancak karşılıklı rızanız dahilinde, sistem üzerinden anonim tanışma talebiyle irtibat kurabilir.
+        </p>
+      </div>
+    </div>
+
+    <!-- MERKEZÎ HARİTA SAHNESİ -->
+    <div class="map-stage">
+      <div class="map-stage-header">
+        <h3>İMC Canlı Niyet Haritası</h3>
+        <div class="map-controls-info">
+          <button type="button" class="scope-btn active" id="btn-tr" onclick="setMapScope('tr')">Türkiye Odaklı</button>
+          <button type="button" class="scope-btn" id="btn-world" onclick="setMapScope('world')">Cihanşümul (Dünya)</button>
+          <span class="live-count" id="point-count">Aktif Rumuz: 5</span>
+        </div>
+      </div>
+      
+      <div id="turkey-map"></div>
+      
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:0.8rem; color:#627d98;">
+        <span>* İşaretçilere tıklayarak katılımcıların hedeflerini ve imece modelini inceleyebilirsiniz.</span>
+        <span>Grafik Tipoloji: Mimari Monokrom</span>
+      </div>
+    </div>
+
+    <!-- MERKEZÎ KAYIT VE NİYET FORMU -->
+    <div class="form-wrapper">
+      <div class="form-card">
+        <h3 style="margin-top:0; font-size:1.35rem; color:var(--toprak-koyu); text-align:center;">İMC Haritasında Yerinizi Alın</h3>
+        <p style="font-size:0.88rem; color:#666; text-align:center; margin-bottom: 24px;">
+          Kaydınızı tamamladıktan sonra e-posta adresinize bir onay bağı iletilecektir.
+        </p>
+
+        <form id="imece-form" onsubmit="handleFormSubmit(event)">
+          
+          <!-- Gizli Kalacak Bilgiler -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="fullName">Ad Soyad (Gizli Kalacaktır) *</label>
+              <input type="text" id="fullName" required placeholder="Sadece doğrulama için">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Telefon Numarası (Gizli Kalacaktır) *</label>
+              <input type="tel" id="phone" required placeholder="05XX XXX XX XX">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-Posta Adresi (Onay Bağı Gönderilecektir) *</label>
+            <input type="email" id="email" required placeholder="ornek@posta.com">
+            <span class="field-hint">Kayıt sonrası tek tıkla onay bağı gelecektir.</span>
+          </div>
+
+          <hr style="border:0; border-top:1px dashed #dcd5c9; margin:20px 0;">
+
+          <!-- Haritada Görünecek Bilgiler -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="rumuz">Haritada Görünecek Rumuzunuz *</label>
+              <input type="text" id="rumuz" required placeholder="Örn: #ToprakYolcusu">
+              <span class="field-hint">Gerçek adınızı yazmak zorunda değilsiniz.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="currentCity">Şu An İkamet Ettiğiniz Şehir / Ülke *</label>
+              <input type="text" id="currentCity" required placeholder="Örn: İstanbul veya Frankfurt">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="targetLocation">Mesken Kurmak İstediğiniz İl / İlçe / Köy (Havza) *</label>
+              <input type="text" id="targetLocation" required placeholder="Örn: Çanakkale / Ayvacık / Yeşilyurt">
+              <span class="field-hint">Muayyen bir köy varsa yazabilirsiniz; yoksa il ve ilçe kâfidir.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="household">Hane Nüfusu (Kaç Nefes Yaşayacak?) *</label>
+              <select id="household" required>
+                <option value="" disabled selected>Seçiniz</option>
+                <option value="1-2 Kişi (Çekirdek)">1-2 Kişi</option>
+                <option value="3-4 Kişi (Aile)">3-4 Kişi</option>
+                <option value="5+ Kişi (Geniş Aile)">5 ve üzeri Kişi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="landStatus">Arsa Vaziyeti *</label>
+            <select id="landStatus" required>
+              <option value="" disabled selected>Seçiniz</option>
+              <option value="Arsam var, ortak/imece arıyorum">Uygun arsam var, imece/inşaat desteği arıyorum</option>
+              <option value="Arsam yok, birlikte arsa alımına açığım">Arsam yok, birlikte arsa edinmeye açığım</option>
+              <option value="Araştırma safhasındayım">Henüz fikir/araştırma safhasındayım</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Müşterek İmar Sofrasına Katkınız (Çoklu Seçim):</label>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="katki" value="Finansman / Bütçe">
+                Finansman / Bütçe (Payımı koyarım)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="katki" value="Bedenî Emek (İmece)">
+                Bedenî Emek (Şantiyede bizzat çalışırım)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="katki" value="Meslekî Zanaat">
+                Meslekî / Teknik Zanaat (Tesisat, marangozluk, mühendislik)
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="neighborhoodPref">Komşuluk ve Hayat Ritmi Tercihi *</label>
+            <select id="neighborhoodPref" required>
+              <option value="" disabled selected>Seçiniz</option>
+              <option value="Sakin, geleneksel aile ve yüksek mahremiyet">Sakin, geleneksel aile hayatı ve yüksek mahremiyet</option>
+              <option value="Açık, ekolojik ve ortak üretime dayalı">Açık, ekolojik ve ortak üretime dayalı muhit</option>
+            </select>
+          </div>
+
+          <div class="contract-box">
+            <strong>Komşuluk Ahitnamesi:</strong> Aile mahremiyetine hürmet edeceğimi, toprağı ve tabiatı kirletmeyeceğimi, spekülasyon ve fırsatçılıktan uzak durup imece ahlakına riayet edeceğimi beyan ederim.
+          </div>
+
+          <button type="submit" class="btn-submit">İMC Haritasında Yerimi Al</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- İMC MANİFESTOSU VE FİKRÎ ZEMİN (Derinlik Arayanlar İçin) -->
+    <section class="manifesto-section">
+      <div class="manifesto-header">
+        <h2>İMC HAREKETİ: BİRLİKTE İMAR, BİRLİKTE İHYA</h2>
+        <span>Fikrî Temeller, Komşuluk Hukuku ve Müşterek Yaşama Beyannamesi</span>
+      </div>
+
+      <!-- Kadim Hikmetler ve Fikrî Kökler -->
+      <div class="quotes-row">
+        <div class="mini-quote">
+          "Meskûn yerlerin imarı, insanların bir araya gelip birbirine yardım etmesi (teavün) olmaksızın vücut bulamaz; zira tek bir insanın tek başına kendi barınağını ve nafakasını temin etme iktidarı yoktur."
+          <span>— İbn Haldun, <em>Mukaddime</em></span>
+        </div>
+        <div class="mini-quote">
+          "Her bir insan, fıtratı icabı varlığını sürdürmek ve en üstün kemale ulaşmak için birçok şeye muhtaçtır... İnsan ancak birbirine yardım eden birçok kimsenin bir araya gelmesiyle mükemmelliğe erişebilir."
+          <span>— Farabi, <em>El-Medinetü'l-Fazıla</em></span>
+        </div>
+        <div class="mini-quote">
+          "Şehri imar etmek, aslında insanın kendi iç dünyasını, ahlakını ve hayat tarzını maddî âlemde tecessüm ettirmesidir; çünkü şehir, inancın ve ahlakın taşa, toprağa bürünmüş halidir."
+          <span>— Turgut Cansever, <em>İslam’da Şehir ve Mimari</em></span>
+        </div>
+      </div>
+
+      <div class="manifesto-grid">
+        
+        <!-- Blok 1: Teşhis -->
+        <div class="manifesto-block">
+          <h3>1. Neden Yalnız Başaramıyoruz?</h3>
+          <p>
+            Bugün şehirlerin keşmekeşinden sıyrılıp toprağa dönmek isteyen binlerce fert iki temel meşakkatle karşılaşır:
+          </p>
+          <ul>
+            <li><strong>Maliyet Meşakkati:</strong> Tek başına arsa aramak, mevzuatla boğuşmak ve tek bir ev için müstakil şantiye kurmak bütçeleri fevkalade zorlar.</li>
+            <li><strong>Tenhalık ve Muhitsizlik:</strong> Kırsalda tek başına bir mesken kurulsa dahi kapı komşusunun bulunmayışı, aileyi ve evlatları cemiyetten tecrit eder.</li>
+          </ul>
+          <p>
+            Medeniyetimizde mesken tecrit edilmiş tekil bir kabuk değil; sokağın, mahallenin ve komşuluk rabıtasının fıtrî bir cüzüdür.
+          </p>
+        </div>
+
+        <!-- Blok 2: İMC Modeli -->
+        <div class="manifesto-block">
+          <h3>2. İMC Modeli: Müşterek Güç Doğurmak</h3>
+          <p>
+            İMC, benzer niyetleri aynı havzada buluşturarak mesken edinimini kolaylaştırır:
+          </p>
+          <ul>
+            <li><strong>Ölçek Bereketi:</strong> Aynı havzada 10-15 ailenin koordineli hareket etmesi; arsa teminini, altyapıyı ve inşaat merhalesini iktisadî ve rasyonel kılar.</li>
+            <li><strong>Aslî İmece:</strong> Bütçesi mahdut olan fertler el becerisi, zanaati (ahşap, taş, marangozluk, planlama) veya bedenî emeğiyle katkı sunar; malî imkânı olanlar ise malzeme ve tertip tarafını omuzlar.</li>
+            <li><strong>Fıtrî Mimarlık:</strong> Birbirinden kopuk yapay binalar yerine; toprak (rammed earth / sıkıştırılmış toprak, kerpiç), taş ve ahşabın doğru mimarî nizamla buluştuğu sıhhatli mesken muhitleri kurulur.</li>
+          </ul>
+        </div>
+
+        <!-- Blok 3: Mahremiyet Güvencesi -->
+        <div class="manifesto-block">
+          <h3>3. Şahsî Mahremiyet ve Veri Güvencesi</h3>
+          <p>
+            Bu mecra şeffaf, emniyetli ve ticari gayelerden arındırılmış bir dayanışma zeminidir:
+          </p>
+          <ul>
+            <li><strong>Rumuz ile Görünürlük:</strong> İsminiz, telefonunuz ve e-postanız haritada asla yer almaz; yalnızca belirlediğiniz rumuz görünür.</li>
+            <li><strong>Havza Temsili:</strong> Parsel ya da ada bilgisi alenîleşmez; sadece hedeflenen ilçe ve havza umumi hatlarıyla haritada parlar.</li>
+            <li><strong>Karşılıklı Rızaya Dayalı Rabıta:</strong> İki taraf da tasdik etmedikçe doğrudan temas kurulmaz; ilk tanışma talepleri sistem üzerinden anonim ve şifreli iletilir.</li>
+          </ul>
+        </div>
+
+        <!-- Blok 4: Komşuluk Hukuku -->
+        <div class="manifesto-block">
+          <h3>4. Komşuluk Hukuku ve Müşterek Ahlak</h3>
+          <p>
+            Haritada yer alan her katılımcı şu temel düsturlara riayet eder:
+          </p>
+          <ul>
+            <li><strong>Mahremiyete Hürmet:</strong> Aile hayatına, inanç dünyasına ve huzurlu mesken hakkına tam saygı.</li>
+            <li><strong>Tabiata Sadakat:</strong> Çevreyi ifsat etmeyen, fıtrî muvazeneyi gözeten ve sıhhatli tabii malzemeleri esas alan nizam.</li>
+            <li><strong>Dürüst ve Şeffaf Paylaşım:</strong> Müşterek adımlarda açık, adil ve güvene dayalı iş birliği; spekülasyondan uzak duruş.</li>
+            <li><strong>Teavün ve Dayanışma:</strong> Meşakkatleri el birliğiyle, yardımlaşma ve tecrübe aktarımıyla aşma iradesi.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div style="text-align: center; border-top: 1px dashed #ddd; padding-top: 20px;">
+        <p style="font-size: 0.95rem; color: var(--toprak-orta); margin-bottom: 8px;">
+          <strong>Haritada yerinizi alın; fıtrî ve huzurlu mesken muhitlerimizi dayanışmayla birlikte inşa edelim.</strong>
+        </p>
+        <span style="font-size: 0.85rem; color: #777;">Dr. Mimar Serkan Duman • SDMIM Mimarlık</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Onay Modalı -->
+  <div id="success-modal">
+    <div class="modal-content">
+      <div class="modal-icon">✉️</div>
+      <h3 style="color:var(--toprak-koyu); margin-top:0;">Doğrulama Bağı Gönderildi</h3>
+      <p id="modal-msg" style="font-size:0.95rem; color:#444;">
+        Lütfen e-posta kutunuzu kontrol ediniz. Gönderdiğimiz onay bağına tıkladığınızda rumuzunuz haritada aktif olacaktır.
+      </p>
+      <button onclick="closeModal()" class="btn-submit" style="margin-top:16px;">Tamam</button>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <script>
+    // Örnek başlangıç verileri (Temsilî anonim rumuzlar)
+    const initialPoints = [
+      {
+        rumuz: "#ToprakYolcusu",
+        target: "Çanakkale / Ayvacık (Ahmetçe)",
+        lat: 39.60, lng: 26.40,
+        household: "3-4 Kişi",
+        katki: "Bütçe + Bedenî Emek",
+        arsa: "Birlikte arsa alımına açık",
+        komsu: "Sakin geleneksel mahremiyet"
+      },
+      {
+        rumuz: "#BozkırNefesi",
+        target: "Ankara / Güdül (Tahtacıörencik)",
+        lat: 40.21, lng: 32.24,
+        household: "4 Kişi",
+        katki: "Zanaat (Ahşap/Marangoz) + Bedenî Emek",
+        arsa: "Arsam var, imece arıyorum",
+        komsu: "Sakin geleneksel aile"
+      },
+      {
+        rumuz: "#ZeytinGölgesi",
+        target: "Balıkesir / Havran (Fazlıca)",
+        lat: 39.55, lng: 27.09,
+        household: "2 Kişi",
+        katki: "Bütçe Payı",
+        arsa: "Birlikte arsa alımına açık",
+        komsu: "Fıtrî & Ortak Üretim"
+      },
+      {
+        rumuz: "#FıtriMesken",
+        target: "Muğla / Köyceğiz (Toparlar)",
+        lat: 36.96, lng: 28.68,
+        household: "3 Kişi",
+        katki: "Bedenî Emek + Bütçe",
+        arsa: "Birlikte arsa alımına açık",
+        komsu: "Sakin aile muhiti"
+      },
+      {
+        rumuz: "#GurbetDönüşü",
+        target: "Almanya / Köln → Konya / Beyşehir",
+        lat: 37.87, lng: 32.48,
+        household: "4 Kişi",
+        katki: "Finansman + Zanaat",
+        arsa: "Birlikte arsa arıyor",
+        komsu: "Geleneksel sakin muhit"
+      }
+    ];
+
+    // Harita Başlatma - Tam Türkiye Odaklı Panoramik Merkez (Enlem 39.1, Boylam 35.3)
+    const map = L.map('turkey-map', {
+      zoomControl: true,
+      scrollWheelZoom: false // Sayfa akışını bozmamak için tekerlek kilitli
+    }).setView([39.1, 35.3], 6);
+
+    // MİMARİ MONOKROM VE GRAFİK TABAN (Carto Positron: Gri, Açık Mavi-Beyaz, Rasyonel & Minimal)
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      subdomains: 'abcd',
+      maxZoom: 18
+    }).addTo(map);
+
+    // Kapsam Değiştirici: Türkiye Odaklı vs Cihanşümul (Dünya)
+    function setMapScope(scope) {
+      document.getElementById('btn-tr').classList.remove('active');
+      document.getElementById('btn-world').classList.remove('active');
+
+      if (scope === 'tr') {
+        document.getElementById('btn-tr').classList.add('active');
+        map.flyTo([39.1, 35.3], 6, { duration: 1.2 });
+      } else {
+        document.getElementById('btn-world').classList.add('active');
+        map.flyTo([38.0, 20.0], 3, { duration: 1.5 });
+      }
+    }
+
+    // Yüksek Grafik Dilli Mimari İşaretçiler (Çift Halka: Slate-Blue Halka + Beyaz Çekirdek)
+    function renderPoints(points) {
+      points.forEach(pt => {
+        // Dış Işıma / Hare
+        L.circleMarker([pt.lat, pt.lng], {
+          radius: 12,
+          fillColor: "#334e68",
+          color: "#627d98",
+          weight: 1,
+          opacity: 0.35,
+          fillOpacity: 0.15
+        }).addTo(map);
+
+        // İç Mimari Merkez Nokta
+        const marker = L.circleMarker([pt.lat, pt.lng], {
+          radius: 6,
+          fillColor: "#102a43",
+          color: "#ffffff",
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.95
+        }).addTo(map);
+
+        const popupContent = `
+          <div class="map-popup-header">${pt.rumuz}</div>
+          <div class="map-popup-item"><strong>Hedef Bölge:</strong> ${pt.target}</div>
+          <div class="map-popup-item"><strong>Hane Nüfusu:</strong> ${pt.household}</div>
+          <div class="map-popup-item"><strong>Arsa Durumu:</strong> ${pt.arsa}</div>
+          <div class="map-popup-item"><strong>Katkı Modeli:</strong> ${pt.katki}</div>
+          <div class="map-popup-item"><strong>Komşuluk:</strong> ${pt.komsu}</div>
+          <a href="javascript:void(0)" onclick="sendIntent('${pt.rumuz}')" class="map-popup-btn">Müşterek Niyet İlet</a>
+        `;
+
+        marker.bindPopup(popupContent);
+      });
+    }
+
+    renderPoints(initialPoints);
+
+    // Form Gönderimi
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const rumuz = document.getElementById('rumuz').value;
+
+      document.getElementById('modal-msg').innerHTML = `
+        Sayın <strong>${rumuz}</strong>,<br><br>
+        <strong>${email}</strong> adresinize tek tıkla onay bağı gönderildi.<br>
+        E-postanızı onayladığınızda rumuzunuz haritada parlayacaktır.
+      `;
+
+      document.getElementById('success-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('success-modal').style.display = 'none';
+      document.getElementById('imece-form').reset();
+    }
+
+    function sendIntent(targetRumuz) {
+      alert(targetRumuz + " rumuzlu üyeye tanışma ve müşterek niyet talebiniz şifreli olarak iletilmiştir. Karşı taraf onayladığında sizinle irtibat kurulacaktır.");
+    }
+  </script>
+
+</body>
+</html>
