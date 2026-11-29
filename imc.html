@@ -288,6 +288,17 @@
       gap: 8px;
       margin-top: 6px;
     }
+    .checkbox-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      margin-top: 6px;
+    }
+    @media (max-width: 600px) {
+      .checkbox-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
     .checkbox-label {
       display: flex;
       align-items: center;
