@@ -24,6 +24,21 @@
   </script>
 
   <link rel="stylesheet" href="css/style.css">
+  <!-- Image Right-Click & Drag Protection -->
+  <script>
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG' || e.target.closest('.gallery-item') || e.target.closest('.lightbox-modal') || e.target.closest('.project-card-image')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -566,7 +581,7 @@
       <p>&copy;2026 by SDMIM</p>
     </div>
   </footer>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261129"></script>
   <script>
     function applyFilter(f) {
       document.querySelectorAll('#projectFilterBar .filter-btn').forEach(b => {

@@ -705,6 +705,21 @@
       margin-top: 6px;
     }
   </style>
+  <!-- Image Right-Click & Drag Protection -->
+  <script>
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG' || e.target.closest('.gallery-item') || e.target.closest('.lightbox-modal') || e.target.closest('.project-card-image')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
 </head>
 <body>
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -87,6 +87,21 @@
     p { font-size: 14px; color: #666; margin-bottom: 20px; }
     a { display: inline-block; padding: 10px 24px; background: #de5021; color: #fff; text-decoration: none; border-radius: 4px; font-size: 13px; font-weight: 500; }
   </style>
+  <!-- Image Right-Click & Drag Protection -->
+  <script>
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG' || e.target.closest('.gallery-item') || e.target.closest('.lightbox-modal') || e.target.closest('.project-card-image')) {
+        e.preventDefault();
+        return false;
+      }
+    });
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
 </head>
 <body>
   <div class="box">
