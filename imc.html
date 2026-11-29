@@ -794,7 +794,7 @@
       <div class="privacy-badge-text">
         <h4>İMC Mahremiyet ve Rumuz Güvencesi</h4>
         <p>
-          İMC mecrası ticari bir gayrimenkul veya emlak portalı değildir. <strong>Adınız, telefon numaranız ve e-posta adresiniz şifreli kasamızda korunur; haritada ve internette KESİNLİKLE görünmez.</strong> 
+          İMC mecrası ticari bir gayrimenkul veya emlak portalı değildir. <strong>Adınız ve e-posta adresiniz şifreli kasamızda korunur; haritada ve internette KESİNLİKLE görünmez.</strong> Sistemde kesinlikle telefon numarası toplanmaz ve tutulmaz. 
           Harita üzerinde yalnızca belirleyeceğiniz <strong>Rumuz</strong> görünür. Diğer katılımcılar sizinle ancak karşılıklı rızanız dahilinde, sistem üzerinden anonim tanışma talebiyle irtibat kurabilir.
         </p>
       </div>
@@ -829,7 +829,7 @@
 
         <form id="imece-form" onsubmit="handleFormSubmit(event)">
           
-          <!-- Gizli Kalacak Bilgiler -->
+          <!-- Şahsî İrtibat Bilgileri (Şifreli Kasada Mahfuz) -->
           <div class="form-grid-2">
             <div class="form-group">
               <label for="fullName">Ad Soyad (Gizli Kalacaktır) *</label>
@@ -837,15 +837,10 @@
             </div>
 
             <div class="form-group">
-              <label for="phone">Telefon Numarası (Gizli Kalacaktır) *</label>
-              <input type="tel" id="phone" required placeholder="05XX XXX XX XX">
+              <label for="email">E-Posta Adresi (Onay Bağı Gönderilecektir) *</label>
+              <input type="email" id="email" required placeholder="ornek@posta.com">
+              <span class="field-hint">Kayıt sonrası tek tıkla onay bağı gelecektir.</span>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label for="email">E-Posta Adresi (Onay Bağı Gönderilecektir) *</label>
-            <input type="email" id="email" required placeholder="ornek@posta.com">
-            <span class="field-hint">Kayıt sonrası tek tıkla onay bağı gelecektir.</span>
           </div>
 
           <hr style="border:0; border-top:1px dashed #dcd5c9; margin:20px 0;">
@@ -962,13 +957,13 @@
             <span class="field-hint">Bu not haritada rumuzunuza tıklandığında müstakbel komşularınızca okunacaktır.</span>
           </div>
 
-          <div class="consent-box">
-            <label for="consentAgree">
-              <input type="checkbox" id="consentAgree" required>
+          <div class="consent-box" style="background:#faf8f5; border:1px solid #dfd7cc; padding:14px; border-radius:6px; margin-bottom:18px;">
+            <label for="consentAgree" style="display:flex; align-items:flex-start; gap:12px; cursor:pointer; font-size:0.85rem; color:#2c2927; line-height:1.5;">
+              <input type="checkbox" id="consentAgree" required style="width:18px; height:18px; margin-top:2px; flex-shrink:0; accent-color:#2b1f17; cursor:pointer;">
               <span>
                 <strong>İMC Mahremiyet Esaslarını ve Komşuluk Ahitnamesini</strong> okudum, kabul ediyorum. Şahsî irtibat bilgilerimin üçüncü şahıslara açılmaksızın şifreli kasada korunacağını, havza komşularıyla temasın karşılıklı muvafakat ve İMC Koordinasyon Masası süzgecinde sağlanacağını, aile mahremiyetine hürmet edeceğimi, toprağı kirletmeyip imece ahlakına riayet edeceğimi beyan ederim.
                 <br>
-                <a href="javascript:void(0)" class="consent-link" onclick="openKvkkModal()">
+                <a href="javascript:void(0)" onclick="openKvkkModal()" style="display:inline-block; margin-top:6px; color:#102a43; font-weight:600; text-decoration:underline;">
                   ↳ İMC Mahremiyet, Emniyet ve Şahsî Verilerin Korunması Aydınlatma Metnini İncele
                 </a>
               </span>
@@ -1049,7 +1044,7 @@
             Bu mecra şeffaf, emniyetli ve ticari gayelerden arındırılmış bir dayanışma zeminidir:
           </p>
           <ul>
-            <li><strong>Rumuz ile Görünürlük:</strong> İsminiz, telefonunuz ve e-postanız haritada asla yer almaz; yalnızca belirlediğiniz rumuz görünür.</li>
+            <li><strong>Rumuz ile Görünürlük:</strong> İsminiz ve e-postanız haritada asla yer almaz; yalnızca belirlediğiniz rumuz görünür. Sistemde telefon numarası toplanmaz ve tutulmaz.</li>
             <li><strong>Havza Temsili:</strong> Parsel ya da ada bilgisi alenîleşmez; sadece hedeflenen ilçe ve havza umumi hatlarıyla haritada parlar.</li>
             <li><strong>Karşılıklı Rızaya Dayalı Rabıta:</strong> İki taraf da tasdik etmedikçe doğrudan temas kurulmaz; ilk tanışma talepleri sistem üzerinden anonim ve şifreli iletilir.</li>
           </ul>
@@ -1102,53 +1097,45 @@
     </div>
   </div>
 
-  <!-- İMC Mahremiyet, Emniyet ve Şahsî Verilerin Korunması Aydınlatma Modalı -->
-  <div id="kvkk-modal" role="dialog" aria-modal="true" aria-labelledby="kvkk-title">
-    <div class="kvkk-modal-content">
-      <div class="kvkk-modal-header">
-        <h3 id="kvkk-title">İMC HAREKETİ | Mahremiyet ve Aydınlatma Metni</h3>
-        <button type="button" class="kvkk-close-btn" onclick="closeKvkkModal()" aria-label="Kapat">&times;</button>
+  <!-- İMC Mahremiyet ve Aydınlatma Modalı -->
+  <div id="kvkk-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(16,42,67,0.75); backdrop-filter:blur(3px); z-index:10000; justify-content:center; align-items:center; padding:16px; box-sizing:border-box;">
+    <div style="background:#fff; border-radius:10px; max-width:680px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 16px 36px rgba(0,0,0,0.25); border:1px solid #dfd7cc; overflow:hidden;">
+      <div style="background:#2b1f17; color:#fff; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #c29547;">
+        <h3 style="margin:0; font-size:1.05rem; letter-spacing:0.5px; font-weight:600; color:#fff;">İMC HAREKETİ | Mahremiyet ve Aydınlatma Metni</h3>
+        <button type="button" onclick="closeKvkkModal()" style="background:transparent; border:none; color:#dfd7cc; font-size:1.6rem; cursor:pointer; line-height:1;">&times;</button>
       </div>
-      <div class="kvkk-modal-body">
-        <h4>1. Veri Sorumlusu ve Fikrî Himaye</h4>
-        <p>
-          İMC (Kolektif Mesken ve İmece Haritası); kâr gayesi gütmeyen, toprağa ve fıtrata hürmet eden müstakil mesken niyetlerini bir araya getiren fikrî ve mimarî bir dayanışma hareketidir. 6698 sayılı Kişisel Verilerin Korunması Kanunu tahtında veri sorumluluğu, İMC Koordinasyon Masası ve <strong>SDMIM Mimarlık (Dr. Mimar Serkan Duman)</strong> himayesindedir.
+      <div style="padding:24px; overflow-y:auto; font-size:0.88rem; line-height:1.65; color:#2c2927;">
+        <h4 style="margin:0 0 6px 0; color:#2b1f17; font-size:0.95rem; font-weight:700; border-bottom:1px solid #eee; padding-bottom:4px;">1. Mahiyet, Sivil İnisiyatif ve Sorumluluk Sınırı</h4>
+        <p style="margin:0 0 10px 0;">
+          İMC (Kolektif Mesken ve İmece Haritası); hiçbir ticarî gayesi ve tüzel kişiliği bulunmayan, toprağa ve fıtrata hürmet eden müstakil mesken arayışlarını bir araya getiren açık ve sivil bir dayanışma hareketidir. Bu mecra, katılımcıların müşterek niyetlerini tespit eden <strong>yalnızca fikrî ve teknik bir kolaylaştırıcıdır</strong>. Katılımcılar formdaki bilgileri kendi serbest iradeleriyle beyan ederler. Platform kolaylaştırıcıları; üçüncü taraf bulut ve sunucu altyapılarından yahut katılımcıların kendi aralarındaki temas ve tasarruflarından doğabilecek durumlarda şahsî, kanunî veya malî mesuliyet taşımaz.
         </p>
 
-        <h4>2. Toplanan Şahsî Veriler ve Hukukî Sebep</h4>
-        <p>
-          İştirak formunda beyan ettiğiniz <strong>Ad-Soyad, Telefon Numarası ve E-Posta Adresi</strong> (ve isteğe bağlı olarak paylaştığınız rumuz, havza tercihi, meslek/zanaat vasfı ve hayat tasavvuru notu); 6698 sayılı Kanun’un 5. maddesinde belirtilen meşru menfaat ve açık muvafakat hukuku çerçevesinde işlenmektedir.
+        <h4 style="margin:16px 0 6px 0; color:#2b1f17; font-size:0.95rem; font-weight:700; border-bottom:1px solid #eee; padding-bottom:4px;">2. Toplanan Bilgiler ve Gayesi</h4>
+        <p style="margin:0 0 10px 0;">
+          Form vasıtasıyla yalnızca <strong>Ad-Soyad, E-Posta Adresi</strong> ve katılımcının kendi ihtiyarıyla belirttiği rumuz, havza tercihi ve imece zanaati bilgisi alınır. <strong>Sistemde kesinlikle telefon numarası toplanmaz ve tutulmaz.</strong> Bu bilgiler münhasıran sahte girişleri engellemek, fıtrî mesken niyetlerini havza bazında tespit etmek ve aynı havzadaki komşuluk niyetlerini İMC Koordinasyon Masası süzgecinde buluşturmak gayesiyle işlenir.
         </p>
 
-        <h4>3. Verilerin İşlenme Maksatları (Gayesi)</h4>
-        <p>Toplanan veriler münhasıran şu gayeler doğrultusunda işlenir:</p>
-        <ul>
-          <li>Fıtrî, doğal ve toprak mesken edinme niyetlerinin havza bazında tespiti ve müşterek iktisadî ölçeğin fizibilitesi,</li>
-          <li>Sistemin ciddiyetini zedeleyecek sahte, mükerrer, spekülatif veya gayriciddi kayıtların elenmesi,</li>
-          <li>Aynı havzada yer arayan fertlerin, İMC Mimarî Koordinasyon Masası süzgecinde ve karşılıklı rıza zemininde bir araya getirilmesi.</li>
-        </ul>
-
-        <h4>4. Şifreli Kasa ve Üçüncü Şahıslara Kesin Kapalılık</h4>
-        <p>
-          Adınız, telefon numaranız ve e-posta adresiniz <strong>şifreli kasada mahfuz tutulur; umuma açık haritada, web sitesinde veya internet ortamında KESİNLİKLE ilan edilmez.</strong> Verileriniz hiçbir ticari gayrimenkul firması, emlak komisyoncusu, pazarlama şirketi veya finans kuruluşu ile paylaşılmaz; satılmaz, devredilmez.
+        <h4 style="margin:16px 0 6px 0; color:#2b1f17; font-size:0.95rem; font-weight:700; border-bottom:1px solid #eee; padding-bottom:4px;">3. Şifreli Kasa ve Üçüncü Şahıslara Kesin Kapalılık</h4>
+        <p style="margin:0 0 10px 0;">
+          Adınız ve e-posta adresiniz şifreli kasada korunur; umuma açık haritada veya internette <strong>KESİNLİKLE ilan edilmez</strong>. Haritada yalnızca belirlediğiniz Rumuz ve temsilî havza alanı gösterilir. Bilgileriniz hiçbir ticarî emlakçı, komisyoncu, pazarlama yahut finans kuruluşu ile paylaşılmaz; satılmaz, devredilmez.
         </p>
 
-        <h4>5. Havza İçi İrtibat Usulü (Koordinasyon Masası Modeli)</h4>
-        <p>
-          Haritada katılımcılar yalnızca seçtikleri <strong>Rumuz</strong> ve temsilî havza noktasıyla görünür. Katılımcılar arasında alenî telefon paylaşımı yapılmaz. Temas talepleri İMC Koordinasyon Masası teftişinde toplanır; her iki tarafın karşılıklı rızası ve muvafakati alınmadıkça hiçbir irtibat bilgisi diğer tarafa açılmaz.
+        <h4 style="margin:16px 0 6px 0; color:#2b1f17; font-size:0.95rem; font-weight:700; border-bottom:1px solid #eee; padding-bottom:4px;">4. Havza İçi İrtibat Usulü (Koordinasyon Masası Modeli)</h4>
+        <p style="margin:0 0 10px 0;">
+          Katılımcılar arasında doğrudan alenî irtibat bilgisi paylaşımı yapılmaz. Temas talepleri İMC Koordinasyon Masası teftişinde toplanır; her iki tarafın karşılıklı rızası ve muvafakati bulunmadıkça hiçbir irtibat bilgisi diğer tarafa açılmaz.
         </p>
 
-        <h4>6. Malî Güvence ve İmece Ahlakı</h4>
-        <p>
-          İMC mecrası kâr gayeli bir ticari yapı veya gayrimenkul havuzu değildir. İMC hiçbir merhalede kimseden para, fon, hisse bedeli, kapora veya bağış talep etmez; gayriresmî malî taleplere itibar edilmemelidir.
+        <h4 style="margin:16px 0 6px 0; color:#2b1f17; font-size:0.95rem; font-weight:700; border-bottom:1px solid #eee; padding-bottom:4px;">5. Malî Güvence ve İmece Ahlakı</h4>
+        <p style="margin:0 0 10px 0;">
+          İMC hiçbir merhalede kimseden para, fon, hisse bedeli, kapora veya bağış talep etmez; gayriresmî malî taleplere itibar edilmemelidir.
         </p>
 
-        <h4>7. Verilerin Muhafazası ve Silinme Hakkı (Kanun m. 11)</h4>
-        <p>
-          Her katılımcı dilediği vakit sistemden ayrılma hakkına sahiptir. <code>imece@sdmim.com</code> yahut <code>sdmimmimarlik@gmail.com</code> adresine tek bir talep ileterek kaydının şifreli kasadan tamamen silinmesini ve rumuzunun haritadan kaldırılmasını isteyebilir. Talep derhal yerine getirilir.
+        <h4 style="margin:16px 0 6px 0; color:#2b1f17; font-size:0.95rem; font-weight:700; border-bottom:1px solid #eee; padding-bottom:4px;">6. Kaydın Silinmesi</h4>
+        <p style="margin:0 0 10px 0;">
+          Her katılımcı dilediği an sistemden çıkma hakkına sahiptir. <code>imece@sdmim.com</code> veya <code>sdmimmimarlik@gmail.com</code> adresine tek bir mesaj iletildiğinde kayıt derhal silinir ve haritadaki rumuz kaldırılır.
         </p>
       </div>
-      <div class="kvkk-modal-footer">
+      <div style="padding:14px 24px; background:#faf8f5; border-top:1px solid #dfd7cc; display:flex; justify-content:flex-end;">
         <button type="button" class="btn-submit" onclick="closeKvkkModal()" style="width:auto; padding:10px 24px; font-size:0.9rem;">Okudum, Anladım</button>
       </div>
     </div>
