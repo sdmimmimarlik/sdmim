@@ -235,4 +235,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
+
+  // FAQ Accordion Toggle
+  document.querySelectorAll('.faq-question').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item = this.closest('.faq-item');
+      if (item) {
+        item.classList.toggle('active');
+      }
+    });
+  });
 });

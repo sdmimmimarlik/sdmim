@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -118,6 +118,17 @@
     }
     .btn-primary:hover {
       background: var(--accent-hover);
+    }
+
+    .btn-agent {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border: 1px solid #3b82f6;
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.3);
+    }
+    .btn-agent:hover {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.5);
     }
 
     .btn-success {
@@ -550,8 +561,9 @@
       background: transparent;
       border: none;
       color: var(--text-dim);
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       cursor: pointer;
+      line-height: 1;
     }
     .modal-close:hover {
       color: #fff;
@@ -582,6 +594,209 @@
       max-width: 320px;
     }
 
+    /* ============================================================================== */
+    /* İMC MÜTALAA VE HAVZA AJANI ÇEKMECESİ (DRAWER)                                   */
+    /* ============================================================================== */
+    .agent-drawer {
+      position: fixed;
+      top: 0;
+      right: -490px;
+      width: 470px;
+      height: 100vh;
+      background: #0d141f;
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: -12px 0 35px rgba(0, 0, 0, 0.65);
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .agent-drawer.open {
+      right: 0;
+    }
+
+    .agent-drawer-header {
+      padding: 16px 20px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .agent-avatar {
+      font-size: 1.35rem;
+      background: #1e293b;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #334155;
+    }
+
+    .agent-drawer-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .agent-drawer-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .agent-mode-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .agent-mode-badge.gemini {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .agent-chips-wrap {
+      padding: 10px 16px;
+      background: #090e16;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .agent-chips-wrap::-webkit-scrollbar {
+      height: 4px;
+    }
+    .agent-chips-wrap::-webkit-scrollbar-thumb {
+      background: #1e293b;
+    }
+
+    .agent-chip {
+      background: #131b26;
+      border: 1px solid #243245;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .agent-chip:hover {
+      background: #1e293b;
+      color: #fff;
+      border-color: #3b82f6;
+    }
+
+    .agent-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .agent-msg {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 92%;
+      animation: msgFadeIn 0.2s ease;
+    }
+
+    @keyframes msgFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .agent-msg.msg-assistant {
+      align-self: flex-start;
+    }
+
+    .agent-msg.msg-user {
+      align-self: flex-end;
+    }
+
+    .msg-sender {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+    }
+
+    .msg-user .msg-sender {
+      text-align: right;
+      color: #94a3b8;
+    }
+
+    .msg-text {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .msg-assistant .msg-text {
+      background: #131b26;
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+    }
+
+    .msg-user .msg-text {
+      background: #1e3a8a;
+      border: 1px solid #2563eb;
+      color: #ffffff;
+    }
+
+    .agent-input-wrap {
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .agent-textarea {
+      flex: 1;
+      background: #0b0f17;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+      resize: none;
+      height: 42px;
+      line-height: 1.3;
+    }
+    .agent-textarea:focus {
+      border-color: var(--border-focus);
+    }
+
+    .btn-link {
+      background: transparent;
+      border: none;
+      color: #38bdf8;
+      font-size: 0.72rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .btn-link:hover {
+      color: #93c5fd;
+    }
+
     /* ALT BİLGİ */
     footer {
       border-top: 1px solid var(--border-subtle);
@@ -594,7 +809,7 @@
       background: var(--bg-card);
     }
 
-    /* YÜKLENİYOR VE BOŞ VERİ ANİMASYONU */
+    /* YÜKLENİYOR VE BOŞ VERİ */
     .empty-state {
       padding: 48px 20px;
       text-align: center;
@@ -607,109 +822,6 @@
       margin-bottom: 6px;
     }
   </style>
-  <meta name="keywords" content="Dr. Mimar Serkan Duman, SDMIM, kerpiç, kerpiç ev, toprak mimari, toprak ev, doğal yapılar, doğal ev, sıkıştırılmış toprak, rammed earth, alker, saman ev, masif ahşap, biyofilik mimari, ekolojik mimarlık, sürdürülebilir mimarlık, toprak villa, earthen architecture, contemporary adobe architecture, pisé, doğal yapı rehberi, ZISOFA, İMC imece mesken, Hassan Fathy, Hasan Fethi, Abdel-Wahed El-Wakil, Abdülvahid el-Vekil, Turgut Cansever">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ArchitecturalStudio",
-      "@id": "https://sdmim.com/#organization",
-      "name": "SDMIM",
-      "alternateName": ["Serkan Duman Mimarlık", "SDMIM Architecture"],
-      "url": "https://sdmim.com/",
-      "logo": "https://sdmim.com/images/sdmim-share-logo.jpg",
-      "image": "https://sdmim.com/images/sdmim-share-logo.jpg",
-      "description": "Dr. Mimar Serkan Duman liderliğinde toprak mimari, sıkıştırılmış toprak (rammed earth), kerpiç, alker ve biyofilik doğal yapılar alanında cihanşümul ve yerel mimarlık merkezi.",
-      "founder": {
-        "@id": "https://sdmim.com/#founder"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Şeyhsinan Mah. Hülya Sk. Amaç İşhanı Kat:3 No:24",
-        "addressLocality": "Çorlu",
-        "addressRegion": "Tekirdağ",
-        "addressCountry": "TR"
-      },
-      "telephone": ["+90 282 654 14 13", "+90 553 064 84 44"],
-      "email": "sdmimmimarlik@gmail.com",
-      "sameAs": [
-        "https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA",
-        "https://www.instagram.com/sdmim_/",
-        "https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture",
-        "https://twitter.com/sdmim",
-        "https://www.facebook.com/sdmimarchitecture"
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://sdmim.com/#founder",
-      "name": "Dr. Mimar Serkan Duman",
-      "jobTitle": "Mimar & Akademisyen",
-      "honorificPrefix": "Dr. Mimar",
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Yıldız Teknik Üniversitesi",
-        "department": "Mimarlık Tarihi ve Kuramı Anabilim Dalı"
-      },
-      "hasCredential": [
-        "YTÜ Mimarlık Tarihi ve Kuramı Doktora",
-        "Telif Kitap Müellifi (Doğu-Batı Ayrımında; Aslında Mimarlık Şehircilik ve Sanat)"
-      ],
-      "knowsAbout": [
-        "Rammed Earth",
-        "Sıkıştırılmış Toprak",
-        "Kerpiç Yapı ve Kerpiç Ev",
-        "Toprak Mimari",
-        "Doğal Yapılar",
-        "Doğal Ev Tasarımı",
-        "Alker (Alçı-Kireç-Toprak)",
-        "Biyofilik Mimari",
-        "Earthen Architecture",
-        "Adobe Construction",
-        "Masif Ahşap Yapılar",
-        "Saman Balyası Evler",
-        "Geleneksel Malzeme Statiği",
-        "Depreme Dayanıklı Toprak Yapılar",
-        "Mimarlık Tarihi ve Kuramı",
-        "Turgut Cansever Düşüncesi",
-        "Hassan Fathy (Hasan Fethi) Toprak Mimarisi",
-        "Abdel-Wahed El-Wakil Geleneksel Tektoniği"
-      ],
-      "sameAs": [
-        "https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA",
-        "https://www.instagram.com/sdmim_/",
-        "https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture",
-        "https://twitter.com/sdmim",
-        "https://www.facebook.com/sdmimarchitecture",
-        "https://zisofa.com"
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://sdmim.com/imc_dashboard.html",
-      "url": "https://sdmim.com/imc_dashboard.html",
-      "name": "İMC İdare Kokpiti | Kolektif Mesken ve İmece Haritası",
-      "description": "Dr. Mimar Serkan Duman liderliğinde toprak mimarlık, sıkıştırılmış toprak (rammed earth), kerpiç, alker ve biyofilik doğal yapılar.",
-      "isPartOf": {
-        "@type": "WebSite",
-        "@id": "https://sdmim.com/#website",
-        "name": "SDMIM",
-        "url": "https://sdmim.com/"
-      },
-      "about": [
-        {"@type": "Thing", "name": "Kerpiç ve Toprak Mimarlık"},
-        {"@type": "Thing", "name": "Sıkıştırılmış Toprak (Rammed Earth)"},
-        {"@type": "Thing", "name": "Doğal Yapılar & Biyofilik Mimari"},
-        {"@type": "Thing", "name": "Alker Yapı Sistemi"},
-        {"@type": "Thing", "name": "Hassan Fathy Toprak Mimarlığı"},
-        {"@type": "Thing", "name": "Abdel-Wahed El-Wakil Geleneksel Tektoniği"}
-      ],
-      "inLanguage": "tr"
-    }
-  ]
-}
-</script>
 </head>
 <body>
 
@@ -737,9 +849,14 @@
         <span>📥</span> Dışa Aktar
       </button>
 
-      <a href="https://sdmim.com/imc" target="_blank" class="btn btn-primary" title="Canlı Haritayı Aç">
+      <a href="https://sdmim.com/imc" target="_blank" class="btn btn-outline" title="Canlı Haritayı Aç">
         <span>🗺️</span> Canlı Harita
       </a>
+
+      <!-- İMC AJANI DÜĞMESİ -->
+      <button class="btn btn-agent" onclick="toggleAgentDrawer()" title="İMC Mütalaa ve Havza Ajanı">
+        <span>💬</span> İMC Ajanı
+      </button>
     </div>
   </header>
 
@@ -784,7 +901,7 @@
         <span>📢</span> Toplu Muhabere ve Duyuru
       </button>
       <button class="tab-btn" onclick="switchTab('tab-ayar', this)">
-        <span>⚙️</span> Kasa Yapılandırması
+        <span>⚙️</span> Kasa ve Zihin Yapılandırması
       </button>
     </div>
 
@@ -875,12 +992,12 @@
       </div>
     </div>
 
-    <!-- 4. SEKME: KASA YAPILANDIRMASI -->
+    <!-- 4. SEKME: KASA VE ZİHİN YAPILANDIRMASI -->
     <div id="tab-ayar" class="tab-pane">
       <div class="announcement-box">
-        <h2 style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 6px;">Kasa Web App Bağlantı Ayarları</h2>
+        <h2 style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 6px;">Kasa ve Ajan Zihin Ayarları</h2>
         <p style="font-size: 0.82rem; color: var(--text-dim); margin-bottom: 20px;">
-          İMC verileri Google Apps Script üzerinden JSON protokolü ile güvenli kasaya iletilmektedir.
+          İMC verileri Google Apps Script kasasından okunmakta; kokpit ajanı ise yerel motor veya şahsî Gemini API anahtarınızla çalışmaktadır.
         </p>
 
         <div class="form-group">
@@ -888,9 +1005,17 @@
           <input type="text" id="cfgBackendUrl" class="form-input" value="https://script.google.com/macros/s/AKfycbzTZF6kwUWMS8q7Th19R9pPsus-BJlK2WiJQwVReGYZ1Rl13icFPNYXiwYvCfuWlsQf/exec">
         </div>
 
+        <div class="form-group">
+          <label class="form-label">Kokpit İçi Gemini API Anahtarı (İsteğe Bağlı Serbest Tefekkür)</label>
+          <input type="password" id="cfgGeminiKey" class="form-input" placeholder="AIzaSy... (Boş bırakılırsa Yerel Kural Motoru devrededir)">
+          <span style="font-size: 0.74rem; color: var(--text-dim); margin-top: 4px; display: block;">
+            Boş bırakırsanız ajan kasadaki verileri yerel algoritmasıyla sıfır maliyetle tahlil eder. Bir anahtar tanımlarsanız serbest mimarî tefekkür yeteneği de kazanır.
+          </span>
+        </div>
+
         <div style="display: flex; gap: 10px; align-items: center;">
-          <button class="btn btn-success" onclick="saveConfigUrl()">
-            <span>💾</span> URL'yi Kaydet ve Sına
+          <button class="btn btn-success" onclick="saveFullConfig()">
+            <span>💾</span> Ayarları Kaydet
           </button>
           <button class="btn btn-outline" onclick="loadDefaultConfig()">
             Varsayılana Dön
@@ -936,6 +1061,61 @@
     </div>
   </div>
 
+  <!-- ============================================================================== -->
+  <!-- İMC MÜTALAA VE HAVZA AJANI ÇEKMECESİ                                            -->
+  <!-- ============================================================================== -->
+  <aside class="agent-drawer" id="agentDrawer">
+    <div class="agent-drawer-header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span class="agent-avatar">🏛️</span>
+        <div>
+          <div class="agent-drawer-title">İMC Mütalaa ve Havza Ajanı</div>
+          <div class="agent-drawer-subtitle">Dr. Mimar Serkan Duman | Şahsî İdare Ajanı</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="agent-mode-badge" id="agentModeBadge">Yerel Veri Modu</span>
+        <button class="modal-close" onclick="toggleAgentDrawer()" title="Kapat">&times;</button>
+      </div>
+    </div>
+
+    <!-- HIZLI SUAL ÇİPLERİ -->
+    <div class="agent-chips-wrap">
+      <button class="agent-chip" onclick="askAgentChip('Urla ve Seferihisar havzasındaki haneleri listele')">📍 Urla Havzası</button>
+      <button class="agent-chip" onclick="askAgentChip('Tamamlayıcı zanaat kümelenmelerini ve imece çekirdeklerini tespit et')">🧩 İmece Çekirdekleri</button>
+      <button class="agent-chip" onclick="askAgentChip('Toprak ve kerpiç duvar işçiliği yapabilecek ustalar kimler?')">🧱 Toprak & Kerpiç</button>
+      <button class="agent-chip" onclick="askAgentChip('Genel icmal, aktif havzalar ve mesken tercihi dağılımı nedir?')">📊 İcmal Raporu</button>
+      <button class="agent-chip" onclick="askAgentChip('Urla havzasındaki hanelere yönelik davet ve istişare mektubu hazırla')">📝 Çağrı Taslağı</button>
+    </div>
+
+    <!-- MESAJ AKIŞI -->
+    <div class="agent-messages" id="agentMessages">
+      <div class="agent-msg msg-assistant">
+        <div class="msg-sender">İMC MÜTALAA AJANI</div>
+        <div class="msg-text">
+          Selâmün aleyküm. İMC İdare Kokpiti'nin müstakil tahlil ve mütalaa zeminindesiniz.<br><br>
+          Kasadaki tüm teyitli hane kayıtları, havza dağılımları ve zanaat bilgileri hafızamdadır. 
+          Yukarıdaki hızlı sual başlıklarına tıklayabilir veya doğrudan havzalar, imece eşleştirmeleri ve hanelerin niyet notları hakkında sual tevcih edebilirsiniz.<br><br>
+          <em>Not: Şu an çevrimdışı ve tam mahremiyet kalkanlı <strong>Yerel Veri Modu</strong> devrededir. Serbest tefekkür ve derin editoryal mütalaa için Ayarlar sekmesinden şahsî Gemini API anahtarınızı tanımlayabilirsiniz.</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- GİRDİ BÖLÜMÜ -->
+    <div class="agent-input-wrap">
+      <div style="display: flex; gap: 8px; align-items: flex-end;">
+        <textarea id="agentInput" class="agent-textarea" placeholder="Havzalar, zanaatlar veya imece eşleştirmeleri hakkında sual yazınız..." rows="1" onkeydown="handleAgentKey(event)"></textarea>
+        <button class="btn btn-primary" style="padding: 10px 14px; height: 42px;" onclick="sendAgentMessage()" id="btnSendAgent">
+          <span>➤</span>
+        </button>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+        <span style="font-size: 0.7rem; color: var(--text-dim);" id="agentStatusHint">Yerel motor aktif (Sıfır kota / anlık tahlil)</span>
+        <button class="btn-link" onclick="switchTab('tab-ayar', document.querySelectorAll('.tab-btn')[3]); toggleAgentDrawer();">API Anahtarı Ayarı</button>
+      </div>
+    </div>
+  </aside>
+
   <!-- ALT BİLGİ -->
   <footer>
     <div>İMC | Kolektif Mesken ve İmece Haritası &copy; 2026 Dr. Mimar Serkan Duman</div>
@@ -946,6 +1126,7 @@
   <script>
     const DEFAULT_BACKEND_URL = "https://script.google.com/macros/s/AKfycbzTZF6kwUWMS8q7Th19R9pPsus-BJlK2WiJQwVReGYZ1Rl13icFPNYXiwYvCfuWlsQf/exec";
     let CURRENT_URL = localStorage.getItem("imc_backend_url") || DEFAULT_BACKEND_URL;
+    let GEMINI_API_KEY = localStorage.getItem("imc_gemini_api_key") || "";
 
     // Örnek / Yedek Yerel Veri Havuzu (Çevrimdışı Durumlar İçin)
     const DEMO_DATA = [
@@ -990,7 +1171,7 @@
         havza: "Ankara - Beypazarı / Güdül Havzası",
         mesken: "Gelenekli Köy Konağı",
         zanaat: "Mimarî Proje & Statik",
-        not: "Doğal strüktürler ve yerel malzeme hesaplarında destek verebilirim.",
+        not: "Fıtrî strüktürler ve yerel malzeme hesaplarında destek verebilirim.",
         lat: 40.16,
         lng: 31.92
       }
@@ -1001,6 +1182,10 @@
     // Başlangıç Yüklemesi
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("cfgBackendUrl").value = CURRENT_URL;
+      if (document.getElementById("cfgGeminiKey")) {
+        document.getElementById("cfgGeminiKey").value = GEMINI_API_KEY;
+      }
+      updateAgentModeUI();
       fetchLiveData();
     });
 
@@ -1009,7 +1194,7 @@
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById(tabId).classList.add("active");
-      el.classList.add("active");
+      if (el) el.classList.add("active");
     }
 
     // Canlı Kasa Verisini Çek
@@ -1056,7 +1241,6 @@
     function updateMetrics() {
       document.getElementById("valTotalHaneler").textContent = allParticipants.length;
 
-      // Havzalar
       const havzalar = {};
       const zanaatlar = new Set();
 
@@ -1070,7 +1254,6 @@
       document.getElementById("valTotalHavzalar").textContent = havzaKeys.length;
       document.getElementById("valZanaatTypes").textContent = zanaatlar.size;
 
-      // En yoğun havza
       let topH = "-";
       let topCount = 0;
       for (const [k, v] of Object.entries(havzalar)) {
@@ -1229,7 +1412,7 @@
         return;
       }
 
-      let csv = "\uFEFF"; // UTF-8 BOM
+      let csv = "\uFEFF";
       csv += "Rumuz;Havza;Mesken;Zanaat;Not;Enlem;Boylam\r\n";
 
       allParticipants.forEach(p => {
@@ -1275,24 +1458,338 @@
       document.getElementById("detailModal").classList.remove("open");
     }
 
-    // Kasa URL Kaydı
-    function saveConfigUrl() {
-      const val = document.getElementById("cfgBackendUrl").value.trim();
-      if (!val || !val.startsWith("http")) {
-        alert("Geçersiz URL girildi.");
-        return;
+    // Kasa ve Zihin Ayarları Kaydı
+    function saveFullConfig() {
+      const valUrl = document.getElementById("cfgBackendUrl").value.trim();
+      const valKey = document.getElementById("cfgGeminiKey").value.trim();
+
+      if (valUrl && valUrl.startsWith("http")) {
+        CURRENT_URL = valUrl;
+        localStorage.setItem("imc_backend_url", CURRENT_URL);
       }
-      CURRENT_URL = val;
-      localStorage.setItem("imc_backend_url", CURRENT_URL);
-      document.getElementById("cfgStatus").textContent = "URL yerel olarak kaydedildi, kasaya bağlanılıyor...";
+
+      GEMINI_API_KEY = valKey;
+      if (valKey) {
+        localStorage.setItem("imc_gemini_api_key", valKey);
+      } else {
+        localStorage.removeItem("imc_gemini_api_key");
+      }
+
+      updateAgentModeUI();
+      document.getElementById("cfgStatus").textContent = "Ayarlar yerel olarak kaydedildi ve tatbik edildi.";
       fetchLiveData();
     }
 
     function loadDefaultConfig() {
       CURRENT_URL = DEFAULT_BACKEND_URL;
+      GEMINI_API_KEY = "";
       localStorage.removeItem("imc_backend_url");
+      localStorage.removeItem("imc_gemini_api_key");
       document.getElementById("cfgBackendUrl").value = DEFAULT_BACKEND_URL;
+      document.getElementById("cfgGeminiKey").value = "";
+      updateAgentModeUI();
       fetchLiveData();
+    }
+
+    // ==============================================================================
+    // İMC MÜTALAA VE HAVZA AJANI ÇEKİRDEĞİ
+    // ==============================================================================
+    function toggleAgentDrawer() {
+      const drawer = document.getElementById("agentDrawer");
+      drawer.classList.toggle("open");
+      if (drawer.classList.contains("open")) {
+        setTimeout(() => document.getElementById("agentInput").focus(), 300);
+      }
+    }
+
+    function updateAgentModeUI() {
+      const badge = document.getElementById("agentModeBadge");
+      const hint = document.getElementById("agentStatusHint");
+      if (GEMINI_API_KEY) {
+        badge.className = "agent-mode-badge gemini";
+        badge.textContent = "Gemini Zihin Modu";
+        hint.textContent = "Gemini LLM motoru bağlı (Derin mimarî tefekkür devrede)";
+      } else {
+        badge.className = "agent-mode-badge";
+        badge.textContent = "Yerel Veri Modu";
+        hint.textContent = "Yerel kural motoru devrede (Sıfır kota / anlık tahlil)";
+      }
+    }
+
+    function handleAgentKey(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendAgentMessage();
+      }
+    }
+
+    function askAgentChip(text) {
+      document.getElementById("agentInput").value = text;
+      sendAgentMessage();
+    }
+
+    async function sendAgentMessage() {
+      const input = document.getElementById("agentInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendChatMessage("user", text);
+      input.value = "";
+
+      // Bekleme Göstergesi
+      const loadingId = appendChatMessage("assistant", "Tahlil ediliyor, lütfen bekleyiniz...");
+
+      try {
+        if (GEMINI_API_KEY) {
+          // Gemini API Zihin Çağrısı
+          const answer = await callGeminiAgent(text);
+          updateChatMessage(loadingId, answer);
+        } else {
+          // Yerel Tahlil Motoru
+          setTimeout(() => {
+            const answer = processLocalAgentQuery(text);
+            updateChatMessage(loadingId, answer);
+          }, 250);
+        }
+      } catch (err) {
+        console.error("Ajan hatası:", err);
+        const fallback = processLocalAgentQuery(text);
+        updateChatMessage(loadingId, `<em>[Haricî API çağrısı aksadı, yerel motor devreye girdi]:</em><br><br>${fallback}`);
+      }
+    }
+
+    function appendChatMessage(role, content) {
+      const container = document.getElementById("agentMessages");
+      const id = "msg_" + Date.now() + "_" + Math.floor(Math.random()*1000);
+      const isUser = role === "user";
+
+      const div = document.createElement("div");
+      div.className = `agent-msg ${isUser ? "msg-user" : "msg-assistant"}`;
+      div.id = id;
+
+      div.innerHTML = `
+        <div class="msg-sender">${isUser ? "DR. MİMAR SERKAN DUMAN" : "İMC MÜTALAA AJANI"}</div>
+        <div class="msg-text">${formatAgentText(content)}</div>
+      `;
+
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+      return id;
+    }
+
+    function updateChatMessage(id, content) {
+      const el = document.getElementById(id);
+      if (el) {
+        const textEl = el.querySelector(".msg-text");
+        if (textEl) textEl.innerHTML = formatAgentText(content);
+        const container = document.getElementById("agentMessages");
+        container.scrollTop = container.scrollHeight;
+      }
+    }
+
+    function formatAgentText(txt) {
+      if (!txt) return "";
+      // Basit markdown biçimlendirme
+      let html = txt
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/g, "<em>$1</em>")
+        .replace(/\n\n/g, "<br><br>")
+        .replace(/\n/g, "<br>");
+      return html;
+    }
+
+    // YEREL KURAL VE TAHLİL MOTORU (ÇEVRİMDIŞI / SIFIR MASRAF)
+    function processLocalAgentQuery(query) {
+      const q = query.toLowerCase()
+        .replace(/['".,\/#!$%\^&\*;:{}=\-_`~()]/g, " ")
+        .trim();
+
+      // 1. Havza Sorguları (Urla, Seferihisar, İzmir, Bursa, Muğla, Ankara vb.)
+      const havzaMatches = allParticipants.filter(p => {
+        const h = (p.havza || "").toLowerCase();
+        return (q.includes("urla") && h.includes("urla")) ||
+               (q.includes("izmir") && h.includes("izmir")) ||
+               (q.includes("bursa") && h.includes("bursa")) ||
+               (q.includes("muğla") && h.includes("muğla")) ||
+               (q.includes("mugla") && h.includes("muğla")) ||
+               (q.includes("ankara") && h.includes("ankara")) ||
+               (q.includes("iznik") && h.includes("iznik"));
+      });
+
+      if (havzaMatches.length > 0 && (q.includes("liste") || q.includes("kimler") || q.includes("havza") || q.includes("hane") || q.includes("urla") || q.includes("bursa") || q.includes("muğla") || q.includes("ankara"))) {
+        const hName = havzaMatches[0].havza;
+        let res = `📍 **${hName} Mütalaası**\n\n`;
+        res += `Bu havzada toplam **${havzaMatches.length} hane** mevcuttur:\n\n`;
+        havzaMatches.forEach((m, i) => {
+          res += `**${i+1}. ${m.rumuz}**\n`;
+          res += `• Tercih: ${m.mesken || "Belirtilmemiş"}\n`;
+          res += `• Zanaat & İhtisas: ${m.zanaat || "Genel Dayanışma"}\n`;
+          if (m.not) res += `• Dayanışma Notu: *"${m.not}"*\n`;
+          res += `\n`;
+        });
+        res += `*Bu havzayı kütükte incelemek isterseniz 'Tüm Havzalar' süzgecinden '${hName}' seçebilirsiniz.*`;
+        return res;
+      }
+
+      // 2. Tamamlayıcı Zanaat ve İmece Eşleştirmesi
+      if (q.includes("kume") || q.includes("küme") || q.includes("esles") || q.includes("eşleş") || q.includes("imece") || q.includes("uyum") || q.includes("tamamlayici") || q.includes("tamamlayıcı")) {
+        const groups = {};
+        allParticipants.forEach(p => {
+          const h = p.havza || "Diğer";
+          if (!groups[h]) groups[h] = [];
+          groups[h].push(p);
+        });
+
+        const coreHavzalar = Object.keys(groups).filter(h => groups[h].length >= 2);
+        if (coreHavzalar.length === 0) {
+          return `🧩 **İmece Kümelenme Tahlili**\n\nŞu an aynı havzada 2 ve üzeri hane birleşimi henüz oluşmamıştır. Katılımlar arttıkça tabii kümeler burada listelenecektir.`;
+        }
+
+        let res = `🧩 **İmece Çekirdekleri ve Uyum Tahlili**\n\n`;
+        res += `Kasadaki veriler tetkik edildiğinde yan yana gelebilecek tamamlayıcı imece kümeleri şunlardır:\n\n`;
+
+        coreHavzalar.forEach(h => {
+          const members = groups[h];
+          res += `🏛️ **${h} (${members.length} Hane)**\n`;
+          members.forEach(m => {
+            res += `• **${m.rumuz}**: ${m.zanaat || "İhtisas Bildirilmedi"} (${m.mesken})\n`;
+          });
+          // Uyum yorumu
+          const zList = members.map(m => m.zanaat || "").join(" ").toLowerCase();
+          if (zList.includes("ahşap") && zList.includes("toprak")) {
+            res += `↳ *Mimarî Uyum:* Ahşap karkas ve toprak/kerpiç duvar ustalıkları birbirini mükemmel tamamlamaktadır. Taşıyıcı çatı ile masif duvar imecesi kurulabilir.\n`;
+          } else if (zList.includes("taş") || zList.includes("mimar")) {
+            res += `↳ *Mimarî Uyum:* Taş temel ve mimarî/statik birikim mevcuttur. Yerinde malzeme üretimi için güçlü bir çekirdektir.\n`;
+          }
+          res += `\n`;
+        });
+        return res;
+      }
+
+      // 3. Toprak, Kerpiç, Taş ve Zanaat Taraması
+      if (q.includes("toprak") || q.includes("kerpiç") || q.includes("kerpic") || q.includes("marangoz") || q.includes("ahşap") || q.includes("ahsap") || q.includes("taş") || q.includes("tas") || q.includes("mimar") || q.includes("permakültür") || q.includes("su hasadı")) {
+        const kw = q.includes("toprak") || q.includes("kerpiç") ? "toprak" : 
+                   (q.includes("ahşap") || q.includes("marangoz") ? "ahşap" : 
+                   (q.includes("taş") ? "taş" : 
+                   (q.includes("mimar") ? "mimar" : "usta")));
+
+        const matches = allParticipants.filter(p => {
+          const full = `${p.zanaat} ${p.mesken} ${p.not}`.toLowerCase();
+          return full.includes(kw) || (kw === "toprak" && full.includes("kerpiç"));
+        });
+
+        if (matches.length === 0) {
+          return `🧱 Aradığınız zanaat veya malzeme ihtisasında kayıt bulunamadı.`;
+        }
+
+        let res = `🧱 **Gelenekli Malzeme ve Zanaat Taraması (${kw.toUpperCase()})**\n\n`;
+        res += `Bu sahada katkı sunabilecek **${matches.length} hane** tespit edildi:\n\n`;
+        matches.forEach(m => {
+          res += `• **${m.rumuz}** (${m.havza})\n`;
+          res += `  Zanaat: ${m.zanaat}\n`;
+          if (m.not) res += `  Not: *"${m.not}"*\n`;
+        });
+        return res;
+      }
+
+      // 4. Genel İcmal Raporu
+      if (q.includes("kac") || q.includes("kaç") || q.includes("ozet") || q.includes("özet") || q.includes("durum") || q.includes("rapor") || q.includes("icmal") || q.includes("sayı")) {
+        const total = allParticipants.length;
+        const havzalar = {};
+        allParticipants.forEach(p => {
+          const h = p.havza || "Diğer";
+          havzalar[h] = (havzalar[h] || 0) + 1;
+        });
+
+        let res = `📊 **İMC Canlı İcmal Raporu**\n\n`;
+        res += `• Toplam Teyitli Hane: **${total}**\n`;
+        res += `• Aktif Coğrafî Havza: **${Object.keys(havzalar).length}**\n\n`;
+        res += `**Havza Dağılımı:**\n`;
+        for (const [k, v] of Object.entries(havzalar)) {
+          res += `• ${k}: **${v} Hane**\n`;
+        }
+        res += `\n*Veriler en son teyit edilmiş kasa kayıtlarını ihtiva etmektedir.*`;
+        return res;
+      }
+
+      // 5. Çağrı ve Mektup Taslağı
+      if (q.includes("duyuru") || q.includes("cagri") || q.includes("çağrı") || q.includes("mektup") || q.includes("taslak") || q.includes("davet")) {
+        return `📝 **İMC Havza İstişare ve Davet Taslağı**\n\n` +
+          `*Muhterem İMC Yol Arkadaşımız,*\n\n` +
+          `Müstakil ve tabiî mesken hayalimizi müşterek bir gayretle hayata geçirmek maksadıyla kurduğumuz İMC Haritası'nda, sizinle aynı coğrafî havzada buluşan haneler belirginleşmiş bulunmaktadır.\n\n` +
+          `Sahip olduğunuz zanaat birikimi ve tabiî yapı tercihleriniz, havzanızdaki diğer hanelerle birbirini tamamlayan fıtrî bir imece çekirdeği vaat etmektedir. İlk temas ve müşterek istişare zemini için hazır olduğunuzda lütfen teyit veriniz.\n\n` +
+          `Selâm ve muhabbetle,\n` +
+          `**Dr. Mimar Serkan Duman | SDMIM**\n\n` +
+          `*(Bu metni sol taraftaki 'Toplu Muhabere' sekmesinden doğrudan kullanabilirsiniz.)*`;
+      }
+
+      // 6. Fikrî ve Mimarî Mütalaa
+      if (q.includes("cansever") || q.includes("felsefe") || q.includes("fitrî") || q.includes("fıtrî") || q.includes("monolitik") || q.includes("medeniyet")) {
+        return `🏛️ **Mimarî Tefekkür ve İmece Ruhu**\n\n` +
+          `Turgut Cansever mektebinin vazettiği üzere; mesken yalnızca bir barınak değil, insanın dünyayı güzelleştirme mesuliyetinin ahlâkî bir tezahürüdür.\n\n` +
+          `İMC'nin gayesi de fertleri hantal piyasa mekanizmalarına ve tek tipleştirici konut bloklarına mecbur bırakmadan; toprağı, ahşabı ve müşterek emeği merkeze alan fıtrî yerleşim çekirdeklerini mayalamaktır. Havzalardaki her yeni kayıt, bu medeniyet tasavvurunun somut birer yapı taşı hüviyetindedir.`;
+      }
+
+      // 7. Genel Arama Fallback
+      const anyMatches = allParticipants.filter(p => {
+        const full = `${p.rumuz} ${p.havza} ${p.zanaat} ${p.mesken} ${p.not}`.toLowerCase();
+        return q.split(" ").some(word => word.length > 2 && full.includes(word));
+      });
+
+      if (anyMatches.length > 0) {
+        let res = `🔍 **Sualinizle İlgili Eşleşen Kayıtlar (${anyMatches.length} Hane):**\n\n`;
+        anyMatches.slice(0, 4).forEach(m => {
+          res += `• **${m.rumuz}** (${m.havza}): ${m.zanaat} | ${m.mesken}\n`;
+        });
+        return res;
+      }
+
+      return `Sualinizi yerel kural motoruyla inceledim. Kasada buna dair sarih bir kayıt bulamadım. Havza adı (Urla, Bursa vb.), zanaat (toprak, marangoz vb.) belirtebilir veya üstteki hazır sual düğmelerini kullanabilirsiniz.\n\n` +
+             `*Şayet serbest mütalaa ve serbest tahlil isterseniz Ayarlar sekmesinden şahsî Gemini API anahtarınızı tanımlayabilirsiniz.*`;
+    }
+
+    // GEMINI REST API ÇAĞRISI (ŞAHSÎ API KEY MODU)
+    async function callGeminiAgent(userQuery) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+
+      const systemPrompt = `Sen Dr. Mimar Serkan Duman'ın İMC (Kolektif Mesken ve İmece Haritası) projesinin müstakil idare kokpiti ajanısın. 
+Formasyonun: Turgut Cansever mirası, medeniyet tasavvuru, fıtrî/tabiî mimarlık, sıkıştırılmış toprak, kerpiç, monolitik estetik ve gelenekli imece dayanışması.
+Lisan İlkeleri (Zorunlu):
+- 1920 sonrası tasfiyeci ("Öztürkçe") kelimeleri ve "-sel/-sal" ekini KESİNLİKLE kullanmazsın.
+- Merhale/seyir, tecrübe, muhteva, fert, cemiyet, fıtrî/tabiî, tarihî, ilmî, sebep/netice, gaye/maksat, imkân kelimelerini kullanırsın.
+- Pohpohlama yapmaz, doğrudan, rasyonel, vakur ve berrak bir Türkçe ile konuşursun.
+Kasadaki Canlı Veriler (JSON):
+${JSON.stringify(allParticipants)}
+
+Kullanıcının sualini bu veriler ve mimarî vazife çerçevesinde derinlikli ve net olarak yanıtla.`;
+
+      const body = {
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: `${systemPrompt}\n\nKullanıcı Talebi: ${userQuery}` }]
+          }
+        ],
+        generationConfig: {
+          temperature: 0.3,
+          maxOutputTokens: 1000
+        }
+      };
+
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+
+      if (!resp.ok) {
+        throw new Error(`Gemini API Yanıt Hatası: ${resp.status}`);
+      }
+
+      const data = await resp.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      return reply || "Ajan yanıt üretemedi.";
     }
 
     function escapeHtml(str) {

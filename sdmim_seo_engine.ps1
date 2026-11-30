@@ -1,4 +1,4 @@
-﻿# SDMIM Semantik SEO ve GEO Optimizasyon Motoru
+# SDMIM Semantik SEO, GEO ve Zengin Sonuçlar (FAQ & Video & Local) Optimizasyon Motoru
 # Dr. Mimar Serkan Duman | SDMIM & ZISOFA
 
 $ErrorActionPreference = "Stop"
@@ -75,6 +75,19 @@ $studioBlock = @'
         "addressRegion": "Tekirdağ",
         "addressCountry": "TR"
       },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.1593,
+        "longitude": 27.7997
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
       "telephone": ["+90 282 654 14 13", "+90 553 064 84 44"],
       "email": "sdmimmimarlik@gmail.com",
       "sameAs": [
@@ -100,6 +113,10 @@ $updatedCount = 0
 
 foreach ($file in $htmlFiles) {
     $relPath = $file.FullName.Substring($siteRoot.Length).TrimStart("\").TrimStart("/").Replace("\", "/")
+    
+    # en.html dosyasinin ozel yapisi varsa ezme
+    if ($relPath -eq "en.html") { continue }
+
     $content = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)
     $modified = $false
 
@@ -158,9 +175,9 @@ foreach ($file in $htmlFiles) {
     }
 "@
 
-    $extraArticle = ""
+    $extraBlocks = ""
     if ($relPath -match "dogal-yapilar") {
-        $extraArticle = @"
+        $extraBlocks = @'
 ,
     {
       "@type": "TechArticle",
@@ -168,9 +185,113 @@ foreach ($file in $htmlFiles) {
       "description": "Kerpiç, sıkıştırılmış toprak (rammed earth), alker, masif ahşap ve saman ile sıhhatli doğal yapı inşası, maliyet ve çalışma modelleri.",
       "author": { "@id": "https://sdmim.com/#founder" },
       "publisher": { "@id": "https://sdmim.com/#organization" },
-      "url": "$pageUrl"
+      "url": "https://sdmim.com/dogal-yapilar.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sdmim.com/dogal-yapilar.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Toprak ve kerpiç yapılar depreme karşı dayanıklı mıdır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Doğru mühendislik ve fıtrî statik prensipleriyle (düşük kat nizamı, homojen kütle dağılımı, hatıllar, esnek masif ahşap karkas veya monolitik sıkıştırılmış toprak kalınlığı) inşa edilen yapılar; betonarme gibi gevrek değil, sönümleyici ve yüksek sünekliğe sahip bir davranış sergiler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Türkiye'de toprak veya kerpiç yapı için resmî imar izni ve yapı ruhsatı alınabilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet, tamamen yasaldır. 3194 sayılı İmar Kanunu ve Türkiye Bina Deprem Yönetmeliği'nde kerpiç ve yığma toprak yapılar için fenni mesuliyet ve tasarım esasları mevcuttur. SDMIM, mimarî, statik, mekanik ve elektrik projelerini belediye ve İl Özel İdaresi mevzuatına tam uyumlu olarak hazırlayarak ruhsat süreçlerini yürütmektedir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sıkıştırılmış toprak (rammed earth) ile geleneksel kerpiç arasındaki fark nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kerpiç; killi toprak, saman ve suyun kalıplara dökülerek güneşte kurutulmasıyla elde edilen blok tuğlalarla örülür. Sıkıştırılmış toprak (rammed earth / pisé) ise nemli özel toprak karışımının rijit kalıplar arasına serilerek mekanik tokmaklarla yerinde sıkıştırılmasıyla inşa edilen eksiz, derzsiz, monolitik masif duvar tekniğidir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Alker tekniği nedir ve üstünlükleri nelerdir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Alker (Alçı-Kireç-Toprak); İTÜ bünyesinde Prof. Ruhi Kafescioğlu tarafından geliştirilmiş çağdaş bir stabilize toprak sistemidir. Toprağa belirli nispetlerde alçı ve kireç eklenerek hızlı priz alması sağlanır, büzülme çatlakları önlenir ve suya/yağmura karşı mukavemeti katbekat artırılır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Doğal ve toprak evlerin bakım ihtiyacı ve kullanım ömrü nasıldır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Doğru projelendirilmiş, su basman kotu taş temelle yükseltilmiş ve geniş saçaklarla korunan toprak yapılar asırlarca ayakta kalır. Nefes alan yapısı sayesinde iç mekânda rutubet ve kimyasal gaz oluşmaz. Dış cephe sıvaları periyodik olarak yenilenebilir ve bina ömrünü tamamladığında toprağa geri döner."
+          }
+        }
+      ]
     }
-"@
+'@
+    } elseif ($relPath -match "haberler") {
+        $extraBlocks = @'
+,
+    {
+      "@type": "VideoObject",
+      "name": "Dr. Mimar Serkan Duman Malavi'de Doğal Yapılar İnşası",
+      "description": "Dr. Mimar Serkan Duman'ın Afrika Malavi Cumhuriyeti'nde fıtrî toprak konut inşası, işçi ve usta eğitimi süreçleri.",
+      "thumbnailUrl": "https://img.youtube.com/vi/17-NCpGE1iI/maxresdefault.jpg",
+      "uploadDate": "2026-08-01",
+      "contentUrl": "https://www.youtube.com/watch?v=17-NCpGE1iI",
+      "embedUrl": "https://www.youtube.com/embed/17-NCpGE1iI"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Betona Mahkûm Değiliz - Dr. Mimar Serkan Duman & Prof. Dr. Gültekin Çetiner",
+      "description": "Kanal 34 canlı yayınında doğal yapılar, kerpiç mimarlık ve betonarmeye karşı fıtrî alternatifler söyleşisi.",
+      "thumbnailUrl": "https://img.youtube.com/vi/zb_z94otEq0/maxresdefault.jpg",
+      "uploadDate": "2020-08-06",
+      "contentUrl": "https://www.youtube.com/watch?v=zb_z94otEq0",
+      "embedUrl": "https://www.youtube.com/embed/zb_z94otEq0"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "TMMOB Mimarlar Odası: Mimaride Koruma Seminerleri - Çağdaş Mimaride Geleneksel Teknik ve Malzeme",
+      "description": "Mimarlar Odası sempozyumunda geleneksel yapım teknikleri, toprak ve kerpiç malzemenin çağdaş mimaride kullanımı tebliği.",
+      "thumbnailUrl": "https://img.youtube.com/vi/7VOKNbK4sU4/maxresdefault.jpg",
+      "uploadDate": "2020-12-18",
+      "contentUrl": "https://www.youtube.com/watch?v=7VOKNbK4sU4",
+      "embedUrl": "https://www.youtube.com/embed/7VOKNbK4sU4"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Mimarlık Herkes İçin - İstanbul Arel Üniversitesi Söyleşisi",
+      "description": "Dr. Mimar Serkan Duman'ın Arel Üniversitesi Mimarlık Fakültesi'nde gerçekleştirdiği fıtrî mimarlık ve sosyal yapı konferansı.",
+      "thumbnailUrl": "https://img.youtube.com/vi/VsF523198_s/maxresdefault.jpg",
+      "uploadDate": "2019-10-21",
+      "contentUrl": "https://www.youtube.com/watch?v=VsF523198_s",
+      "embedUrl": "https://www.youtube.com/embed/VsF523198_s"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Aslında Ev: Kahramanmaraş'ta Kerpiç Bir Ev - BİSAV Bilim Sanat Vakfı Söyleşisi",
+      "description": "Bilim ve Sanat Vakfı (BİSAV) bünyesinde Celâleddin Çelik ve Halil İbrahim Düzenli moderatörlüğünde toprak ev mimarisi söyleşisi.",
+      "thumbnailUrl": "https://img.youtube.com/vi/PCnDsTdsP64/maxresdefault.jpg",
+      "uploadDate": "2018-10-13",
+      "contentUrl": "https://www.youtube.com/watch?v=PCnDsTdsP64",
+      "embedUrl": "https://www.youtube.com/embed/PCnDsTdsP64"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Doğal Mimari, Sanat ve Tasarım - Moral FM Teknik Gündem Radyo Programı",
+      "description": "Moral FM Teknik Gündem programında doğal yapılar, toprak mimarlık, sanat ve tasarım üzerine mütalaalar.",
+      "thumbnailUrl": "https://img.youtube.com/vi/kVKIVYESjGI/maxresdefault.jpg",
+      "uploadDate": "2016-05-15",
+      "contentUrl": "https://www.youtube.com/watch?v=kVKIVYESjGI",
+      "embedUrl": "https://www.youtube.com/embed/kVKIVYESjGI"
+    }
+'@
     }
 
     $completeJsonLd = @"
@@ -180,7 +301,7 @@ foreach ($file in $htmlFiles) {
   "@graph": [
 $studioBlock,
 $founderBlock,
-$webPageBlock$extraArticle
+$webPageBlock$extraBlocks
   ]
 }
 </script>
@@ -214,9 +335,9 @@ $webPageBlock$extraArticle
     }
 }
 
-Write-Output "Tamamlandi: $updatedCount dosya semantik Schema.org ve keywords ile zenginlestirildi."
+Write-Output "Tamamlandi: $updatedCount dosya semantik Schema.org (FAQ, Video, Local NAP) ile zenginlestirildi."
 
-# 4. Sitemap.xml Uretimi
+# 4. Sitemap.xml Uretimi (en.html dahil)
 $today = (Get-Date).ToString("yyyy-MM-dd")
 $sitemapXml = @"
 <?xml version="1.0" encoding="UTF-8"?>
@@ -235,6 +356,9 @@ foreach ($file in ($htmlFiles | Sort-Object FullName)) {
         $freq = "daily"
     } elseif ($rel -match "dogal-yapilar") {
         $priority = "1.0"
+        $freq = "weekly"
+    } elseif ($rel -eq "en.html") {
+        $priority = "0.9"
         $freq = "weekly"
     } elseif ($rel -match "projeler\.html" -or $rel -match "imc\.html") {
         $priority = "0.9"
