@@ -721,6 +721,9 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .refresh-icon { display: inline-block; transition: transform 0.2s; }
+
     .agent-msg.msg-assistant {
       align-self: flex-start;
     }
@@ -841,8 +844,8 @@
         <span id="statusText">Kasa Aranıyor...</span>
       </div>
 
-      <button class="btn btn-outline" onclick="fetchLiveData()" title="Verileri Kasadan Yenile">
-        <span>🔄</span> Verileri Tazele
+      <button class="btn btn-outline" id="btnRefresh" onclick="fetchLiveData()" title="Verileri Kasadan Yenile">
+        <span class="refresh-icon">🔄</span> <span id="btnRefreshText">Verileri Tazele</span>
       </button>
 
       <button class="btn btn-outline" onclick="exportCSV()" title="CSV Olarak İndir">
@@ -1286,6 +1289,13 @@
       const statusPill = document.getElementById("statusPill");
       const statusDot = document.getElementById("statusDot");
       const statusText = document.getElementById("statusText");
+      const btnRefresh = document.getElementById("btnRefresh");
+      const btnRefreshText = document.getElementById("btnRefreshText");
+      const refreshIcon = btnRefresh ? btnRefresh.querySelector(".refresh-icon") : null;
+
+      if (btnRefresh) btnRefresh.disabled = true;
+      if (refreshIcon) refreshIcon.style.animation = "spin 0.8s linear infinite";
+      if (btnRefreshText) btnRefreshText.textContent = "Tazeleniyor...";
 
       statusDot.className = "status-dot";
       statusText.textContent = "Kasaya Bağlanılıyor...";
@@ -1340,6 +1350,15 @@
         allParticipants = DEMO_DATA;
         statusDot.className = "status-dot";
         statusText.textContent = `Çevrimdışı / Misâlî Örnek Modu (5 Hane)`;
+      } finally {
+        if (btnRefresh) btnRefresh.disabled = false;
+        if (refreshIcon) refreshIcon.style.animation = "";
+        if (btnRefreshText) {
+          btnRefreshText.textContent = `✓ Tazelendi (${allParticipants.length})`;
+          setTimeout(() => {
+            btnRefreshText.textContent = "Verileri Tazele";
+          }, 2500);
+        }
       }
 
       updateUI();
