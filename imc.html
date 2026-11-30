@@ -1479,79 +1479,8 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   
   <script>
-    // Örnek başlangıç verileri (Temsilî anonim rumuzlar)
-    const initialPoints = [
-      {
-        rumuz: "#ToprakYolcusu",
-        target: "Çanakkale / Ayvacık (Ahmetçe)",
-        lat: 39.60, lng: 26.40,
-        household: "3-4 Kişi",
-        malzeme: "Toprak & Kerpiç (Alker / Ahşap)",
-        ritim: "12 Ay Daimî Hayat",
-        takvim: "Hemen / 1 Yıl İçinde",
-        katki: "Bütçe + Bedenî Emek (Ahşap)",
-        enerji: "Off-Grid GES + Kuyu",
-        not: "Sessiz, fıtrî ve çocukların toprakla büyüyeceği bir avlu hayal ediyoruz.",
-        arsa: "Birlikte arsa alımına açık",
-        komsu: "Sakin geleneksel mahremiyet"
-      },
-      {
-        rumuz: "#BozkırNefesi",
-        target: "Ankara / Güdül (Tahtacıörencik)",
-        lat: 40.21, lng: 32.24,
-        household: "4 Kişi",
-        malzeme: "Saman Balya & Ahşap Karkas (Toprak Sıvalı)",
-        ritim: "12 Ay Daimî Hayat",
-        takvim: "1 - 3 Yıl Arasında",
-        katki: "Zanaat (Ahşap/Marangozluk) + Bedenî Emek",
-        enerji: "Kuzine / Kitle Sobası + GES",
-        not: "Arsamız var, saman balya ve kerpiç tecrübemizle komşularımıza omuz verebiliriz.",
-        arsa: "Arsam var, imece arıyorum",
-        komsu: "Sakin geleneksel aile"
-      },
-      {
-        rumuz: "#ZeytinGölgesi",
-        target: "Balıkesir / Havran (Fazlıca)",
-        lat: 39.55, lng: 27.09,
-        household: "2 Kişi",
-        malzeme: "Tabiî Yığma Taş + Kenevir/Kireç Harcı",
-        ritim: "Kademeli Geçiş (Önce dönemlik, sonra daimî)",
-        takvim: "Hemen / 1 Yıl İçinde",
-        katki: "Bütçe Payı + Permakültür",
-        enerji: "Isı Pompası + Yağmur Hasadı",
-        not: "Zeytinlik içinde müşterek fıtrî tarım ve tabii yapı birliği.",
-        arsa: "Birlikte arsa alımına açık",
-        komsu: "Fıtrî & Müşterek Üretim"
-      },
-      {
-        rumuz: "#FıtriMesken",
-        target: "Muğla / Köyceğiz (Toparlar)",
-        lat: 36.96, lng: 28.68,
-        household: "3 Kişi",
-        malzeme: "Sıkıştırılmış Toprak (Rammed Earth)",
-        ritim: "12 Ay Daimî Hayat",
-        takvim: "Hemen / 1 Yıl İçinde",
-        katki: "Bedenî Emek + Bütçe",
-        enerji: "Güneş Enerjisi (GES)",
-        not: "Narenciye bahçesi içinde kerpiç ev kuracak komşular arıyoruz.",
-        arsa: "Birlikte arsa alımına açık",
-        komsu: "Sakin aile muhiti"
-      },
-      {
-        rumuz: "#GurbetDönüşü",
-        target: "Almanya / Köln → Konya / Beyşehir",
-        lat: 37.87, lng: 32.48,
-        household: "4 Kişi",
-        malzeme: "Karma Fıtrî Sistem (Taş Subasman + Kerpiç)",
-        ritim: "Kalıcı Dönüş (12 Ay Daimî)",
-        takvim: "1 Yıl İçinde",
-        katki: "Finansman + Tesisat Zanaati",
-        enerji: "Güneş Enerjisi + Isı Pompası",
-        not: "Memlekete kalıcı dönüş niyetindeyiz; sıhhi tesisat ustasıyım.",
-        arsa: "Birlikte arsa arıyor",
-        komsu: "Geleneksel sakin muhit"
-      }
-    ];
+    // Başlangıç kütüğü (Yalnızca onaylı canlı katılımcılar yer alır)
+    const initialPoints = [];
 
     // Harita Başlatma - Tam Türkiye Odaklı Panoramik Merkez (Enlem 39.1, Boylam 35.3)
     const map = L.map('turkey-map', {
@@ -1671,35 +1600,29 @@
     function renderPoints(points) {
       markersGroup.clearLayers();
       points.forEach(pt => {
-        const isLive = !!pt.isLive;
-
         // Dış Işıma / Hare
         L.circleMarker([pt.lat, pt.lng], {
-          radius: isLive ? 15 : 12,
-          fillColor: isLive ? "#0284c7" : "#334e68",
-          color: isLive ? "#38bdf8" : "#627d98",
-          weight: isLive ? 2 : 1,
-          opacity: isLive ? 0.6 : 0.35,
-          fillOpacity: isLive ? 0.25 : 0.15
+          radius: 14,
+          fillColor: "#334e68",
+          color: "#627d98",
+          weight: 1.5,
+          opacity: 0.5,
+          fillOpacity: 0.2
         }).addTo(markersGroup);
 
         // İç Mimari Merkez Nokta
         const marker = L.circleMarker([pt.lat, pt.lng], {
-          radius: isLive ? 7 : 6,
-          fillColor: isLive ? "#0369a1" : "#102a43",
+          radius: 6,
+          fillColor: "#102a43",
           color: "#ffffff",
           weight: 2,
           opacity: 1,
           fillOpacity: 1
         }).addTo(markersGroup);
 
-        const badgeHtml = isLive 
-          ? `<div style="display:inline-block; font-size:0.68rem; font-weight:700; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:4px; margin-bottom:8px; border:1px solid #bae6fd;">✦ ONAYLI CANLI KATILIMCI</div>`
-          : `<div style="display:inline-block; font-size:0.68rem; font-weight:600; color:#64748b; background:#f1f5f9; padding:2px 8px; border-radius:4px; margin-bottom:8px;">★ MİSÂLÎ HAVZA TEMSİLİ</div>`;
-
         const popupContent = `
           <div class="map-popup-header">${pt.rumuz}</div>
-          ${badgeHtml}
+          <div style="display:inline-block; font-size:0.68rem; font-weight:700; color:#102a43; background:#e2e8f0; padding:2px 8px; border-radius:4px; margin-bottom:8px; border:1px solid #cbd5e1;">✦ ONAYLI KATILIMCI</div>
           <div class="map-popup-item"><strong>Hedef Havza:</strong> ${pt.target}</div>
           <div class="map-popup-item"><strong>Hane Nüfusu:</strong> ${pt.household}</div>
           <div class="map-popup-item"><strong>Yapı Malzemesi:</strong> ${pt.malzeme || 'Toprak & Fıtrî Yapı'}</div>
@@ -1717,14 +1640,9 @@
       });
 
       // Sayaç Güncelle
-      const liveCount = points.filter(p => p.isLive).length;
       const countEl = document.getElementById('point-count');
       if (countEl) {
-        if (liveCount > 0) {
-          countEl.innerHTML = `Aktif Rumuz: <strong>${points.length}</strong> (${liveCount} Canlı Onaylı)`;
-        } else {
-          countEl.textContent = `Aktif Rumuz: ${points.length}`;
-        }
+        countEl.innerHTML = `Aktif Hane: <strong>${points.length}</strong>`;
       }
     }
 
@@ -1744,7 +1662,7 @@
           .then(res => res.json())
           .then(result => {
             if (result && result.success && Array.isArray(result.data)) {
-              const combinedPoints = [...initialPoints];
+              const livePoints = [];
               result.data.forEach(item => {
                 const coords = getCoordsFromHavza(item.havza);
                 const meskenParsed = parseMeskenDetails(item.mesken);
@@ -1761,12 +1679,11 @@
                   takvim: meskenParsed.takvim,
                   katki: item.zanaat || "Tabiî İmar & Bedenî Katkı",
                   komsu: "Sakin ve Fıtrî Muhit",
-                  not: item.not || "Tabiî ve fıtrî mesken arayışı.",
-                  isLive: true
+                  not: item.not || "Tabiî ve fıtrî mesken arayışı."
                 };
-                combinedPoints.push(dynPoint);
+                livePoints.push(dynPoint);
               });
-              renderPoints(combinedPoints);
+              renderPoints(livePoints);
             }
           })
           .catch(err => {

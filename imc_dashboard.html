@@ -1182,84 +1182,8 @@
     let CURRENT_ADMIN_KEY = localStorage.getItem("imc_admin_key") || DEFAULT_ADMIN_KEY;
     let GEMINI_API_KEY = localStorage.getItem("imc_gemini_api_key") || "";
 
-    // Örnek / Yedek Yerel Veri Havuzu (Çevrimdışı ve Misâlî Gösterim İçin)
-    const DEMO_DATA = [
-      {
-        rumuz: "TOPRAK-01",
-        adSoyad: "Kemal Usta (Misâlî Kayıt)",
-        email: "kemal.ahsap@ornek.com",
-        telefon: "0532 555 01 01",
-        havza: "İzmir - Urla / Seferihisar Havzası",
-        mesken: "Müstakil Doğal Yapı",
-        zanaat: "Marangozluk & Ahşap İşleri",
-        not: "Kadîm ahşap çatı karkası ve kapı/pencere doğramasında imece desteği sağlayabilirim.",
-        durum: "ONAYLANDI",
-        tarih: "2026-11-28 14:20",
-        ahitname: "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0",
-        lat: 38.25,
-        lng: 26.85
-      },
-      {
-        rumuz: "KERPİÇ-35",
-        adSoyad: "Merve Hanım (Misâlî Kayıt)",
-        email: "merve.toprak@ornek.com",
-        telefon: "0533 555 02 02",
-        havza: "İzmir - Urla / Seferihisar Havzası",
-        mesken: "Müstakil Doğal Yapı",
-        zanaat: "Toprak / Kerpiç Duvar İşçiliği",
-        not: "Sıkıştırılmış toprak ve saman katkılı kerpiç harcı tecrübem var.",
-        durum: "ONAYLANDI",
-        tarih: "2026-11-28 16:45",
-        ahitname: "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0",
-        lat: 38.28,
-        lng: 26.82
-      },
-      {
-        rumuz: "KAYA-16",
-        adSoyad: "İsmail Usta (Misâlî Kayıt)",
-        email: "ismail.tas@ornek.com",
-        telefon: "0535 555 03 03",
-        havza: "Bursa - İznik / Orhangazi Havzası",
-        mesken: "Toprak / Taş Köy Evi",
-        zanaat: "Taş Duvar Örme",
-        not: "Harçsız kuru taş ve kireç harçlı temel yapımında tecrübeliyim.",
-        durum: "ONAYLANDI",
-        tarih: "2026-11-29 09:15",
-        ahitname: "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0",
-        lat: 40.43,
-        lng: 29.72
-      },
-      {
-        rumuz: "SU-48",
-        adSoyad: "Deniz Bey (Misâlî Kayıt)",
-        email: "deniz.su@ornek.com",
-        telefon: "0542 555 04 04",
-        havza: "Muğla - Milas / Bodrum Havzası",
-        mesken: "Müstakil Doğal Yapı",
-        zanaat: "Permakültür & Su Hasadı",
-        not: "Gri su filtreleme, yağmur suyu sarnıçları ve eğimli arazi teraslama bilgim var.",
-        durum: "ONAYLANDI",
-        tarih: "2026-11-29 11:30",
-        ahitname: "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0",
-        lat: 37.15,
-        lng: 27.65
-      },
-      {
-        rumuz: "HİLAL-06",
-        adSoyad: "Selim Mimar (Misâlî Kayıt)",
-        email: "selim.statik@ornek.com",
-        telefon: "0555 555 05 05",
-        havza: "Ankara - Beypazarı / Güdül Havzası",
-        mesken: "Gelenekli Köy Konağı",
-        zanaat: "Mimarî Proje & Statik",
-        not: "Fıtrî strüktürler ve yerel malzeme hesaplarında destek verebilirim.",
-        durum: "ONAYLANDI",
-        tarih: "2026-11-29 15:10",
-        ahitname: "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0",
-        lat: 40.16,
-        lng: 31.92
-      }
-    ];
+    // Canlı Kasa Kütüğü (Yalnızca onaylı katılımcılar yer alır)
+    const DEMO_DATA = [];
 
     let allParticipants = [];
 
@@ -1338,18 +1262,18 @@
             statusText.textContent = `Canlı Kasa Aktif (${allParticipants.length} Onaylı Hane | ${modLabel})`;
           } else {
             // Kasa bağlı fakat henüz onaylı canlı kayıt yok
-            allParticipants = DEMO_DATA;
+            allParticipants = [];
             statusDot.className = "status-dot online";
-            statusText.textContent = `Canlı Kasa Boş (5 Misâlî / Örnek Hane Gösterimde)`;
+            statusText.textContent = `Canlı Kasa Aktif (Kayıtlı Onaylı Hane Yok)`;
           }
         } else {
           throw new Error("Kasa geçersiz yanıt döndürdü");
         }
       } catch (err) {
-        console.warn("Canlı bağlantı kurulamadı, yerel veri devreye girdi:", err);
-        allParticipants = DEMO_DATA;
+        console.warn("Canlı bağlantı kurulamadı:", err);
+        allParticipants = [];
         statusDot.className = "status-dot";
-        statusText.textContent = `Çevrimdışı / Misâlî Örnek Modu (5 Hane)`;
+        statusText.textContent = `Çevrimdışı / Kasaya Erişilemedi`;
       } finally {
         if (btnRefresh) btnRefresh.disabled = false;
         if (refreshIcon) refreshIcon.style.animation = "";
