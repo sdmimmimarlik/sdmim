@@ -298,6 +298,8 @@
       width: 100%;
       border-radius: 8px;
       background: #eef2f5;
+      touch-action: pan-x pan-y pinch-zoom;
+      outline: none;
     }
 
     /* Form Bölümü: Merkezî ve Ferah */
@@ -990,10 +992,10 @@
         </div>
       </div>
       
-      <div id="turkey-map"></div>
+      <div id="turkey-map" tabindex="0" role="region" aria-label="İMC Canlı Niyet Haritası"></div>
       
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:0.8rem; color:#627d98;">
-        <span>* İşaretçilere tıklayarak katılımcıların hedeflerini ve imece modelini inceleyebilirsiniz.</span>
+        <span>* Fare tekerleği, klavye (+ / -) veya dokunmatik ekranlarda iki parmakla haritayı serbestçe yakınlaştırıp uzaklaştırabilirsiniz.</span>
         <span>Grafik Tipoloji: Mimari Monokrom</span>
       </div>
     </div>
@@ -1485,8 +1487,24 @@
     // Harita Başlatma - Tam Türkiye Odaklı Panoramik Merkez (Enlem 39.1, Boylam 35.3)
     const map = L.map('turkey-map', {
       zoomControl: true,
-      scrollWheelZoom: false // Sayfa akışını bozmamak için tekerlek kilitli
+      scrollWheelZoom: true,   // Fare tekerleğiyle yakınlaştırma / uzaklaştırma serbest
+      touchZoom: true,         // Cep telefonu, tablet ve dokunmatiklerde iki parmakla yakınlaştırma serbest
+      doubleClickZoom: true,   // Çift tıklamayla yakınlaştırma serbest
+      keyboard: true,          // Klavye (+ / - ve yön okları) ile yakınlaştırma ve gezinme serbest
+      keyboardPanDelta: 80,
+      dragging: true,          // Fare ve dokunmatik tek parmakla haritayı serbestçe kaydırma
+      boxZoom: true,
+      tapHold: true,
+      bounceAtZoomLimits: true
     }).setView([39.1, 35.3], 6);
+
+    // Fare harita üzerine geldiğinde klavye odağını otomatik devreye al
+    const mapContainer = document.getElementById('turkey-map');
+    if (mapContainer) {
+      mapContainer.addEventListener('mouseenter', () => {
+        mapContainer.focus({ preventScroll: true });
+      });
+    }
 
     // MİMARİ MONOKROM VE GRAFİK TABAN (Esri Light Gray Canvas: Yüksek mimari monokrom estetik, anahtarsız ve kesintisiz)
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
