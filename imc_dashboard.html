@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -1006,6 +1006,14 @@
         </div>
 
         <div class="form-group">
+          <label class="form-label">Şahsî İdare Anahtarı (Admin Secret Key - Telefon & E-Posta Açıcı)</label>
+          <input type="text" id="cfgAdminKey" class="form-input" value="SDMIM_IMC_KOKPIT_2026">
+          <span style="font-size: 0.74rem; color: var(--text-dim); margin-top: 4px; display: block;">
+            Bu anahtar sayesinde masaüstü kokpitiniz kasadaki gizli ad, soyad, telefon ve e-posta verilerini çözümler. Dışarıdaki ziyaretçiler bu verilere asla erişemez.
+          </span>
+        </div>
+
+        <div class="form-group">
           <label class="form-label">Kokpit İçi Gemini API Anahtarı (İsteğe Bağlı Serbest Tefekkür)</label>
           <input type="password" id="cfgGeminiKey" class="form-input" placeholder="AIzaSy... (Boş bırakılırsa Yerel Kural Motoru devrededir)">
           <span style="font-size: 0.74rem; color: var(--text-dim); margin-top: 4px; display: block;">
@@ -1026,36 +1034,77 @@
     </div>
   </main>
 
-  <!-- AYRINTI MODALI -->
+  <!-- AYRINTI MODALI (ŞAHSÎ İDARE KÜTÜĞÜ) -->
   <div class="modal-backdrop" id="detailModal">
-    <div class="modal-card">
+    <div class="modal-card" style="max-width: 620px;">
       <div class="modal-header">
-        <div class="modal-title" id="mRumuz">Rumuz</div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="modal-title" id="mRumuz">Rumuz</div>
+          <span class="badge" id="mDurumBadge" style="background:#1e3a8a; color:#93c5fd;">ONAYLANDI</span>
+        </div>
         <button class="modal-close" onclick="closeModal()">&times;</button>
       </div>
-      <div class="modal-body">
-        <div class="modal-row">
-          <span class="modal-row-label">Havza / Bölge:</span>
-          <span class="modal-row-val" id="mHavza">-</span>
+      <div class="modal-body" style="max-height: 75vh; overflow-y: auto; padding-right: 4px;">
+
+        <!-- 1. BÖLÜM: GİZLİ İRTİBAT KASASI (YALNIZCA İDARE KOKPİTİNDE GÖRÜNÜR) -->
+        <div style="background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 6px; padding: 12px 14px; margin-bottom: 6px;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #38bdf8; letter-spacing: 0.06em; margin-bottom: 8px; text-transform: uppercase;">
+            🔒 Şahsî İrtibat Bilgileri (Yalnızca İdareye Mahsus)
+          </div>
+          <div class="modal-row">
+            <span class="modal-row-label">Adı ve Soyadı:</span>
+            <span class="modal-row-val" id="mAdSoyad" style="color: #fff; font-size: 0.95rem;">-</span>
+          </div>
+          <div class="modal-row">
+            <span class="modal-row-label">Telefon Numarası:</span>
+            <span class="modal-row-val" id="mTelefon" style="color: #34d399; font-family: monospace; font-size: 0.9rem;">-</span>
+          </div>
+          <div class="modal-row" style="border-bottom: none; padding-bottom: 0;">
+            <span class="modal-row-label">E-Posta Adresi:</span>
+            <span class="modal-row-val" id="mEmail" style="color: #93c5fd; font-family: monospace;">-</span>
+          </div>
         </div>
-        <div class="modal-row">
-          <span class="modal-row-label">Mesken & Arsa Durumu:</span>
-          <span class="modal-row-val" id="mMesken">-</span>
+
+        <!-- 2. BÖLÜM: MİMARÎ VE HAVZA TERCİHLERİ -->
+        <div style="margin-top: 8px;">
+          <div class="modal-row">
+            <span class="modal-row-label">Havza / Bölge:</span>
+            <span class="modal-row-val" id="mHavza">-</span>
+          </div>
+          <div class="modal-row">
+            <span class="modal-row-label">Mesken & Arsa Durumu:</span>
+            <span class="modal-row-val" id="mMesken">-</span>
+          </div>
+          <div class="modal-row">
+            <span class="modal-row-label">Zanaat / İhtisas:</span>
+            <span class="modal-row-val" id="mZanaat">-</span>
+          </div>
+          <div class="modal-row">
+            <span class="modal-row-label">Temsilî Koordinat:</span>
+            <span class="modal-row-val" id="mCoords">-</span>
+          </div>
+          <div class="modal-row">
+            <span class="modal-row-label">Kayıt / Teyit Tarihi:</span>
+            <span class="modal-row-val" id="mTarih">-</span>
+          </div>
+          <div class="modal-row">
+            <span class="modal-row-label">Onaylanan Ahitname:</span>
+            <span class="modal-row-val" id="mAhitname" style="font-size:0.78rem; color:#94a3b8;">-</span>
+          </div>
         </div>
-        <div class="modal-row">
-          <span class="modal-row-label">Zanaat / İhtisas:</span>
-          <span class="modal-row-val" id="mZanaat">-</span>
-        </div>
-        <div class="modal-row">
-          <span class="modal-row-label">Konum Koordinatı:</span>
-          <span class="modal-row-val" id="mCoords">-</span>
-        </div>
+
+        <!-- 3. BÖLÜM: NİYET VE DAYANIŞMA NOTU -->
         <div style="margin-top: 10px;">
-          <span class="modal-row-label" style="display:block; margin-bottom:4px;">Niyet ve Dayanışma Notu:</span>
-          <div id="mNot" style="background:#0b0f17; border:1px solid #243245; padding:10px; border-radius:6px; color:#cbd5e1; font-size:0.83rem; line-height:1.4;">-</div>
+          <span class="modal-row-label" style="display:block; margin-bottom:4px; font-weight: 600;">Niyet ve Dayanışma Notu:</span>
+          <div id="mNot" style="background:#0b0f17; border:1px solid #243245; padding:10px 12px; border-radius:6px; color:#cbd5e1; font-size:0.83rem; line-height:1.5;">-</div>
         </div>
       </div>
-      <div style="margin-top: 20px; text-align: right;">
+
+      <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; gap: 8px;">
+          <a id="btnCallPhone" href="#" class="btn btn-outline" style="font-size: 0.78rem;">📞 Telefonu Ara</a>
+          <a id="btnSendEmail" href="#" class="btn btn-outline" style="font-size: 0.78rem;">✉️ E-Posta Yaz</a>
+        </div>
         <button class="btn btn-outline" onclick="closeModal()">Kapat</button>
       </div>
     </div>
@@ -1125,53 +1174,85 @@
   <!-- SİSTEM ÇEKİRDEĞİ JAVASCRIPT -->
   <script>
     const DEFAULT_BACKEND_URL = "https://script.google.com/macros/s/AKfycbzTZF6kwUWMS8q7Th19R9pPsus-BJlK2WiJQwVReGYZ1Rl13icFPNYXiwYvCfuWlsQf/exec";
+    const DEFAULT_ADMIN_KEY = "SDMIM_IMC_KOKPIT_2026";
     let CURRENT_URL = localStorage.getItem("imc_backend_url") || DEFAULT_BACKEND_URL;
+    let CURRENT_ADMIN_KEY = localStorage.getItem("imc_admin_key") || DEFAULT_ADMIN_KEY;
     let GEMINI_API_KEY = localStorage.getItem("imc_gemini_api_key") || "";
 
-    // Örnek / Yedek Yerel Veri Havuzu (Çevrimdışı Durumlar İçin)
+    // Örnek / Yedek Yerel Veri Havuzu (Çevrimdışı ve Misâlî Gösterim İçin)
     const DEMO_DATA = [
       {
         rumuz: "TOPRAK-01",
+        adSoyad: "Kemal Usta (Misâlî Kayıt)",
+        email: "kemal.ahsap@ornek.com",
+        telefon: "0532 555 01 01",
         havza: "İzmir - Urla / Seferihisar Havzası",
         mesken: "Müstakil Doğal Yapı",
         zanaat: "Marangozluk & Ahşap İşleri",
         not: "Kadîm ahşap çatı karkası ve kapı/pencere doğramasında imece desteği sağlayabilirim.",
+        durum: "ONAYLANDI",
+        tarih: "2026-11-28 14:20",
+        ahitname: "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0",
         lat: 38.25,
         lng: 26.85
       },
       {
         rumuz: "KERPİÇ-35",
+        adSoyad: "Merve Hanım (Misâlî Kayıt)",
+        email: "merve.toprak@ornek.com",
+        telefon: "0533 555 02 02",
         havza: "İzmir - Urla / Seferihisar Havzası",
         mesken: "Müstakil Doğal Yapı",
         zanaat: "Toprak / Kerpiç Duvar İşçiliği",
         not: "Sıkıştırılmış toprak ve saman katkılı kerpiç harcı tecrübem var.",
+        durum: "ONAYLANDI",
+        tarih: "2026-11-28 16:45",
+        ahitname: "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0",
         lat: 38.28,
         lng: 26.82
       },
       {
         rumuz: "KAYA-16",
+        adSoyad: "İsmail Usta (Misâlî Kayıt)",
+        email: "ismail.tas@ornek.com",
+        telefon: "0535 555 03 03",
         havza: "Bursa - İznik / Orhangazi Havzası",
         mesken: "Toprak / Taş Köy Evi",
         zanaat: "Taş Duvar Örme",
         not: "Harçsız kuru taş ve kireç harçlı temel yapımında tecrübeliyim.",
+        durum: "ONAYLANDI",
+        tarih: "2026-11-29 09:15",
+        ahitname: "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0",
         lat: 40.43,
         lng: 29.72
       },
       {
         rumuz: "SU-48",
+        adSoyad: "Deniz Bey (Misâlî Kayıt)",
+        email: "deniz.su@ornek.com",
+        telefon: "0542 555 04 04",
         havza: "Muğla - Milas / Bodrum Havzası",
         mesken: "Müstakil Doğal Yapı",
         zanaat: "Permakültür & Su Hasadı",
         not: "Gri su filtreleme, yağmur suyu sarnıçları ve eğimli arazi teraslama bilgim var.",
+        durum: "ONAYLANDI",
+        tarih: "2026-11-29 11:30",
+        ahitname: "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0",
         lat: 37.15,
         lng: 27.65
       },
       {
         rumuz: "HİLAL-06",
+        adSoyad: "Selim Mimar (Misâlî Kayıt)",
+        email: "selim.statik@ornek.com",
+        telefon: "0555 555 05 05",
         havza: "Ankara - Beypazarı / Güdül Havzası",
         mesken: "Gelenekli Köy Konağı",
         zanaat: "Mimarî Proje & Statik",
         not: "Fıtrî strüktürler ve yerel malzeme hesaplarında destek verebilirim.",
+        durum: "ONAYLANDI",
+        tarih: "2026-11-29 15:10",
+        ahitname: "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0",
         lat: 40.16,
         lng: 31.92
       }
@@ -1182,6 +1263,9 @@
     // Başlangıç Yüklemesi
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("cfgBackendUrl").value = CURRENT_URL;
+      if (document.getElementById("cfgAdminKey")) {
+        document.getElementById("cfgAdminKey").value = CURRENT_ADMIN_KEY;
+      }
       if (document.getElementById("cfgGeminiKey")) {
         document.getElementById("cfgGeminiKey").value = GEMINI_API_KEY;
       }
@@ -1197,7 +1281,7 @@
       if (el) el.classList.add("active");
     }
 
-    // Canlı Kasa Verisini Çek
+    // Canlı Kasa Verisini Çek (Önce Güvenli İdare Kapısını Dener, Olmazsa Harita Kapısına Geçer)
     async function fetchLiveData() {
       const statusPill = document.getElementById("statusPill");
       const statusDot = document.getElementById("statusDot");
@@ -1207,22 +1291,55 @@
       statusText.textContent = "Kasaya Bağlanılıyor...";
 
       try {
-        const fetchUrl = `${CURRENT_URL}?action=get_map_data&t=${Date.now()}`;
-        const resp = await fetch(fetchUrl, { method: "GET" });
-        const res = await resp.json();
+        let res = null;
+        let isFullAdmin = false;
 
-        if (res && res.success && Array.isArray(res.data) && res.data.length > 0) {
-          allParticipants = res.data;
-          statusDot.className = "status-dot online";
-          statusText.textContent = `Canlı Kasa Aktif (${allParticipants.length} Hane)`;
+        // 1. Öncelik: Şahsî İdare Anahtarıyla Bütün Verileri Çek
+        try {
+          const adminFetchUrl = `${CURRENT_URL}?action=get_admin_data&admin_key=${encodeURIComponent(CURRENT_ADMIN_KEY)}&t=${Date.now()}`;
+          const adminResp = await fetch(adminFetchUrl, { method: "GET" });
+          const text = await adminResp.text();
+          try {
+            const parsed = JSON.parse(text);
+            if (parsed && parsed.success && Array.isArray(parsed.data)) {
+              res = parsed;
+              isFullAdmin = true;
+            }
+          } catch(e) {
+            // Yanıt JSON değilse (Apps Script henüz admin fonksiyonunu içermeyen eski sürümdeyse) sessizce geç
+          }
+        } catch (adminErr) {
+          console.warn("İdare kapısına bağlanılamadı, umumî kapı deneniyor:", adminErr);
+        }
+
+        // 2. İdare kapısı geçerli JSON dönmediyse umumî harita kapısından canlı veriyi al
+        if (!res || !res.success) {
+          const publicFetchUrl = `${CURRENT_URL}?action=get_map_data&t=${Date.now()}`;
+          const publicResp = await fetch(publicFetchUrl, { method: "GET" });
+          res = await publicResp.json();
+          isFullAdmin = false;
+        }
+
+        if (res && res.success) {
+          if (Array.isArray(res.data) && res.data.length > 0) {
+            allParticipants = res.data;
+            statusDot.className = "status-dot online";
+            const modLabel = isFullAdmin ? "Tam İdare / Gizli Kasa Modu" : "Umumî Canlı Kasa Modu";
+            statusText.textContent = `Canlı Kasa Aktif (${allParticipants.length} Onaylı Hane | ${modLabel})`;
+          } else {
+            // Kasa bağlı fakat henüz onaylı canlı kayıt yok
+            allParticipants = DEMO_DATA;
+            statusDot.className = "status-dot online";
+            statusText.textContent = `Canlı Kasa Boş (5 Misâlî / Örnek Hane Gösterimde)`;
+          }
         } else {
-          throw new Error("Boş veri veya geçersiz yanıt");
+          throw new Error("Kasa geçersiz yanıt döndürdü");
         }
       } catch (err) {
         console.warn("Canlı bağlantı kurulamadı, yerel veri devreye girdi:", err);
         allParticipants = DEMO_DATA;
         statusDot.className = "status-dot";
-        statusText.textContent = `Yerel Önbellek Modu (${allParticipants.length} Hane)`;
+        statusText.textContent = `Çevrimdışı / Misâlî Örnek Modu (5 Hane)`;
       }
 
       updateUI();
@@ -1405,7 +1522,7 @@
       });
     }
 
-    // CSV Dışa Aktarımı
+    // CSV Dışa Aktarımı (Bütün İdare Verilerini İhtiva Eder)
     function exportCSV() {
       if (allParticipants.length === 0) {
         alert("Dışa aktarılacak veri bulunamadı.");
@@ -1413,17 +1530,21 @@
       }
 
       let csv = "\uFEFF";
-      csv += "Rumuz;Havza;Mesken;Zanaat;Not;Enlem;Boylam\r\n";
+      csv += "Rumuz;Ad Soyad;Telefon;E-Posta;Havza;Mesken;Zanaat;Durum;Kayıt Tarihi;Ahitname;Not\r\n";
 
       allParticipants.forEach(p => {
         const row = [
           (p.rumuz || "").replace(/;/g, ","),
+          (p.adSoyad || "").replace(/;/g, ","),
+          (p.telefon || "").replace(/;/g, ","),
+          (p.email || "").replace(/;/g, ","),
           (p.havza || "").replace(/;/g, ","),
           (p.mesken || "").replace(/;/g, ","),
           (p.zanaat || "").replace(/;/g, ","),
-          (p.not || "").replace(/;/g, ",").replace(/\r?\n/g, " "),
-          p.lat || "",
-          p.lng || ""
+          (p.durum || "ONAYLANDI").replace(/;/g, ","),
+          (p.tarih || "").replace(/;/g, ","),
+          (p.ahitname || "").replace(/;/g, ","),
+          (p.not || "").replace(/;/g, ",").replace(/\r?\n/g, " ")
         ];
         csv += row.join(";") + "\r\n";
       });
@@ -1432,24 +1553,60 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `IMC_Istirakciler_${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = `IMC_Idare_Kutugu_${new Date().toISOString().slice(0,10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
-    // Ayrıntı Modalı
+    // Ayrıntı Modalı (Bütün Form Bilgilerini Gösterir)
     function openDetail(idx) {
       const p = allParticipants[idx];
       if (!p) return;
 
-      document.getElementById("mRumuz").textContent = p.rumuz || "Rumuzsuz";
+      document.getElementById("mRumuz").textContent = p.rumuz || "RUMUZSUZ";
+      
+      const badge = document.getElementById("mDurumBadge");
+      const st = p.durum || "ONAYLANDI";
+      badge.textContent = st;
+      if (st === "ONAYLANDI") {
+        badge.style.background = "#1e3a8a";
+        badge.style.color = "#93c5fd";
+      } else {
+        badge.style.background = "#78350f";
+        badge.style.color = "#fde68a";
+      }
+
+      document.getElementById("mAdSoyad").textContent = p.adSoyad || "Gizli Kasa Verisi (Yalnızca siz görürsünüz)";
+      document.getElementById("mTelefon").textContent = p.telefon || "Belirtilmemiş";
+      document.getElementById("mEmail").textContent = p.email || "Belirtilmemiş";
+
       document.getElementById("mHavza").textContent = p.havza || "-";
       document.getElementById("mMesken").textContent = p.mesken || "-";
       document.getElementById("mZanaat").textContent = p.zanaat || "-";
       document.getElementById("mCoords").textContent = (p.lat && p.lng) ? `${p.lat}, ${p.lng}` : "Temsilî Havza Noktası";
+      document.getElementById("mTarih").textContent = p.tarih || p.onayTarih || "Kayıt Tarihi Belirtilmedi";
+      document.getElementById("mAhitname").textContent = p.ahitname || "İMC Aydınlatma ve Komşuluk Ahitnamesi v1.0 (Rıza Alındı)";
       document.getElementById("mNot").textContent = p.not || "Katılım notu girilmemiştir.";
+
+      // İrtibat Butonları
+      const btnCall = document.getElementById("btnCallPhone");
+      const btnMail = document.getElementById("btnSendEmail");
+
+      if (p.telefon) {
+        btnCall.href = "tel:" + p.telefon.replace(/\s+/g, "");
+        btnCall.style.display = "inline-flex";
+      } else {
+        btnCall.style.display = "none";
+      }
+
+      if (p.email) {
+        btnMail.href = "mailto:" + p.email + "?subject=" + encodeURIComponent("İMC Kolektif Mesken İstişaresi | SDMIM");
+        btnMail.style.display = "inline-flex";
+      } else {
+        btnMail.style.display = "none";
+      }
 
       document.getElementById("detailModal").classList.add("open");
     }
@@ -1461,11 +1618,17 @@
     // Kasa ve Zihin Ayarları Kaydı
     function saveFullConfig() {
       const valUrl = document.getElementById("cfgBackendUrl").value.trim();
+      const valAdmin = document.getElementById("cfgAdminKey").value.trim();
       const valKey = document.getElementById("cfgGeminiKey").value.trim();
 
       if (valUrl && valUrl.startsWith("http")) {
         CURRENT_URL = valUrl;
         localStorage.setItem("imc_backend_url", CURRENT_URL);
+      }
+
+      if (valAdmin) {
+        CURRENT_ADMIN_KEY = valAdmin;
+        localStorage.setItem("imc_admin_key", CURRENT_ADMIN_KEY);
       }
 
       GEMINI_API_KEY = valKey;
@@ -1604,6 +1767,18 @@
       const q = query.toLowerCase()
         .replace(/['".,\/#!$%\^&\*;:{}=\-_`~()]/g, " ")
         .trim();
+
+      // 0. Veri Menşei, Gerçeklik ve Misâlî (Demo) Kayıt Sualleri
+      if (q.includes("gercek") || q.includes("gerçek") || q.includes("ornek") || q.includes("örnek") || 
+          q.includes("demo") || q.includes("misal") || q.includes("misâl") || q.includes("sen mi koydun") || 
+          q.includes("sen mi ekledin") || q.includes("kim bunlar") || q.includes("sahte") || q.includes("temsili") || 
+          q.includes("temsilî") || (q.includes("5") && (q.includes("kisi") || q.includes("kişi") || q.includes("hane")))) {
+        return `🏛️ **Veri Menşei ve Misâlî Kayıtlar İzahı:**\n\n` +
+          `Haklısınız; ekranda görünen o **5 hane (TOPRAK-01, KERPİÇ-35, KAYA-16, SU-48, HİLAL-06)** hakikî şahıslar değil, **tarafımızca yerleştirilmiş misâlî (örnek/temsilî) kayıtlardır**.\n\n` +
+          `• **Gaye:** Kokpitin, havza kümelenme matrisinin ve imece eşleştirmelerinin nasıl işlediğini boş bir ekrana bakmadan doğrudan görebilmeniz için konulmuştur.\n` +
+          `• **Canlı Kasa Durumu:** Google E-Tablo kasanızla bağlantı faaldir; fakat henüz e-posta tasdiki tamamlanmış hakikî bir başvuru düşmediği için sistem bu misâlî haneleri göstermektedir.\n` +
+          `• **Hakikî Veriye Geçiş:** Formdan (\`sdmim.com/imc\`) hakikî bir iştirakçi kaydı onaylandığı an, bu misâlî kayıtlar kendiliğinden yerini gerçek hanelere bırakacaktır.`;
+      }
 
       // 1. Havza Sorguları (Urla, Seferihisar, İzmir, Bursa, Muğla, Ankara vb.)
       const havzaMatches = allParticipants.filter(p => {
