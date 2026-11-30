@@ -976,11 +976,17 @@
     <!-- MERKEZÎ HARİTA SAHNESİ -->
     <div class="map-stage">
       <div class="map-stage-header">
-        <h3>İMC Canlı Niyet Haritası</h3>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <h3 style="margin:0;">İMC Canlı Niyet Haritası</h3>
+          <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; color:#10b981; font-weight:600; background:rgba(16,185,129,0.1); padding:3px 8px; border-radius:12px; border:1px solid rgba(16,185,129,0.25);">
+            <span style="width:7px; height:7px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981; display:inline-block;"></span> Canlı Kasa
+          </span>
+        </div>
         <div class="map-controls-info">
           <button type="button" class="scope-btn active" id="btn-tr" onclick="setMapScope('tr')">Türkiye Odaklı</button>
           <button type="button" class="scope-btn" id="btn-world" onclick="setMapScope('world')">Cihanşümul (Dünya)</button>
-          <span class="live-count" id="point-count">Aktif Rumuz: 5</span>
+          <button type="button" class="scope-btn" id="btn-map-refresh" onclick="loadLiveMapData(true)" title="Kasayı Şimdi Sorgula">🔄 Yenile</button>
+          <span class="live-count" id="point-count">Yükleniyor...</span>
         </div>
       </div>
       
@@ -1725,43 +1731,67 @@
     // İMC Otopilot Kasa URL'si (Google Apps Script Canlı Dağıtım URL'si)
     const IMC_BACKEND_URL = "https://script.google.com/macros/s/AKfycbzTZF6kwUWMS8q7Th19R9pPsus-BJlK2WiJQwVReGYZ1Rl13icFPNYXiwYvCfuWlsQf/exec";
 
-    // Başlangıç Misâlî Noktaları Bas
-    renderPoints(initialPoints);
+    // Canlı Google Kasa Harita Verisi Çekici
+    function loadLiveMapData(isManual) {
+      const refreshBtn = document.getElementById('btn-map-refresh');
+      if (refreshBtn && isManual) {
+        refreshBtn.textContent = '🔄...';
+        refreshBtn.disabled = true;
+      }
 
-    // Canlı Google Kasa Harita Verisi Varsa Çek (Önbellek Baypaslı)
-    if (IMC_BACKEND_URL && IMC_BACKEND_URL.startsWith("http")) {
-      fetch(IMC_BACKEND_URL + "?action=get_map_data&t=" + Date.now())
-        .then(res => res.json())
-        .then(result => {
-          if (result && result.success && Array.isArray(result.data) && result.data.length > 0) {
-            // Canlı onaylı rumuzları gerçek havzalarına yerleştirerek listeye ekle
-            const combinedPoints = [...initialPoints];
-            result.data.forEach(item => {
-              const coords = getCoordsFromHavza(item.havza);
-              const meskenParsed = parseMeskenDetails(item.mesken);
+      if (IMC_BACKEND_URL && IMC_BACKEND_URL.startsWith("http")) {
+        fetch(IMC_BACKEND_URL + "?action=get_map_data&t=" + Date.now())
+          .then(res => res.json())
+          .then(result => {
+            if (result && result.success && Array.isArray(result.data)) {
+              const combinedPoints = [...initialPoints];
+              result.data.forEach(item => {
+                const coords = getCoordsFromHavza(item.havza);
+                const meskenParsed = parseMeskenDetails(item.mesken);
 
-              const dynPoint = {
-                rumuz: item.rumuz,
-                lat: coords[0],
-                lng: coords[1],
-                target: item.havza || "Belirtilen Havza",
-                household: meskenParsed.household,
-                arsa: meskenParsed.arsa,
-                malzeme: meskenParsed.malzeme,
-                ritim: meskenParsed.ritim,
-                takvim: meskenParsed.takvim,
-                katki: item.zanaat || "Tabiî İmar & Bedenî Katkı",
-                komsu: "Sakin ve Fıtrî Muhit",
-                not: item.not || "Tabiî ve fıtrî mesken arayışı.",
-                isLive: true
-              };
-              combinedPoints.push(dynPoint);
-            });
-            renderPoints(combinedPoints);
-          }
-        })
-        .catch(err => console.log("Canlı harita verisi statik modda çalışıyor:", err));
+                const dynPoint = {
+                  rumuz: item.rumuz,
+                  lat: coords[0],
+                  lng: coords[1],
+                  target: item.havza || "Belirtilen Havza",
+                  household: meskenParsed.household,
+                  arsa: meskenParsed.arsa,
+                  malzeme: meskenParsed.malzeme,
+                  ritim: meskenParsed.ritim,
+                  takvim: meskenParsed.takvim,
+                  katki: item.zanaat || "Tabiî İmar & Bedenî Katkı",
+                  komsu: "Sakin ve Fıtrî Muhit",
+                  not: item.not || "Tabiî ve fıtrî mesken arayışı.",
+                  isLive: true
+                };
+                combinedPoints.push(dynPoint);
+              });
+              renderPoints(combinedPoints);
+            }
+          })
+          .catch(err => {
+            console.log("Canlı harita verisi statik modda çalışıyor:", err);
+            renderPoints(initialPoints);
+          })
+          .finally(() => {
+            if (refreshBtn && isManual) {
+              refreshBtn.textContent = '✓ Güncel';
+              refreshBtn.disabled = false;
+              setTimeout(() => { refreshBtn.textContent = '🔄 Yenile'; }, 2000);
+            }
+          });
+      } else {
+        renderPoints(initialPoints);
+      }
     }
+
+    // İlk Yükleme
+    loadLiveMapData(false);
+
+    // Otomatik Anlık Senkronizasyon (Sayfa açıkken her 30 saniyede bir kasayı sessizce kontrol eder)
+    setInterval(() => {
+      loadLiveMapData(false);
+    }, 30000);
 
     // Dinamik "Diğer" Alan Açıcılar
     function toggleMaterialOther(val) {
