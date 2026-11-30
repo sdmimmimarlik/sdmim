@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -1450,11 +1450,15 @@
       scrollWheelZoom: false // Sayfa akışını bozmamak için tekerlek kilitli
     }).setView([39.1, 35.3], 6);
 
-    // MİMARİ MONOKROM VE GRAFİK TABAN (Carto Positron: Gri, Açık Mavi-Beyaz, Rasyonel & Minimal)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
-      maxZoom: 18
+    // MİMARİ MONOKROM VE GRAFİK TABAN (Esri Light Gray Canvas: Yüksek mimari monokrom estetik, anahtarsız ve kesintisiz)
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: '&copy; Esri, DeLorme, NAVTEQ',
+      maxZoom: 16
+    }).addTo(map);
+
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      attribution: '',
+      maxZoom: 16
     }).addTo(map);
 
     // Kapsam Değiştirici: Türkiye Odaklı vs Cihanşümul (Dünya)
@@ -1527,13 +1531,14 @@
             result.data.forEach(item => {
               const dynPoint = {
                 rumuz: item.rumuz,
-                coords: [39.0 + (Math.random() * 2 - 1), 28.0 + (Math.random() * 4 - 2)], // Havza temsilî nokta
-                havza: item.havza || "Belirtilen Havza",
-                tarih: item.tarih ? new Date(item.tarih).toLocaleDateString("tr-TR") : "Yeni",
-                hane: item.mesken || "Çekirdek",
+                lat: 39.0 + (Math.random() * 2 - 1),
+                lng: 28.0 + (Math.random() * 4 - 2), // Havza temsilî nokta
+                target: item.havza || "Belirtilen Havza",
+                household: item.mesken || "Çekirdek",
                 arsa: "İmece Talebi",
                 katki: item.zanaat || "Tabiî İmar",
-                lifestyle: item.not || "Tabiî ve fıtrî mesken arayışı."
+                komsu: "Sakin ve Fıtrî Muhit",
+                not: item.not || "Tabiî ve fıtrî mesken arayışı."
               };
               initialPoints.push(dynPoint);
             });
