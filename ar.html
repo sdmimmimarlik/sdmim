@@ -117,7 +117,7 @@
     }
   </style>
 
-  <!-- Structured Data JSON-LD (Arabic Entity Graph) -->
+    <!-- Structured Data JSON-LD (Arabic Deep Entity & FAQ & Service Graph) -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -126,17 +126,22 @@
       "@type": "ArchitecturalStudio",
       "@id": "https://sdmim.com/#organization",
       "name": "SDMIM",
-      "alternateName": ["مكتب سركان دومان للعمارة", "SDMIM Architecture", "Serkan Duman Mimarlık"],
+      "alternateName": [
+        "مكتب سركان دومان للعمارة",
+        "SDMIM Architecture",
+        "Serkan Duman Mimarlık",
+        "استشارات عمارة الطين المدكوك SDMIM"
+      ],
       "url": "https://sdmim.com/ar.html",
       "logo": "https://sdmim.com/images/sdmim-share-logo.jpg",
       "image": "https://sdmim.com/images/sdmim-share-logo.jpg",
-      "description": "مكتب استشارات وتصميم معماري رائد بقيادة د. معمار سركان دومان، متخصص في عمارة الطين المدكوك (Rammed Earth)، الطوب اللبن المتطور، والفلل البيئية الفاخرة للخليج العربي والعالم الإسلامي.",
+      "description": "مكتب استشارات وتصميم معماري رائد بقيادة د. معمار سركان دومان، متخصص في عمارة الطين المدكوك (Rammed Earth)، الطوب اللبن المعاصر، والفلل البيئية الفاخرة للخليج العربي (السعودية، الإمارات، قطر، عُمان) ومصر والمغرب.",
       "founder": {
         "@type": "Person",
         "@id": "https://sdmim.com/#founder",
         "name": "د. معمار سركان دومان",
         "alternateName": ["Dr. Architect Serkan Duman", "Serkan Duman"],
-        "jobTitle": "معمار رئيسي ومؤرخ معماري",
+        "jobTitle": "معمار رئيسي ومؤرخ معماري واستشاري عمارة طينية",
         "honorificPrefix": "د. معمار",
         "alumniOf": {
           "@type": "CollegeOrUniversity",
@@ -144,20 +149,21 @@
           "department": "قسم تاريخ ونظرية العمارة"
         },
         "hasCredential": [
-          "دكتوراه في تاريخ ونظرية العمارة (جامعة يلدز التقنية)",
-          "مؤلف كتاب 'بين الشرق والغرب: في حقيقة العمارة والتخطيط العمراني والفن'"
+          "دكتوراه في تاريخ ونظرية العمارة (جامعة يلدز التقنية باسطنبول)",
+          "مؤلف كتاب 'بين الشرق والغرب: في حقيقة العمارة والتخطيط العمراني والفن'",
+          "مؤلف كتاب 'إلوان' (Elvan)"
         ],
         "knowsAbout": [
-          "عمارة الطين المدكوك (Rammed Earth)",
-          "العمارة الطينية المعاصرة",
-          "طوب اللبن والقباب النوبية",
-          "مدرسة حسن فتحي المعمارية",
-          "مدرسة عبد الواحد الوكيل المعمارية",
-          "فلسفة تورغوت جانسيفير العمرانية",
-          "العمارة البيئية المستدامة في الخليج",
-          "مشاريع العلا والدرعية التراثية",
-          "تصميم الفلل والقصور الطينية الفاخرة",
-          "تقنية ألكر (Alker) للتربة المثبتة"
+          "عمارة الطين المدكوك (Rammed Earth Architecture)",
+          "العمارة الطينية المعاصرة والفلل البيئية الفاخرة",
+          "طوب اللبن والقباب والعقود النوبية",
+          "مدرسة حسن فتحي المعمارية (Hassan Fathy)",
+          "مدرسة عبد الواحد الوكيل في العمارة التقليدية (Abdel-Wahed El-Wakil)",
+          "فلسفة تورغوت جانسيفير العمرانية (Turgut Cansever)",
+          "العمارة البيئية المستدامة في المناخ الصحراوي والخليج",
+          "مشاريع العلا والدرعية التراثية ومبادرة السعودية الخضراء",
+          "تقنية ألكر (Alker) للتربة المثبتة طبيعياً",
+          "معايير كود البناء بالطين الدولية DIN 18945 و ASTM و NZS 4297"
         ],
         "sameAs": [
           "https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA",
@@ -176,16 +182,102 @@
         "addressRegion": "Tekirdağ",
         "addressCountry": "TR"
       },
+      "areaServed": [
+        {"@type": "Country", "name": "Saudi Arabia"},
+        {"@type": "Country", "name": "United Arab Emirates"},
+        {"@type": "Country", "name": "Qatar"},
+        {"@type": "Country", "name": "Kuwait"},
+        {"@type": "Country", "name": "Oman"},
+        {"@type": "Country", "name": "Egypt"},
+        {"@type": "Country", "name": "Morocco"},
+        {"@type": "Country", "name": "Turkey"}
+      ],
       "telephone": ["+90 282 654 14 13", "+90 553 064 84 44"],
-      "email": "sdmimmimarlik@gmail.com"
+      "email": "sdmimmimarlik@gmail.com",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "الخدمات المعمارية للخليج والعالم العربي",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "تصميم الفلل والقصور بالطين المدكوك (Rammed Earth Luxury Villas)",
+              "description": "تصميم متكامل للفلل والقصور السكنية الفاخرة بالتراب المدكوك والمواد الفطرية، بعزل حراري يخفض استهلاك التكييف حتى 70%."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "استشارات وتطوير مشاريع العلا والدرعية التراثية",
+              "description": "استشارات معمارية متخصصة في العمارة النجدية والحجازية، وتطبيق تقنيات الطوب اللبن والتراب المدكوك المتوافقة مع كودات الحفاظ العمراني."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "تصميم المنتجعات الصحراوية والبيئية (Desert Eco-Resort Planning)",
+              "description": "مخططات شاملة للمنتجعات الفندقية الصديقة للبيئة، والقباب النوبية، والأفنية المكيفة فطرياً."
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "WebPage",
       "@id": "https://sdmim.com/ar.html",
       "url": "https://sdmim.com/ar.html",
       "name": "د. معمار سركان دومان | عمارة الطين المعاصرة والطين المدكوك | SDMIM",
-      "description": "البوابة الرسمية لمكتب SDMIM للخليج والعالم العربي. عمارة الطين المدكوك والفلل البيئية الفاخرة والاستشارات المعمارية التراثية.",
+      "description": "البوابة الرسمية لمكتب SDMIM للخليج والعالم العربي. عمارة الطين المدكوك، الفلل البيئية الفاخرة، والاستشارات المعمارية التراثية المتطورة.",
       "inLanguage": "ar"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sdmim.com/ar.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما هي مميزات بناء الفلل بالطين المدكوك (Rammed Earth) في مناخ الخليج والسعودية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يتميز الطين المدكوك بسعة حرارية فائقة (Thermal Mass) تمتص الحرارة الشديدة نهاراً وتمنح برودة طبيعية ليلاً، مما يخفض درجات الحرارة الداخلية بمقدار 10 إلى 15 درجة مئوية ويوفر أكثر من 70% من فواتير التكييف، فضلاً عن تنظيم الرطوبة النسبية طبيعياً ومقاومة الحريق والعوامل الجوية لعقود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف تتوافق تصاميم SDMIM مع مشاريع رؤية المملكة 2030 (العلا، الدرعية، البحر الأحمر)؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تقدم SDMIM تصاميم تجمع بين أصالة العمارة النجدية والتراث الحجازي والإسلامي وبين أرقى معايير الفخامة الهادئة (Quiet Luxury) والاستدامة الفطرية، مستندة إلى أصول مدرسة المعمار حسن فتحي والمعمار عبد الواحد الوكيل، ومتوافقة تماماً مع معايير الحفاظ العمراني وكودات البناء المستدام لمبادرة السعودية الخضراء."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تقاوم مباني الطين المعاصرة الزلازل والظروف البيئية القاسية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، تُشيد مشاريعنا بالاعتماد على معايير الهندسة الدولية للتربة المدكوكة (مثل معيار DIN 18945 الألماني وNZS 4297 النيوزيلندي وASTM الأمريكي)، مع دمج تقنيات التسليح الإنشائي الخفي وتثبيت التربة الطبيعي (Alker)، مما يجعلها مقاومة لأعلى درجات الهزات الأرضية والعواصف الرملية."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هو نطاق الخدمات المعمارية التي يقدمها د. معمار سركان دومان في العالم العربي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نقدم استشارات معمارية وتراثية متكاملة، التصميم المعماري الشامل للفلل والقصور والمنتجعات البيئية الصحراوية، الإشراف الفني الميداني كمعمار بَنّاء (Master Builder)، دراسات اختيار التربة المحلية وتكييفها، وتدريب فرق العمل الحرفية في الموقع."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف يحقق الطين مفهوم 'الفخامة الهادئة' (Quiet Luxury) مقارنة بالبناء الخرساني؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تمنح الجدران المونوليثية الترابية تجربة حسية فريدة من السكون والصفاء؛ حيث تمتص الضوضاء وتوفر عزلاً صوتياً ممتازاً، وتخلو تماماً من المركبات العضوية المتطايرة (VOC) والمواد البتروكيماوية، مما يخلق بيئة معيشية نقية تفيض بالوقار والسكينة الروحية."
+          }
+        }
+      ]
     }
   ]
 }
@@ -230,7 +322,7 @@
         <li><a href="ar.html" class="active">عمارة الطين المعاصرة</a></li>
         <li><a href="ar-projects.html">المشاريع (49)</a></li>
         <li><a href="ar-about.html">السيرة والمنهج</a></li>
-        <li><a href="ar-contact.html">اتصل بنا</a></li>
+        <li><a href="#faq">الأسئلة الشائعة</a></li>`n        <li><a href="ar-contact.html">اتصل بنا</a></li>
       </ul>
     </nav>
   </header>
@@ -406,6 +498,65 @@
           <span>للاطلاع على البحوث الأكاديمية والكتب والمؤلفات الفكرية:</span>
           <strong>serkanduman.com &larr;</strong>
         </a>
+      </div>
+    </section>
+
+        <!-- FAQ Section (أسئلة شائعة حول عمارة الطين المدكوك في الخليج) -->
+    <section id="faq" class="guide-section" style="margin:40px 0;">
+      <span class="ar-gold-badge">إجابات وتفاصيل فنية</span>
+      <h2>أسئلة شائعة حول بناء واستثمار عمارة الطين في الخليج العربي</h2>
+      <p style="font-size:16px; color:#555; margin-bottom:24px;">كل ما تحتاج معرفته عن كفاءة الطين المدكوك، كودات البناء، التكلفة، ومقاومة المناخ الصحراوي:</p>
+
+      <div class="faq-accordion-list" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Q1 -->
+        <div class="faq-item" style="background:#faf8f5; border:1px solid #ebdcd0; border-radius:10px; padding:20px; transition:all 0.2s;">
+          <h3 style="font-size:18px; color:#1a1a1a; margin:0 0 10px 0; cursor:pointer;" onclick="this.nextElementSibling.classList.toggle('hidden');">
+            ❓ ما هي مميزات بناء الفلل بالطين المدكوك (Rammed Earth) في مناخ الخليج والسعودية؟
+          </h3>
+          <p style="font-size:15px; line-height:1.8; color:#444; margin:0;">
+            يتميز الطين المدكوك بسعة حرارية فائقة (Thermal Mass) تمتص الحرارة الشديدة نهاراً وتمنح برودة طبيعية ليلاً، مما يخفض درجات الحرارة الداخلية بمقدار 10 إلى 15 درجة مئوية ويوفر أكثر من 70% من فواتير التكييف، فضلاً عن تنظيم الرطوبة النسبية طبيعياً ومقاومة الحريق والعوامل الجوية لعقود.
+          </p>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-item" style="background:#faf8f5; border:1px solid #ebdcd0; border-radius:10px; padding:20px; transition:all 0.2s;">
+          <h3 style="font-size:18px; color:#1a1a1a; margin:0 0 10px 0; cursor:pointer;" onclick="this.nextElementSibling.classList.toggle('hidden');">
+            🏛️ كيف تتوافق تصاميم SDMIM مع مشاريع رؤية المملكة 2030 (العلا، الدرعية، البحر الأحمر)؟
+          </h3>
+          <p style="font-size:15px; line-height:1.8; color:#444; margin:0;">
+            تقدم SDMIM تصاميم تجمع بين أصالة العمارة النجدية والتراث الحجازي والإسلامي وبين أرقى معايير الفخامة الهادئة (Quiet Luxury) والاستدامة الفطرية، مستندة إلى أصول مدرسة المعمار حسن فتحي والمعمار عبد الواحد الوكيل، ومتوافقة تماماً مع معايير الحفاظ العمراني وكودات البناء المستدام لمبادرة السعودية الخضراء.
+          </p>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-item" style="background:#faf8f5; border:1px solid #ebdcd0; border-radius:10px; padding:20px; transition:all 0.2s;">
+          <h3 style="font-size:18px; color:#1a1a1a; margin:0 0 10px 0; cursor:pointer;" onclick="this.nextElementSibling.classList.toggle('hidden');">
+            🛡️ هل تقاوم مباني الطين المعاصرة الزلازل والظروف البيئية الصحراوية القاسية؟
+          </h3>
+          <p style="font-size:15px; line-height:1.8; color:#444; margin:0;">
+            نعم، تُشيد مشاريعنا بالاعتماد على معايير الهندسة الدولية للتربة المدكوكة (مثل معيار DIN 18945 الألماني وNZS 4297 النيوزيلندي وASTM الأمريكي)، مع دمج تقنيات التسليح الإنشائي الخفي وتثبيت التربة الطبيعي (Alker)، مما يجعلها مقاومة لأعلى درجات الهزات الأرضية والعواصف الرملية.
+          </p>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-item" style="background:#faf8f5; border:1px solid #ebdcd0; border-radius:10px; padding:20px; transition:all 0.2s;">
+          <h3 style="font-size:18px; color:#1a1a1a; margin:0 0 10px 0; cursor:pointer;" onclick="this.nextElementSibling.classList.toggle('hidden');">
+            📐 ما هو نطاق الخدمات المعمارية التي يقدمها د. معمار سركان دومان في العالم العربي؟
+          </h3>
+          <p style="font-size:15px; line-height:1.8; color:#444; margin:0;">
+            نقدم استشارات معمارية وتراثية متكاملة، التصميم المعماري الشامل للفلل والقصور والمنتجعات البيئية الصحراوية، الإشراف الفني الميداني كمعمار بَنّاء (Master Builder)، دراسات اختيار التربة المحلية وتكييفها، وتدريب فرق العمل الحرفية في الموقع.
+          </p>
+        </div>
+
+        <!-- Q5 -->
+        <div class="faq-item" style="background:#faf8f5; border:1px solid #ebdcd0; border-radius:10px; padding:20px; transition:all 0.2s;">
+          <h3 style="font-size:18px; color:#1a1a1a; margin:0 0 10px 0; cursor:pointer;" onclick="this.nextElementSibling.classList.toggle('hidden');">
+            🌿 كيف يحقق الطين مفهوم "الفخامة الهادئة" (Quiet Luxury) مقارنة بالبناء الخرساني؟
+          </h3>
+          <p style="font-size:15px; line-height:1.8; color:#444; margin:0;">
+            تمنح الجدران المونوليثية الترابية تجربة حسية فريدة من السكون والصفاء؛ حيث تمتص الضوضاء وتوفر عزلاً صوتياً ممتازاً، وتخلو تماماً من المركبات العضوية المتطايرة (VOC) والمواد البتروكيماوية، مما يخلق بيئة معيشية نقية تفيض بالوقار والسكينة الروحية.
+          </p>
+        </div>
       </div>
     </section>
 
