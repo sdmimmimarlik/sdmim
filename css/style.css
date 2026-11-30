@@ -579,6 +579,26 @@ img {
   background: #eee;
 }
 
+.project-date-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(18, 18, 18, 0.78);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+}
+
 .project-card-thumb img {
   width: 100%;
   height: 100%;
@@ -1150,38 +1170,161 @@ textarea.form-control {
 }
 
 /* =========================================================
-   LIGHTBOX MODAL
+   LIGHTBOX MODAL (TAM EKRAN GÖRSEL KAYDIRICI / SLIDER)
    ========================================================= */
 .lightbox-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.9);
-  z-index: 2000;
+  background: rgba(10, 10, 12, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
   display: none;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .lightbox-modal.active {
   display: flex;
 }
 
+.lightbox-content-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 88vw;
+  max-height: 88vh;
+}
+
 .lightbox-modal img {
-  max-width: 90vw;
-  max-height: 90vh;
+  max-width: 85vw;
+  max-height: 80vh;
   object-fit: contain;
   border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.2s ease-in-out;
+  cursor: pointer;
 }
 
 .lightbox-close {
   position: absolute;
-  top: 25px;
-  right: 25px;
-  color: #fff;
-  font-size: 36px;
-  cursor: pointer;
+  top: 22px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 26px;
   line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10001;
+}
+
+.lightbox-close:hover {
+  background: var(--color-terracotta, #de5021);
+  border-color: var(--color-terracotta, #de5021);
+  transform: scale(1.08);
+}
+
+.lightbox-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10001;
+}
+
+.lightbox-nav-btn:hover {
+  background: var(--color-terracotta, #de5021);
+  border-color: var(--color-terracotta, #de5021);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 4px 18px rgba(222, 80, 33, 0.4);
+}
+
+.lightbox-prev {
+  left: 24px;
+}
+
+.lightbox-next {
+  right: 24px;
+}
+
+.lightbox-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 85vw;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+}
+
+.lightbox-caption {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 75%;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.lightbox-counter {
+  font-weight: 600;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 12px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .lightbox-nav-btn {
+    width: 42px;
+    height: 42px;
+  }
+  .lightbox-prev {
+    left: 8px;
+  }
+  .lightbox-next {
+    right: 8px;
+  }
+  .lightbox-close {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+  }
+  .lightbox-modal img {
+    max-width: 92vw;
+    max-height: 75vh;
+  }
+  .lightbox-meta-bar {
+    max-width: 92vw;
+    font-size: 12px;
+  }
 }
 
 /* =========================================================
