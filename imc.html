@@ -160,13 +160,18 @@
     }
     .steps-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
       margin-top: 18px;
       border-top: 1px solid #ebe5dc;
       padding-top: 20px;
     }
-    @media (max-width: 768px) {
+    @media (max-width: 992px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
       .steps-grid {
         grid-template-columns: 1fr;
       }
@@ -762,6 +767,19 @@
         "addressRegion": "Tekirdağ",
         "addressCountry": "TR"
       },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.1593,
+        "longitude": 27.7997
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
       "telephone": ["+90 282 654 14 13", "+90 553 064 84 44"],
       "email": "sdmimmimarlik@gmail.com",
       "sameAs": [
@@ -857,7 +875,7 @@
           <a href="https://twitter.com/sdmim" target="_blank" rel="noopener" aria-label="Twitter"><img src="images/twitter.png" alt="Twitter" loading="lazy" draggable="false"></a>
           <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook.png" alt="Facebook" loading="lazy" draggable="false"></a>
         </div>
-        <span class="lang-selector">TR</span>
+        <div class="lang-selector" style="font-size:13px; font-weight:500;"><strong style="color:var(--color-terracotta, #de5021);">TR</strong> | <a href="en.html" style="color:#888; text-decoration:none;">EN</a></div>
         <a href="http://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA"><img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false"></a>
       </div>
     </div>
@@ -891,7 +909,7 @@
 
   <div class="container">
 
-    <!-- İMC Hızlı İzah ve 3 Merhale -->
+    <!-- İMC Hızlı İzah ve 4 Merhale -->
     <section class="imece-intro-card">
       <p class="imece-intro-lead">
         <strong>Toprağa, fıtrata ve müstakil bir hayata dönme iradesi taşıyan binlerce fert;</strong> dünyanın dört bir yanında birbirinden habersiz yaşıyor.
@@ -903,7 +921,7 @@
           <span class="step-num">1</span>
           <h4 class="step-title">Haritada Görünür Ol</h4>
           <p class="step-desc">
-            Şahsî bilgilerini gizli tutarak, sadece seçeceğin <strong>Rumuz</strong> ile nerede ve nasıl bir mesken tahayyül ettiğini haritada işaretle.
+            Şahsî bilgilerini kasada gizli tutarak, sadece seçeceğin <strong>Rumuz</strong> ile nerede ve nasıl bir mesken tahayyül ettiğini haritada işaretle.
           </p>
         </div>
 
@@ -917,6 +935,14 @@
 
         <div class="step-card">
           <span class="step-num">3</span>
+          <h4 class="step-title">Karşılıklı Rızayla Temas Kur</h4>
+          <p class="step-desc">
+            İlgilendiğin rumuza harita üzerinden şifreli <em>"Niyet"</em> ilet. İki taraf da tasdik etmedikçe hiçbir irtibat bilgisi açılmaz; güvenle tanış.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">4</span>
           <h4 class="step-title">Karar ve İrade Sizin</h4>
           <p class="step-desc">
             Hiçbir model dikte edilmez. İster komşuluk bağı kurun, ister bilgi ve tecrübe paylaşın, ister kendi serbest imece usulünüzü tayin edin.
