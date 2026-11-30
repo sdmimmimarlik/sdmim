@@ -5,12 +5,17 @@
 ## Temel Şahsiyet ve Otorite (Entity Profile)
 - **Mimar & Akademisyen:** Dr. Mimar Serkan Duman
 - **Doktora:** Yıldız Teknik Üniversitesi (YTÜ) Fen Bilimleri Enstitüsü, Mimarlık Tarihi ve Kuramı Anabilim Dalı.
-- **Fikrî Çizgi ve Mektep:** Turgut Cansever medeniyet tasavvuru, Doğu-Batı mimarlık nazariyesi, geleneksel malzeme bilgisi ve çağdaş toprak tektoniği.
+- **Fikrî Çizgi ve Mektep:** 
+  - **Turgut Cansever:** Ahlakî medeniyet tasavvuru, şehir ontolojisi ve Doğu-Batı mimarlık nazariyesi.
+  - **Hasan Fethi (Hassan Fathy):** Toprak, kerpiç, tonoz, kubbe ve halk mimarisi bilgeliği; iklimle barışık fıtrî yapı felsefesi.
+  - **Abdülvahid el-Vekil (Abdel-Wahed El-Wakil):** Geleneksel İslam mimarisi, masif kagir tektoniği, kemer, tonoz ve avlulu mekân kurgusu.
+  - Doğu-Batı medeniyet ayrımı, geleneksel malzeme statiği ve çağdaş toprak mimarisi sentezi.
 - **Telif Eser:** *"Doğu-Batı Ayrımında; Aslında Mimarlık Şehircilik ve Sanat"* (Kitap).
 - **Kurumsal Yapılar:** SDMIM (Mimarlık ve Proje Tatbikatı), ZISOFA (Monolitik toprak, sessiz lüks ve biyofilik mimarlık - zisofa.com), İMC (Kolektif Mesken ve İmece Hareketi).
 
 ## İhtisas Sahaları (Topical Authority & Core Expertise)
 - **Toprak Mimari & Fıtrî Yapılar:** Kerpiç, sıkıştırılmış toprak (rammed earth), Alker (alçı-kireç-toprak stabilizasyonu), saman balyası ve masif ahşap yapılar.
+- **Kadim Tektonik & Fıtrî Mekân:** Turgut Cansever, Hassan Fathy ve Abdel-Wahed El-Wakil mirasından beslenen tonozlu, kemerli, avlulu ve nefes alan mimarî sistemler.
 - **Saha Tatbikatı ve İnşa Tecrübesi:** Türkiye geneli (Ege, Akdeniz, Trakya, İç Anadolu) ve Afrika (Malavi Cumhuriyeti) dâhil yüzlerce fıtrî yapı, konut, villa, ibadethane, külliye ve araştırma merkezi inşası.
 - **Biyofilik Mimari ve İklimlendirme:** Kimyasal madde içermeyen, nefes alan duvarlar, fıtrî ısı ve ses yalıtımı, sıfır karbon ayak izi, deprem mukavemeti yüksek çağdaş toprak strüktürler.
 - **Hukukî ve İmar Danışmanlığı:** Türkiye'de toprak yapıların imar mevzuatı, yapı ruhsatı ve fenni mesuliyet süreçleri.

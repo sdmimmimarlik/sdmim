@@ -6,7 +6,7 @@ $ErrorActionPreference = "Stop"
 
 $siteRoot = "C:\Users\CASPER\Desktop\sdmim-exact"
 $baseUrl = "https://sdmim.com"
-$globalKeywords = "Dr. Mimar Serkan Duman, SDMIM, kerpiç, kerpiç ev, toprak mimari, toprak ev, doğal yapılar, doğal ev, sıkıştırılmış toprak, rammed earth, alker, saman ev, masif ahşap, biyofilik mimari, ekolojik mimarlık, sürdürülebilir mimarlık, toprak villa, earthen architecture, contemporary adobe architecture, pisé, doğal yapı rehberi, ZISOFA, İMC imece mesken"
+$globalKeywords = "Dr. Mimar Serkan Duman, SDMIM, kerpiç, kerpiç ev, toprak mimari, toprak ev, doğal yapılar, doğal ev, sıkıştırılmış toprak, rammed earth, alker, saman ev, masif ahşap, biyofilik mimari, ekolojik mimarlık, sürdürülebilir mimarlık, toprak villa, earthen architecture, contemporary adobe architecture, pisé, doğal yapı rehberi, ZISOFA, İMC imece mesken, Hassan Fathy, Hasan Fethi, Abdel-Wahed El-Wakil, Abdülvahid el-Vekil, Turgut Cansever"
 
 $founderBlock = @'
     {
@@ -40,7 +40,9 @@ $founderBlock = @'
         "Geleneksel Malzeme Statiği",
         "Depreme Dayanıklı Toprak Yapılar",
         "Mimarlık Tarihi ve Kuramı",
-        "Turgut Cansever Düşüncesi"
+        "Turgut Cansever Düşüncesi",
+        "Hassan Fathy (Hasan Fethi) Toprak Mimarisi",
+        "Abdel-Wahed El-Wakil Geleneksel Tektoniği"
       ],
       "sameAs": [
         "https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA",
@@ -148,7 +150,9 @@ foreach ($file in $htmlFiles) {
         {"@type": "Thing", "name": "Kerpiç ve Toprak Mimarlık"},
         {"@type": "Thing", "name": "Sıkıştırılmış Toprak (Rammed Earth)"},
         {"@type": "Thing", "name": "Doğal Yapılar & Biyofilik Mimari"},
-        {"@type": "Thing", "name": "Alker Yapı Sistemi"}
+        {"@type": "Thing", "name": "Alker Yapı Sistemi"},
+        {"@type": "Thing", "name": "Hassan Fathy Toprak Mimarlığı"},
+        {"@type": "Thing", "name": "Abdel-Wahed El-Wakil Geleneksel Tektoniği"}
       ],
       "inLanguage": "tr"
     }

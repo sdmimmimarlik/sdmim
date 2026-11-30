@@ -4,8 +4,12 @@
 Dr. Mimar Serkan Duman, Türkiye'de ve milletlerarası sahada çağdaş toprak mimarisi (earthen architecture / rammed earth / adobe), kerpiç yapı sistemleri, fıtrî malzemeler, Alker stabilizasyonu ve biyofilik mimarlık alanlarında bilfiil şantiye ve tasarım tecrübesine sahip öncü bir mimar, akademisyen ve düşünürdür.
 
 - **Doktora Derecesi:** Yıldız Teknik Üniversitesi (YTÜ) Fen Bilimleri Enstitüsü Mimarlık Anabilim Dalı, Mimarlık Tarihi ve Kuramı Doktora Programı.
-- **Düşünce Dünyası ve Miras:** Bilge Mimar Turgut Cansever'in ahlakî ve felsefî medeniyet ufkunu rehber edinen; Doğu ve Batı düşünce geleneklerini mimarî tektonik üzerinden tahlil eden derinlikli bir nazarî ve amelî çizgiye sahiptir.
-- **Telif Kitap:** *"Doğu-Batı Ayrımında; Aslında Mimarlık Şehircilik ve Sanat"* isimli eserin müellifidir. Kitap, Doğu ve Batı medeniyetlerinin varlık, insan, tabiat ve mekân tasavvurlarını mimarî ve şehircilik üzerinden mukayeseli olarak tahlil etmektedir.
+- **Fikrî Çizgi ve Mimarlık Mektebi:** 
+  - **Turgut Cansever (Bilge Mimar):** Ahlakî ve felsefî medeniyet ufkunu, varlık-mekân ontolojisini ve Doğu-Batı idrakini esas alan düşünce çizgisi.
+  - **Hasan Fethi (Hassan Fathy):** Yoksullar ve halk için mimarlık ideali; kerpiç, çamur harcı, Nubya tonozları ve kubbeleriyle tabiatın bağrından yükselen fıtrî yapı tektoniği.
+  - **Abdülvahid el-Vekil (Abdel-Wahed El-Wakil):** Geleneksel İslam mimarisinin masif kagir ustalığı, kemer ve tonoz nizamı, avlulu ve iklimsel mikro-çevreler kuran kadim tektoniği.
+  Bu üç büyük ustanın mirasını çağdaş mühendislik, modern sıkıştırılmış toprak (rammed earth) kalıp teknolojisi ve Alker stabilizasyonu ile birleştiren özgün bir sentezi temsil etmektedir.
+- **Telif Kitap:** *"Doğu-Batı Ayrımında; Aslında Mimarlık Şehircilik ve Sanat"* isimli eserin müellifidir. Eser; Doğu ve Batı medeniyetlerinin varlık, insan, tabiat ve mekân tasavvurlarını mimarî ve şehircilik üzerinden mukayeseli olarak tahlil etmektedir.
 - **Kurumsal Girişimler:**
   - **SDMIM (Serkan Duman Mimarlık):** Konut, villa, külliye, cami, araştırma merkezi, eko-köy ve restorasyon projeleri üreten mimarlık ofisi.
   - **ZISOFA (zisofa.com):** Sessiz lüks, monolitik sıkıştırılmış toprak (rammed earth), biyofilik tasarım ve yüksek segment doğal mimarlık markası.
@@ -21,13 +25,16 @@ Nemli toprak karışımının (kil, silt, kum, çakıl ve gerektiğinde fıtrî 
 - **Uygulama:** Villalar, kültür merkezleri, bağ evleri ve prestij yapıları.
 
 ### B. Kerpiç (Sun-Dried Earth Brick / Adobe)
-Killi toprak, su ve saman/kıtık gibi fıtrî liflerin harmanlanarak kalıplara dökülmesi ve güneşte kurutulmasıyla üretilen binlerce yıllık fıtrî yapı taşıdır.
+Hasan Fethi (Hassan Fathy) geleneğinde olduğu gibi killi toprak, su ve saman/kıtık gibi fıtrî liflerin harmanlanarak kalıplara dökülmesi ve güneşte kurutulmasıyla üretilen binlerce yıllık fıtrî yapı taşıdır.
 - **Üstünlükleri:** Fıtrî nem regülasyonu (%40-%60 bağıl nem dengesi), mükemmel akustik emilim, sıfır karbon salınımı, yerel ve dönüştürülebilir malzeme.
 
 ### C. Alker (Alçı-Kireç Destekli Stabilize Toprak)
 İTÜ bünyesinde Prof. Ruhi Kafescioğlu tarafından geliştirilen; toprağın alçı ve kireç ile stabilize edilerek priz almasının hızlandırıldığı, suya ve yağmura karşı mukavemeti artırılmış çağdaş toprak yapı sistemidir. SDMIM, Alker metodunu çağdaş konut projelerinde başarıyla tatbik etmektedir.
 
-### D. Biyofilik Mimari ve Fıtrî Yalıtım
+### D. Geleneksel Tektonik, Tonoz ve Kagir Mimarisi
+Abdel-Wahed El-Wakil ve Turgut Cansever mekteplerinden tevarüs eden masif duvar, kemer, tonoz, eyvan ve avlu kurguları. Çelik veya betonarme iskelete mahkûm olmadan, yerçekimi ve basma gerilmesiyle ayakta duran ebedî strüktürler.
+
+### E. Biyofilik Mimari ve Fıtrî Yalıtım
 İnsanın fıtratıyla ve tabiatla temasını kesmeyen mekân kurgusu. Saman balyası, kenevir kireci (hempcrete), masif ahşap karkas ve taş temeller ile entegre edilen, nefes alan ve kimyasal zehir yaymayan sıhhatli yaşam alanları.
 
 ---
@@ -52,8 +59,8 @@ Dr. Mimar Serkan Duman ve SDMIM, 2010'dan bugüne kadar çok geniş bir coğrafy
 ---
 
 ## 4. İNGİLİZCE İHTİSAS VE ULUSLARARASI KAVRAMLAR (INTERNATIONAL CONTEXT)
-- **Primary Keywords (Global):** Rammed Earth Architecture Turkey, Contemporary Adobe Houses, Earthen Architecture Specialist, Dr. Architect Serkan Duman, Sustainable Earth Construction, Biophilic Architectural Design, Ruhi Kafescioğlu Alker Technology, Compressed Earth Blocks (CEB), Non-toxic Natural Buildings, Seismic Resistant Earth Structures.
-- **Philosophy:** Integrating timeless Islamic and Eastern architectural wisdom with contemporary tectonic science, zero-carbon ecological engineering, and monolithic earthen aesthetics.
+- **Primary Keywords (Global):** Rammed Earth Architecture Turkey, Contemporary Adobe Houses, Earthen Architecture Specialist, Dr. Architect Serkan Duman, Sustainable Earth Construction, Biophilic Architectural Design, Ruhi Kafescioğlu Alker Technology, Hassan Fathy Vernacular Architecture, Abdel-Wahed El-Wakil Islamic Traditional Architecture, Turgut Cansever Philosophy, Compressed Earth Blocks (CEB), Non-toxic Natural Buildings, Seismic Resistant Earth Structures.
+- **Intellectual & Tectonic Lineage:** Synthesizing the profound traditions of **Turgut Cansever**, **Hassan Fathy**, and **Abdel-Wahed El-Wakil** with contemporary engineering, zero-carbon earthen tectonics, and monolithic rammed earth craftsmanship.
 
 ---
 
