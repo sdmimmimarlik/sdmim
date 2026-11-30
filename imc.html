@@ -740,20 +740,104 @@
   </script>
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "İMC | Kolektif Mesken ve İmece Haritası",
-    "description": "Müstakil ve doğal yapı mesken edinmek isteyen niyet ve imkânları tek bir haritada ve imece zemininde buluşturan hareket.",
-    "url": "https://sdmim.com/imc",
-    "publisher": {
-      "@type": "Organization",
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ArchitecturalStudio",
+      "@id": "https://sdmim.com/#organization",
       "name": "SDMIM",
-      "url": "https://sdmim.com",
-      "logo": "https://sdmim.com/images/sdmim-logo.jpg"
+      "alternateName": ["Serkan Duman Mimarlık", "SDMIM Architecture"],
+      "url": "https://sdmim.com/",
+      "logo": "https://sdmim.com/images/sdmim-share-logo.jpg",
+      "image": "https://sdmim.com/images/sdmim-share-logo.jpg",
+      "description": "Dr. Mimar Serkan Duman liderliğinde toprak mimari, sıkıştırılmış toprak (rammed earth), kerpiç, alker ve biyofilik doğal yapılar alanında cihanşümul ve yerel mimarlık merkezi.",
+      "founder": {
+        "@id": "https://sdmim.com/#founder"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Şeyhsinan Mah. Hülya Sk. Amaç İşhanı Kat:3 No:24",
+        "addressLocality": "Çorlu",
+        "addressRegion": "Tekirdağ",
+        "addressCountry": "TR"
+      },
+      "telephone": ["+90 282 654 14 13", "+90 553 064 84 44"],
+      "email": "sdmimmimarlik@gmail.com",
+      "sameAs": [
+        "https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA",
+        "https://www.instagram.com/sdmim_/",
+        "https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture",
+        "https://twitter.com/sdmim",
+        "https://www.facebook.com/sdmimarchitecture"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sdmim.com/#founder",
+      "name": "Dr. Mimar Serkan Duman",
+      "jobTitle": "Mimar & Akademisyen",
+      "honorificPrefix": "Dr. Mimar",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Yıldız Teknik Üniversitesi",
+        "department": "Mimarlık Tarihi ve Kuramı Anabilim Dalı"
+      },
+      "hasCredential": [
+        "YTÜ Mimarlık Tarihi ve Kuramı Doktora",
+        "Telif Kitap Müellifi (Doğu-Batı Ayrımında; Aslında Mimarlık Şehircilik ve Sanat)"
+      ],
+      "knowsAbout": [
+        "Rammed Earth",
+        "Sıkıştırılmış Toprak",
+        "Kerpiç Yapı ve Kerpiç Ev",
+        "Toprak Mimari",
+        "Doğal Yapılar",
+        "Doğal Ev Tasarımı",
+        "Alker (Alçı-Kireç-Toprak)",
+        "Biyofilik Mimari",
+        "Earthen Architecture",
+        "Adobe Construction",
+        "Masif Ahşap Yapılar",
+        "Saman Balyası Evler",
+        "Geleneksel Malzeme Statiği",
+        "Depreme Dayanıklı Toprak Yapılar",
+        "Mimarlık Tarihi ve Kuramı",
+        "Turgut Cansever Düşüncesi"
+      ],
+      "sameAs": [
+        "https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA",
+        "https://www.instagram.com/sdmim_/",
+        "https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture",
+        "https://twitter.com/sdmim",
+        "https://www.facebook.com/sdmimarchitecture",
+        "https://zisofa.com"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sdmim.com/imc.html",
+      "url": "https://sdmim.com/imc.html",
+      "name": "İMC | Birlikte İmar, Birlikte İnşa | SDMIM - Dr. Mimar Serkan Duman",
+      "description": "İMC: Birlikte imar, birlikte ihya. Doğal, toprak ve fıtrî mesken arayışında olanları tek bir haritada ve imece zemininde buluşturan dayanışma ağı.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://sdmim.com/#website",
+        "name": "SDMIM",
+        "url": "https://sdmim.com/"
+      },
+      "about": [
+        {"@type": "Thing", "name": "Kerpiç ve Toprak Mimarlık"},
+        {"@type": "Thing", "name": "Sıkıştırılmış Toprak (Rammed Earth)"},
+        {"@type": "Thing", "name": "Doğal Yapılar & Biyofilik Mimari"},
+        {"@type": "Thing", "name": "Alker Yapı Sistemi"}
+      ],
+      "inLanguage": "tr"
     }
-  }
-  </script>
+  ]
+}
+</script>
+  <meta name="keywords" content="Dr. Mimar Serkan Duman, SDMIM, kerpiç, kerpiç ev, toprak mimari, toprak ev, doğal yapılar, doğal ev, sıkıştırılmış toprak, rammed earth, alker, saman ev, masif ahşap, biyofilik mimari, ekolojik mimarlık, sürdürülebilir mimarlık, toprak villa, earthen architecture, contemporary adobe architecture, pisé, doğal yapı rehberi, ZISOFA, İMC imece mesken">
 </head>
 <body>
 
@@ -1006,6 +1090,28 @@
             </select>
           </div>
 
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="usageRhythm">Mesken Kullanım ve İkamet Ritmi *</label>
+              <select id="usageRhythm" required>
+                <option value="" disabled selected>Seçiniz</option>
+                <option value="12 Ay Daimî Hayat (Asıl İkametgâh)">12 Ay Daimî Hayat (Asıl İkametgâh)</option>
+                <option value="Mevsimlik / Hafta Sonu (Dönemlik)">Mevsimlik / Hafta Sonu (Dönemlik)</option>
+                <option value="Kademeli Geçiş (Önce dönemlik, zamanla daimî)">Kademeli Geçiş (Önce dönemlik, zamanla daimî)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="timeHorizon">Yerleşim ve İnşa Takvim Ufku *</label>
+              <select id="timeHorizon" required>
+                <option value="" disabled selected>Seçiniz</option>
+                <option value="Hemen / 1 Yıl İçinde (Fiilî başlangıç)">Hemen / 1 Yıl İçinde (Fiilî başlangıç)</option>
+                <option value="1 - 3 Yıl Arasında (Orta vadeli hazırlık)">1 - 3 Yıl Arasında (Orta vadeli hazırlık)</option>
+                <option value="3+ Yıl (İleriye dönük tasavvur)">3+ Yıl (İleriye dönük tasavvur)</option>
+              </select>
+            </div>
+          </div>
+
           <div class="form-group">
             <label for="lifestyleNotes">Hayat Tasavvurunuz ve Eklemek İstedikleriniz (İsteğe Bağlı):</label>
             <textarea id="lifestyleNotes" rows="3" placeholder="Nasıl bir muhit ve komşuluk iklimi arzuluyorsunuz? Aileniz, çocuklarınız veya toprağa dair müşterek dertleriniz hakkında eklemek istediklerinizi birkaç samimi cümleyle yazabilirsiniz..."></textarea>
@@ -1246,6 +1352,8 @@
         target: "Çanakkale / Ayvacık (Ahmetçe)",
         lat: 39.60, lng: 26.40,
         household: "3-4 Kişi",
+        ritim: "12 Ay Daimî Hayat",
+        takvim: "Hemen / 1 Yıl İçinde",
         katki: "Bütçe + Bedenî Emek (Ahşap)",
         enerji: "Off-Grid GES + Kuyu",
         not: "Sessiz, fıtrî ve çocukların toprakla büyüyeceği bir avlu hayal ediyoruz.",
@@ -1257,6 +1365,8 @@
         target: "Ankara / Güdül (Tahtacıörencik)",
         lat: 40.21, lng: 32.24,
         household: "4 Kişi",
+        ritim: "12 Ay Daimî Hayat",
+        takvim: "1 - 3 Yıl Arasında",
         katki: "Zanaat (Ahşap/Marangozluk) + Bedenî Emek",
         enerji: "Kuzine / Kitle Sobası + GES",
         not: "Arsamız var, kerpiç ve ahşap yapı tecrübemizle komşularımıza omuz verebiliriz.",
@@ -1268,6 +1378,8 @@
         target: "Balıkesir / Havran (Fazlıca)",
         lat: 39.55, lng: 27.09,
         household: "2 Kişi",
+        ritim: "Kademeli Geçiş (Önce dönemlik, sonra daimî)",
+        takvim: "Hemen / 1 Yıl İçinde",
         katki: "Bütçe Payı + Permakültür",
         enerji: "Isı Pompası + Yağmur Hasadı",
         not: "Zeytinlik içinde müşterek fıtrî tarım ve tabii yapı birliği.",
@@ -1279,6 +1391,8 @@
         target: "Muğla / Köyceğiz (Toparlar)",
         lat: 36.96, lng: 28.68,
         household: "3 Kişi",
+        ritim: "12 Ay Daimî Hayat",
+        takvim: "Hemen / 1 Yıl İçinde",
         katki: "Bedenî Emek + Bütçe",
         enerji: "Güneş Enerjisi (GES)",
         not: "Narenciye bahçesi içinde kerpiç ev kuracak komşular arıyoruz.",
@@ -1290,6 +1404,8 @@
         target: "Almanya / Köln → Konya / Beyşehir",
         lat: 37.87, lng: 32.48,
         household: "4 Kişi",
+        ritim: "Kalıcı Dönüş (12 Ay Daimî)",
+        takvim: "1 Yıl İçinde",
         katki: "Finansman + Tesisat Zanaati",
         enerji: "Güneş Enerjisi + Isı Pompası",
         not: "Memlekete kalıcı dönüş niyetindeyiz; sıhhi tesisat ustasıyım.",
@@ -1353,6 +1469,8 @@
           <div class="map-popup-item"><strong>Hedef Bölge:</strong> ${pt.target}</div>
           <div class="map-popup-item"><strong>Hane Nüfusu:</strong> ${pt.household}</div>
           <div class="map-popup-item"><strong>Arsa Durumu:</strong> ${pt.arsa}</div>
+          <div class="map-popup-item"><strong>İkamet Ritmi:</strong> ${pt.ritim || '12 Ay Daimî Hayat'}</div>
+          <div class="map-popup-item"><strong>Zaman Ufku:</strong> ${pt.takvim || 'Hemen / 1 Yıl İçinde'}</div>
           <div class="map-popup-item"><strong>Katkı & Zanaat:</strong> ${pt.katki}</div>
           ${pt.enerji ? `<div class="map-popup-item"><strong>Enerji/Altyapı:</strong> ${pt.enerji}</div>` : ''}
           <div class="map-popup-item"><strong>Komşuluk:</strong> ${pt.komsu}</div>
@@ -1414,6 +1532,8 @@
       const household = document.getElementById('household').value;
       const landStatus = document.getElementById('landStatus').value;
       const neighborhoodPref = document.getElementById('neighborhoodPref').value;
+      const usageRhythm = document.getElementById('usageRhythm').value;
+      const timeHorizon = document.getElementById('timeHorizon').value;
       const lifestyleNotes = document.getElementById('lifestyleNotes') ? document.getElementById('lifestyleNotes').value.trim() : '';
 
       // Çoklu Seçim Katkıları Topla
@@ -1429,9 +1549,9 @@
         email: email,
         telefon: phone,
         havza: targetLocation + " (İkamet: " + currentCity + ")",
-        meskenBoyut: household + " | " + landStatus,
+        meskenBoyut: household + " | " + landStatus + " | Ritim: " + usageRhythm + " | Vade: " + timeHorizon,
         zanaat: katkiList.join(", ") + (enerjiList.length ? " | Altyapı: " + enerjiList.join(", ") : ""),
-        notlar: "Tercih: " + neighborhoodPref + (lifestyleNotes ? " | Not: " + lifestyleNotes : ""),
+        notlar: "Tercih: " + neighborhoodPref + " | İkamet: " + usageRhythm + " | Vade: " + timeHorizon + (lifestyleNotes ? " | Not: " + lifestyleNotes : ""),
         onayMetni: "İMC Komşuluk Ahitnamesi, KVKK, Taşınmaz Ticareti Muafiyeti ve Mesuliyetsizlik Hükmü v1.2 kabul edilmiştir."
       };
 

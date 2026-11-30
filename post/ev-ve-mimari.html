@@ -26,21 +26,101 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Ev ve Mimari",
-  "description": "Ev ve Mimari söyleşisi     kapsamında yazılmış yazı:     “Bir seferinde, camilerin inşasından ve bakımından sorumlu Vakıflar Bakanlığı baş mimarının bazı planla...",
-  "image": "https://sdmim.com/images/galeri/6bd410_e360982872454236b969f63cf6ae28d7~mv2.jpg",
-  "author": {
-    "@type": "Person",
-    "name": "Dr. Mimar Serkan Duman"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "SDMIM"
-  },
-  "url": "https://sdmim.com/post/ev-ve-mimari"
+  "@graph": [
+    {
+      "@type": "ArchitecturalStudio",
+      "@id": "https://sdmim.com/#organization",
+      "name": "SDMIM",
+      "alternateName": ["Serkan Duman Mimarlık", "SDMIM Architecture"],
+      "url": "https://sdmim.com/",
+      "logo": "https://sdmim.com/images/sdmim-share-logo.jpg",
+      "image": "https://sdmim.com/images/sdmim-share-logo.jpg",
+      "description": "Dr. Mimar Serkan Duman liderliğinde toprak mimari, sıkıştırılmış toprak (rammed earth), kerpiç, alker ve biyofilik doğal yapılar alanında cihanşümul ve yerel mimarlık merkezi.",
+      "founder": {
+        "@id": "https://sdmim.com/#founder"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Şeyhsinan Mah. Hülya Sk. Amaç İşhanı Kat:3 No:24",
+        "addressLocality": "Çorlu",
+        "addressRegion": "Tekirdağ",
+        "addressCountry": "TR"
+      },
+      "telephone": ["+90 282 654 14 13", "+90 553 064 84 44"],
+      "email": "sdmimmimarlik@gmail.com",
+      "sameAs": [
+        "https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA",
+        "https://www.instagram.com/sdmim_/",
+        "https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture",
+        "https://twitter.com/sdmim",
+        "https://www.facebook.com/sdmimarchitecture"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sdmim.com/#founder",
+      "name": "Dr. Mimar Serkan Duman",
+      "jobTitle": "Mimar & Akademisyen",
+      "honorificPrefix": "Dr. Mimar",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Yıldız Teknik Üniversitesi",
+        "department": "Mimarlık Tarihi ve Kuramı Anabilim Dalı"
+      },
+      "hasCredential": [
+        "YTÜ Mimarlık Tarihi ve Kuramı Doktora",
+        "Telif Kitap Müellifi (Doğu-Batı Ayrımında; Aslında Mimarlık Şehircilik ve Sanat)"
+      ],
+      "knowsAbout": [
+        "Rammed Earth",
+        "Sıkıştırılmış Toprak",
+        "Kerpiç Yapı ve Kerpiç Ev",
+        "Toprak Mimari",
+        "Doğal Yapılar",
+        "Doğal Ev Tasarımı",
+        "Alker (Alçı-Kireç-Toprak)",
+        "Biyofilik Mimari",
+        "Earthen Architecture",
+        "Adobe Construction",
+        "Masif Ahşap Yapılar",
+        "Saman Balyası Evler",
+        "Geleneksel Malzeme Statiği",
+        "Depreme Dayanıklı Toprak Yapılar",
+        "Mimarlık Tarihi ve Kuramı",
+        "Turgut Cansever Düşüncesi"
+      ],
+      "sameAs": [
+        "https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA",
+        "https://www.instagram.com/sdmim_/",
+        "https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture",
+        "https://twitter.com/sdmim",
+        "https://www.facebook.com/sdmimarchitecture",
+        "https://zisofa.com"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sdmim.com/post/ev-ve-mimari.html",
+      "url": "https://sdmim.com/post/ev-ve-mimari.html",
+      "name": "Ev ve Mimari | SDMIM Blog",
+      "description": "Ev ve Mimari söyleşisi     kapsamında yazılmış yazı:     “Bir seferinde, camilerin inşasından ve bakımından sorumlu Vakıflar Bakanlığı baş mimarının bazı planla...",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://sdmim.com/#website",
+        "name": "SDMIM",
+        "url": "https://sdmim.com/"
+      },
+      "about": [
+        {"@type": "Thing", "name": "Kerpiç ve Toprak Mimarlık"},
+        {"@type": "Thing", "name": "Sıkıştırılmış Toprak (Rammed Earth)"},
+        {"@type": "Thing", "name": "Doğal Yapılar & Biyofilik Mimari"},
+        {"@type": "Thing", "name": "Alker Yapı Sistemi"}
+      ],
+      "inLanguage": "tr"
+    }
+  ]
 }
-  </script>
+</script>
 
   <link rel="stylesheet" href="../css/style.css?v=20261130">
   <!-- Image Right-Click & Drag Protection -->
@@ -58,6 +138,7 @@
       }
     });
   </script>
+  <meta name="keywords" content="Dr. Mimar Serkan Duman, SDMIM, kerpiç, kerpiç ev, toprak mimari, toprak ev, doğal yapılar, doğal ev, sıkıştırılmış toprak, rammed earth, alker, saman ev, masif ahşap, biyofilik mimari, ekolojik mimarlık, sürdürülebilir mimarlık, toprak villa, earthen architecture, contemporary adobe architecture, pisé, doğal yapı rehberi, ZISOFA, İMC imece mesken">
 </head>
 <body>
   <header class="site-header">
@@ -100,7 +181,7 @@
       <img src="../images/galeri/6bd410_e360982872454236b969f63cf6ae28d7~mv2.jpg" alt="Ev ve Mimari" class="post-featured-img" loading="lazy" draggable="false">
       
       <div class="post-content">
-<p     ><a target="_blank" href="https://www.youtube.com/watch?v=PCnDsTdsP64&amp;t=2436s&amp;ab_channel=B%C4%B0SAVTV" rel="noopener"  ><strong ><u >Ev ve Mimari söyleşisi</u></strong></a><strong > kapsamında yazılmış yazı:</strong></p><h3     ><strong ><em >“Bir seferinde, camilerin inşasından ve bakımından sorumlu Vakıflar Bakanlığı baş mimarının bazı planlarla birlikte geleneksel Arap motiflerini kullanarak sarkıtlı bir sütun başlığı hazırlaması gerekiyordu. Fakat sütun başlığının taş sarkıtlarının karmaşık görünüşünü çizmek çok zordu. Mimar günlerdir karamsarlık içinde bu çizimle boğuşmaktaydı. Derken bir gün, sıvacılardan biri gelip plana şöyle bir göz attı ve mimara ne yaptığını sordu. Öğrenince de, ‘Ama bunu yapmak çok kolay. Ben size bu başlıklardan birini alçıdan yapıp yarın getireyim’ dedi.</em></strong></h3><h3     ></h3><h3     ><strong ><em >Getirdi de. Mimar, bu ustaca yapılmış modelden planlarını çizebildi ve sonra, büyük bir ciddiyetle aynı sıvacıya sütun başlıklarını yapması için çizimlerini verdi.”</em></strong></h3><h3     ></h3><p     ><strong >Hasan Fethi</strong></p><p     >Abdel-Wahed El-Wakil,<strong > The Benefits of Traditional Construction in Contemporary Architecture </strong>başlıklı konuşmasında, 3. dünya ülkelerinde binaların %95’inin ev, kalan %5’inin de kamu binaları olduğundan bahsediyor. <em >“Üniversitelerde öğrencilere çizdirilen bütün projeler ise, nükleer istasyonlar, uluslararası hava alanları, 5 yıldızlı oteller. Peki kim o evleri yapacak? Sanki Mısırlı ya da Suudi mimarlar büyük uluslarası mimarlık firmalarıyla yarışabilecekmiş gibi büyük işler için yetişitiriliyorlar. Toplumun ekmeğe ihtiyacı varken mimarlar pasta yapıyorlar</em>” diyor.</p><p     >Konut tüm dünyada, özellikle de gelişmekte olan ülkelerde hala büyük bir sorun olmaya devam ediyor. Bununla birlikte Türkiye’de ise barınma sorunu, sayısal yetersizlikten ziyade niteliksel problemlere kaymış gibi durmakta. Büyük inşa gücü ve yeterli imkanlar olmasına rağmen, hem ev sahibi olmak hem de ihtiyaçları doğru şekilde karşılayabilecek konutlarda yaşamak hala problem arz etmekte.</p><p     >Konut üretimini, salt barınmakla da açıklamak, içinde yaşadığımız çağda yeterli değil. Artan nüfus ve insanların tüketim alışkanlıkları, dünya kaynaklarını hızla tüketiyor. Bu nedenle evin, üretim biçimiyle de geri dönüştürülebilir ve doğaya zararsız şekilde düşünülmesi gerekiyor.</p><p     >Devlet veya özel müteşebbisler tarafından, bir mimarlık ofisine sipariş edilen dev ölçekli bir konut projesinin, ortaya çıkan konutlarda yaşayacakların hiçbir şahsi özellikleri ve farklılıkları düşünülmeden ofiste kağıda dökülüp, bir inşaat şirketi tarafından ise ancak ekonomik manada uygunluğuna bakılan malzemelerle, herhangi bir yerde üretilmesi de önemli bir başka problem olarak görünmektedir.</p><figure class="post-inline-figure"><img src="../images/galeri/6bd410_e360982872454236b969f63cf6ae28d7~mv2.jpg" alt="" loading="lazy"></figure><p     >Mevcut sistemin, mimarı ancak tasarlayan bir süslemeci derecesine indirgemiş olduğu ve konut kullanıcısı ile arasındaki mesafeyi neredeyse tamamen koparmış olması sorunların bir sonucu olarak ortaya çıkmıştır.</p><p     >Bu bağlamda mimarın, ev sahibi olmak isteyenlerle doğrudan muhatab olabilmesi, planlamadan, yaşamın başlayacağı ana kadar süreç içinde kalması, bunu yaparken salt mimari kaygılar değil, aynı zamanda ekolojik ve geleneksel kaygılar da taşıması ve bütün bunların yapılabilir hale gelmesi önemle araştırılmaya ve harekete geçirilmeye muhtaç bir sorundur.</p><p     >-</p><p     >Mimar olarak, son birkaç yıldır, &quot;mimarlık aslında nedir?&quot;, &quot;mimar aslında ne iş yapar veya yapmalı?&quot;, &quot;içinde yaşadığımız çağda bir bina aslında ne ifade eder?&quot;, &quot;ev aslında nasıl olmalı?&quot; gibi, yeniden düşünmeye çalıştığım kavramlarla boğuşuyorum. Sonuç olarak diyebilirim ki, mimari sorunlara, mimari içinden cevap bulmak çok zor. Bu nedenle bakış açısını genişletmek ve mimari sahanın dışına çıkmak gerekiyor.</p><p     >Mimarlar için, mimarlığın dışına çıkmak,  şüphesiz mimar olmayanların arasına karışmak veya mimar olmayanları mimarlık alanına çekmek ile mümkün olabilir. Nasıl Aşık Veysel bir türkü ile herkese seslenebiliyor ve dinleyenlerin kalbinde yer edinebiliyorsa, mimarlar da bunun yolunu aramalıdır.</p><p     >Bütün bunların sonucunda; diğer mimari üretimlerin aksine günümüz “mimari” üretim anlayışıyla pek de uyuşmayan, üzerine mimari anlamının yanında üretiliş biçimiyle de konuşulmayı hakeden, evin sahipleriyle birlikte inşa ettiğimiz kerpiç bir ev, bu sunumun konusu olacak. İşe bir mimardan çok zanaatkar gibi dahil olmaya çabaladığım bu iş benim için de hem “acaba”lar ve “aslında”lar’a kapı açması hem de geleceğe bakış açısından önemliydi.</p><p     >
+<p     ><a target="_blank" href="https://www.youtube.com/watch?v=PCnDsTdsP64&amp;t=2436s&amp;ab_channel=B%C4%B0SAVTV" rel="noopener"  ><strong ><u >Ev ve Mimari söyleşisi</u></strong></a><strong > kapsamında yazılmış yazı:</strong></p><h3     ><strong ><em >“Bir seferinde, camilerin inşasından ve bakımından sorumlu Vakıflar Bakanlığı baş mimarının bazı planlarla birlikte geleneksel Arap motiflerini kullanarak sarkıtlı bir sütun başlığı hazırlaması gerekiyordu. Fakat sütun başlığının taş sarkıtlarının karmaşık görünüşünü çizmek çok zordu. Mimar günlerdir karamsarlık içinde bu çizimle boğuşmaktaydı. Derken bir gün, sıvacılardan biri gelip plana şöyle bir göz attı ve mimara ne yaptığını sordu. Öğrenince de, ‘Ama bunu yapmak çok kolay. Ben size bu başlıklardan birini alçıdan yapıp yarın getireyim’ dedi.</em></strong></h3><h3     ></h3><h3     ><strong ><em >Getirdi de. Mimar, bu ustaca yapılmış modelden planlarını çizebildi ve sonra, büyük bir ciddiyetle aynı sıvacıya sütun başlıklarını yapması için çizimlerini verdi.”</em></strong></h3><h3     ></h3><p     ><strong >Hasan Fethi</strong></p><p     >Abdel-Wahed El-Wakil,<strong > The Benefits of Traditional Construction in Contemporary Architecture </strong>başlıklı konuşmasında, 3. dünya ülkelerinde binaların %95’inin ev, kalan %5’inin de kamu binaları olduğundan bahsediyor. <em >“Üniversitelerde öğrencilere çizdirilen bütün projeler ise, nükleer istasyonlar, uluslararası hava alanları, 5 yıldızlı oteller. Peki kim o evleri yapacak? Sanki Mısırlı ya da Suudi mimarlar büyük uluslarası mimarlık firmalarıyla yarışabilecekmiş gibi büyük işler için yetişitiriliyorlar. Toplumun ekmeğe ihtiyacı varken mimarlar pasta yapıyorlar</em>” diyor.</p><p     >Konut tüm dünyada, özellikle de gelişmekte olan ülkelerde hala büyük bir sorun olmaya devam ediyor. Bununla birlikte Türkiye’de ise barınma sorunu, sayısal yetersizlikten ziyade niteliksel problemlere kaymış gibi durmakta. Büyük inşa gücü ve yeterli imkanlar olmasına rağmen, hem ev sahibi olmak hem de ihtiyaçları doğru şekilde karşılayabilecek konutlarda yaşamak hala problem arz etmekte.</p><p     >Konut üretimini, salt barınmakla da açıklamak, içinde yaşadığımız çağda yeterli değil. Artan nüfus ve insanların tüketim alışkanlıkları, dünya kaynaklarını hızla tüketiyor. Bu nedenle evin, üretim biçimiyle de geri dönüştürülebilir ve doğaya zararsız şekilde düşünülmesi gerekiyor.</p><p     >Devlet veya özel müteşebbisler tarafından, bir mimarlık ofisine sipariş edilen dev ölçekli bir konut projesinin, ortaya çıkan konutlarda yaşayacakların hiçbir şahsi özellikleri ve farklılıkları düşünülmeden ofiste kağıda dökülüp, bir inşaat şirketi tarafından ise ancak ekonomik manada uygunluğuna bakılan malzemelerle, herhangi bir yerde üretilmesi de önemli bir başka problem olarak görünmektedir.</p><figure class="post-inline-figure"><img src="../images/galeri/6bd410_e360982872454236b969f63cf6ae28d7~mv2.jpg" alt="SDMIM Doğal Yapılar ve Toprak Mimarlık - Dr. Mimar Serkan Duman" loading="lazy"></figure><p     >Mevcut sistemin, mimarı ancak tasarlayan bir süslemeci derecesine indirgemiş olduğu ve konut kullanıcısı ile arasındaki mesafeyi neredeyse tamamen koparmış olması sorunların bir sonucu olarak ortaya çıkmıştır.</p><p     >Bu bağlamda mimarın, ev sahibi olmak isteyenlerle doğrudan muhatab olabilmesi, planlamadan, yaşamın başlayacağı ana kadar süreç içinde kalması, bunu yaparken salt mimari kaygılar değil, aynı zamanda ekolojik ve geleneksel kaygılar da taşıması ve bütün bunların yapılabilir hale gelmesi önemle araştırılmaya ve harekete geçirilmeye muhtaç bir sorundur.</p><p     >-</p><p     >Mimar olarak, son birkaç yıldır, &quot;mimarlık aslında nedir?&quot;, &quot;mimar aslında ne iş yapar veya yapmalı?&quot;, &quot;içinde yaşadığımız çağda bir bina aslında ne ifade eder?&quot;, &quot;ev aslında nasıl olmalı?&quot; gibi, yeniden düşünmeye çalıştığım kavramlarla boğuşuyorum. Sonuç olarak diyebilirim ki, mimari sorunlara, mimari içinden cevap bulmak çok zor. Bu nedenle bakış açısını genişletmek ve mimari sahanın dışına çıkmak gerekiyor.</p><p     >Mimarlar için, mimarlığın dışına çıkmak,  şüphesiz mimar olmayanların arasına karışmak veya mimar olmayanları mimarlık alanına çekmek ile mümkün olabilir. Nasıl Aşık Veysel bir türkü ile herkese seslenebiliyor ve dinleyenlerin kalbinde yer edinebiliyorsa, mimarlar da bunun yolunu aramalıdır.</p><p     >Bütün bunların sonucunda; diğer mimari üretimlerin aksine günümüz “mimari” üretim anlayışıyla pek de uyuşmayan, üzerine mimari anlamının yanında üretiliş biçimiyle de konuşulmayı hakeden, evin sahipleriyle birlikte inşa ettiğimiz kerpiç bir ev, bu sunumun konusu olacak. İşe bir mimardan çok zanaatkar gibi dahil olmaya çabaladığım bu iş benim için de hem “acaba”lar ve “aslında”lar’a kapı açması hem de geleceğe bakış açısından önemliydi.</p><p     >
 SERKAN DUMAN</p>
 <div class="video-embed-wrapper" style="margin: 30px 0; text-align: center;">
   <iframe src="https://www.youtube.com/embed/PCnDsTdsP64?start=2436" title="Ev ve Mimari Söyleşisi - BİSAV TV" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width: 100%; max-width: 800px; aspect-ratio: 16/9; border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);"></iframe>
