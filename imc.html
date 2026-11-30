@@ -1058,7 +1058,7 @@
 
           <div class="form-group">
             <label for="materialPref">Tasavvur Ettiğiniz Fıtrî Yapı Malzemesi & Sistemi *</label>
-            <select id="materialPref" required>
+            <select id="materialPref" required onchange="toggleMaterialOther(this.value)">
               <option value="" disabled selected>Seçiniz</option>
               <option value="Toprak & Kerpiç (Geleneksel Kerpiç / Alker)">Toprak & Kerpiç (Geleneksel Kerpiç / Alker)</option>
               <option value="Sıkıştırılmış Toprak (Rammed Earth / Pisé)">Sıkıştırılmış Toprak (Rammed Earth / Monolitik Pisé)</option>
@@ -1068,7 +1068,9 @@
               <option value="Tabiî Yığma Taş">Tabiî Yığma Taş (Yerel taş işçiliği & kireç/toprak harç)</option>
               <option value="Karma Fıtrî Sistem (Taş Temel/Subasman + Toprak / Ahşap / Saman)">Karma Fıtrî Sistem (Taş Temel/Subasman + Toprak / Ahşap / Saman)</option>
               <option value="Fıtrî / Tabiî Olsun; Kararda Rehberliğe Açığım">Fıtrî / Tabiî Olsun; Malzeme ve Sistem Kararında Rehberliğe Açığım</option>
+              <option value="Diğer Fıtrî Sistem">Diğer Fıtrî Sistem (Lütfen Açıklayınız)</option>
             </select>
+            <input type="text" id="materialOther" placeholder="Tasavvur ettiğiniz fıtrî sistemi yazınız (Örn: Toprak torba / Earthbag, Cob, Bambu...)" style="display:none; margin-top:8px;">
           </div>
 
           <!-- Katkı & Zanaat Kabiliyeti -->
@@ -1099,6 +1101,13 @@
                 <input type="checkbox" name="katki" value="Permakültür / Bahçe">
                 Bahçe, Toprak & Permakültür
               </label>
+              <div style="grid-column: 1 / -1; display:flex; flex-direction:column; gap:6px; margin-top:4px;">
+                <label class="checkbox-label" style="display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="katkiDigerCheck" onchange="toggleKatkiOther(this.checked)">
+                  Diğer İhtisas / Meslekî Zanaat (Belirtiniz)
+                </label>
+                <input type="text" id="katkiDigerText" placeholder="Örn: Harita Mühendisliği, Hukuk, Demir İşçiliği, Aşçılık, Kuyu..." style="display:none; padding:8px 12px; font-size:0.88rem; border:1px solid var(--kenarlik); border-radius:6px; width:100%; box-sizing:border-box;">
+              </div>
             </div>
           </div>
 
@@ -1122,6 +1131,13 @@
                 <input type="checkbox" name="enerji" value="Yağmur Hasadı & Kuyu">
                 Yağmur Hasadı & Kuyu Suyu
               </label>
+              <div style="grid-column: 1 / -1; display:flex; flex-direction:column; gap:6px; margin-top:4px;">
+                <label class="checkbox-label" style="display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="enerjiDigerCheck" onchange="toggleEnerjiOther(this.checked)">
+                  Diğer Altyapı & Çözüm (Belirtiniz)
+                </label>
+                <input type="text" id="enerjiDigerText" placeholder="Örn: Rüzgâr Türbini, Biyogaz, Gri Su Arıtma, Kompost Tuvalet..." style="display:none; padding:8px 12px; font-size:0.88rem; border:1px solid var(--kenarlik); border-radius:6px; width:100%; box-sizing:border-box;">
+              </div>
             </div>
           </div>
 
@@ -1569,6 +1585,40 @@
         .catch(err => console.log("Canlı harita verisi statik modda çalışıyor:", err));
     }
 
+    // Dinamik "Diğer" Alan Açıcılar
+    function toggleMaterialOther(val) {
+      const el = document.getElementById('materialOther');
+      if (val === 'Diğer Fıtrî Sistem') {
+        el.style.display = 'block';
+        el.focus();
+      } else {
+        el.style.display = 'none';
+        el.value = '';
+      }
+    }
+
+    function toggleKatkiOther(checked) {
+      const el = document.getElementById('katkiDigerText');
+      if (checked) {
+        el.style.display = 'block';
+        el.focus();
+      } else {
+        el.style.display = 'none';
+        el.value = '';
+      }
+    }
+
+    function toggleEnerjiOther(checked) {
+      const el = document.getElementById('enerjiDigerText');
+      if (checked) {
+        el.style.display = 'block';
+        el.focus();
+      } else {
+        el.style.display = 'none';
+        el.value = '';
+      }
+    }
+
     // Form Gönderimi (Kayıt)
     function handleFormSubmit(e) {
       e.preventDefault();
@@ -1587,7 +1637,12 @@
       const targetLocation = document.getElementById('targetLocation').value.trim();
       const household = document.getElementById('household').value;
       const landStatus = document.getElementById('landStatus').value;
-      const materialPref = document.getElementById('materialPref') ? document.getElementById('materialPref').value : '';
+      let materialPref = document.getElementById('materialPref') ? document.getElementById('materialPref').value : '';
+      const materialOther = document.getElementById('materialOther') ? document.getElementById('materialOther').value.trim() : '';
+      if (materialPref === 'Diğer Fıtrî Sistem') {
+        materialPref = materialOther ? ("Diğer: " + materialOther) : "Diğer Fıtrî Sistem";
+      }
+
       const neighborhoodPref = document.getElementById('neighborhoodPref').value;
       const usageRhythm = document.getElementById('usageRhythm').value;
       const timeHorizon = document.getElementById('timeHorizon').value;
@@ -1596,8 +1651,19 @@
       // Çoklu Seçim Katkıları Topla
       const katkiList = [];
       document.querySelectorAll('input[name="katki"]:checked').forEach(cb => katkiList.push(cb.value));
+      const katkiDigerCheck = document.getElementById('katkiDigerCheck');
+      const katkiDigerText = document.getElementById('katkiDigerText') ? document.getElementById('katkiDigerText').value.trim() : '';
+      if (katkiDigerCheck && katkiDigerCheck.checked && katkiDigerText) {
+        katkiList.push("İhtisas: " + katkiDigerText);
+      }
+
       const enerjiList = [];
       document.querySelectorAll('input[name="enerji"]:checked').forEach(cb => enerjiList.push(cb.value));
+      const enerjiDigerCheck = document.getElementById('enerjiDigerCheck');
+      const enerjiDigerText = document.getElementById('enerjiDigerText') ? document.getElementById('enerjiDigerText').value.trim() : '';
+      if (enerjiDigerCheck && enerjiDigerCheck.checked && enerjiDigerText) {
+        enerjiList.push("Diğer: " + enerjiDigerText);
+      }
 
       const payload = {
         action: "register",
@@ -1634,6 +1700,12 @@
     function closeModal() {
       document.getElementById('success-modal').style.display = 'none';
       document.getElementById('imece-form').reset();
+      const mOther = document.getElementById('materialOther');
+      if (mOther) { mOther.style.display = 'none'; mOther.value = ''; }
+      const kText = document.getElementById('katkiDigerText');
+      if (kText) { kText.style.display = 'none'; kText.value = ''; }
+      const eText = document.getElementById('enerjiDigerText');
+      if (eText) { eText.style.display = 'none'; eText.value = ''; }
     }
 
     // KVKK Modal İşlemleri
