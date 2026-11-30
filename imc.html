@@ -1578,32 +1578,123 @@
       }
     }
 
+    // Yüksek Grafik Dilli Mimari İşaretçi Katmanı (Temizlenebilir ve Dinamik)
+    const markersGroup = L.layerGroup().addTo(map);
+
+    // Türkiye Havza ve Şehir Koordinat Kütüğü (Canlı Katılımcıları Doğru Coğrafyaya Yerleştirir)
+    const HAVZA_COORDS = {
+      // Hususî İlçeler & Havzalar
+      "hendek": [40.80, 30.75], "ayvacik": [39.60, 26.40], "ahmetce": [39.58, 26.35],
+      "gudul": [40.21, 32.24], "garipce": [40.22, 32.20], "hacilar": [38.64, 35.45],
+      "havran": [39.56, 27.10], "koycegiz": [36.96, 28.68], "beysehir": [37.68, 31.72],
+      "urla": [38.32, 26.76], "seferihisar": [38.20, 26.84], "iznik": [40.43, 29.72],
+      "orhangazi": [40.49, 29.31], "mudanya": [40.37, 28.88], "bodrum": [37.04, 27.43],
+      "fethiye": [36.62, 29.12], "datca": [36.73, 27.69], "milas": [37.31, 27.78],
+      "kas": [36.20, 29.64], "kalkan": [36.26, 29.41], "alanya": [36.54, 32.00],
+      "manavgat": [36.79, 31.44], "didim": [37.38, 27.27], "kusadasi": [37.86, 27.26],
+      "cesme": [38.32, 26.30], "karaburun": [38.64, 26.51], "dikili": [39.07, 26.89],
+      "bergama": [39.12, 27.18], "edremit": [39.59, 27.02], "burhaniye": [39.50, 26.97],
+      "geyve": [40.51, 30.29], "sapanca": [40.69, 30.26], "tarakli": [40.40, 30.45],
+      "nallihan": [40.18, 31.35], "beypazari": [40.17, 31.92], "cubuk": [40.24, 33.03],
+      "haymana": [39.43, 32.50], "polatli": [39.58, 32.14],
+
+      // 81 Vilayet Merkezi
+      "adana": [37.00, 35.32], "adiyaman": [37.76, 38.27], "afyon": [38.76, 30.54], "afyonkarahisar": [38.76, 30.54],
+      "agri": [39.72, 43.05], "amasya": [40.65, 35.83], "ankara": [39.93, 32.85], "antalya": [36.89, 30.71],
+      "artvin": [41.18, 41.82], "aydin": [37.85, 27.84], "balikesir": [39.65, 27.88], "bilecik": [40.14, 29.98],
+      "bingol": [38.88, 40.49], "bitlis": [38.40, 42.11], "bolu": [40.74, 31.61], "burdur": [37.72, 30.29],
+      "bursa": [40.19, 29.06], "canakkale": [40.15, 26.41], "cankiri": [40.60, 33.62], "corum": [40.55, 34.95],
+      "denizli": [37.78, 29.09], "diyarbakir": [37.91, 40.24], "edirne": [41.68, 26.56], "elazig": [38.67, 39.22],
+      "erzincan": [39.75, 39.49], "erzurum": [39.90, 41.27], "eskisehir": [39.78, 30.52], "gaziantep": [37.06, 37.38],
+      "giresun": [40.91, 38.39], "gumushane": [40.46, 39.48], "hakkari": [37.58, 43.74], "hatay": [36.20, 36.16],
+      "antakya": [36.20, 36.16], "isparta": [37.76, 30.55], "mersin": [36.80, 34.64], "icel": [36.80, 34.64],
+      "istanbul": [41.01, 28.97], "izmir": [38.42, 27.14], "kars": [40.60, 43.10], "kastamonu": [41.38, 33.78],
+      "kayseri": [38.72, 35.48], "kirklareli": [41.74, 27.23], "kirsehir": [39.15, 34.17], "kocaeli": [40.76, 29.94],
+      "izmit": [40.76, 29.94], "konya": [37.87, 32.48], "kutahya": [39.42, 29.98], "malatya": [38.35, 38.31],
+      "manisa": [38.61, 27.43], "kahramanmaras": [37.58, 36.93], "maras": [37.58, 36.93], "mardin": [37.31, 40.74],
+      "mugla": [37.22, 28.36], "mus": [38.74, 41.51], "nevsehir": [38.62, 34.71], "nigde": [37.97, 34.68],
+      "ordu": [40.98, 37.88], "rize": [41.02, 40.52], "sakarya": [40.78, 30.40], "adapazari": [40.78, 30.40],
+      "samsun": [41.29, 36.33], "siirt": [37.93, 41.94], "sinop": [42.03, 35.15], "sivas": [39.75, 37.01],
+      "tekirdag": [40.98, 27.51], "tokat": [40.31, 36.55], "trabzon": [41.00, 39.72], "tunceli": [39.11, 39.55],
+      "sanliurfa": [37.16, 38.79], "urfa": [37.16, 38.79], "usak": [38.68, 29.41], "van": [38.49, 43.38],
+      "yozgat": [39.82, 34.81], "zonguldak": [41.45, 31.80], "aksaray": [38.37, 34.03], "bayburt": [40.26, 40.23],
+      "karaman": [37.18, 33.22], "kirikkale": [39.85, 33.51], "batman": [37.89, 41.13], "sirnak": [37.52, 42.46],
+      "bartin": [41.64, 32.34], "ardahan": [41.11, 42.70], "igdir": [39.92, 44.05], "yalova": [40.65, 29.27],
+      "karabuk": [41.20, 32.63], "kilis": [36.72, 37.12], "osmaniye": [37.07, 36.25], "duzce": [40.84, 31.16]
+    };
+
+    function getCoordsFromHavza(text) {
+      if (!text) return [39.1 + (Math.random() - 0.5) * 0.1, 35.3 + (Math.random() - 0.5) * 0.1];
+      const clean = text.toLowerCase()
+        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/[^a-z0-9]/g, ' ');
+      const words = clean.split(/\s+/).filter(Boolean);
+      for (const w of words) {
+        if (HAVZA_COORDS[w]) {
+          const base = HAVZA_COORDS[w];
+          const jitterLat = (Math.random() - 0.5) * 0.03;
+          const jitterLng = (Math.random() - 0.5) * 0.03;
+          return [base[0] + jitterLat, base[1] + jitterLng];
+        }
+      }
+      return [39.1 + (Math.random() - 0.5) * 0.5, 35.3 + (Math.random() - 0.5) * 0.5];
+    }
+
+    function parseMeskenDetails(meskenStr) {
+      const res = {
+        household: "3-4 Kişi",
+        arsa: "İmece Talebi",
+        malzeme: "Toprak & Fıtrî Yapı",
+        ritim: "12 Ay Daimî Hayat",
+        takvim: "1-3 Yıl Arasında"
+      };
+      if (!meskenStr) return res;
+      const parts = meskenStr.split("|").map(s => s.trim()).filter(Boolean);
+      if (parts.length > 0) res.household = parts[0];
+      if (parts.length > 1) res.arsa = parts[1];
+      parts.forEach(p => {
+        if (p.startsWith("Yapı:")) res.malzeme = p.replace("Yapı:", "").trim();
+        if (p.startsWith("Ritim:")) res.ritim = p.replace("Ritim:", "").trim();
+        if (p.startsWith("Vade:")) res.takvim = p.replace("Vade:", "").trim();
+      });
+      return res;
+    }
+
     // Yüksek Grafik Dilli Mimari İşaretçiler (Çift Halka: Slate-Blue Halka + Beyaz Çekirdek)
     function renderPoints(points) {
+      markersGroup.clearLayers();
       points.forEach(pt => {
+        const isLive = !!pt.isLive;
+
         // Dış Işıma / Hare
         L.circleMarker([pt.lat, pt.lng], {
-          radius: 12,
-          fillColor: "#334e68",
-          color: "#627d98",
-          weight: 1,
-          opacity: 0.35,
-          fillOpacity: 0.15
-        }).addTo(map);
+          radius: isLive ? 15 : 12,
+          fillColor: isLive ? "#0284c7" : "#334e68",
+          color: isLive ? "#38bdf8" : "#627d98",
+          weight: isLive ? 2 : 1,
+          opacity: isLive ? 0.6 : 0.35,
+          fillOpacity: isLive ? 0.25 : 0.15
+        }).addTo(markersGroup);
 
         // İç Mimari Merkez Nokta
         const marker = L.circleMarker([pt.lat, pt.lng], {
-          radius: 6,
-          fillColor: "#102a43",
+          radius: isLive ? 7 : 6,
+          fillColor: isLive ? "#0369a1" : "#102a43",
           color: "#ffffff",
           weight: 2,
           opacity: 1,
-          fillOpacity: 0.95
-        }).addTo(map);
+          fillOpacity: 1
+        }).addTo(markersGroup);
+
+        const badgeHtml = isLive 
+          ? `<div style="display:inline-block; font-size:0.68rem; font-weight:700; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:4px; margin-bottom:8px; border:1px solid #bae6fd;">✦ ONAYLI CANLI KATILIMCI</div>`
+          : `<div style="display:inline-block; font-size:0.68rem; font-weight:600; color:#64748b; background:#f1f5f9; padding:2px 8px; border-radius:4px; margin-bottom:8px;">★ MİSÂLÎ HAVZA TEMSİLİ</div>`;
 
         const popupContent = `
           <div class="map-popup-header">${pt.rumuz}</div>
-          <div class="map-popup-item"><strong>Hedef Bölge:</strong> ${pt.target}</div>
+          ${badgeHtml}
+          <div class="map-popup-item"><strong>Hedef Havza:</strong> ${pt.target}</div>
           <div class="map-popup-item"><strong>Hane Nüfusu:</strong> ${pt.household}</div>
           <div class="map-popup-item"><strong>Yapı Malzemesi:</strong> ${pt.malzeme || 'Toprak & Fıtrî Yapı'}</div>
           <div class="map-popup-item"><strong>Arsa Durumu:</strong> ${pt.arsa}</div>
@@ -1618,35 +1709,55 @@
 
         marker.bindPopup(popupContent);
       });
+
+      // Sayaç Güncelle
+      const liveCount = points.filter(p => p.isLive).length;
+      const countEl = document.getElementById('point-count');
+      if (countEl) {
+        if (liveCount > 0) {
+          countEl.innerHTML = `Aktif Rumuz: <strong>${points.length}</strong> (${liveCount} Canlı Onaylı)`;
+        } else {
+          countEl.textContent = `Aktif Rumuz: ${points.length}`;
+        }
+      }
     }
 
     // İMC Otopilot Kasa URL'si (Google Apps Script Canlı Dağıtım URL'si)
     const IMC_BACKEND_URL = "https://script.google.com/macros/s/AKfycbzTZF6kwUWMS8q7Th19R9pPsus-BJlK2WiJQwVReGYZ1Rl13icFPNYXiwYvCfuWlsQf/exec";
 
+    // Başlangıç Misâlî Noktaları Bas
     renderPoints(initialPoints);
 
-    // Canlı Google Kasa Harita Verisi Varsa Çek
+    // Canlı Google Kasa Harita Verisi Varsa Çek (Önbellek Baypaslı)
     if (IMC_BACKEND_URL && IMC_BACKEND_URL.startsWith("http")) {
-      fetch(IMC_BACKEND_URL + "?action=get_map_data")
+      fetch(IMC_BACKEND_URL + "?action=get_map_data&t=" + Date.now())
         .then(res => res.json())
         .then(result => {
           if (result && result.success && Array.isArray(result.data) && result.data.length > 0) {
-            // Canlı onaylı rumuzları haritaya dinamik ekle
+            // Canlı onaylı rumuzları gerçek havzalarına yerleştirerek listeye ekle
+            const combinedPoints = [...initialPoints];
             result.data.forEach(item => {
+              const coords = getCoordsFromHavza(item.havza);
+              const meskenParsed = parseMeskenDetails(item.mesken);
+
               const dynPoint = {
                 rumuz: item.rumuz,
-                lat: 39.0 + (Math.random() * 2 - 1),
-                lng: 28.0 + (Math.random() * 4 - 2), // Havza temsilî nokta
+                lat: coords[0],
+                lng: coords[1],
                 target: item.havza || "Belirtilen Havza",
-                household: item.mesken || "Çekirdek",
-                arsa: "İmece Talebi",
-                katki: item.zanaat || "Tabiî İmar",
+                household: meskenParsed.household,
+                arsa: meskenParsed.arsa,
+                malzeme: meskenParsed.malzeme,
+                ritim: meskenParsed.ritim,
+                takvim: meskenParsed.takvim,
+                katki: item.zanaat || "Tabiî İmar & Bedenî Katkı",
                 komsu: "Sakin ve Fıtrî Muhit",
-                not: item.not || "Tabiî ve fıtrî mesken arayışı."
+                not: item.not || "Tabiî ve fıtrî mesken arayışı.",
+                isLive: true
               };
-              initialPoints.push(dynPoint);
+              combinedPoints.push(dynPoint);
             });
-            renderPoints(initialPoints);
+            renderPoints(combinedPoints);
           }
         })
         .catch(err => console.log("Canlı harita verisi statik modda çalışıyor:", err));
