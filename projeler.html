@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -243,10 +243,10 @@
 
     <!-- Kategori Filtre Butonları -->
     <div class="filter-bar" id="projectFilterBar">
-      <button class="filter-btn active" data-filter="all">Tüm Projeler (49)</button>
-      <button class="filter-btn" data-filter="dogal">Doğal Yapı Projeleri (36)</button>
+      <button class="filter-btn active" data-filter="dogal">Doğal Yapı Projeleri (36)</button>
       <button class="filter-btn" data-filter="mimari">Mimari Projeler (9)</button>
       <button class="filter-btn" data-filter="icmekan">İç Mekan Projeleri (4)</button>
+      <button class="filter-btn" data-filter="all">Tüm Projeler (49)</button>
     </div>
 
     <!-- KRONOLOJİK ZAMAN ÇİZELGESİ -->
@@ -878,7 +878,7 @@
   </footer>
   <script src="js/main.js?v=20261130"></script>
   <script>
-    let currentCategory = 'all';
+    let currentCategory = 'dogal';
     let currentYear = 'all';
 
     function updateProjectCards() {
@@ -947,7 +947,7 @@
       updateProjectCards();
 
       if (window.history && window.history.replaceState) {
-        const hash = currentYear !== 'all' ? '#yil-' + currentYear : (category === 'all' ? '' : '#' + category);
+        const hash = currentYear !== 'all' ? '#yil-' + currentYear : (category === 'dogal' ? '' : '#' + category);
         window.history.replaceState(null, null, window.location.pathname + hash);
       }
     }
@@ -971,7 +971,7 @@
       } else if (hash && ['dogal', 'mimari', 'icmekan', 'all'].includes(hash)) {
         applyFilter(hash);
       } else {
-        applyFilter('all');
+        applyFilter('dogal');
       }
     });
 
@@ -985,7 +985,7 @@
         applyFilter(hash);
       } else if (!hash) {
         filterByYear('all');
-        applyFilter('all');
+        applyFilter('dogal');
       }
     });
   </script>
