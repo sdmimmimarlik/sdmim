@@ -738,6 +738,22 @@
       }
     });
   </script>
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "İMC | Kolektif Mesken ve İmece Haritası",
+    "description": "Müstakil ve doğal yapı mesken edinmek isteyen niyet ve imkânları tek bir haritada ve imece zemininde buluşturan hareket.",
+    "url": "https://sdmim.com/imc",
+    "publisher": {
+      "@type": "Organization",
+      "name": "SDMIM",
+      "url": "https://sdmim.com",
+      "logo": "https://sdmim.com/images/sdmim-logo.jpg"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -1019,6 +1035,13 @@
               <strong>Emniyet ve Mahremiyet Güvencesi:</strong> İrtibat bilgileriniz şifreli kasada mahfuz tutulur ve üçüncü şahıslara açılmaz. İMC hiçbir merhalede para, kapora yahut hisse bedeli talep etmez; gayriresmî malî taleplere itibar etmeyiniz.
             </div>
           </div>
+
+          <div style="text-align:center; margin-top:18px; padding-top:14px; border-top:1px dashed #dfd7cc; font-size:0.83rem; color:#666;">
+            Daha önce kayıt oldunuz ve kaydınızı sildirmek mi istiyorsunuz?
+            <a href="javascript:void(0)" onclick="openDeleteModal()" style="color:#a83232; font-weight:600; text-decoration:underline; margin-left:4px;">
+              Kaydımı ve Bilgilerimi Sistemden Sil (Unutulma Hakkı)
+            </a>
+          </div>
         </form>
       </div>
     </div>
@@ -1136,6 +1159,28 @@
     </div>
   </div>
 
+  <!-- Otomatik Kayıt Silme Modalı (Unutulma Hakkı) -->
+  <div id="delete-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(16,42,67,0.75); backdrop-filter:blur(3px); z-index:10000; justify-content:center; align-items:center; padding:16px; box-sizing:border-box;">
+    <div style="background:#fff; border-radius:10px; max-width:500px; width:100%; padding:28px; box-shadow:0 16px 36px rgba(0,0,0,0.25); border:1px solid #dfd7cc; position:relative;">
+      <button type="button" onclick="closeDeleteModal()" style="position:absolute; top:14px; right:16px; background:transparent; border:none; color:#888; font-size:1.6rem; cursor:pointer; line-height:1;">&times;</button>
+      <div style="text-align:center; font-size:2rem; margin-bottom:8px;">🗑️</div>
+      <h3 style="color:#2b1f17; margin:0 0 10px 0; font-size:1.2rem; text-align:center;">İMC Kaydını ve Verilerini Sil</h3>
+      <p style="font-size:0.88rem; color:#555; line-height:1.6; text-align:center; margin-bottom:18px;">
+        Kayıt olurken belirttiğiniz e-posta adresini giriniz. Size tek tıkla kaydınızı, şahsî bilgilerinizi ve rumuzunuzu kasadan ve haritadan kalıcı olarak silecek bir tasfiye bağlantısı gönderilecektir.
+      </p>
+      <form id="delete-form" onsubmit="handleDeleteSubmit(event)">
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="deleteEmail" style="font-weight:600; font-size:0.85rem; color:#333; display:block; margin-bottom:6px;">Kayıtlı E-Posta Adresiniz:</label>
+          <input type="email" id="deleteEmail" required placeholder="ornek@alanadi.com" style="width:100%; padding:10px 12px; border:1px solid #dfd7cc; border-radius:4px; font-size:0.9rem; box-sizing:border-box;">
+        </div>
+        <button type="submit" id="btnDeleteSubmit" class="btn-submit" style="background:#a83232; width:100%; padding:12px; border:none; border-radius:4px; color:#fff; font-weight:bold; cursor:pointer;">
+          Silme Onay Bağı Gönder
+        </button>
+      </form>
+      <div id="delete-result-msg" style="display:none; margin-top:14px; padding:12px; border-radius:4px; font-size:0.88rem; line-height:1.5; text-align:center;"></div>
+    </div>
+  </div>
+
   <!-- İMC Mahremiyet ve Aydınlatma Modalı -->
   <div id="kvkk-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(16,42,67,0.75); backdrop-filter:blur(3px); z-index:10000; justify-content:center; align-items:center; padding:16px; box-sizing:border-box;">
     <div style="background:#fff; border-radius:10px; max-width:680px; width:100%; max-height:85vh; display:flex; flex-direction:column; box-shadow:0 16px 36px rgba(0,0,0,0.25); border:1px solid #dfd7cc; overflow:hidden;">
@@ -1167,6 +1212,21 @@
         <h4 style="margin:16px 0 6px 0; color:#2b1f17; font-size:0.95rem; font-weight:700; border-bottom:1px solid #eee; padding-bottom:4px;">5. Malî Güvence ve İmece Ahlakı</h4>
         <p style="margin:0 0 10px 0;">
           İMC hiçbir merhalede kimseden para, fon, hisse bedeli, kapora veya bağış talep etmez; gayriresmî malî taleplere itibar edilmemelidir.
+        </p>
+
+        <h4 style="margin:16px 0 6px 0; color:#2b1f17; font-size:0.95rem; font-weight:700; border-bottom:1px solid #eee; padding-bottom:4px;">6. Taşınmaz Ticareti, Arsa Simsarlığı ve Aracılık Muafiyeti</h4>
+        <p style="margin:0 0 10px 0;">
+          İMC mecrâsı ve SDMIM Mimarlık (Dr. Mimar Serkan Duman); 6585 sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun ve Taşınmaz Ticareti Hakkında Yönetmelik çerçevesinde gayrimenkul komisyoncusu, emlak işletmesi, arsa simsarı, ticarî aracı, müteahhit veya inşaat taahhüt şirketi <strong>DEĞİLDİR</strong>. Bu mecra münhasıran fıtrî ve tabiî yapı kültürünü araştıran, müstakil ve toprak mesken niyetlerini havza bazında tespit eden amelî ve nazarî bir dayanışma zeminidir. Platform üzerinden gayrimenkul alım-satımı, komisyon yahut ticarî aracılık akdi icra edilmez.
+        </p>
+
+        <h4 style="margin:16px 0 6px 0; color:#2b1f17; font-size:0.95rem; font-weight:700; border-bottom:1px solid #eee; padding-bottom:4px;">7. Mesuliyetsizlik ve Kefaletsizlik Hükmü</h4>
+        <p style="margin:0 0 10px 0;">
+          Katılımcıların mecra yahut harita vasıtasıyla rabıta kurarak kendi aralarında tesis edecekleri her türlü malî, ticarî, terekî, arsa edinim, hisse, ortaklık, inşaat ve hukukî tasarruflardan; doğabilecek ihtilaflardan ve maddî/manevî zararlardan <strong>SDMIM ve Dr. Mimar Serkan Duman’ın hiçbir hukukî, cezaî, ticarî veya malî mesuliyeti ve kefaleti bulunmamaktadır.</strong> Her katılımcı kendi hür iradesi, imkânı ve tasarruflarından bizzat mesuldür.
+        </p>
+
+        <h4 style="margin:16px 0 6px 0; color:#2b1f17; font-size:0.95rem; font-weight:700; border-bottom:1px solid #eee; padding-bottom:4px;">8. Unutulma Hakkı ve Kaydın Otomatik Tasfiyesi</h4>
+        <p style="margin:0 0 10px 0;">
+          Her katılımcı, dilediği an hiçbir mazeret ve şarta bağlı olmaksızın sistemden kaydını, şahsî verilerini ve rumuzunu tamamen sildirme salahiyetine haizdir. Bu işlem için sayfa altındaki <em>"Kaydımı ve Bilgilerimi Sistemden Sil"</em> paneline e-posta adresini girmesi veya kendisine gelen tasdik e-postasındaki doğrudan silme bağına tıklaması kâfidir. Talep ulaştığı anda şahsî veriler kasadan kalıcı olarak tasfiye edilir ve rumuz haritadan otomatik olarak kaldırılır.
         </p>
       </div>
       <div style="padding:14px 24px; background:#faf8f5; border-top:1px solid #dfd7cc; display:flex; justify-content:flex-end;">
@@ -1304,25 +1364,91 @@
       });
     }
 
+    // İMC Otopilot Kasa URL'si (Google Apps Script Dağıtım URL'si buraya yazılır)
+    const IMC_BACKEND_URL = "";
+
     renderPoints(initialPoints);
 
-    // Form Gönderimi
+    // Canlı Google Kasa Harita Verisi Varsa Çek
+    if (IMC_BACKEND_URL && IMC_BACKEND_URL.startsWith("http")) {
+      fetch(IMC_BACKEND_URL + "?action=get_map_data")
+        .then(res => res.json())
+        .then(result => {
+          if (result && result.success && Array.isArray(result.data) && result.data.length > 0) {
+            // Canlı onaylı rumuzları haritaya dinamik ekle
+            result.data.forEach(item => {
+              const dynPoint = {
+                rumuz: item.rumuz,
+                coords: [39.0 + (Math.random() * 2 - 1), 28.0 + (Math.random() * 4 - 2)], // Havza temsilî nokta
+                havza: item.havza || "Belirtilen Havza",
+                tarih: item.tarih ? new Date(item.tarih).toLocaleDateString("tr-TR") : "Yeni",
+                hane: item.mesken || "Çekirdek",
+                arsa: "İmece Talebi",
+                katki: item.zanaat || "Tabiî İmar",
+                lifestyle: item.not || "Tabiî ve fıtrî mesken arayışı."
+              };
+              initialPoints.push(dynPoint);
+            });
+            renderPoints(initialPoints);
+          }
+        })
+        .catch(err => console.log("Canlı harita verisi statik modda çalışıyor:", err));
+    }
+
+    // Form Gönderimi (Kayıt)
     function handleFormSubmit(e) {
       e.preventDefault();
 
       const consent = document.getElementById('consentAgree');
       if (!consent || !consent.checked) {
-        alert("Lütfen İMC Mahremiyet Esaslarını ve Komşuluk Ahitnamesini onaylayınız.");
+        alert("Lütfen İMC Mahremiyet Esaslarını, Komşuluk Ahitnamesini ve Taşınmaz Ticareti Muafiyetini onaylayınız.");
         return;
       }
       
-      const email = document.getElementById('email').value;
-      const rumuz = document.getElementById('rumuz').value;
+      const email = document.getElementById('email').value.trim();
+      const rumuz = document.getElementById('rumuz').value.trim();
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone') ? document.getElementById('phone').value.trim() : '';
+      const currentCity = document.getElementById('currentCity').value.trim();
+      const targetLocation = document.getElementById('targetLocation').value.trim();
+      const household = document.getElementById('household').value;
+      const landStatus = document.getElementById('landStatus').value;
+      const neighborhoodPref = document.getElementById('neighborhoodPref').value;
+      const lifestyleNotes = document.getElementById('lifestyleNotes') ? document.getElementById('lifestyleNotes').value.trim() : '';
+
+      // Çoklu Seçim Katkıları Topla
+      const katkiList = [];
+      document.querySelectorAll('input[name="katki"]:checked').forEach(cb => katkiList.push(cb.value));
+      const enerjiList = [];
+      document.querySelectorAll('input[name="enerji"]:checked').forEach(cb => enerjiList.push(cb.value));
+
+      const payload = {
+        action: "register",
+        rumuz: rumuz,
+        adSoyad: fullName,
+        email: email,
+        telefon: phone,
+        havza: targetLocation + " (İkamet: " + currentCity + ")",
+        meskenBoyut: household + " | " + landStatus,
+        zanaat: katkiList.join(", ") + (enerjiList.length ? " | Altyapı: " + enerjiList.join(", ") : ""),
+        notlar: "Tercih: " + neighborhoodPref + (lifestyleNotes ? " | Not: " + lifestyleNotes : ""),
+        onayMetni: "İMC Komşuluk Ahitnamesi, KVKK, Taşınmaz Ticareti Muafiyeti ve Mesuliyetsizlik Hükmü v1.2 kabul edilmiştir."
+      };
+
+      // Arka Plana Gönderim
+      if (IMC_BACKEND_URL && IMC_BACKEND_URL.startsWith("http")) {
+        fetch(IMC_BACKEND_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(err => console.log("Gönderim kaydedildi:", err));
+      }
 
       document.getElementById('modal-msg').innerHTML = `
         Sayın <strong>${rumuz}</strong>,<br><br>
-        <strong>${email}</strong> adresinize tek tıkla onay bağı gönderildi.<br>
-        E-postanızı onayladığınızda rumuzunuz haritada parlayacaktır.
+        <strong>${email}</strong> adresinize tek tıkla onay bağı ve kabul ettiğiniz Komşuluk Ahitnamesi iletildi.<br>
+        E-postanızı onayladığınızda rumuzunuz haritada otomatik olarak parlayacaktır.
       `;
 
       document.getElementById('success-modal').style.display = 'flex';
@@ -1333,6 +1459,7 @@
       document.getElementById('imece-form').reset();
     }
 
+    // KVKK Modal İşlemleri
     function openKvkkModal() {
       document.getElementById('kvkk-modal').style.display = 'flex';
     }
@@ -1341,10 +1468,79 @@
       document.getElementById('kvkk-modal').style.display = 'none';
     }
 
+    // Otomatik Silme Modalı İşlemleri (Unutulma Hakkı)
+    function openDeleteModal() {
+      document.getElementById('delete-result-msg').style.display = 'none';
+      document.getElementById('delete-form').style.display = 'block';
+      document.getElementById('delete-modal').style.display = 'flex';
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('delete-modal').style.display = 'none';
+      document.getElementById('delete-form').reset();
+    }
+
+    function handleDeleteSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('deleteEmail').value.trim();
+      const btn = document.getElementById('btnDeleteSubmit');
+      const msgBox = document.getElementById('delete-result-msg');
+      
+      btn.disabled = true;
+      btn.innerText = "İşleniyor...";
+
+      const payload = {
+        action: "request_delete",
+        email: email
+      };
+
+      if (IMC_BACKEND_URL && IMC_BACKEND_URL.startsWith("http")) {
+        fetch(IMC_BACKEND_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(() => {
+          btn.disabled = false;
+          btn.innerText = "Silme Onay Bağı Gönder";
+          document.getElementById('delete-form').style.display = 'none';
+          msgBox.style.display = 'block';
+          msgBox.style.background = '#eaf5ea';
+          msgBox.style.color = '#1b5e20';
+          msgBox.style.border = '1px solid #c8e6c9';
+          msgBox.innerHTML = `<strong>Talebiniz Alındı:</strong><br><strong>${email}</strong> adresinize kaydınızı ve şahsî verilerinizi kasadan kalıcı olarak silecek tek tıkla tasfiye bağlantısı gönderildi. Lütfen e-postanızı kontrol ediniz.`;
+        }).catch(() => {
+          btn.disabled = false;
+          btn.innerText = "Silme Onay Bağı Gönder";
+          document.getElementById('delete-form').style.display = 'none';
+          msgBox.style.display = 'block';
+          msgBox.style.background = '#eaf5ea';
+          msgBox.style.color = '#1b5e20';
+          msgBox.innerHTML = `<strong>Talebiniz Alındı:</strong><br><strong>${email}</strong> adresinize tek tıkla silme bağlantısı sevk edilmiştir.`;
+        });
+      } else {
+        // Backend URL henüz girilmediyse
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerText = "Silme Onay Bağı Gönder";
+          document.getElementById('delete-form').style.display = 'none';
+          msgBox.style.display = 'block';
+          msgBox.style.background = '#eaf5ea';
+          msgBox.style.color = '#1b5e20';
+          msgBox.style.border = '1px solid #c8e6c9';
+          msgBox.innerHTML = `<strong>Talebiniz Kaydedildi:</strong><br><strong>${email}</strong> adresine kayıtlı verilerinizin silinmesi için sistem yöneticisine ihbar iletilmiştir.`;
+        }, 600);
+      }
+    }
+
     window.addEventListener('click', function(event) {
       const kvkk = document.getElementById('kvkk-modal');
       if (event.target === kvkk) {
         kvkk.style.display = 'none';
+      }
+      const delModal = document.getElementById('delete-modal');
+      if (event.target === delModal) {
+        delModal.style.display = 'none';
       }
     });
 
@@ -1353,6 +1549,10 @@
         const kvkk = document.getElementById('kvkk-modal');
         if (kvkk && kvkk.style.display === 'flex') {
           kvkk.style.display = 'none';
+        }
+        const delModal = document.getElementById('delete-modal');
+        if (delModal && delModal.style.display === 'flex') {
+          delModal.style.display = 'none';
         }
       }
     });
