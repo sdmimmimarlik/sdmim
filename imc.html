@@ -1753,23 +1753,104 @@
       return [39.1 + (Math.random() - 0.5) * 0.5, 35.3 + (Math.random() - 0.5) * 0.5];
     }
 
+    function escapePopupHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function parseMeskenDetails(meskenStr) {
       const res = {
         household: "3-4 Kişi",
         arsa: "İmece Talebi",
         malzeme: "Toprak & Fıtrî Yapı",
         ritim: "12 Ay Daimî Hayat",
-        takvim: "1-3 Yıl Arasında"
+        takvim: "1-3 Yıl Arasında",
+        komsu: ""
       };
       if (!meskenStr) return res;
       const parts = meskenStr.split("|").map(s => s.trim()).filter(Boolean);
       if (parts.length > 0) res.household = parts[0];
       if (parts.length > 1) res.arsa = parts[1];
       parts.forEach(p => {
-        if (p.startsWith("Yapı:")) res.malzeme = p.replace("Yapı:", "").trim();
-        if (p.startsWith("Ritim:")) res.ritim = p.replace("Ritim:", "").trim();
-        if (p.startsWith("Vade:")) res.takvim = p.replace("Vade:", "").trim();
+        if (/^Yapı\s*:/i.test(p)) res.malzeme = p.replace(/^Yapı\s*:/i, "").trim();
+        if (/^Ritim\s*:/i.test(p)) res.ritim = p.replace(/^Ritim\s*:/i, "").trim();
+        if (/^Vade\s*:/i.test(p)) res.takvim = p.replace(/^Vade\s*:/i, "").trim();
+        if (/^Komşuluk\s*:/i.test(p)) res.komsu = p.replace(/^Komşuluk\s*:/i, "").trim();
       });
+      return res;
+    }
+
+    function parseNotDetails(notStr) {
+      const res = {
+        malzeme: "",
+        komsu: "",
+        ritim: "",
+        takvim: "",
+        not: ""
+      };
+      if (!notStr || typeof notStr !== "string") return res;
+      const raw = notStr.trim();
+      if (!raw) return res;
+
+      const hasStructuredMeta = /(^|\|\s*)(Yapı Malzemesi|Komşuluk|İkamet|Vade|Not)\s*:/i.test(raw);
+      if (!hasStructuredMeta) {
+        res.not = raw;
+        return res;
+      }
+
+      const parts = raw.split("|").map(s => s.trim()).filter(Boolean);
+      const freeNoteParts = [];
+      let inNoteSection = false;
+
+      parts.forEach(p => {
+        if (inNoteSection) {
+          freeNoteParts.push(p);
+          return;
+        }
+        if (/^Yapı Malzemesi\s*:/i.test(p)) {
+          res.malzeme = p.replace(/^Yapı Malzemesi\s*:/i, "").trim();
+        } else if (/^Komşuluk\s*:/i.test(p)) {
+          res.komsu = p.replace(/^Komşuluk\s*:/i, "").trim();
+        } else if (/^İkamet\s*:/i.test(p)) {
+          res.ritim = p.replace(/^İkamet\s*:/i, "").trim();
+        } else if (/^Vade\s*:/i.test(p)) {
+          res.takvim = p.replace(/^Vade\s*:/i, "").trim();
+        } else if (/^Not\s*:/i.test(p)) {
+          inNoteSection = true;
+          const afterNot = p.replace(/^Not\s*:/i, "").trim();
+          if (afterNot) freeNoteParts.push(afterNot);
+        } else {
+          freeNoteParts.push(p);
+        }
+      });
+
+      res.not = freeNoteParts.join(" | ").trim();
+      return res;
+    }
+
+    function parseZanaatDetails(zanaatStr) {
+      const res = {
+        katki: "Tabiî İmar & Bedenî Katkı",
+        enerji: ""
+      };
+      if (!zanaatStr || typeof zanaatStr !== "string") return res;
+      const parts = zanaatStr.split("|").map(s => s.trim()).filter(Boolean);
+      const katkiParts = [];
+      parts.forEach(p => {
+        if (/^Altyapı\s*:/i.test(p)) {
+          res.enerji = p.replace(/^Altyapı\s*:/i, "").trim();
+        } else {
+          katkiParts.push(p);
+        }
+      });
+      if (katkiParts.length > 0) {
+        res.katki = katkiParts.join(", ");
+      }
       return res;
     }
 
@@ -1798,19 +1879,19 @@
         }).addTo(markersGroup);
 
         const popupContent = `
-          <div class="map-popup-header">${pt.rumuz}</div>
+          <div class="map-popup-header">${escapePopupHtml(pt.rumuz)}</div>
           <div style="display:inline-block; font-size:0.68rem; font-weight:700; color:#102a43; background:#e2e8f0; padding:2px 8px; border-radius:4px; margin-bottom:8px; border:1px solid #cbd5e1;">✦ ONAYLI KATILIMCI</div>
-          <div class="map-popup-item"><strong>Hedef Havza:</strong> ${pt.target}</div>
-          <div class="map-popup-item"><strong>Hane Nüfusu:</strong> ${pt.household}</div>
-          <div class="map-popup-item"><strong>Yapı Malzemesi:</strong> ${pt.malzeme || 'Toprak & Fıtrî Yapı'}</div>
-          <div class="map-popup-item"><strong>Arsa Durumu:</strong> ${pt.arsa}</div>
-          <div class="map-popup-item"><strong>İkamet Ritmi:</strong> ${pt.ritim || '12 Ay Daimî Hayat'}</div>
-          <div class="map-popup-item"><strong>Zaman Ufku:</strong> ${pt.takvim || 'Hemen / 1 Yıl İçinde'}</div>
-          <div class="map-popup-item"><strong>Katkı & Zanaat:</strong> ${pt.katki}</div>
-          ${pt.enerji ? `<div class="map-popup-item"><strong>Enerji/Altyapı:</strong> ${pt.enerji}</div>` : ''}
-          <div class="map-popup-item"><strong>Komşuluk:</strong> ${pt.komsu}</div>
-          ${pt.not ? `<div class="map-popup-item" style="font-style:italic; border-top:1px dashed #dcd5c9; padding-top:6px; margin-top:6px; color:#5a3e2b;">"${pt.not}"</div>` : ''}
-          <a href="javascript:void(0)" onclick="openContactModal('${pt.rumuz}')" class="map-popup-btn">Müşterek Niyet İlet</a>
+          <div class="map-popup-item"><strong>Hedef Havza:</strong> ${escapePopupHtml(pt.target)}</div>
+          <div class="map-popup-item"><strong>Hane Nüfusu:</strong> ${escapePopupHtml(pt.household)}</div>
+          <div class="map-popup-item"><strong>Yapı Malzemesi:</strong> ${escapePopupHtml(pt.malzeme || 'Toprak & Fıtrî Yapı')}</div>
+          <div class="map-popup-item"><strong>Arsa Durumu:</strong> ${escapePopupHtml(pt.arsa)}</div>
+          <div class="map-popup-item"><strong>İkamet Ritmi:</strong> ${escapePopupHtml(pt.ritim || '12 Ay Daimî Hayat')}</div>
+          <div class="map-popup-item"><strong>Zaman Ufku:</strong> ${escapePopupHtml(pt.takvim || 'Hemen / 1 Yıl İçinde')}</div>
+          <div class="map-popup-item"><strong>Katkı & Zanaat:</strong> ${escapePopupHtml(pt.katki)}</div>
+          ${pt.enerji ? `<div class="map-popup-item"><strong>Enerji/Altyapı:</strong> ${escapePopupHtml(pt.enerji)}</div>` : ''}
+          <div class="map-popup-item"><strong>Komşuluk:</strong> ${escapePopupHtml(pt.komsu)}</div>
+          ${pt.not ? `<div class="map-popup-item" style="border-top:1px dashed #cbd5e1; padding-top:8px; margin-top:8px;"><div style="font-size:0.68rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; color:#486581; margin-bottom:4px;">Katılımcı Notu</div><div style="font-style:italic; border-left:2px solid #627d98; padding-left:8px; color:#334e68; line-height:1.45;">"${escapePopupHtml(pt.not)}"</div></div>` : ''}
+          <a href="javascript:void(0)" onclick="openContactModal('${escapePopupHtml(pt.rumuz)}')" class="map-popup-btn">Müşterek Niyet İlet</a>
         `;
 
         marker.bindPopup(popupContent);
@@ -1843,6 +1924,8 @@
               result.data.forEach(item => {
                 const coords = getCoordsFromHavza(item.havza);
                 const meskenParsed = parseMeskenDetails(item.mesken);
+                const notParsed = parseNotDetails(item.not);
+                const zanaatParsed = parseZanaatDetails(item.zanaat);
 
                 const dynPoint = {
                   rumuz: item.rumuz,
@@ -1851,12 +1934,13 @@
                   target: item.havza || "Belirtilen Havza",
                   household: meskenParsed.household,
                   arsa: meskenParsed.arsa,
-                  malzeme: meskenParsed.malzeme,
-                  ritim: meskenParsed.ritim,
-                  takvim: meskenParsed.takvim,
-                  katki: item.zanaat || "Tabiî İmar & Bedenî Katkı",
-                  komsu: "Sakin ve Fıtrî Muhit",
-                  not: item.not || "Tabiî ve fıtrî mesken arayışı."
+                  malzeme: meskenParsed.malzeme || notParsed.malzeme || "Toprak & Fıtrî Yapı",
+                  ritim: meskenParsed.ritim || notParsed.ritim || "12 Ay Daimî Hayat",
+                  takvim: meskenParsed.takvim || notParsed.takvim || "1-3 Yıl Arasında",
+                  katki: zanaatParsed.katki,
+                  enerji: zanaatParsed.enerji,
+                  komsu: meskenParsed.komsu || notParsed.komsu || "Sakin ve Fıtrî Muhit",
+                  not: notParsed.not
                 };
                 livePoints.push(dynPoint);
               });
@@ -2037,9 +2121,9 @@
         email: email,
         telefon: phone,
         havza: targetLocation + " (İkamet: " + currentCity + ")",
-        meskenBoyut: household + " | " + landStatus + " | Yapı: " + materialPref + " | Ritim: " + usageRhythm + " | Vade: " + timeHorizon,
+        meskenBoyut: household + " | " + landStatus + " | Yapı: " + materialPref + " | Ritim: " + usageRhythm + " | Vade: " + timeHorizon + " | Komşuluk: " + neighborhoodPref,
         zanaat: katkiList.join(", ") + (enerjiList.length ? " | Altyapı: " + enerjiList.join(", ") : ""),
-        notlar: "Yapı Malzemesi: " + materialPref + " | Komşuluk: " + neighborhoodPref + " | İkamet: " + usageRhythm + " | Vade: " + timeHorizon + (lifestyleNotes ? " | Not: " + lifestyleNotes : ""),
+        notlar: lifestyleNotes,
         onayMetni: "İMC 6698 Sayılı KVKK Aydınlatma Metni v2.0 (Okundu/Bilgilendirildi) + Komşuluk Ahitnamesi & Taşınmaz Ticareti Muafiyeti + Ayrı Açık Rıza Beyanı tasdik edildi.",
         hp_website: hpField ? hpField.value : "",
         elapsedMs: elapsedMs
