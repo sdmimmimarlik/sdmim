@@ -423,6 +423,10 @@
       touch-action: pan-x pan-y pinch-zoom;
       outline: none;
     }
+    /* Yalnızca harita zeminine mimarî monokrom süzgeci (işaretçi ve pencereler etkilenmez) */
+    #turkey-map .leaflet-tile-pane {
+      filter: grayscale(100%) contrast(0.92) brightness(1.06);
+    }
 
     /* Form Bölümü: Merkezî ve Ferah */
     .form-wrapper {
@@ -1648,15 +1652,10 @@
       });
     }
 
-    // MİMARİ MONOKROM VE GRAFİK TABAN (Esri Light Gray Canvas: Yüksek mimari monokrom estetik, anahtarsız ve kesintisiz)
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      attribution: '&copy; Esri, DeLorme, NAVTEQ',
-      maxZoom: 16
-    }).addTo(map);
-
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-      attribution: '',
-      maxZoom: 16
+    // MİMARİ MONOKROM VE TÜRKÇE HARİTA TABANI (OpenStreetMap yerel Türkçe etiketler + CSS monokrom süzgeci)
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap katılımcıları',
+      maxZoom: 18
     }).addTo(map);
 
     // Harita Odaklayıcı (Altyapı dünya ölçeğini destekler; arayüzde Türkiye odaklı çalışır)
