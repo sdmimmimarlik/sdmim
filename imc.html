@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="UTF-8">
@@ -47,6 +47,10 @@
       --kenarlik: #dfd7cc;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bej-zemin);
       color: var(--yazi-renk);
@@ -54,6 +58,107 @@
       margin: 0;
       padding: 0;
       line-height: 1.6;
+    }
+
+    /* Tek Tıkla Forma İniş Şeridi */
+    .jump-to-form-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1px solid var(--kenarlik);
+      border-left: 4px solid var(--toprak-koyu);
+      border-radius: 8px;
+      padding: 16px 22px;
+      margin: 0 0 28px 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .jump-to-form-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .jump-to-form-text strong {
+      font-size: 0.98rem;
+      color: var(--toprak-koyu);
+    }
+    .jump-to-form-text span {
+      font-size: 0.85rem;
+      color: #5c554e;
+    }
+    .jump-to-form-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--toprak-koyu);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 11px 20px;
+      border-radius: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+    .jump-to-form-btn:hover {
+      background: var(--toprak-orta);
+      transform: translateY(1px);
+    }
+    #imc-kayit-formu {
+      scroll-margin-top: 24px;
+    }
+
+    /* Bot Koruması: Görünmez Tuzak & Sade Zihnî Teyit */
+    .hp-trap {
+      position: absolute !important;
+      left: -9999px !important;
+      top: -9999px !important;
+      width: 1px !important;
+      height: 1px !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    .human-check-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #faf8f5;
+      border: 1px solid #dfd7cc;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    .human-check-label {
+      font-size: 0.88rem;
+      color: var(--toprak-koyu);
+      font-weight: 600;
+      margin: 0;
+    }
+    .human-check-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .human-check-question {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #102a43;
+      background: #eef2f6;
+      padding: 6px 12px;
+      border-radius: 5px;
+      border: 1px solid #d5dfe8;
+      user-select: none;
+    }
+    .human-check-input {
+      width: 84px !important;
+      padding: 8px 10px !important;
+      text-align: center;
+      font-weight: 600;
     }
 
     /* Üst Başlık & Gezinti */
@@ -1016,8 +1121,115 @@
       </div>
     </div>
 
+    <!-- TEK TIKLA FORMA İNİŞ ŞERİDİ -->
+    <div class="jump-to-form-bar">
+      <div class="jump-to-form-text">
+        <strong>Siz de bu haritada yerinizi almak ister misiniz?</strong>
+        <span>Aşağıdaki fikrî zemini inceleyebilir yahut doğrudan kayıt formuna inebilirsiniz.</span>
+      </div>
+      <a href="#imc-kayit-formu" class="jump-to-form-btn" onclick="scrollToImcForm(event)">Haritada Yerinizi Alın ↓</a>
+    </div>
+    <!-- İMC MANİFESTOSU VE FİKRÎ ZEMİN (Derinlik Arayanlar İçin) -->
+    <section class="manifesto-section">
+      <div class="manifesto-header">
+        <h2>İMC HAREKETİ: DAĞINIK NİYETLERİN MÜŞTEREK ZEMİNİ</h2>
+        <span>Fikrî Temeller, Komşuluk Hukuku ve Fıtrî Mesken Ağı</span>
+      </div>
+
+      <!-- Kadim Hikmetler ve Fikrî Kökler -->
+      <div class="quotes-row">
+        <div class="mini-quote">
+          "Meskûn yerlerin imarı, insanların bir araya gelip birbirine yardım etmesi (teavün) olmaksızın vücut bulamaz; zira tek bir insanın tek başına kendi barınağını ve nafakasını temin etme iktidarı yoktur."
+          <span>— İbn Haldun, <em>Mukaddime</em></span>
+        </div>
+        <div class="mini-quote">
+          "Her bir insan, fıtratı icabı varlığını sürdürmek ve en üstün kemale ulaşmak için birçok şeye muhtaçtır... İnsan ancak birbirine yardım eden birçok kimsenin bir araya gelmesiyle mükemmelliğe erişebilir."
+          <span>— Farabi, <em>El-Medinetü'l-Fazıla</em></span>
+        </div>
+        <div class="mini-quote">
+          "Şehri imar etmek, aslında insanın kendi iç dünyasını, ahlakını ve hayat tarzını maddî âlemde tecessüm ettirmesidir; çünkü şehir, inancın ve ahlakın taşa, toprağa bürünmüş halidir."
+          <span>— Turgut Cansever, <em>İslam’da Şehir ve Mimari</em></span>
+        </div>
+      </div>
+
+      <div class="manifesto-grid">
+        
+        <!-- Blok 1: Teşhis -->
+        <div class="manifesto-block">
+          <h3>1. Neden Yalnız Başaramıyoruz?</h3>
+          <p>
+            Bugün şehirlerin keşmekeşinden sıyrılıp toprağa dönmek isteyen binlerce fert iki temel meşakkatle karşılaşır:
+          </p>
+          <ul>
+            <li><strong>Maliyet Meşakkati:</strong> Tek başına arsa aramak, mevzuatla boğuşmak ve tek bir ev için müstakil şantiye kurmak bütçeleri fevkalade zorlar.</li>
+            <li><strong>Tenhalık ve Muhitsizlik:</strong> Kırsalda tek başına bir mesken kurulsa dahi kapı komşusunun bulunmayışı, aileyi ve evlatları cemiyetten tecrit eder.</li>
+          </ul>
+          <p>
+            Medeniyetimizde mesken tecrit edilmiş tekil bir kabuk değil; sokağın, mahallenin ve komşuluk rabıtasının fıtrî bir cüzüdür.
+          </p>
+        </div>
+
+        <!-- Blok 2: Açık Ağ ve Zemin -->
+        <div class="manifesto-block">
+          <h3>2. Açık Ağ ve Zemin: İradeyi Fertlere Bırakmak</h3>
+          <p>
+            İMC, fertlere tek tip bir şablon dayatmaz; dağınık potansiyeli görünür kılarak temas zeminini hazırlar:
+          </p>
+          <ul>
+            <li><strong>Havza ve Talep Radarı:</strong> Toprağa dönmek isteyen fertlerin hangi havzalarda yoğunlaştığını şeffaf bir haritada ortaya koyar; yalnızlık hissini izale eder.</li>
+            <li><strong>Hür İrade ve Model Çeşitliliği:</strong> Her havzanın imkânı farklıdır. Kimi sadece bilgi alışverişi yapar, kimi komşuluk arar, kimi tecrübe ve zanaat paylaşımıyla kendi imece usulünü serbestçe tayin eder.</li>
+            <li><strong>Fıtrî Mimarlık Rehberliği:</strong> Birbirinden kopuk yapay yapılar yerine; toprak (rammed earth / sıkıştırılmış toprak, kerpiç), taş ve ahşabın doğru mimarî nizamla buluştuğu sıhhatli mesken muhitlerinin fikrî zeminini besler.</li>
+          </ul>
+        </div>
+
+        <!-- Blok 3: Mahremiyet Güvencesi -->
+        <div class="manifesto-block">
+          <h3>3. Şahsî Mahremiyet ve Veri Güvencesi</h3>
+          <p>
+            Bu mecra şeffaf, emniyetli ve ticari gayelerden arındırılmış bir dayanışma zeminidir:
+          </p>
+          <ul>
+            <li><strong>Rumuz ile Görünürlük:</strong> İsminiz, e-postanız ve paylaştıysanız telefon numaranız haritada asla yer almaz; yalnızca belirlediğiniz rumuz görünür. Telefon numarası isteğe bağlı olup şifreli kasada saklanır.</li>
+            <li><strong>Havza Temsili:</strong> Parsel ya da ada bilgisi alenîleşmez; sadece hedeflenen ilçe ve havza umumi hatlarıyla haritada parlar.</li>
+            <li><strong>Karşılıklı Rızaya Dayalı Rabıta:</strong> İki taraf da tasdik etmedikçe doğrudan temas kurulmaz; ilk tanışma talepleri sistem üzerinden anonim ve şifreli iletilir.</li>
+          </ul>
+        </div>
+
+        <!-- Blok 4: Komşuluk Hukuku -->
+        <div class="manifesto-block">
+          <h3>4. Komşuluk Hukuku ve Müşterek Ahlak</h3>
+          <p>
+            Haritada yer alan her katılımcı şu temel düsturlara riayet eder:
+          </p>
+          <ul>
+            <li><strong>Mahremiyete Hürmet:</strong> Aile hayatına, inanç dünyasına ve huzurlu mesken hakkına tam saygı.</li>
+            <li><strong>Tabiata Sadakat:</strong> Çevreyi ifsat etmeyen, fıtrî muvazeneyi gözeten ve sıhhatli tabii malzemeleri esas alan nizam.</li>
+            <li><strong>Dürüst ve Şeffaf Paylaşım:</strong> Müşterek adımlarda açık, adil ve güvene dayalı iş birliği; spekülasyondan uzak duruş.</li>
+            <li><strong>Teavün ve Dayanışma:</strong> Meşakkatleri el birliğiyle, yardımlaşma ve tecrübe aktarımıyla aşma iradesi.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="safety-note" style="max-width: 860px; margin: 32px auto 24px auto; background: #faf8f5; border: 1px solid #e0d8cd; color: #554d45;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div>
+          <strong>Emniyet ve Mahremiyet Hatırlatması:</strong> İMC, kâr gayesi gütmeyen fikrî ve mimarî bir dayanışma hareketidir. Sistem hiçbir merhalede para, fon, kapora veya hisse bedeli talep etmez; fertlerin irtibat bilgileri kamuya veya üçüncü şahıslara açılmaz. İMC namına malî talepte bulunan gayriresmî temaslara itibar edilmemelidir.
+        </div>
+      </div>
+
+      <div style="text-align: center; border-top: 1px dashed #ddd; padding-top: 20px;">
+        <p style="font-size: 0.95rem; color: var(--toprak-orta); margin-bottom: 8px;">
+          <strong>Haritada yerinizi alın; talebi ve niyeti görünür kılarak fıtrî mesken ağını birlikte büyütelim.</strong>
+        </p>
+        <span style="font-size: 0.85rem; color: #777;">Dr. Mimar Serkan Duman • SDMIM Mimarlık</span>
+      </div>
+    </section>
+
     <!-- MERKEZÎ KAYIT VE NİYET FORMU -->
-    <div class="form-wrapper">
+    <div class="form-wrapper" id="imc-kayit-formu">
       <div class="form-card">
         <h3 style="margin-top:0; font-size:1.35rem; color:var(--toprak-koyu); text-align:center;">İMC Haritasında Yerinizi Alın</h3>
         <p style="font-size:0.88rem; color:#666; text-align:center; margin-bottom: 24px;">
@@ -1025,6 +1237,11 @@
         </p>
 
         <form id="imece-form" onsubmit="handleFormSubmit(event)">
+          <!-- Görünmez Bot Tuzağı (Honeypot) -->
+          <div class="hp-trap" aria-hidden="true">
+            <label for="hp_website">Web Siteniz</label>
+            <input type="text" id="hp_website" name="hp_website" tabindex="-1" autocomplete="off" value="">
+          </div>
           
           <!-- Şahsî İrtibat Bilgileri (Şifreli Kasada Mahfuz) -->
           <div class="form-grid-2">
@@ -1227,6 +1444,14 @@
             </label>
           </div>
 
+          <div class="human-check-box">
+            <label for="humanCheckInput" class="human-check-label">Emniyet Teyidi (Bot Koruması) *</label>
+            <div class="human-check-controls">
+              <span id="humanCheckQuestion" class="human-check-question">...</span>
+              <input type="number" id="humanCheckInput" class="human-check-input" required inputmode="numeric" placeholder="?" autocomplete="off">
+            </div>
+          </div>
+
           <button type="submit" class="btn-submit">İMC Haritasında Yerimi Al</button>
 
           <div class="safety-note">
@@ -1247,105 +1472,6 @@
         </form>
       </div>
     </div>
-
-    <!-- İMC MANİFESTOSU VE FİKRÎ ZEMİN (Derinlik Arayanlar İçin) -->
-    <section class="manifesto-section">
-      <div class="manifesto-header">
-        <h2>İMC HAREKETİ: DAĞINIK NİYETLERİN MÜŞTEREK ZEMİNİ</h2>
-        <span>Fikrî Temeller, Komşuluk Hukuku ve Fıtrî Mesken Ağı</span>
-      </div>
-
-      <!-- Kadim Hikmetler ve Fikrî Kökler -->
-      <div class="quotes-row">
-        <div class="mini-quote">
-          "Meskûn yerlerin imarı, insanların bir araya gelip birbirine yardım etmesi (teavün) olmaksızın vücut bulamaz; zira tek bir insanın tek başına kendi barınağını ve nafakasını temin etme iktidarı yoktur."
-          <span>— İbn Haldun, <em>Mukaddime</em></span>
-        </div>
-        <div class="mini-quote">
-          "Her bir insan, fıtratı icabı varlığını sürdürmek ve en üstün kemale ulaşmak için birçok şeye muhtaçtır... İnsan ancak birbirine yardım eden birçok kimsenin bir araya gelmesiyle mükemmelliğe erişebilir."
-          <span>— Farabi, <em>El-Medinetü'l-Fazıla</em></span>
-        </div>
-        <div class="mini-quote">
-          "Şehri imar etmek, aslında insanın kendi iç dünyasını, ahlakını ve hayat tarzını maddî âlemde tecessüm ettirmesidir; çünkü şehir, inancın ve ahlakın taşa, toprağa bürünmüş halidir."
-          <span>— Turgut Cansever, <em>İslam’da Şehir ve Mimari</em></span>
-        </div>
-      </div>
-
-      <div class="manifesto-grid">
-        
-        <!-- Blok 1: Teşhis -->
-        <div class="manifesto-block">
-          <h3>1. Neden Yalnız Başaramıyoruz?</h3>
-          <p>
-            Bugün şehirlerin keşmekeşinden sıyrılıp toprağa dönmek isteyen binlerce fert iki temel meşakkatle karşılaşır:
-          </p>
-          <ul>
-            <li><strong>Maliyet Meşakkati:</strong> Tek başına arsa aramak, mevzuatla boğuşmak ve tek bir ev için müstakil şantiye kurmak bütçeleri fevkalade zorlar.</li>
-            <li><strong>Tenhalık ve Muhitsizlik:</strong> Kırsalda tek başına bir mesken kurulsa dahi kapı komşusunun bulunmayışı, aileyi ve evlatları cemiyetten tecrit eder.</li>
-          </ul>
-          <p>
-            Medeniyetimizde mesken tecrit edilmiş tekil bir kabuk değil; sokağın, mahallenin ve komşuluk rabıtasının fıtrî bir cüzüdür.
-          </p>
-        </div>
-
-        <!-- Blok 2: Açık Ağ ve Zemin -->
-        <div class="manifesto-block">
-          <h3>2. Açık Ağ ve Zemin: İradeyi Fertlere Bırakmak</h3>
-          <p>
-            İMC, fertlere tek tip bir şablon dayatmaz; dağınık potansiyeli görünür kılarak temas zeminini hazırlar:
-          </p>
-          <ul>
-            <li><strong>Havza ve Talep Radarı:</strong> Toprağa dönmek isteyen fertlerin hangi havzalarda yoğunlaştığını şeffaf bir haritada ortaya koyar; yalnızlık hissini izale eder.</li>
-            <li><strong>Hür İrade ve Model Çeşitliliği:</strong> Her havzanın imkânı farklıdır. Kimi sadece bilgi alışverişi yapar, kimi komşuluk arar, kimi tecrübe ve zanaat paylaşımıyla kendi imece usulünü serbestçe tayin eder.</li>
-            <li><strong>Fıtrî Mimarlık Rehberliği:</strong> Birbirinden kopuk yapay yapılar yerine; toprak (rammed earth / sıkıştırılmış toprak, kerpiç), taş ve ahşabın doğru mimarî nizamla buluştuğu sıhhatli mesken muhitlerinin fikrî zeminini besler.</li>
-          </ul>
-        </div>
-
-        <!-- Blok 3: Mahremiyet Güvencesi -->
-        <div class="manifesto-block">
-          <h3>3. Şahsî Mahremiyet ve Veri Güvencesi</h3>
-          <p>
-            Bu mecra şeffaf, emniyetli ve ticari gayelerden arındırılmış bir dayanışma zeminidir:
-          </p>
-          <ul>
-            <li><strong>Rumuz ile Görünürlük:</strong> İsminiz, e-postanız ve paylaştıysanız telefon numaranız haritada asla yer almaz; yalnızca belirlediğiniz rumuz görünür. Telefon numarası isteğe bağlı olup şifreli kasada saklanır.</li>
-            <li><strong>Havza Temsili:</strong> Parsel ya da ada bilgisi alenîleşmez; sadece hedeflenen ilçe ve havza umumi hatlarıyla haritada parlar.</li>
-            <li><strong>Karşılıklı Rızaya Dayalı Rabıta:</strong> İki taraf da tasdik etmedikçe doğrudan temas kurulmaz; ilk tanışma talepleri sistem üzerinden anonim ve şifreli iletilir.</li>
-          </ul>
-        </div>
-
-        <!-- Blok 4: Komşuluk Hukuku -->
-        <div class="manifesto-block">
-          <h3>4. Komşuluk Hukuku ve Müşterek Ahlak</h3>
-          <p>
-            Haritada yer alan her katılımcı şu temel düsturlara riayet eder:
-          </p>
-          <ul>
-            <li><strong>Mahremiyete Hürmet:</strong> Aile hayatına, inanç dünyasına ve huzurlu mesken hakkına tam saygı.</li>
-            <li><strong>Tabiata Sadakat:</strong> Çevreyi ifsat etmeyen, fıtrî muvazeneyi gözeten ve sıhhatli tabii malzemeleri esas alan nizam.</li>
-            <li><strong>Dürüst ve Şeffaf Paylaşım:</strong> Müşterek adımlarda açık, adil ve güvene dayalı iş birliği; spekülasyondan uzak duruş.</li>
-            <li><strong>Teavün ve Dayanışma:</strong> Meşakkatleri el birliğiyle, yardımlaşma ve tecrübe aktarımıyla aşma iradesi.</li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="safety-note" style="max-width: 860px; margin: 32px auto 24px auto; background: #faf8f5; border: 1px solid #e0d8cd; color: #554d45;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-        <div>
-          <strong>Emniyet ve Mahremiyet Hatırlatması:</strong> İMC, kâr gayesi gütmeyen fikrî ve mimarî bir dayanışma hareketidir. Sistem hiçbir merhalede para, fon, kapora veya hisse bedeli talep etmez; fertlerin irtibat bilgileri kamuya veya üçüncü şahıslara açılmaz. İMC namına malî talepte bulunan gayriresmî temaslara itibar edilmemelidir.
-        </div>
-      </div>
-
-      <div style="text-align: center; border-top: 1px dashed #ddd; padding-top: 20px;">
-        <p style="font-size: 0.95rem; color: var(--toprak-orta); margin-bottom: 8px;">
-          <strong>Haritada yerinizi alın; talebi ve niyeti görünür kılarak fıtrî mesken ağını birlikte büyütelim.</strong>
-        </p>
-        <span style="font-size: 0.85rem; color: #777;">Dr. Mimar Serkan Duman • SDMIM Mimarlık</span>
-      </div>
-    </section>
 
   </div>
 
@@ -1781,8 +1907,65 @@
     }
 
     // Form Gönderimi (Kayıt)
+    // Tek Tıkla Forma Yumuşak İniş
+    function scrollToImcForm(e) {
+      if (e) e.preventDefault();
+      const target = document.getElementById('imc-kayit-formu');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Bot Koruması: Süre Mührü & Sade Zihnî Teyit
+    let imcFormLoadedAt = Date.now();
+    let imcHumanExpected = 0;
+
+    function initHumanCheck() {
+      const a = Math.floor(Math.random() * 8) + 2; // 2..9
+      const b = Math.floor(Math.random() * 7) + 1; // 1..7
+      imcHumanExpected = a + b;
+      const qEl = document.getElementById('humanCheckQuestion');
+      const iEl = document.getElementById('humanCheckInput');
+      if (qEl) qEl.textContent = `${a} + ${b} = ?`;
+      if (iEl) iEl.value = '';
+      imcFormLoadedAt = Date.now();
+    }
+    initHumanCheck();
+
     function handleFormSubmit(e) {
       e.preventDefault();
+
+      // 1. Görünmez Tuzak (Honeypot) Kontrolü
+      const hpField = document.getElementById('hp_website');
+      if (hpField && hpField.value.trim() !== '') {
+        return; // Otomatik bot girişi sessizce düşürülür
+      }
+
+      // 2. İnsanî Süre Kalkanı (En az 4 saniye)
+      const elapsedMs = Date.now() - imcFormLoadedAt;
+      if (elapsedMs < 4000) {
+        alert("Form olağandışı hızda gönderildi. Lütfen bilgilerinizi gözden geçirip birkaç saniye sonra tekrar deneyiniz.");
+        return;
+      }
+
+      // 3. Sade Zihnî Teyit Kontrolü
+      const humanInput = document.getElementById('humanCheckInput');
+      const userVal = humanInput ? parseInt(humanInput.value.trim(), 10) : NaN;
+      if (isNaN(userVal) || userVal !== imcHumanExpected) {
+        alert("Emniyet teyidi cevabı hatalı. Lütfen işlemin neticesini doğru giriniz.");
+        initHumanCheck();
+        if (humanInput) humanInput.focus();
+        return;
+      }
+
+      // 4. Tekrarlı Gönderim Freni (60 saniye)
+      try {
+        const lastSent = parseInt(localStorage.getItem('imc_last_submit_ts') || '0', 10);
+        if (lastSent && (Date.now() - lastSent) < 60000) {
+          alert("Kısa süre evvel bir kayıt talebi iletildi. Lütfen 1 dakika bekleyip tekrar deneyiniz.");
+          return;
+        }
+      } catch (err) {}
 
       const consent = document.getElementById('consentAgree');
       if (!consent || !consent.checked) {
@@ -1836,8 +2019,12 @@
         meskenBoyut: household + " | " + landStatus + " | Yapı: " + materialPref + " | Ritim: " + usageRhythm + " | Vade: " + timeHorizon,
         zanaat: katkiList.join(", ") + (enerjiList.length ? " | Altyapı: " + enerjiList.join(", ") : ""),
         notlar: "Yapı Malzemesi: " + materialPref + " | Komşuluk: " + neighborhoodPref + " | İkamet: " + usageRhythm + " | Vade: " + timeHorizon + (lifestyleNotes ? " | Not: " + lifestyleNotes : ""),
-        onayMetni: "İMC Komşuluk Ahitnamesi, KVKK, Taşınmaz Ticareti Muafiyeti ve Mesuliyetsizlik Hükmü v1.2 kabul edilmiştir."
+        onayMetni: "İMC Komşuluk Ahitnamesi, KVKK, Taşınmaz Ticareti Muafiyeti ve Mesuliyetsizlik Hükmü v1.2 kabul edilmiştir.",
+        hp_website: hpField ? hpField.value : "",
+        elapsedMs: elapsedMs
       };
+
+      try { localStorage.setItem('imc_last_submit_ts', String(Date.now())); } catch (err) {}
 
       // Arka Plana Gönderim
       if (IMC_BACKEND_URL && IMC_BACKEND_URL.startsWith("http")) {
@@ -1867,6 +2054,7 @@
       if (kText) { kText.style.display = 'none'; kText.value = ''; }
       const eText = document.getElementById('enerjiDigerText');
       if (eText) { eText.style.display = 'none'; eText.value = ''; }
+      initHumanCheck();
     }
 
     // KVKK Modal İşlemleri
