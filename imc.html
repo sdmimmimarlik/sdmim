@@ -250,12 +250,28 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.06);
       margin-bottom: 35px;
     }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .container, .map-stage, .form-wrapper, .form-card, .manifesto-section { min-width: 0; max-width: 100%; }
     .map-stage-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px 12px;
       margin-bottom: 12px;
       padding: 0 4px;
+    }
+    .map-stage-title { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; min-width:0; }
+    .map-stage-foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 12px; margin-top:10px; font-size:0.8rem; color:#627d98; }
+    @media (max-width: 768px) {
+      .container { padding: 20px 14px; }
+      .imece-intro-card, .form-card { padding: 20px 16px; }
+      .map-stage { padding: 12px; }
+      .map-stage-header h3 { font-size: 1.1rem; }
+      #turkey-map { height: 420px; }
+      .privacy-badge { flex-direction: column; gap: 8px; }
+      .header-top { flex-wrap: wrap; gap: 10px; }
+      .header-meta { flex-wrap: wrap; gap: 12px; }
     }
     .map-stage-header h3 {
       margin: 0;
@@ -266,8 +282,9 @@
     }
     .map-controls-info {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 8px 12px;
     }
     .scope-btn {
       background: #f0ede6;
@@ -978,7 +995,7 @@
     <!-- MERKEZÎ HARİTA SAHNESİ -->
     <div class="map-stage">
       <div class="map-stage-header">
-        <div style="display:flex; align-items:center; gap:12px;">
+        <div class="map-stage-title">
           <h3 style="margin:0;">İMC Canlı Niyet Haritası</h3>
           <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; color:#10b981; font-weight:600; background:rgba(16,185,129,0.1); padding:3px 8px; border-radius:12px; border:1px solid rgba(16,185,129,0.25);">
             <span style="width:7px; height:7px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981; display:inline-block;"></span> Canlı Kasa
@@ -994,7 +1011,7 @@
       
       <div id="turkey-map" tabindex="0" role="region" aria-label="İMC Canlı Niyet Haritası"></div>
       
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:0.8rem; color:#627d98;">
+      <div class="map-stage-foot">
         <span>* Fare tekerleği, klavye (+ / -) veya dokunmatik ekranlarda iki parmakla haritayı serbestçe yakınlaştırıp uzaklaştırabilirsiniz.</span>
         <span>Grafik Tipoloji: Mimari Monokrom</span>
       </div>
