@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>İMC | Fıtrî Mesken Ağı ve Cihanşümul Talep Haritası | SDMIM - Dr. Mimar Serkan Duman</title>
-  <meta name="description" content="İMC: Fıtrî ve toprak mesken edinme niyetindeki cihanşümul ve yerel talebi görünür kılan, dağınık iradeleri tek bir haritada buluşturan bağımsız dayanışma ağı.">
+  <title>İMC | Fıtrî Mesken Ağı ve Türkiye İmece Haritası | SDMIM - Dr. Mimar Serkan Duman</title>
+  <meta name="description" content="İMC: Fıtrî ve toprak mesken edinme niyetindeki dağınık iradeleri Türkiye genelinde tek bir haritada buluşturan bağımsız dayanışma ağı.">
   <link rel="canonical" href="https://sdmim.com/imc.html">
   <!-- Open Graph / Sosyal Medya Önizleme -->
   <meta property="og:locale" content="tr_TR">
@@ -862,8 +862,8 @@
       "@type": "WebPage",
       "@id": "https://sdmim.com/imc.html",
       "url": "https://sdmim.com/imc.html",
-      "name": "İMC | Fıtrî Mesken Ağı ve Cihanşümul Talep Haritası | SDMIM - Dr. Mimar Serkan Duman",
-      "description": "İMC: Fıtrî ve toprak mesken edinme niyetindeki cihanşümul ve yerel talebi görünür kılan, dağınık iradeleri tek bir haritada buluşturan bağımsız dayanışma ağı.",
+      "name": "İMC | Fıtrî Mesken Ağı ve Türkiye İmece Haritası | SDMIM - Dr. Mimar Serkan Duman",
+      "description": "İMC: Fıtrî ve toprak mesken edinme niyetindeki dağınık iradeleri Türkiye genelinde tek bir haritada buluşturan bağımsız dayanışma ağı.",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://sdmim.com/images/imc-og.jpg"
@@ -927,7 +927,7 @@
     <div class="imece-hero-flex">
       <div class="imece-hero-text">
         <h1>İMC</h1>
-        <p class="hero-sub">Fıtrî Mesken Ağı ve Cihanşümul Talep Haritası</p>
+        <p class="hero-sub">Fıtrî Mesken Ağı ve İmece Haritası</p>
         <p class="hero-tag">Kolektif Mesken Hareketi • SDMIM</p>
       </div>
       <div class="imece-hero-img-box">
@@ -958,7 +958,7 @@
           <span class="step-num">2</span>
           <h4 class="step-title">Talebi ve Ağı İncele</h4>
           <p class="step-desc">
-            Aynı havzada kimlerin olduğunu, cihanşümul ve yerel niyet kümelenmelerini gör. Kimin ne aradığını ve hangi imkânı sunduğunu keşfet.
+            Aynı havzada kimlerin olduğunu, Türkiye genelindeki niyet kümelenmelerini gör. Kimin ne aradığını ve hangi imkânı sunduğunu keşfet.
           </p>
         </div>
 
@@ -1002,8 +1002,7 @@
           </span>
         </div>
         <div class="map-controls-info">
-          <button type="button" class="scope-btn active" id="btn-tr" onclick="setMapScope('tr')">Türkiye Odaklı</button>
-          <button type="button" class="scope-btn" id="btn-world" onclick="setMapScope('world')">Cihanşümul (Dünya)</button>
+          <button type="button" class="scope-btn active" id="btn-tr" onclick="setMapScope('tr')">Türkiye'ye Odakla</button>
           <button type="button" class="scope-btn" id="btn-map-refresh" onclick="loadLiveMapData(true)" title="Kasayı Şimdi Sorgula">🔄 Yenile</button>
           <span class="live-count" id="point-count">Yükleniyor...</span>
         </div>
@@ -1296,7 +1295,7 @@
             İMC, fertlere tek tip bir şablon dayatmaz; dağınık potansiyeli görünür kılarak temas zeminini hazırlar:
           </p>
           <ul>
-            <li><strong>Cihanşümul ve Yerel Talep Radarı:</strong> Toprağa dönmek isteyen fertlerin hangi coğrafyalarda yoğunlaştığını şeffaf bir haritada ortaya koyar; yalnızlık hissini izale eder.</li>
+            <li><strong>Havza ve Talep Radarı:</strong> Toprağa dönmek isteyen fertlerin hangi havzalarda yoğunlaştığını şeffaf bir haritada ortaya koyar; yalnızlık hissini izale eder.</li>
             <li><strong>Hür İrade ve Model Çeşitliliği:</strong> Her havzanın imkânı farklıdır. Kimi sadece bilgi alışverişi yapar, kimi komşuluk arar, kimi tecrübe ve zanaat paylaşımıyla kendi imece usulünü serbestçe tayin eder.</li>
             <li><strong>Fıtrî Mimarlık Rehberliği:</strong> Birbirinden kopuk yapay yapılar yerine; toprak (rammed earth / sıkıştırılmış toprak, kerpiç), taş ve ahşabın doğru mimarî nizamla buluştuğu sıhhatli mesken muhitlerinin fikrî zeminini besler.</li>
           </ul>
@@ -1534,16 +1533,18 @@
       maxZoom: 16
     }).addTo(map);
 
-    // Kapsam Değiştirici: Türkiye Odaklı vs Cihanşümul (Dünya)
+    // Harita Odaklayıcı (Altyapı dünya ölçeğini destekler; arayüzde Türkiye odaklı çalışır)
     function setMapScope(scope) {
-      document.getElementById('btn-tr').classList.remove('active');
-      document.getElementById('btn-world').classList.remove('active');
+      const btnTr = document.getElementById('btn-tr');
+      const btnWorld = document.getElementById('btn-world');
+      if (btnTr) btnTr.classList.remove('active');
+      if (btnWorld) btnWorld.classList.remove('active');
 
       if (scope === 'tr') {
-        document.getElementById('btn-tr').classList.add('active');
+        if (btnTr) btnTr.classList.add('active');
         map.flyTo([39.1, 35.3], 6, { duration: 1.2 });
       } else {
-        document.getElementById('btn-world').classList.add('active');
+        if (btnWorld) btnWorld.classList.add('active');
         map.flyTo([38.0, 20.0], 3, { duration: 1.5 });
       }
     }
