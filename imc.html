@@ -860,6 +860,46 @@
       color: var(--toprak-orta);
       margin-top: 6px;
     }
+
+    /* Müellif İktibası / Epigraf Kutusu */
+    .author-epigraph {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fbf9f5 100%);
+      border: 1px solid var(--kenarlik);
+      border-left: 4px solid var(--altin-vurgu);
+      border-radius: 10px;
+      padding: 22px 28px;
+      margin: 0 0 22px 0;
+      box-shadow: 0 4px 14px rgba(43, 31, 23, 0.04);
+      text-align: center;
+    }
+    .author-epigraph blockquote {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--toprak-koyu);
+      letter-spacing: 0.2px;
+    }
+    .author-epigraph cite {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: var(--toprak-orta);
+    }
+    @media (max-width: 600px) {
+      .author-epigraph {
+        padding: 18px 18px;
+      }
+      .author-epigraph blockquote {
+        font-size: 1.12rem;
+      }
+    }
   </style>
   <!-- Image Right-Click & Drag Protection -->
   <script>
@@ -1054,6 +1094,12 @@
   </div>
 
   <div class="container">
+
+    <!-- Müellif İktibası / Epigraf -->
+    <figure class="author-epigraph">
+      <blockquote>“Şehirler köyleşmeli, köyler şehirleşmelidir.”</blockquote>
+      <cite>— Dr. Mimar Serkan Duman</cite>
+    </figure>
 
     <!-- İMC Hızlı İzah ve 4 Merhale -->
     <section class="imece-intro-card">
