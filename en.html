@@ -125,46 +125,200 @@
     gtag('js', new Date());
     gtag('config', 'G-N5JCQJNPX9');
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style id="sdmim-vitrin-v2">
+    :root {
+      --v-bg: #ffffff;
+      --v-surface: #f7f5f2;
+      --v-ink: #1a1917;
+      --v-muted: #5c5852;
+      --v-soft: #858079;
+      --v-line: #e6e1d9;
+      --v-line-strong: #d4cdc2;
+      --v-terracotta: #b84a27;
+      --v-container: 1180px;
+      --v-serif: 'Cormorant Garamond', Georgia, serif;
+    }
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--v-line); }
+    .site-header .header-inner { max-width: var(--v-container); margin: 0 auto; padding: 16px 24px 0; }
+    .site-header .header-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 0 14px; max-width: none; margin: 0; }
+    .brand-block { display: flex; flex-direction: column; text-decoration: none; color: var(--v-ink); }
+    .brand-mark { font-weight: 300; font-size: 30px; letter-spacing: 0.22em; line-height: 1; color: var(--v-ink); }
+    .brand-sub { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--v-soft); margin-top: 5px; white-space: nowrap; }
+    .site-header .header-meta { display: flex; align-items: center; gap: 16px; }
+    .site-header .social-strip { display: flex; align-items: center; gap: 10px; }
+    .site-header .social-strip a { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; opacity: 0.72; transition: opacity 0.2s, background 0.2s; }
+    .site-header .social-strip a:hover { opacity: 1; background: var(--v-surface); }
+    .site-header .social-strip img { width: 16px; height: 16px; object-fit: contain; filter: grayscale(100%) contrast(1.4); }
+    .lang-pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--v-line-strong); border-radius: 4px; padding: 5px 10px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+    .lang-pill strong { color: var(--v-terracotta); }
+    .lang-pill a { color: var(--v-muted); text-decoration: none; }
+    .lang-pill a:hover { color: var(--v-ink); }
+    .lang-sep { color: var(--v-line-strong); }
+    .zisofa-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--v-line-strong); border-radius: 4px; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--v-ink); background: var(--v-surface); white-space: nowrap; flex-shrink: 0; transition: all 0.2s; }
+    .zisofa-badge:hover { border-color: var(--v-terracotta); color: var(--v-terracotta); background: #fff; }
+    .site-header .header-nav { border-top: 1px solid #f0ece6; max-width: none; padding: 0; }
+    .site-header .nav-links { list-style: none; display: flex; align-items: center; gap: 26px; overflow-x: auto; scrollbar-width: none; margin: 0; padding: 0; }
+    .site-header .nav-links::-webkit-scrollbar { display: none; }
+    .site-header .nav-links a { display: inline-block; padding: 12px 0; font-size: 13.5px; color: var(--v-muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .site-header .nav-links a:hover { color: var(--v-ink); }
+    .site-header .nav-links a.active { color: var(--v-ink); font-weight: 500; border-bottom-color: var(--v-terracotta); }
+    .site-header .nav-links a.nav-imc { color: var(--v-terracotta); font-weight: 500; }
+
+    .hero-section { background: linear-gradient(180deg, var(--v-surface) 0%, #ffffff 100%); border-bottom: 1px solid var(--v-line); }
+    .hero-container { max-width: var(--v-container); margin: 0 auto; padding: 44px 24px 40px; display: grid; grid-template-columns: 1.02fr 1.18fr; gap: 44px; align-items: center; }
+    .hero-eyebrow { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--v-terracotta); margin-bottom: 14px; }
+    .hero-title { font-family: var(--v-serif); font-size: clamp(32px, 3.6vw, 46px); font-weight: 600; line-height: 1.14; color: var(--v-ink); margin: 0 0 18px; }
+    [dir="rtl"] .hero-title { font-family: 'Tajawal', 'Cairo', sans-serif; line-height: 1.3; font-size: clamp(28px, 3.2vw, 40px); }
+    .hero-lead { font-size: 15.5px; line-height: 1.75; color: var(--v-muted); margin: 0 0 24px; max-width: 520px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .btn-v-primary { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; background: var(--v-ink); color: #fff !important; text-decoration: none; font-size: 13.5px; font-weight: 500; border-radius: 4px; transition: background 0.2s; }
+    .btn-v-primary:hover { background: var(--v-terracotta); }
+    .btn-v-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; background: #fff; color: var(--v-ink) !important; border: 1px solid var(--v-line-strong); text-decoration: none; font-size: 13.5px; font-weight: 500; border-radius: 4px; transition: border-color 0.2s, color 0.2s; }
+    .btn-v-secondary:hover { border-color: var(--v-ink); color: var(--v-terracotta) !important; }
+    .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 20px; border-top: 1px solid var(--v-line); }
+    .metric-val { display: block; font-family: var(--v-serif); font-size: 26px; font-weight: 600; line-height: 1.1; color: var(--v-ink); }
+    [dir="rtl"] .metric-val { font-family: 'Tajawal', sans-serif; }
+    .metric-lbl { display: block; font-size: 11.5px; color: var(--v-soft); margin-top: 4px; line-height: 1.35; }
+
+    .hero-frame { position: relative; border-radius: 6px; overflow: hidden; background: #ece7df; box-shadow: 0 22px 48px -24px rgba(26,25,23,0.28); border: 1px solid var(--v-line); margin: 0; }
+    .hero-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #e7e2da; overflow: hidden; }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.65s ease, transform 0.8s ease; transform: scale(1.02); }
+    .hero-slide.active { opacity: 1; visibility: visible; transform: scale(1); z-index: 1; }
+    .hero-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+    .hero-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(26,25,23,0.45); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; line-height: 1; backdrop-filter: blur(4px); transition: background 0.2s; }
+    .hero-arrow:hover { background: rgba(184,74,39,0.9); border-color: transparent; }
+    .hero-arrow.prev { left: 12px; }
+    .hero-arrow.next { right: 12px; }
+    .hero-slide-counter { position: absolute; top: 12px; left: 12px; z-index: 4; background: rgba(26,25,23,0.72); color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; padding: 4px 9px; border-radius: 3px; direction: ltr; }
+    .hero-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #fff; border-top: 1px solid var(--v-line); font-size: 12px; color: var(--v-muted); }
+    .hero-caption-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .hero-caption-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-caption strong { color: var(--v-ink); font-weight: 600; }
+    .hero-dots { display: flex; align-items: center; gap: 6px; }
+    .hero-dot { appearance: none; width: 18px; height: 3px; border: 0; border-radius: 2px; background: var(--v-line-strong); cursor: pointer; padding: 0; transition: background 0.25s, width 0.25s; }
+    .hero-dot.active { background: var(--v-terracotta); width: 28px; }
+    .hero-caption a { color: var(--v-terracotta); text-decoration: none; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+
+    .site-footer.v2-footer { background: #181715; color: #d6d0c7; border-top: 3px solid var(--v-terracotta); margin-top: 48px; }
+    .v2-footer .footer-inner { max-width: var(--v-container); margin: 0 auto; padding: 52px 24px 36px; display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 40px; text-align: start; }
+    .v2-footer .footer-brand { font-weight: 300; font-size: 26px; letter-spacing: 0.22em; color: #fff; margin-bottom: 12px; }
+    .v2-footer .footer-desc { font-size: 13.5px; line-height: 1.75; color: #aba499; max-width: 360px; margin-bottom: 18px; }
+    .v2-footer .footer-ecosystem { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
+    .v2-footer .footer-ecosystem a { color: #e4ded5; text-decoration: none; }
+    .v2-footer .footer-ecosystem a:hover { color: #e28460; }
+    .v2-footer .footer-ecosystem span { color: #8c857b; }
+    .v2-footer .footer-heading { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
+    .v2-footer .footer-nav { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; padding: 0; margin: 0; }
+    .v2-footer .footer-nav a { color: #b7b0a5; text-decoration: none; }
+    .v2-footer .footer-nav a:hover { color: #fff; }
+    .v2-footer .footer-contact { font-size: 13.5px; line-height: 1.75; color: #b7b0a5; }
+    .v2-footer .footer-contact a { color: #e4ded5; text-decoration: none; }
+    .v2-footer .footer-bottom { max-width: var(--v-container); margin: 0 auto; padding: 18px 24px 26px; border-top: 1px solid #2b2926; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #857e75; }
+    .kvkk-box { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 18px; padding: 12px 14px; background: #f8f6f3; border: 1px solid #e4dfd7; border-radius: 6px; font-size: 12.5px; line-height: 1.55; color: #4a4641; }
+    .kvkk-box input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; accent-color: #b84a27; }
+
+    @media (max-width: 960px) {
+      .hero-container { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px 36px; }
+      .v2-footer .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      .site-header .header-inner { padding: 12px 16px 0; }
+      .brand-mark { font-size: 22px; letter-spacing: 0.16em; }
+      .brand-sub { font-size: 8.5px; letter-spacing: 0.08em; }
+      .site-header .social-strip { display: none; }
+      .site-header .header-meta { gap: 6px; }
+      .lang-pill { padding: 4px 7px; font-size: 11px; gap: 5px; }
+      .zisofa-badge { padding: 4px 7px; font-size: 10px; letter-spacing: 0.08em; }
+      .hero-container { padding: 24px 16px 28px; gap: 22px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions a { width: 100%; }
+      .hero-metrics { gap: 10px; }
+      .metric-val { font-size: 22px; }
+      .v2-footer .footer-inner { grid-template-columns: 1fr; padding: 40px 16px 28px; gap: 28px; }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-top">
-      <a href="en.html" class="logo-brand">SDMIM</a>
-      <div class="header-meta">
-        <div class="social-strip">
-          <a href="https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA" target="_blank" rel="noopener" aria-label="YouTube"><img src="images/youtube.png" alt="YouTube" loading="lazy" draggable="false"></a>
-          <a href="https://www.instagram.com/sdmim_/" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram.png" alt="Instagram" loading="lazy" draggable="false"></a>
-          <a href="https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="images/linkedin.png" alt="LinkedIn" loading="lazy" draggable="false"></a>
-          <a href="https://twitter.com/sdmim" target="_blank" rel="noopener" aria-label="Twitter"><img src="images/twitter.png" alt="Twitter" loading="lazy" draggable="false"></a>
-          <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook.png" alt="Facebook" loading="lazy" draggable="false"></a>
+    <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <a href="en.html" class="brand-block">
+          <span class="brand-mark">SDMIM</span>
+          <span class="brand-sub">Dr. Architect Serkan Duman</span>
+        </a>
+        <div class="header-meta">
+          <div class="social-strip">
+            <a href="https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA" target="_blank" rel="noopener" aria-label="YouTube"><img src="images/youtube.png" alt="YouTube" draggable="false"></a>
+            <a href="https://www.instagram.com/sdmim_/" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram.png" alt="Instagram" draggable="false"></a>
+            <a href="https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="images/linkedin.png" alt="LinkedIn" draggable="false"></a>
+            <a href="https://twitter.com/sdmim" target="_blank" rel="noopener" aria-label="Twitter"><img src="images/twitter.png" alt="Twitter" draggable="false"></a>
+            <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook.png" alt="Facebook" draggable="false"></a>
+          </div>
+          <div class="lang-pill">
+            <a href="index.html">TR</a><span class="lang-sep">|</span><strong>EN</strong><span class="lang-sep">|</span><a href="ar.html">العربية</a>
+          </div>
+          <a href="https://www.zisofa.com/" target="_blank" rel="noopener" class="zisofa-badge" title="ZISOFA — Monolithic Earthen & Silent Luxury Architecture">ZISOFA ↗</a>
         </div>
-        <div class="lang-selector" style="font-size:13px; font-weight:500;"><a href="index.html" style="color:#888; text-decoration:none;">TR</a> | <strong style="color:var(--color-terracotta, #de5021);">EN</strong> | <a href="ar.html" style="color:#888; text-decoration:none;">العربية</a></div>
-        <a href="http://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA"><img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false"></a>
       </div>
+      <nav class="header-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="en.html" class="active">SDMIM</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="news.html">News &amp; Media</a></li>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="imc.html" class="nav-imc">IMC</a></li>
+        </ul>
+      </nav>
     </div>
-            <nav class="header-nav" aria-label="Main Navigation">
-      <ul class="nav-links">
-        <li><a href="en.html" class="active">SDMIM</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="news.html">News &amp; Media</a></li>
-        <li><a href="articles.html">Articles</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="imc.html">IMC</a></li>
-      </ul>
-    </nav>
   </header>
 
-  <main class="main-container">
-    <div class="page-title-block">
-      <h1>Contemporary Earthen Architecture &amp; Biophilic Design</h1>
-      <p class="subtitle">Dr. Architect Serkan Duman | SDMIM &amp; ZISOFA</p>
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">Earthen Architecture · Biophilic Design · <span style="white-space:nowrap;">2010–2026</span></span>
+        <h1 class="hero-title">From Earth to Space,<br>Architecture in Harmony with Nature.</h1>
+        <p class="hero-lead">
+          Led by Dr. Architect Serkan Duman — bespoke residences, complexes, and international field builds crafted in adobe, rammed earth, stone, and mass timber, uniting ancestral tectonic wisdom with contemporary engineering.
+        </p>
+        <div class="hero-actions">
+          <a href="projects.html" class="btn-v-primary">Explore Projects</a>
+          <a href="contact.html#contactForm" class="btn-v-secondary">Project &amp; Consultation</a>
+        </div>
+        <div class="hero-metrics">
+          <div><span class="metric-val">36+</span><span class="metric-lbl">Earthen &amp; Natural Projects</span></div>
+          <div><span class="metric-val">16 Years</span><span class="metric-lbl">Field Mastery &amp; Scholarship</span></div>
+          <div><span class="metric-val">3 Continents</span><span class="metric-lbl">Türkiye, Africa &amp; Middle East</span></div>
+        </div>
+      </div>
+      <figure class="hero-frame" id="heroSlider" aria-label="Featured Projects Showcase">
+        <div class="hero-stage">
+          <span class="hero-slide-counter" id="heroCounter">01 / 06</span>
+          <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="Previous project">&#8249;</button>
+          <button type="button" class="hero-arrow next" id="heroNext" aria-label="Next project">&#8250;</button>
+          <a href="projeler/kocalar-evi.html" class="hero-slide active" data-title="KOCALAR HOUSE" data-meta="Earthen Architecture, 2023" data-href="projeler/kocalar-evi.html"><img src="images/galeri/6bd410_e5ec31d5e0f0494cad0be925260d81ca~mv2.jpg" alt="Kocalar House — SDMIM" draggable="false"></a>
+          <a href="projeler/malavi-kerpic-yardim-konutlari.html" class="hero-slide" data-title="MALAWI ADOBE RESIDENCES" data-meta="Field Construction, 2026" data-href="projeler/malavi-kerpic-yardim-konutlari.html"><img src="images/malavi/malavi-acilis-drone-01.jpg" alt="Malawi Adobe Residences — SDMIM" draggable="false"></a>
+          <a href="projeler/ucgen-ev.html" class="hero-slide" data-title="TRIANGLE HOUSE" data-meta="Hybrid Earthen Residence, 2026" data-href="projeler/ucgen-ev.html"><img src="images/galeri/6bd410_eba5fa0d329242afba48ff5a74c24c36~mv2.jpg" alt="Triangle House — SDMIM" draggable="false"></a>
+          <a href="projeler/asilsoy-evi.html" class="hero-slide" data-title="ASILSOY HOUSE" data-meta="Earthen Architecture, 2023" data-href="projeler/asilsoy-evi.html"><img src="images/galeri/6bd410_0ae474f314734a8b8df85a29c3540f7b~mv2.jpg" alt="Asilsoy House — SDMIM" draggable="false"></a>
+          <a href="projeler/kursunlar-evi.html" class="hero-slide" data-title="KURSUNLAR HOUSE" data-meta="Completed Earth Structure, 2022" data-href="projeler/kursunlar-evi.html"><img src="images/kursunlar-evi/kursunlar-evi-02-tamamlanan-toprak-yapi.jpg" alt="Kursunlar House — SDMIM" draggable="false"></a>
+          <a href="projeler/kemalpasada-ev.html" class="hero-slide" data-title="HOUSE IN KEMALPASA" data-meta="Adobe &amp; Timber Build, 2023" data-href="projeler/kemalpasada-ev.html"><img src="images/kemalpasada-ev/kemalpasa-ev-05-ahsap-ve-sivali-cephe.jpg" alt="House in Kemalpasa — SDMIM" draggable="false"></a>
+        </div>
+        <figcaption class="hero-caption">
+          <div class="hero-caption-left">
+            <span class="hero-caption-title" id="heroCaptionTitle"><strong>KOCALAR HOUSE</strong> &middot; Earthen Architecture, 2023</span>
+            <div class="hero-dots" id="heroDots" role="tablist"></div>
+          </div>
+          <a href="projeler/kocalar-evi.html" id="heroCaptionLink">View Project →</a>
+        </figcaption>
+      </figure>
     </div>
+  </section>
 
-    <!-- Hero Banner -->
-    <div class="guide-hero-banner">
-      <img src="images/galeri/11062b_68b4fdb6b17e43898d117d206f5fa001~mv2_d_4500_3000_s_4_2.jpg" alt="Biophilic &amp; Earthen Architecture" width="1200" height="260" loading="lazy" draggable="false">
-    </div>
+  <main class="main-container">
 
     <div class="quote-banner">
       <blockquote>"Architecture is the materialization of man's relationship with existence, nature, and the divine order."</blockquote>
@@ -260,6 +414,10 @@
           <label for="msgInput">Project Details &amp; Location</label>
           <textarea id="msgInput" name="message" class="form-control" placeholder="Please describe your project site, scale, and intended timeline..." required></textarea>
         </div>
+                <label class="kvkk-box">
+          <input type="checkbox" name="kvkk_consent" value="accepted" required>
+          <span>I acknowledge that my contact details submitted through this form will be processed by SDMIM Architecture solely for responding to my inquiry and architectural consultation, in accordance with KVKK (Law No. 6698) and applicable data protection regulations.</span>
+        </label>
         <button type="submit" class="btn-terracotta">Send Inquiry</button>
       </form>
     </section>
@@ -276,9 +434,78 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner"><p>&copy;2026 by SDMIM Architecture | Dr. Architect Serkan Duman</p></div>
+    <footer class="site-footer v2-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">SDMIM</div>
+        <p class="footer-desc">Founded by Dr. Architect Serkan Duman — architectural practice specializing in adobe, rammed earth, stone, Alker, and mass timber structures grounded in ancestral craft and contemporary engineering.</p>
+        <div class="footer-ecosystem">
+          <a href="https://www.zisofa.com/" target="_blank" rel="noopener">ZISOFA ↗ <span>— Monolithic earthen &amp; silent luxury architecture</span></a>
+          <a href="imc.html">IMC ↗ <span>— Collective Earthen Housing Map</span></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Navigation</div>
+        <ul class="footer-nav">
+          <li><a href="en.html">SDMIM</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="news.html">News &amp; Media</a></li>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Studio &amp; Contact</div>
+        <div class="footer-contact">
+          Şeyhsinan Mah. Hülya Sk. Amaç İşhanı Kat:3 No:24<br>Çorlu / Tekirdağ / Türkiye<br><br>
+          <a href="tel:+902826541413">+90 282 654 14 13</a> &middot; <a href="tel:+905530648444">+90 553 064 84 44</a><br>
+          <a href="mailto:sdmimmimarlik@gmail.com">sdmimmimarlik@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SDMIM &middot; Dr. Architect Serkan Duman. All rights reserved.</span>
+      <span><a href="index.html" style="color:#b7b0a5;text-decoration:none;">TR</a> &middot; <strong style="color:#fff;">EN</strong> &middot; <a href="ar.html" style="color:#b7b0a5;text-decoration:none;">العربية</a></span>
+    </div>
   </footer>
   <script src="js/main.js?v=20261130"></script>
+  <script>
+    (function () {
+      const sliderEl = document.getElementById('heroSlider');
+      if (!sliderEl) return;
+      const slides = Array.from(sliderEl.querySelectorAll('.hero-slide'));
+      const dotsEl = document.getElementById('heroDots');
+      const counterEl = document.getElementById('heroCounter');
+      const capTitleEl = document.getElementById('heroCaptionTitle');
+      const capLinkEl = document.getElementById('heroCaptionLink');
+      const prevBtn = document.getElementById('heroPrev');
+      const nextBtn = document.getElementById('heroNext');
+      if (!slides.length) return;
+      let idx = 0, timer = null, touchStartX = 0;
+      dotsEl.innerHTML = slides.map((_, i) => '<button type="button" class="hero-dot' + (i === 0 ? ' active' : '') + '" aria-label="Slide ' + (i + 1) + '"></button>').join('');
+      const dots = Array.from(dotsEl.querySelectorAll('.hero-dot'));
+      function showSlide(n) {
+        idx = (n + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        const active = slides[idx];
+        counterEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+        capTitleEl.innerHTML = '<strong>' + active.dataset.title + '</strong> &middot; ' + active.dataset.meta;
+        capLinkEl.setAttribute('href', active.dataset.href);
+      }
+      function startAuto() { stopAuto(); timer = setInterval(() => showSlide(idx + 1), 4500); }
+      function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+      prevBtn.addEventListener('click', () => { showSlide(idx - 1); startAuto(); });
+      nextBtn.addEventListener('click', () => { showSlide(idx + 1); startAuto(); });
+      dots.forEach((d, i) => d.addEventListener('click', () => { showSlide(i); startAuto(); }));
+      sliderEl.addEventListener('mouseenter', stopAuto);
+      sliderEl.addEventListener('mouseleave', startAuto);
+      sliderEl.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; stopAuto(); }, { passive: true });
+      sliderEl.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - touchStartX; if (Math.abs(dx) > 40) showSlide(dx < 0 ? idx + 1 : idx - 1); startAuto(); }, { passive: true });
+      showSlide(0);
+      startAuto();
+    })();
+  </script>
 </body>
 </html>

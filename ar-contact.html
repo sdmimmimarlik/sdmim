@@ -181,6 +181,7 @@
     gtag('js', new Date());
     gtag('config', 'G-N5JCQJNPX9');
   </script>
+  <style>.kvkk-consent-box{display:flex;align-items:flex-start;gap:10px;margin:14px 0 18px;padding:12px 14px;background:#f8f6f3;border:1px solid #e4dfd7;border-radius:6px;font-size:12.5px;line-height:1.55;color:#4a4641;}.kvkk-consent-box input[type="checkbox"]{margin-top:3px;width:16px;height:16px;flex-shrink:0;accent-color:#de5021;}</style>
 </head>
 <body>
   <header class="site-header">
@@ -205,7 +206,7 @@
           </a>
         </div>
         <div class="lang-selector" style="font-size:13px; font-weight:500;"><a href="iletisim-contact.html" style="color:#888; text-decoration:none;">TR</a> | <a href="contact.html" style="color:#888; text-decoration:none;">EN</a> | <strong style="color:var(--color-terracotta, #de5021);">العربية</strong></div>
-        <a href="http://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA">
+        <a href="https://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA">
           <img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false">
         </a>
       </div>
@@ -254,7 +255,7 @@
         </div>
 
         <div class="contact-info-item">
-          <h3>Sosyal Medya</h3>
+          <h3>التواصل الاجتماعي</h3>
           <div class="social-strip" style="margin-top: 10px;">
             <a href="https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA" target="_blank" rel="noopener"><img src="images/youtube.png" alt="YouTube" loading="lazy" draggable="false"></a>
             <a href="https://www.instagram.com/sdmim_/" target="_blank" rel="noopener"><img src="images/instagram.png" alt="Instagram" loading="lazy" draggable="false"></a>
@@ -265,8 +266,8 @@
         </div>
 
         <div class="contact-info-item" style="margin-top: 30px;">
-          <h3>Partner Kuruluş:</h3>
-          <a href="http://www.zisofa.com/" target="_blank" rel="noopener" title="ZISOFA">
+          <h3>العلامة الشريكة:</h3>
+          <a href="https://www.zisofa.com/" target="_blank" rel="noopener" title="ZISOFA">
             <img src="images/zisofa.png" alt="ZISOFA Doğal Hayat" style="width: 140px; margin-top: 8px;" loading="lazy" draggable="false">
           </a>
         </div>
@@ -274,27 +275,31 @@
 
       <!-- Form Column -->
       <div class="contact-form-col">
-        <h2>Mesaj Bırakın</h2>
+        <h2>اترك رسالة</h2>
         <form class="contact-form" id="contactForm" action="https://formsubmit.co/sdmimmimarlik@gmail.com" method="POST">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_subject" value="SDMIM Web Sitesi - Yeni İletişim Mesajı">
           <input type="hidden" name="_template" value="table">
           <div class="form-group">
-            <label for="contactName">Ad Soyad</label>
-            <input type="text" id="contactName" name="name" class="form-control" placeholder="Adınız ve Soyadınız" required>
+            <label for="contactName">الاسم الكامل</label>
+            <input type="text" id="contactName" name="name" class="form-control" placeholder="الاسم واللقب" required>
           </div>
           <div class="form-group">
-            <label for="contactEmail">Email *</label>
+            <label for="contactEmail">البريد الإلكتروني *</label>
             <input type="email" id="contactEmail" name="email" class="form-control" placeholder="eposta@alanadiniz.com" required>
           </div>
           <div class="form-group">
-            <label for="contactPhone">Telefon</label>
+            <label for="contactPhone">رقم الهاتف / واتساب</label>
             <input type="tel" id="contactPhone" name="phone" class="form-control" placeholder="+90 5XX XXX XX XX">
           </div>
           <div class="form-group">
-            <label for="contactMsg">Mesajınız *</label>
-            <textarea id="contactMsg" name="message" class="form-control" placeholder="Projeniz veya sorunuz hakkında detay veriniz..." required></textarea>
+            <label for="contactMsg">تفاصيل المشروع أو الاستفسار *</label>
+            <textarea id="contactMsg" name="message" class="form-control" placeholder="يرجى ذكر تفاصيل المشروع والموقع..." required></textarea>
           </div>
+                    <label class="kvkk-consent-box">
+            <input type="checkbox" name="kvkk_consent" value="accepted" required>
+            <span><strong>إشعار الخصوصية وحماية البيانات (KVKK):</strong> أقرّ بموافقتي على معالجة بيانات التواصل والمشروع المرسلة عبر هذا النموذج من قِبل مكتب SDMIM (د. معمار سركان دومان) حصرياً بغرض الرد على استفساري وتقديم الاستشارة المعمارية وفق قانون حماية البيانات الشخصية رقم 6698.</span>
+          </label>
           <button type="submit" class="btn-terracotta" style="width: 100%;">إرسال الرسالة</button>
         </form>
       </div>
