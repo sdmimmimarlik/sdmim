@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -166,63 +166,801 @@
   <meta name="keywords" content="Dr. Mimar Serkan Duman, SDMIM, kerpiç, kerpiç ev, toprak mimari, toprak ev, doğal yapılar, doğal ev, sıkıştırılmış toprak, rammed earth, alker, saman ev, masif ahşap, biyofilik mimari, ekolojik mimarlık, sürdürülebilir mimarlık, toprak villa, earthen architecture, contemporary adobe architecture, pisé, doğal yapı rehberi, ZISOFA, İMC imece mesken, Hassan Fathy, Hasan Fethi, Abdel-Wahed El-Wakil, Abdülvahid el-Vekil, Turgut Cansever">
 </head>
 <body>
-  <div class="home-wrapper">
-    <h1 style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">SDMIM | Dr. Mimar Serkan Duman | Doğal Yapılar, Kerpiç &amp; Toprak Mimarlık</h1>
-    <main class="home-stage" aria-label="SDMIM Ana Sayfa Menüsü">
-      <!-- 1. Doğal Yapılar -->
-      <a href="dogal-yapilar.html" class="home-circle-card" aria-label="Doğal Yapılar">
-        <img src="images/rehber.gif" alt="Doğal Yapılar Rehberi" width="278" height="278" loading="lazy" draggable="false">
-        <div class="circle-overlay">
-          <span class="circle-overlay-text">doğal yapılar</span>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="logo-brand">SDMIM</a>
+      <div class="header-meta">
+        <div class="social-strip">
+          <a href="https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA" target="_blank" rel="noopener" aria-label="YouTube">
+            <img src="images/youtube.png" alt="YouTube" loading="lazy" draggable="false">
+          </a>
+          <a href="https://www.instagram.com/sdmim_/" target="_blank" rel="noopener" aria-label="Instagram">
+            <img src="images/instagram.png" alt="Instagram" loading="lazy" draggable="false">
+          </a>
+          <a href="https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <img src="images/linkedin.png" alt="LinkedIn" loading="lazy" draggable="false">
+          </a>
+          <a href="https://twitter.com/sdmim" target="_blank" rel="noopener" aria-label="Twitter">
+            <img src="images/twitter.png" alt="Twitter" loading="lazy" draggable="false">
+          </a>
+          <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook">
+            <img src="images/facebook.png" alt="Facebook" loading="lazy" draggable="false">
+          </a>
         </div>
-      </a>
-      
-      <!-- 2. Projeler -->
-      <a href="projeler.html" class="home-circle-card" aria-label="Projeler">
-        <img src="images/projeler.gif" alt="Projeler" width="278" height="278" loading="lazy" draggable="false">
-        <div class="circle-overlay">
-          <span class="circle-overlay-text">projeler</span>
-        </div>
-      </a>
+        <div class="lang-selector" style="font-size:13px; font-weight:500;"><strong style="color:var(--color-terracotta, #de5021);">TR</strong> | <a href="en.html" style="color:#888; text-decoration:none;">EN</a> | <a href="ar.html" style="color:#888; text-decoration:none;">العربية</a></div>
+        <a href="http://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA">
+          <img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false">
+        </a>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Ana Menü">
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Projeler</a></li>
+        <li><a href="dogal-yapilar.html">Doğal Yapı Rehberi</a></li>
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="haberler.html">Haberler</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="iletisim-contact.html">İletişim</a></li>
+        <li><a href="imc.html">İMC</a></li>
+      </ul>
+    </nav>
+  </header>
 
-      <!-- 3. Hakkımızda -->
-      <a href="hakkimizda.html" class="home-circle-card" aria-label="Hakkımızda">
-        <img src="images/hakkimizda.gif" alt="Hakkımızda" width="278" height="278" loading="lazy" draggable="false">
-        <div class="circle-overlay">
-          <span class="circle-overlay-text">hakkımızda</span>
+  <main class="main-container">
+    <div class="page-title-block">
+      <h1>SDMIM | Doğal Yapı &amp; Toprak Mimarlık Projeleri</h1>
+      <p class="subtitle">Dr. Mimar Serkan Duman &middot; Kerpiç, Sıkıştırılmış Toprak, Ahşap ve Biyofilik Mimarlık Külliyatı</p>
+    </div>
+
+    
+
+    <!-- Kategori Filtre Butonları -->
+    <div class="filter-bar" id="projectFilterBar">
+      <button class="filter-btn active" data-filter="dogal">Doğal Yapı Projeleri (36)</button>
+      <button class="filter-btn" data-filter="mimari">Mimari Projeler (9)</button>
+      <button class="filter-btn" data-filter="icmekan">İç Mekan Projeleri (4)</button>
+      <button class="filter-btn" data-filter="all">Tüm Projeler (49)</button>
+    </div>
+
+    <!-- KRONOLOJİK ZAMAN ÇİZELGESİ -->
+    <section class="timeline-section" aria-label="Zaman Çizelgesi">
+      <div class="timeline-header-bar">
+        <div class="timeline-title-group">
+          <span class="timeline-tag">KRONOLOJİK SEYİR</span>
+          <h2 class="timeline-heading">Zaman Çizelgesi</h2>
+        </div>
+        <div class="timeline-status-info" id="timeline-status-text">
+          Tüm merhaleler listeleniyor <span class="timeline-count-badge">49 Proje</span>
+        </div>
+      </div>
+
+      <div class="timeline-nav-wrapper">
+        <div class="timeline-track-rail">
+          <button type="button" class="timeline-node-btn active" data-year="all" onclick="filterByYear('all')">
+            <span>Tümü</span>
+            <span class="node-pill-count">49</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2026" onclick="filterByYear('2026')">
+            <span>2026</span>
+            <span class="node-pill-count">2</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2025" onclick="filterByYear('2025')">
+            <span>2025</span>
+            <span class="node-pill-count">1</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2023" onclick="filterByYear('2023')">
+            <span>2023</span>
+            <span class="node-pill-count">4</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2022" onclick="filterByYear('2022')">
+            <span>2022</span>
+            <span class="node-pill-count">4</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2021" onclick="filterByYear('2021')">
+            <span>2021</span>
+            <span class="node-pill-count">10</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2018" onclick="filterByYear('2018')">
+            <span>2018</span>
+            <span class="node-pill-count">2</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2017" onclick="filterByYear('2017')">
+            <span>2017</span>
+            <span class="node-pill-count">8</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2016" onclick="filterByYear('2016')">
+            <span>2016</span>
+            <span class="node-pill-count">5</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2015" onclick="filterByYear('2015')">
+            <span>2015</span>
+            <span class="node-pill-count">3</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2014" onclick="filterByYear('2014')">
+            <span>2014</span>
+            <span class="node-pill-count">3</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2013" onclick="filterByYear('2013')">
+            <span>2013</span>
+            <span class="node-pill-count">2</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2012" onclick="filterByYear('2012')">
+            <span>2012</span>
+            <span class="node-pill-count">2</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2011" onclick="filterByYear('2011')">
+            <span>2011</span>
+            <span class="node-pill-count">2</span>
+          </button>
+          <button type="button" class="timeline-node-btn" data-year="2010" onclick="filterByYear('2010')">
+            <span>2010</span>
+            <span class="node-pill-count">1</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proje Listesi -->
+    <div class="projects-grid" id="projectsGrid">
+      <a href="projeler/ucgen-ev.html" class="project-card" data-category="dogal" data-year="2026">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2026</span>
+          <img src="images/galeri/6bd410_eba5fa0d329242afba48ff5a74c24c36~mv2.jpg" alt="ÜÇGEN EV" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">ÜÇGEN EV</h3>
+          <p class="project-card-meta">ÜÇGEN EV| HİBRİT YAPI PROJESİ | 2026</p>
         </div>
       </a>
-
-      <!-- 4. Haberler -->
-      <a href="haberler.html" class="home-circle-card" aria-label="Haberler">
-        <img src="images/haberler.gif" alt="Haberler" width="278" height="278" loading="lazy" draggable="false">
-        <div class="circle-overlay">
-          <span class="circle-overlay-text">haberler</span>
+      <a href="projeler/malavi-kerpic-yardim-konutlari.html" class="project-card" data-category="dogal" data-year="2026">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2026</span>
+          <img src="images/malavi/malavi-acilis-drone-01.jpg" alt="MALAVİ KERPİÇ YARDIM KONUTLARI" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">MALAVİ KERPİÇ YARDIM KONUTLARI</h3>
+          <p class="project-card-meta">MALAVİ'DE KERPİÇ YARDIM KONUTLARI | DOĞAL YAPI PROJESİ | 2026</p>
         </div>
       </a>
-
-      <!-- 5. Blog -->
-      <a href="blog.html" class="home-circle-card" aria-label="Blog">
-        <img src="images/blog.gif" alt="Blog" width="278" height="278" loading="lazy" draggable="false">
-        <div class="circle-overlay">
-          <span class="circle-overlay-text">blog</span>
+      <a href="projeler/hamidiye-kulliyesi.html" class="project-card" data-category="dogal" data-year="2025">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2025</span>
+          <img src="images/galeri/6bd410_e1903562e2564442821d868b2d55d2d0~mv2.jpg" alt="HAMİDİYE KÜLLİYESİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">HAMİDİYE KÜLLİYESİ</h3>
+          <p class="project-card-meta">ZANZİBAR HAMİDİYE KÜLLİYESİ| DOĞAL YAPI PROJESİ | 2025</p>
         </div>
       </a>
-
-      <!-- 6. İletişim -->
-      <a href="iletisim-contact.html" class="home-circle-card" aria-label="İletişim">
-        <img src="images/iletisim.gif" alt="İletişim" width="278" height="278" loading="lazy" draggable="false">
-        <div class="circle-overlay">
-          <span class="circle-overlay-text">iletişim</span>
+      <a href="projeler/kemalpasada-ev.html" class="project-card" data-category="dogal" data-year="2023">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2023</span>
+          <img src="images/kemalpasada-ev/kemalpasa-ev-05-ahsap-ve-sivali-cephe.jpg" alt="KEMALPAŞA'DA EV" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">KEMALPAŞA'DA EV</h3>
+          <p class="project-card-meta">KEMALPAŞA'DA EV | DOĞAL YAPI PROJESİ | 2023</p>
         </div>
       </a>
-    </main>
+      <a href="projeler/kocalar-evi.html" class="project-card" data-category="dogal" data-year="2023">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2023</span>
+          <img src="images/galeri/6bd410_e5ec31d5e0f0494cad0be925260d81ca~mv2.jpg" alt="KOCALAR EVİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">KOCALAR EVİ</h3>
+          <p class="project-card-meta">KOCALAR EVİ | DOĞAL YAPI PROJESİ | 2023</p>
+        </div>
+      </a>
+      <a href="projeler/asilsoy-evi.html" class="project-card" data-category="dogal" data-year="2023">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2023</span>
+          <img src="images/galeri/6bd410_0ae474f314734a8b8df85a29c3540f7b~mv2.jpg" alt="ASILSOY EVİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">ASILSOY EVİ</h3>
+          <p class="project-card-meta">ASILSOY EVİ| DOĞAL YAPI PROJESİ | 2023</p>
+        </div>
+      </a>
+      <a href="projeler/senkoy-evi.html" class="project-card" data-category="dogal" data-year="2023">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2023</span>
+          <img src="images/galeri/6bd410_8e81c79ea2ec4b15999543368dabb2e0~mv2.jpg" alt="ŞENKÖY EVİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">ŞENKÖY EVİ</h3>
+          <p class="project-card-meta">ŞENKÖY EVİ | DOĞAL YAPI PROJESİ | 2023</p>
+        </div>
+      </a>
+      <a href="projeler/yurtalan-evi.html" class="project-card" data-category="dogal" data-year="2022">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2022</span>
+          <img src="images/galeri/6bd410_34bdb4348b0a47da906bbe5c2edae6c9~mv2.jpg" alt="YURTALAN EVİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">YURTALAN EVİ</h3>
+          <p class="project-card-meta">YURTALAN EVİ | DOĞAL YAPI PROJESİ | 2022</p>
+        </div>
+      </a>
+      <a href="projeler/kursunlar-evi.html" class="project-card" data-category="dogal" data-year="2022">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2022</span>
+          <img src="images/kursunlar-evi/kursunlar-evi-02-tamamlanan-toprak-yapi.jpg" alt="KURŞUNLAR EVİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">KURŞUNLAR EVİ</h3>
+          <p class="project-card-meta">KURŞUNLAR EVİ | DOĞAL YAPI PROJESİ | 2022</p>
+        </div>
+      </a>
+      <a href="projeler/mantikut-tayr-bahcesi.html" class="project-card" data-category="dogal" data-year="2022">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2022</span>
+          <img src="images/galeri/6bd410_553d3f1d110d4f4e8a3ff06445fdfc3c~mv2.jpg" alt="MANTIKU’t-TAYR BAHÇESİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">MANTIKU’t-TAYR BAHÇESİ</h3>
+          <p class="project-card-meta">MANTIKU’t-TAYR BAHÇESİ | DOĞAL YAPI PROJESİ | 2022</p>
+        </div>
+      </a>
+      <a href="projeler/yildiz-evi.html" class="project-card" data-category="dogal" data-year="2022">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2022</span>
+          <img src="images/galeri/6bd410_4d3aa5dbadab48249d7a7cebbf9ee971~mv2.jpg" alt="YILDIZ EVİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">YILDIZ EVİ</h3>
+          <p class="project-card-meta">YILDIZ EVİ | DOĞAL YAPI PROJESİ | 2022</p>
+        </div>
+      </a>
+      <a href="projeler/ganada-okul.html" class="project-card" data-category="dogal" data-year="2021">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2021</span>
+          <img src="images/galeri/6bd410_fec3b57d69c947e1bc3df3b3db5989f5~mv2.jpg" alt="GANA'DA OKUL" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">GANA'DA OKUL</h3>
+          <p class="project-card-meta">GANA'DA OKUL | DOĞAL YAPI PROJESİ | 2021</p>
+        </div>
+      </a>
+      <a href="projeler/ah-evi.html" class="project-card" data-category="dogal" data-year="2021">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2021</span>
+          <img src="images/galeri/6bd410_e3479527d8df424fbb8546c630035106~mv2.jpg" alt="AH EVİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">AH EVİ</h3>
+          <p class="project-card-meta">AH EVİ | BODRUM | DOĞAL YAPI PROJESİ | 2021</p>
+        </div>
+      </a>
+      <a href="projeler/ankara-koy-konaklari-tip-2.html" class="project-card" data-category="dogal" data-year="2021">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2021</span>
+          <img src="images/galeri/6bd410_9c17b52114dc44028444f5d6d1378be8~mv2.jpg" alt="TİP 2 KÖY KONAKLARI" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">TİP 2 KÖY KONAKLARI</h3>
+          <p class="project-card-meta">ANKARA KÖY KONAKLARI TİP 2  | DOĞAL YAPI PROJESİ | 2021</p>
+        </div>
+      </a>
+      <a href="projeler/ankara-koy-konaklari.html" class="project-card" data-category="dogal" data-year="2021">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2021</span>
+          <img src="images/galeri/6bd410_867666a9bece423986475d34c7206c6d~mv2.jpg" alt="ANKARA KÖY KONAKLARI" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">ANKARA KÖY KONAKLARI</h3>
+          <p class="project-card-meta">ANKARA KÖY KONAKLARI | DOĞAL YAPI PROJESİ | 2021</p>
+        </div>
+      </a>
+      <a href="projeler/ankara-koy-konaklari-tip-3.html" class="project-card" data-category="dogal" data-year="2021">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2021</span>
+          <img src="images/galeri/6bd410_d47f1b4ba6d84c4e88a47561091d4cdb~mv2.jpg" alt="TİP 3 KÖY KONAKLARI" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">TİP 3 KÖY KONAKLARI</h3>
+          <p class="project-card-meta">ANKARA KÖY KONAKLARI TİP 3  | DOĞAL YAPI PROJESİ | 2021</p>
+        </div>
+      </a>
+      <a href="projeler/dascilar-evi.html" class="project-card" data-category="dogal" data-year="2021">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2021</span>
+          <img src="images/galeri/6bd410_db1770232c0c4cf181b0a4f220d73ec5~mv2.jpg" alt="DAŞÇILAR EVİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">DAŞÇILAR EVİ</h3>
+          <p class="project-card-meta">DAŞÇILAR EVİ | DOĞAL YAPI PROJESİ | 2021</p>
+        </div>
+      </a>
+      <a href="projeler/samanlik-ev.html" class="project-card" data-category="dogal" data-year="2021">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2021</span>
+          <img src="images/galeri/6bd410_8a247e8192c3429b91c028602f0ecee4~mv2.jpg" alt="SAMANLIK EV" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">SAMANLIK EV</h3>
+          <p class="project-card-meta">SAMANLIK EV | DOĞAL YAPI PROJESİ | 2021</p>
+        </div>
+      </a>
+      <a href="projeler/ankara-koy-konaklari-tip-1.html" class="project-card" data-category="dogal" data-year="2021">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2021</span>
+          <img src="images/galeri/6bd410_28fd3e8a556b4861bb6da6bc30887a89~mv2.jpg" alt="TİP 1 KÖY KONAKLARI" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">TİP 1 KÖY KONAKLARI</h3>
+          <p class="project-card-meta">ANKARA KÖY KONAKLARI TİP 1  | DOĞAL YAPI PROJESİ | 2021</p>
+        </div>
+      </a>
+      <a href="projeler/tanzanyada-cami.html" class="project-card" data-category="dogal" data-year="2021">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2021</span>
+          <img src="images/galeri/6bd410_42bf5b4894bb41928f25901b9fcdaaa9~mv2.jpg" alt="TANZANYA'DA CAMİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">TANZANYA'DA CAMİ</h3>
+          <p class="project-card-meta">TANZANYA'DA CAMİ | DOĞAL YAPI PROJESİ | 2021</p>
+        </div>
+      </a>
+      <a href="projeler/aidata-ofis.html" class="project-card" data-category="icmekan" data-year="2021">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2021</span>
+          <img src="images/galeri/6bd410_5093150f323c471c9338c348f126c19e~mv2.jpg" alt="AIDATA OFİS İÇ MEKAN TASARIMI" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">İç Mekan Projesi</span>
+          <h3 class="project-card-title">AIDATA OFİS İÇ MEKAN TASARIMI</h3>
+          <p class="project-card-meta">AIDATA OFİS | İÇ MEKAN PROJESİ | 2021</p>
+        </div>
+      </a>
+      <a href="projeler/ergani-tarim-mudurlugu.html" class="project-card" data-category="dogal" data-year="2018">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2018</span>
+          <img src="images/galeri/6bd410_e94315fc284b4337a7c884f5ddf61838~mv2.jpg" alt="ERGANİ TARIM MÜDÜRLÜĞÜ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">ERGANİ TARIM MÜDÜRLÜĞÜ</h3>
+          <p class="project-card-meta">ERGANİ TARIM MÜDÜRLÜĞÜ ve SOSYAL MERKEZ |DOĞAL YAPI PROJESİ | 2018  </p>
+        </div>
+      </a>
+      <a href="projeler/avlu-evi.html" class="project-card" data-category="dogal" data-year="2018">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2018</span>
+          <img src="images/galeri/6bd410_5d3957d3bc574b8ba24ced1ec2270300~mv2.jpg" alt="AVLU EVİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">AVLU EVİ</h3>
+          <p class="project-card-meta">AVLU EVİ | ÇANAKKALE | DOĞAL YAPI PROJESİ | 2018</p>
+        </div>
+      </a>
+      <a href="projeler/apartman-c1.html" class="project-card" data-category="mimari" data-year="2017">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2017</span>
+          <img src="images/galeri/6bd410_e8540be91a594e2f828528791235de28~mv2.jpg" alt="APARTMAN C1" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Mimari Proje</span>
+          <h3 class="project-card-title">APARTMAN C1</h3>
+          <p class="project-card-meta">APARTMAN C1 | KONUT PROJESİ | 2017</p>
+        </div>
+      </a>
+      <a href="projeler/ganada-klinik.html" class="project-card" data-category="dogal" data-year="2017">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2017</span>
+          <img src="images/galeri/6bd410_680b2d84d2bd45f588348187444cdff6~mv2.jpg" alt="GANA'DA KLİNİK" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">GANA'DA KLİNİK</h3>
+          <p class="project-card-meta">GANA'DA KLİNİK | DOĞAL YAPI PROJESİ | 2017</p>
+        </div>
+      </a>
+      <a href="projeler/doga-oteli-restorani.html" class="project-card" data-category="dogal" data-year="2017">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2017</span>
+          <img src="images/galeri/6bd410_14ae963a85ef473dae639addc01f0620~mv2.jpg" alt="DOĞA OTELİ RESTORANI" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">DOĞA OTELİ RESTORANI</h3>
+          <p class="project-card-meta">DOĞA OTELİ RESTORANI | DOĞAL YAPI PROJESİ | 2017</p>
+        </div>
+      </a>
+      <a href="projeler/corlu-festival-alani.html" class="project-card" data-category="dogal" data-year="2017">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2017</span>
+          <img src="images/galeri/6bd410_9ace958136e1459c85f0f537cdf61b0c~mv2.jpg" alt="ÇORLU FESTİVAL ALANI" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">ÇORLU FESTİVAL ALANI</h3>
+          <p class="project-card-meta">ÇORLU FESTİVAL ALANI DOĞAL BİNALARI | DOĞAL YAPI PROJESİ | 2017</p>
+        </div>
+      </a>
+      <a href="projeler/toprak-ev-2.html" class="project-card" data-category="dogal" data-year="2017">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2017</span>
+          <img src="images/galeri/6bd410_50aa2c4174b3471188e7b2768d99913f~mv2.jpg" alt="TOPRAK EV 2" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">TOPRAK EV 2</h3>
+          <p class="project-card-meta">TOPRAK EV 2 | DOĞAL YAPI PROJESİ | 2017</p>
+        </div>
+      </a>
+      <a href="projeler/corlu-tarim-muzesi.html" class="project-card" data-category="dogal" data-year="2017">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2017</span>
+          <img src="images/galeri/6bd410_c1a94f32ab654341aaade32f1ddf4863~mv2.jpg" alt="ÇORLU TARIM MÜZESİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">ÇORLU TARIM MÜZESİ</h3>
+          <p class="project-card-meta">ÇORLU BELEDİYESİ TARIM MÜZESİ | DOĞAL YAPI PROJESİ | 2017</p>
+        </div>
+      </a>
+      <a href="projeler/doga-oteli-junior-suit-oda.html" class="project-card" data-category="dogal" data-year="2017">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2017</span>
+          <img src="images/galeri/6bd410_97909b333451428ebeb3c920b20bd069~mv2.jpg" alt="DOĞA OTELİ JUNIOR SUIT ODA" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">DOĞA OTELİ JUNIOR SUIT ODA</h3>
+          <p class="project-card-meta">DOĞA OTELİ JUNIOR SUİT ODASI | DOĞAL YAPI PROJESİ | 2017</p>
+        </div>
+      </a>
+      <a href="projeler/toprak-ev.html" class="project-card" data-category="dogal" data-year="2017">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2017</span>
+          <img src="images/galeri/6bd410_a659df8e1c7c48269e986466c67de52e~mv2.jpg" alt="TOPRAK EV" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">TOPRAK EV</h3>
+          <p class="project-card-meta">TOPRAK EV | DOĞAL YAPI PROJESİ | 2017</p>
+        </div>
+      </a>
+      <a href="projeler/kerpic-bungalov.html" class="project-card" data-category="dogal" data-year="2016">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2016</span>
+          <img src="images/galeri/6bd410_32db6c85961647da9274e316fda0f71d~mv2.jpg" alt="KERPİÇ BUNGALOV" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">KERPİÇ BUNGALOV</h3>
+          <p class="project-card-meta">KERPİÇ BUNGALOV | DOĞAL YAPI PROJESİ | 2016</p>
+        </div>
+      </a>
+      <a href="projeler/besiktasta-kafe.html" class="project-card" data-category="icmekan" data-year="2016">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2016</span>
+          <img src="images/galeri/6bd410_8ca25a64890e41339f541d0c77eeff39~mv2.jpg" alt="BEŞİKTAŞ'TA KAFE" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">İç Mekan Projesi</span>
+          <h3 class="project-card-title">BEŞİKTAŞ'TA KAFE</h3>
+          <p class="project-card-meta">BEŞİKTAŞ'TA KAFE | İÇ MEKAN PROJESİ | 2016</p>
+        </div>
+      </a>
+      <a href="projeler/agvada-ev.html" class="project-card" data-category="dogal" data-year="2016">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2016</span>
+          <img src="images/galeri/6bd410_3c4d5e4d13f644e3a565cd1f729448c6~mv2.jpg" alt="AĞVA'DA EV" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">AĞVA'DA EV</h3>
+          <p class="project-card-meta">AĞVA'DA EV | DOĞAL YAPI PROJESİ | 2016</p>
+        </div>
+      </a>
+      <a href="projeler/toprak-ofis.html" class="project-card" data-category="dogal" data-year="2016">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2016</span>
+          <img src="images/galeri/6bd410_725326aefd0f4c2a99476c1bbbb296c0~mv2.jpg" alt="TOPRAK OFİS" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">TOPRAK OFİS</h3>
+          <p class="project-card-meta">TOPRAK OFİS | DOĞAL YAPI PROJESİ | 2016</p>
+        </div>
+      </a>
+      <a href="projeler/kerpic-kulliye.html" class="project-card" data-category="dogal" data-year="2016">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2016</span>
+          <img src="images/galeri/6bd410_ff4da5837aa144c380caee475c85fa9f~mv2.jpg" alt="KERPİÇ KÜLLİYE" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">KERPİÇ KÜLLİYE</h3>
+          <p class="project-card-meta">KERPİÇ KÜLLİYE | DOĞAL YAPI PROJESİ | 2016</p>
+        </div>
+      </a>
+      <a href="projeler/kahvehane.html" class="project-card" data-category="dogal" data-year="2015">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2015</span>
+          <img src="images/galeri/6bd410_53aae5459bad4d8e897a79af6b3804d0~mv2.jpg" alt="KAHVEHANE" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">KAHVEHANE</h3>
+          <p class="project-card-meta">KAHVEHANE | DOĞAL YAPI PROJESİ | 2015</p>
+        </div>
+      </a>
+      <a href="projeler/kerpic-ev.html" class="project-card" data-category="dogal" data-year="2015">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2015</span>
+          <img src="images/galeri/6bd410_8732eafd8cdf48d1afa4abb395c17ef0~mv2.jpg" alt="KERPİÇ EV" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">KERPİÇ EV</h3>
+          <p class="project-card-meta">KERPİÇ EV | DOĞAL YAPI PROJESİ | 2015</p>
+        </div>
+      </a>
+      <a href="projeler/fas-restorasyon.html" class="project-card" data-category="dogal" data-year="2015">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2015</span>
+          <img src="images/galeri/6bd410_3c499bb7f4db431cbfd07121708ee1ec~mv2.jpg" alt="FAS RESTORASYON" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Doğal Yapı Projesi</span>
+          <h3 class="project-card-title">FAS RESTORASYON</h3>
+          <p class="project-card-meta">FAS RESTORASYON| DOĞAL YAPI PROJESİ | 2015</p>
+        </div>
+      </a>
+      <a href="projeler/malatyada-okul.html" class="project-card" data-category="mimari" data-year="2014">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2014</span>
+          <img src="images/galeri/6bd410_6d7a42e1aa6f439faa68b0d9e6ea73b4~mv2.jpg" alt="MALATYA'DA OKUL" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Mimari Proje</span>
+          <h3 class="project-card-title">MALATYA'DA OKUL</h3>
+          <p class="project-card-meta">MALATYA'DA OKUL TASARIMI | YARIŞMA | 2014</p>
+        </div>
+      </a>
+      <a href="projeler/malatyada-mahalle.html" class="project-card" data-category="mimari" data-year="2014">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2014</span>
+          <img src="images/galeri/6bd410_19fd765d0bbc4ed69fe4c9aee5b97cba~mv2.jpg" alt="MALATYA'DA MAHALLE TASARIMI" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Mimari Proje</span>
+          <h3 class="project-card-title">MALATYA'DA MAHALLE TASARIMI</h3>
+          <p class="project-card-meta">MALATYA'DA MAHALLE TASARIMI | YARIŞMA | 2014</p>
+        </div>
+      </a>
+      <a href="projeler/adana-ticaret-odasi.html" class="project-card" data-category="mimari" data-year="2014">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2014</span>
+          <img src="images/galeri/6bd410_cf7a879e70f94f8fb18c5e1095cbf950~mv2.jpg" alt="ATO" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Mimari Proje</span>
+          <h3 class="project-card-title">ATO</h3>
+          <p class="project-card-meta">ADANA TİCARET ODASI | YARIŞMA | 2014</p>
+        </div>
+      </a>
+      <a href="projeler/semt-evi.html" class="project-card" data-category="mimari" data-year="2013">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2013</span>
+          <img src="images/galeri/6bd410_ab4a056a5f5147b998d7f984268b6daf~mv2.jpg" alt="SEMT EVİ TASARIMI" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Mimari Proje</span>
+          <h3 class="project-card-title">SEMT EVİ TASARIMI</h3>
+          <p class="project-card-meta">SEMT EVİ | YARIŞMA | 2013</p>
+        </div>
+      </a>
+      <a href="projeler/arpaemini-camisi.html" class="project-card" data-category="mimari" data-year="2013">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2013</span>
+          <img src="images/galeri/6bd410_e8e7126b2add46a2bea11397c6f49e7e~mv2.jpg" alt="ARPAEMİNİ CAMİSİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Mimari Proje</span>
+          <h3 class="project-card-title">ARPAEMİNİ CAMİSİ</h3>
+          <p class="project-card-meta">ARPAEMİNİ CAMİSİ | İBADETHANE | 2013</p>
+        </div>
+      </a>
+      <a href="projeler/hea-kulliye.html" class="project-card" data-category="mimari" data-year="2012">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2012</span>
+          <img src="images/galeri/6bd410_048a5e6f08334853a3de43541de2c130~mv2.jpg" alt="H.E.A KÜLLİYESİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Mimari Proje</span>
+          <h3 class="project-card-title">H.E.A KÜLLİYESİ</h3>
+          <p class="project-card-meta">H.E.A. KÜLLİYE PROJESİ | YARIŞMA | 2012</p>
+        </div>
+      </a>
+      <a href="projeler/kavacik-dilim-borek.html" class="project-card" data-category="icmekan" data-year="2012">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2012</span>
+          <img src="images/galeri/6bd410_9b18dd98ce394ccaa643c5d5a698b03e~mv2.jpg" alt="KAVACIK DİLİM BÖREK İÇ MEKAN TASARIMI| SDMIM" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">İç Mekan Projesi</span>
+          <h3 class="project-card-title">KAVACIK DİLİM BÖREK İÇ MEKAN TASARIMI| SDMIM</h3>
+          <p class="project-card-meta">KAVACIK DİLİM BÖREK| İÇ MEKAN PROJESİ | 2012</p>
+        </div>
+      </a>
+      <a href="projeler/sislide-konut-ve-ofis.html" class="project-card" data-category="mimari" data-year="2011">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2011</span>
+          <img src="images/galeri/6bd410_a96b4334cd8349f8b4f223206623f636~mv2.jpg" alt="ŞİŞLİ'DE KONUT ve OFİS" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Mimari Proje</span>
+          <h3 class="project-card-title">ŞİŞLİ'DE KONUT ve OFİS</h3>
+          <p class="project-card-meta">ŞİŞLİ'DE KONUT ve OFİS | KARMA PROJE | 2011</p>
+        </div>
+      </a>
+      <a href="projeler/hamiyet-evleri.html" class="project-card" data-category="mimari" data-year="2011">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2011</span>
+          <img src="images/galeri/6bd410_e96b0b7b9cd2458e967f0469c9c67a9b~mv2.jpg" alt="HAMİYET EVLERİ" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">Mimari Proje</span>
+          <h3 class="project-card-title">HAMİYET EVLERİ</h3>
+          <p class="project-card-meta">HAMİYET EVLERİ | KONUT PROJESİ | 2011</p>
+        </div>
+      </a>
+      <a href="projeler/dis-hekimi-kliniği.html" class="project-card" data-category="icmekan" data-year="2010">
+        <div class="project-card-thumb">
+          <span class="project-date-pill">2010</span>
+          <img src="images/galeri/6bd410_914f464f0e2149c9a56c6e1dead956c5~mv2.jpg" alt="DİŞ HEKİMİ KLİNİĞİ İÇ MEKAN TASARIMI| SDMIM" loading="lazy">
+        </div>
+        <div class="project-card-info">
+          <span style="display:inline-block; font-size:11px; text-transform:uppercase; color:var(--color-terracotta); font-weight:500; margin-bottom:4px;">İç Mekan Projesi</span>
+          <h3 class="project-card-title">DİŞ HEKİMİ KLİNİĞİ İÇ MEKAN TASARIMI| SDMIM</h3>
+          <p class="project-card-meta">DİŞ HEKİMİ KLİNİĞİ| İÇ MEKAN PROJESİ | 2010</p>
+        </div>
+      </a>
+    </div>
+  </main>
 
-    <!-- Bottom Left ZISOFA Partner Badge -->
-    <a href="http://www.zisofa.com/" target="_blank" rel="noopener" class="home-zisofa-badge" title="ZISOFA">
-      <img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false">
-    </a>
-  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy;2026 by SDMIM</p>
+    </div>
+  </footer>
   <script src="js/main.js?v=20261130"></script>
+  <script>
+    let currentCategory = 'dogal';
+    let currentYear = 'all';
+
+    function updateProjectCards() {
+      const cards = document.querySelectorAll('#projectsGrid .project-card');
+      const statusText = document.getElementById('timeline-status-text');
+      let matchCount = 0;
+
+      cards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        const cardYear = card.getAttribute('data-year');
+
+        const catMatch = (currentCategory === 'all' || cardCat === currentCategory);
+        const yearMatch = (currentYear === 'all' || cardYear === currentYear);
+
+        if (catMatch && yearMatch) {
+          card.style.display = 'block';
+          matchCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (statusText) {
+        if (currentYear === 'all' && currentCategory === 'all') {
+          statusText.innerHTML = 'Tüm merhaleler listeleniyor <span class="timeline-count-badge">' + matchCount + ' Proje</span>';
+        } else if (currentYear !== 'all' && currentCategory === 'all') {
+          statusText.innerHTML = '<strong>' + currentYear + '</strong> senesine ait projeler <span class="timeline-count-badge">' + matchCount + ' Proje</span>';
+        } else if (currentYear === 'all' && currentCategory !== 'all') {
+          const catNames = { dogal: 'Doğal Yapı Projeleri', mimari: 'Mimari Projeler', icmekan: 'İç Mekan Projeleri' };
+          statusText.innerHTML = '<strong>' + (catNames[currentCategory] || currentCategory) + '</strong> <span class="timeline-count-badge">' + matchCount + ' Proje</span>';
+        } else {
+          const catNames = { dogal: 'Doğal Yapı Projeleri', mimari: 'Mimari Projeler', icmekan: 'İç Mekan Projeleri' };
+          statusText.innerHTML = '<strong>' + currentYear + '</strong> senesi &middot; <strong>' + (catNames[currentCategory] || currentCategory) + '</strong> <span class="timeline-count-badge">' + matchCount + ' Proje</span>';
+        }
+      }
+    }
+
+    function filterByYear(year) {
+      currentYear = year;
+      document.querySelectorAll('.timeline-node-btn').forEach(btn => {
+        if (btn.getAttribute('data-year') === year) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      updateProjectCards();
+
+      if (window.history && window.history.replaceState) {
+        const hash = year === 'all' ? (currentCategory === 'all' ? '' : '#' + currentCategory) : '#yil-' + year;
+        window.history.replaceState(null, null, window.location.pathname + hash);
+      }
+    }
+
+    function applyFilter(category) {
+      currentCategory = category;
+      document.querySelectorAll('#projectFilterBar .filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      updateProjectCards();
+
+      if (window.history && window.history.replaceState) {
+        const hash = currentYear !== 'all' ? '#yil-' + currentYear : (category === 'dogal' ? '' : '#' + category);
+        window.history.replaceState(null, null, window.location.pathname + hash);
+      }
+    }
+
+    document.querySelectorAll('#projectFilterBar .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-filter');
+        applyFilter(f);
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && hash.startsWith('yil-')) {
+        const y = hash.replace('yil-', '');
+        filterByYear(y);
+        const matchingBtn = document.querySelector('.timeline-node-btn[data-year="' + y + '"]');
+        if (matchingBtn) {
+          matchingBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      } else if (hash && ['dogal', 'mimari', 'icmekan', 'all'].includes(hash)) {
+        applyFilter(hash);
+      } else {
+        applyFilter('dogal');
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && hash.startsWith('yil-')) {
+        const y = hash.replace('yil-', '');
+        filterByYear(y);
+      } else if (hash && ['dogal', 'mimari', 'icmekan', 'all'].includes(hash)) {
+        filterByYear('all');
+        applyFilter(hash);
+      } else if (!hash) {
+        filterByYear('all');
+        applyFilter('dogal');
+      }
+    });
+  </script>
 </body>
 </html>
