@@ -139,6 +139,66 @@
       color: var(--color-terracotta, #de5021);
       font-weight: 600;
     }
+    .x-thread-section {
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid #e5e5e5;
+    }
+    .x-thread-section h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: #111;
+    }
+    .x-thread-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid #d8d8d8;
+      border-radius: 8px;
+      padding: 20px 24px;
+      background: #fafafa;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .x-thread-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+      border-color: #111;
+    }
+    .x-thread-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #111;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+    .x-thread-connector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #d5d5d5;
+      font-size: 13px;
+      color: var(--color-terracotta, #de5021);
+      font-weight: 600;
+    }
+    .x-thread-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--color-terracotta, #de5021);
+      color: #fff;
+      font-size: 14px;
+      line-height: 1;
+    }
   </style>
   <!-- Image Right-Click & Drag Protection -->
   <script>
@@ -325,9 +385,27 @@
 
         <p><strong>Dr. Mimar Serkan Duman</strong><br>SDMIM Mimarlık</p>
 
+        <section class="x-thread-section" aria-label="X Üzerindeki Paylaşım Dizisi">
+          <h2>X Üzerindeki Paylaşım Dizisi</h2>
+          <a href="https://x.com/serknadumna/status/1879858930429624768" target="_blank" rel="noopener noreferrer" class="x-thread-card">
+            <div class="x-reply-header">
+              <div>
+                <span class="x-reply-author">Serkan Duman</span>
+                <span class="x-reply-handle">@serknadumna</span>
+              </div>
+              <span class="x-thread-badge">&#120143; 15 Paylaşımlık Dizi</span>
+            </div>
+            <p class="x-reply-body">ABD'de kasırgalarda kolayca dağılan ahşap binalar, yangında kül olan ahşap evler varken neden Amerikalılar ahşap evler inşa etmeye devam ediyorlar? Hiç merak ettiniz mi?</p>
+            <div class="x-thread-connector">
+              <span class="x-thread-arrow">&darr;</span>
+              <span>Dizinin tamamını X üzerinde görüntüle (16 Ocak 2025) &rarr;</span>
+            </div>
+          </a>
+        </section>
+
         <section class="reader-replies-section" aria-label="Okuyucu Mütalaaları">
           <h2>Okuyucu Mütalaaları</h2>
-          <p class="reader-replies-intro">Mesele üzerine kamuoyunda yüksek teveccüh gören ve değerlendirmemizi teyit eden okuyucu katkısı (aslına gitmek için üzerine tıklayabilirsiniz):</p>
+          <p class="reader-replies-intro">Mesele üzerine kamuoyunda teveccüh gören ve değerlendirmemizi farklı cephelerden teyit eden okuyucu katkıları (aslına gitmek için üzerine tıklayabilirsiniz):</p>
 
           <a href="https://x.com/talhakoc_/status/1879885378225914293" target="_blank" rel="noopener noreferrer" class="x-reply-card">
             <div class="x-reply-header">
@@ -340,6 +418,111 @@
             <p class="x-reply-body">Modern dünyanın çözemediği en büyük problemlerden biri ucuz konut üretimi. İnsan oğlunun hayatının en az 20-30 senesini kendi kafasını sokacağı eve ipotek etmesi nasıl bir tezattır.</p>
             <div class="x-reply-footer">
               <span>&#9829; 101 Beğeni</span>
+              <span class="x-reply-cta">X'te Görüntüle &rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://x.com/mehmetbaskan/status/1879883580312301655" target="_blank" rel="noopener noreferrer" class="x-reply-card">
+            <div class="x-reply-header">
+              <div>
+                <span class="x-reply-author">Mehmet Başkan</span>
+                <span class="x-reply-handle">@mehmetbaskan</span>
+              </div>
+              <span class="x-reply-meta">16 Ocak 2025</span>
+            </div>
+            <p class="x-reply-body">Her yönünü bir kenara bırakalım, sadece ömrünün 40-50 sene olmaması bile yeterli bir sebep bence. Bir ülke 40 senelik döngülerle mutlak suretle yeniden inşa edilmek zorunda olmamalı.</p>
+            <div class="x-reply-footer">
+              <span>&#9829; 31 Beğeni</span>
+              <span class="x-reply-cta">X'te Görüntüle &rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://x.com/R_ozel5/status/1879929191044657364" target="_blank" rel="noopener noreferrer" class="x-reply-card">
+            <div class="x-reply-header">
+              <div>
+                <span class="x-reply-author">özel</span>
+                <span class="x-reply-handle">@R_ozel5</span>
+              </div>
+              <span class="x-reply-meta">16 Ocak 2025</span>
+            </div>
+            <p class="x-reply-body">Bizde de ahşap ev olsaydı 50-60 bin vatandaşımız depremde ölmezdi !</p>
+            <div class="x-reply-footer">
+              <span>&#9829; 20 Beğeni</span>
+              <span class="x-reply-cta">X'te Görüntüle &rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://x.com/erk_iron/status/1879908573263851762" target="_blank" rel="noopener noreferrer" class="x-reply-card">
+            <div class="x-reply-header">
+              <div>
+                <span class="x-reply-author">Naldarinho</span>
+                <span class="x-reply-handle">@erk_iron</span>
+              </div>
+              <span class="x-reply-meta">16 Ocak 2025</span>
+            </div>
+            <p class="x-reply-body">Dev bir ekosistemi var. Amerikalılar çok tutucudur, o yüzden bazen mantık da aramamak lazım, ancak saydığınız nedenler çok büyük avantaj, tahtanın organik bir madde olduğunu da unutmamak gerekir. Dünyanın en büyük ahşap üreticisi ama ithalatı da var, komşu Kanada ağaç deposu :)</p>
+            <div class="x-reply-footer">
+              <span>&#9829; 17 Beğeni</span>
+              <span class="x-reply-cta">X'te Görüntüle &rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://x.com/drtayfun/status/1879906309094662537" target="_blank" rel="noopener noreferrer" class="x-reply-card">
+            <div class="x-reply-header">
+              <div>
+                <span class="x-reply-author">tayfun</span>
+                <span class="x-reply-handle">@drtayfun</span>
+              </div>
+              <span class="x-reply-meta">16 Ocak 2025</span>
+            </div>
+            <p class="x-reply-body">Çok ucuz, 3 ayda yapılıyor , zaten sigortalı , yani ciddi bir sıkıntıya yol açmıyor. Hortumda uçar gider, yenisini yaparlar, yanar, yenisini yaparlar . Daha mantıklı.</p>
+            <div class="x-reply-footer">
+              <span>&#9829; 7 Beğeni</span>
+              <span class="x-reply-cta">X'te Görüntüle &rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://x.com/IsikhakK/status/1879861859840635190" target="_blank" rel="noopener noreferrer" class="x-reply-card">
+            <div class="x-reply-header">
+              <div>
+                <span class="x-reply-author">Hakkı Işık</span>
+                <span class="x-reply-handle">@IsikhakK</span>
+              </div>
+              <span class="x-reply-meta">16 Ocak 2025</span>
+            </div>
+            <p class="x-reply-body">Bu yolu tercih etmek istesek bile yerli orman kaynakları buna yetmeyecektir. Zaten müstakil ev için arsa da ayrılmıyor, arazinin geniş olduğu şehirlerde bile. Belediyeler ile müteahhitler arsında iğrenç bir ilişki var.</p>
+            <div class="x-reply-footer">
+              <span>&#9829; 7 Beğeni</span>
+              <span class="x-reply-cta">X'te Görüntüle &rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://x.com/guneyleyla/status/1879972231599870052" target="_blank" rel="noopener noreferrer" class="x-reply-card">
+            <div class="x-reply-header">
+              <div>
+                <span class="x-reply-author">LEİLA</span>
+                <span class="x-reply-handle">@guneyleyla</span>
+              </div>
+              <span class="x-reply-meta">16 Ocak 2025</span>
+            </div>
+            <p class="x-reply-body">Kanada da da ahşaptan yapılıyor. Ordaki mimar arkadaşa aynı soruyı ben de sordum. Burda ağaç çok ve ucuz olduğu için demişti. Onlarında evleri ahşap ve yangın 🔥 çılacak diye kuyruk hep dik.</p>
+            <div class="x-reply-footer">
+              <span>&#9829; 6 Beğeni</span>
+              <span class="x-reply-cta">X'te Görüntüle &rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://x.com/EvincZeynep/status/1879879434561626462" target="_blank" rel="noopener noreferrer" class="x-reply-card">
+            <div class="x-reply-header">
+              <div>
+                <span class="x-reply-author">Zeynep Evinç</span>
+                <span class="x-reply-handle">@EvincZeynep</span>
+              </div>
+              <span class="x-reply-meta">16 Ocak 2025</span>
+            </div>
+            <p class="x-reply-body">Ağaç pahalı,arsa küçük ve pahalı,usta yok..hocam 😔😔</p>
+            <div class="x-reply-footer">
+              <span>&#9829; 5 Beğeni</span>
               <span class="x-reply-cta">X'te Görüntüle &rarr;</span>
             </div>
           </a>
