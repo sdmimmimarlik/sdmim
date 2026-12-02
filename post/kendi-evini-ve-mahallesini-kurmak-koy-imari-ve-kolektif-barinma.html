@@ -91,6 +91,117 @@
       color: #333;
       font-size: 13.5px;
     }
+    .article-tweet-figure {
+      margin: 16px 0 18px 0;
+      padding: 12px;
+      background: #faf9f7;
+      border: 1px solid #e6e2dc;
+      border-radius: 6px;
+    }
+    .article-tweet-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .article-tweet-grid.grid-1 {
+      grid-template-columns: 1fr;
+    }
+    .article-tweet-grid.grid-2,
+    .article-tweet-grid.grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .article-tweet-grid.grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .article-tweet-img-wrap {
+      overflow: hidden;
+      border-radius: 4px;
+      background: #f0ede8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .article-tweet-img {
+      width: 100%;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    .article-tweet-grid.grid-1 .article-tweet-img {
+      max-height: 540px;
+      object-fit: contain;
+    }
+    .article-tweet-grid.grid-2 .article-tweet-img,
+    .article-tweet-grid.grid-3 .article-tweet-img,
+    .article-tweet-grid.grid-4 .article-tweet-img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .article-tweet-img:hover {
+      transform: scale(1.015);
+      opacity: 0.95;
+    }
+    .article-tweet-caption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #555;
+      font-style: italic;
+    }
+    .article-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 18, 18, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .article-lightbox.open {
+      display: flex;
+    }
+    .article-lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+    .article-lightbox-caption {
+      margin-top: 14px;
+      max-width: 820px;
+      color: #eae6e0;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .article-lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    @media (max-width: 680px) {
+      .article-tweet-grid.grid-2,
+      .article-tweet-grid.grid-3,
+      .article-tweet-grid.grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .article-tweet-grid.grid-2 .article-tweet-img,
+      .article-tweet-grid.grid-3 .article-tweet-img,
+      .article-tweet-grid.grid-4 .article-tweet-img {
+        aspect-ratio: auto;
+        max-height: 420px;
+        object-fit: contain;
+      }
+    }
   </style>
   <!-- Image Right-Click & Drag Protection -->
   <script>
@@ -174,7 +285,7 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="2">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (2/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354026796208050179" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Köylerin imarı Osmanlı (özellikle II. Meşrutiyet) döneminden beri tartışılan, Cumhuriyet'ten sonra ise alevlenen bir konu. Hilal T. Örmecioğlu ve Zeynep Eres'in konu ile ilgili çalışmalarına bakarak Cumhuriyet dönemi köy yapılaşmalarına bir bakalım:</p>
           </aside>
@@ -183,16 +294,22 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="3">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (3/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354026797780914176" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">1927 nüfus sayımına göre halkın sadece %25'i nüfusu 10.000'den fazla yerleşim yerlerinde ikamet ediyordu. Yani her 4 kişiden 3'ü köylüydü. Cumhuriyet devrimlerin gerçekleşmesinin köylerden geçtiğinin farkına vardı. İlk olarak köy enstitüleri ve halk odaları meselesi gündeme geldi</p>
           </aside>
 
         <p>Köye yönelen bu nazarî ve siyasî alaka sanata da doğrudan tesir etti; 'köye doğru' hareketi çerçevesinde devrin pek çok ressamı köy hayatını ve Anadolu taşrasını mevzu edinen eserler vermeye başladı.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="4">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t4-1.jpg" alt="Erken Cumhuriyet devrinde 'köye doğru' hareketinin Türk resim sanatındaki akislerinden bir eser." data-caption="Erken Cumhuriyet devrinde 'köye doğru' hareketinin Türk resim sanatındaki akislerinden bir eser." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Erken Cumhuriyet devrinde 'köye doğru' hareketinin Türk resim sanatındaki akislerinden bir eser.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="4">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (4/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354026803891990531" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Köye olan bakış sanatı da etkiledi (köye doğru hareketi) ve dönem itibariyle bir çok ressam köy üzerine eserler vermeye başladı.</p>
           </aside>
@@ -201,25 +318,37 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="5">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (5/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354026808048558085" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Mevcutta zaten bir problem olarak duran, &quot;köy&quot;ün imar edilmesi meselesine, mübadelelerle vb. birlikte sayıları 1,5 milyona yaklaşan insanların iskân edilme gerekliliği de eklenince, gündemde olan ideal Cumhuriyet Köyü fikri alevlendi.</p>
           </aside>
 
         <p>Örmecioğlu'nun aktardığına göre, tecrübe ve numune maksadıyla kuruldukları için 'Numune Köyleri' adını alan ve mübadil köylerinden ayrı tutulan 14 köy, 1923 ile 1934 yılları arasında farklı vilayetlerde inşa edildi.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="6">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t6-1.jpg" alt="1923–1934 yılları arasında örnek yerleşim olarak kurulan 'Numune Köyleri'ne dair arşiv belgesi." data-caption="1923–1934 yılları arasında örnek yerleşim olarak kurulan 'Numune Köyleri'ne dair arşiv belgesi." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">1923–1934 yılları arasında örnek yerleşim olarak kurulan 'Numune Köyleri'ne dair arşiv belgesi.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="6">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (6/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354026811823415300" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Deneme ve örnek amaçlı olduklarından &quot;Numune Köyleri&quot; denen, mübadil köylerinden farklı şehirlerde, 1923-34 arası 14 köy yapıldı. *Örmecioğlu</p>
           </aside>
 
         <p>1924 yılında çıkarılan Köy Kanunu ile modernize edilmek istenen köyler için pek çok mimar, siyasetçi ve fikir adamı çeşitli teklifler sundu. Mesela Mimar Abdullah Ziya Kozanoğlu 1933 yılında son derece çarpıcı bir ikazda bulunmuştur.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="7">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t7-1.jpg" alt="1924 Köy Kanunu sonrasında köyün imarına dair mimar ve mütefekkirlerce sunulan tekliflerden arşiv kaydı." data-caption="1924 Köy Kanunu sonrasında köyün imarına dair mimar ve mütefekkirlerce sunulan tekliflerden arşiv kaydı." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">1924 Köy Kanunu sonrasında köyün imarına dair mimar ve mütefekkirlerce sunulan tekliflerden arşiv kaydı.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="7">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (7/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354026816223252480" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">1924'te çıkan Köy Kanunu ile modernleştirilmek istenen köyler için birçok mimar, politikacı ve fikir adamı öneriler sunmuştur. Örn Mimar Kozanoğlu 1933'te şöyle demiştir:</p>
           </aside>
@@ -228,7 +357,7 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="8">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (8/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354026818257494016" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">&quot;köylüyü köyüne bağlayan her şeyi köyünde olmalıdır,<br>aksi taktirde köylü kendisine verilmeyen bu hakları aramak için şehirlere hücum edecektir... Vay o şehirlerin haline!&quot;</p>
           </aside>
@@ -237,79 +366,133 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="9">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (9/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354026819931021312" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Tartışmalarla birlikte hemen her şekilde köy proje ve fikirleri konuşulmaya ve uygulanmaya başlamıştı. İthal malzemeler eleştirilmiş, yerel malzemeler önerilmiş, tip projeler denenmiş, uygun bulunmayıp yere göre tasarım yapılmış, yarışmalar açılmış vb. ama net bir çözüm çıkmamış.</p>
           </aside>
 
         <p>Mesele köy ve taşra olunca, 'nasıl bir modernlik' inşa edilmesi gerektiğine bir türlü karar verilemiyordu. Bu arayış esnasında akla elbette devrin meşhur Bahçe Şehir (Garden City) hareketini başlatan Ebenezer Howard gelecekti.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="10">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t10-1.jpg" alt="Kırsal modernleşme arayışlarına ilham kaynağı olan Ebenezer Howard'ın 'Bahçe Şehir' (Garden City) diyagramı." data-caption="Kırsal modernleşme arayışlarına ilham kaynağı olan Ebenezer Howard'ın 'Bahçe Şehir' (Garden City) diyagramı." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Kırsal modernleşme arayışlarına ilham kaynağı olan Ebenezer Howard'ın 'Bahçe Şehir' (Garden City) diyagramı.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="10">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (10/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354027818326368256" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Konu kırsal olunca bir türlü &quot;nasıl bir modernlik&quot; olması gerektiğine karar verilemiyordu. Bu bağlamda elbette akla dönemin Bahçe Şehir (Garden City) hareketini başlatan Ebenezer Howard gelecekti.</p>
           </aside>
 
         <p>Bugün ekseriyetle Afet İnan ile anılan dairevî 'Cumhuriyet Köyü' projesi de işte bu Bahçe Şehir hareketinin tesiriyle ortaya çıkmıştır. Atatürk'ün silah arkadaşlarından General Kazım Dirik'in bir mimara çizdirdiği bu tasarım uzun yıllar elden ele dolaşmıştır.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="11">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t11-1.jpg" alt="General Kâzım Dirik öncülüğünde hazırlanan ve Afet İnan ile anılan meşhur 'Dairesel Cumhuriyet Köyü' planı." data-caption="General Kâzım Dirik öncülüğünde hazırlanan ve Afet İnan ile anılan meşhur 'Dairesel Cumhuriyet Köyü' planı." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">General Kâzım Dirik öncülüğünde hazırlanan ve Afet İnan ile anılan meşhur 'Dairesel Cumhuriyet Köyü' planı.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="11">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (11/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354028877979541505" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Hemen herkesin bildiği ve Afet İnan ile ilişkilendirilen Dairesel Cumhuriyet Köyü projesi bu hareket üzerinden ortaya çıkmıştır. Atatürk'ün silah arkadaşlarından general  Kazım Dirik'in bir mimara çizdirdiği proje elden ele dolaşmıştır.</p>
           </aside>
 
         <p>Zeynep Eres'in kaydettiği üzere Kazım Dirik; Edirne, Tekirdağ, Kırklareli ve Çanakkale valiliklerinde bulunmuş, köy meselesine hususî ehemmiyet vermiş bir devlet adamıdır. Bilhassa Bulgaristan ve Romanya'dan Trakya'ya gelmesi beklenen 100.000 kadar muhacirin yerleştirilmesi hususunda yoğun çalışmalar yürütmüştür.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="12">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t12-1.jpg" alt="Kâzım Dirik'in Trakya'da Balkan göçmenlerinin iskânı için yürüttüğü köy ve mesken çalışmaları (4 arşiv kaydı)." data-caption="Kâzım Dirik'in Trakya'da Balkan göçmenlerinin iskânı için yürüttüğü köy ve mesken çalışmaları (4 arşiv kaydı)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t12-2.jpg" alt="Kâzım Dirik'in Trakya'da Balkan göçmenlerinin iskânı için yürüttüğü köy ve mesken çalışmaları (4 arşiv kaydı)." data-caption="Kâzım Dirik'in Trakya'da Balkan göçmenlerinin iskânı için yürüttüğü köy ve mesken çalışmaları (4 arşiv kaydı)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t12-3.jpg" alt="Kâzım Dirik'in Trakya'da Balkan göçmenlerinin iskânı için yürüttüğü köy ve mesken çalışmaları (4 arşiv kaydı)." data-caption="Kâzım Dirik'in Trakya'da Balkan göçmenlerinin iskânı için yürüttüğü köy ve mesken çalışmaları (4 arşiv kaydı)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t12-4.jpg" alt="Kâzım Dirik'in Trakya'da Balkan göçmenlerinin iskânı için yürüttüğü köy ve mesken çalışmaları (4 arşiv kaydı)." data-caption="Kâzım Dirik'in Trakya'da Balkan göçmenlerinin iskânı için yürüttüğü köy ve mesken çalışmaları (4 arşiv kaydı)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Kâzım Dirik'in Trakya'da Balkan göçmenlerinin iskânı için yürüttüğü köy ve mesken çalışmaları (4 arşiv kaydı).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="12">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (12/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354030148643921921" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Kazım Dirik Edirne, Tekirdağ, Kırklareli ve Çanakkale valilikleri yapmış ve köy meselesine önem vermiş bir yönetici. Özellikle Trakya'ya Bulgaristan ve Romanya'dan gelmesi beklenen 100.000 kadar göçmenin yerleştirilmesi hususunda çalışmalar yapmış. *Eres</p>
           </aside>
 
         <p>Yine Eres'in aktardığı 1937 tarihli Trakya Umumî Müfettişliği haritası, 1934 ile 1937 yılları arasında toplam 74.014 muhacirin geldiğini, bunlar için 9.942 konutun yapıldığını ve 2.817 konutun da hâlen inşa halinde olduğunu göstermektedir.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="13">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t13-1.jpg" alt="1937 tarihli Trakya Umumi Müfettişliği haritası ve 1934–1937 iskân-mesken inşa istatistikleri (4 arşiv belgesi)." data-caption="1937 tarihli Trakya Umumi Müfettişliği haritası ve 1934–1937 iskân-mesken inşa istatistikleri (4 arşiv belgesi)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t13-2.jpg" alt="1937 tarihli Trakya Umumi Müfettişliği haritası ve 1934–1937 iskân-mesken inşa istatistikleri (4 arşiv belgesi)." data-caption="1937 tarihli Trakya Umumi Müfettişliği haritası ve 1934–1937 iskân-mesken inşa istatistikleri (4 arşiv belgesi)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t13-3.jpg" alt="1937 tarihli Trakya Umumi Müfettişliği haritası ve 1934–1937 iskân-mesken inşa istatistikleri (4 arşiv belgesi)." data-caption="1937 tarihli Trakya Umumi Müfettişliği haritası ve 1934–1937 iskân-mesken inşa istatistikleri (4 arşiv belgesi)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t13-4.jpg" alt="1937 tarihli Trakya Umumi Müfettişliği haritası ve 1934–1937 iskân-mesken inşa istatistikleri (4 arşiv belgesi)." data-caption="1937 tarihli Trakya Umumi Müfettişliği haritası ve 1934–1937 iskân-mesken inşa istatistikleri (4 arşiv belgesi)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">1937 tarihli Trakya Umumi Müfettişliği haritası ve 1934–1937 iskân-mesken inşa istatistikleri (4 arşiv belgesi).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="13">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (13/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354031016353157120" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">&quot;1937 tarihli Trakya Umumi Müfettişliği haritası, 1934-37 yılları arasında toplam 74.014 göçmenin gelmiş olduğunu, bunlar için 9.942 konutun yapıldığını, halen 2.817’sinin de inşaat halinde olduğunu göstermektedir.&quot; *Eres</p>
           </aside>
 
         <p>Örmecioğlu'nun tespitine göre ideal bir Cumhuriyet köyü her şeyden evvel 'fennî' olmalıydı. Fennîlik, yani ilmî düşünceye duyulan itimat, öncelikle köyün baştan planlanmış olmasında temsil ediliyordu. Fakat bu planlar ekseriyetle büyümeye ve gelişmeye kapalı, sabit büyüklükte bitmiş tasarımlar olarak karşımıza çıkıyordu.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="14">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t14-1.jpg" alt="Dönemin 'fennî köy' telakkisini ve gelişmeye kapalı sabit plan şemalarını gösteren çizim." data-caption="Dönemin 'fennî köy' telakkisini ve gelişmeye kapalı sabit plan şemalarını gösteren çizim." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Dönemin 'fennî köy' telakkisini ve gelişmeye kapalı sabit plan şemalarını gösteren çizim.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="14">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (14/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354032085003079681" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">&quot;Örneğin ideal bir Cumhuriyet köyü fenni olmalıydı.Fennilik yani bilimsel düşünceye duyulan inanç, öncelikle köyün planlı olmasında temsil ediliyordu. Plan ise çoğunlukla<br>gelişmeye kapalı, sabit büyüklükteki bitmiş tasarımlar olarak karşımıza çıkıyor;&quot; *Ömercioğlu</p>
           </aside>
 
         <p>Sadece Batı menşeli bahçe şehirler değil, Rusya'daki Kolhoz (kolektif ziraat) veya Falanster benzeri tasarımlar da devrin gündemine girmişti; nitekim Millî Kalkınma Partisi bu minvalde bir köy teklifi sunmuştu.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="15">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t15-1.jpg" alt="Kolhoz ve Falanster benzeri kolektif tarım yerleşimi tekliflerine dair dönem şeması." data-caption="Kolhoz ve Falanster benzeri kolektif tarım yerleşimi tekliflerine dair dönem şeması." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Kolhoz ve Falanster benzeri kolektif tarım yerleşimi tekliflerine dair dönem şeması.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="15">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (15/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354034032867221505" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Rusya'daki Kolhoz (kolektif Tarımcılık) veya Falanster benzeri tasarımlar da gündeme gelmiştir. Milli Kalkınma Partisi böyle bir öneri sunmuştu.</p>
           </aside>
 
         <p>Mimar Abdullah Ziya Kozanoğlu'nun 'Benim Görüşümle Köy' teklifinde ise halkevini 'köylünün kütüphanesi, içtima yeri, sineması, kulübü, daha doğrusu modern mabedidir' sözleriyle tarif ederek camiye hiç yer vermemesi, devrin zihniyet kırılmasını açıkça göstermektedir.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="16">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t16-1.jpg" alt="Mimar Abdullah Ziya Kozanoğlu'nun 'Benim Görüşümle Köy' başlıklı yerleşim teklifi çizimi." data-caption="Mimar Abdullah Ziya Kozanoğlu'nun 'Benim Görüşümle Köy' başlıklı yerleşim teklifi çizimi." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Mimar Abdullah Ziya Kozanoğlu'nun 'Benim Görüşümle Köy' başlıklı yerleşim teklifi çizimi.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="16">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (16/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354034690672521216" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Mimar Abdullah Ziya Kozanoğlu'nun &quot;benim görüşümle köy&quot; önerisinde ise “köylünün kütüphanesi, içtima yeri, sineması, kulübü daha doğrusu modern mabedidir” diyerek cami önermiyordu.</p>
           </aside>
 
         <p>Öte yandan Sedad Hakkı Eldem, Behçet Ünsal ve Abidin Mortaş gibi öncü mimarlar, mevcut Anadolu köy evlerini yerinde tetkik ederek bunlardan süzülen modern köy evi tasarımları üretmeye gayret ettiler.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="17">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t17-1.jpg" alt="Sedad Hakkı Eldem, Behçet Ünsal ve Abidin Mortaş gibi mimarların yerel dokudan beslenen köy evi etütleri." data-caption="Sedad Hakkı Eldem, Behçet Ünsal ve Abidin Mortaş gibi mimarların yerel dokudan beslenen köy evi etütleri." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Sedad Hakkı Eldem, Behçet Ünsal ve Abidin Mortaş gibi mimarların yerel dokudan beslenen köy evi etütleri.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="17">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (17/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354035624777539584" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Sedad Hakkı Eldem, Behçet Ünsal ve Abidin Mortaş gibi mimarlar, köy evlerini inceleyerek modern köy evi tasarımları ürettiler.</p>
           </aside>
@@ -318,7 +501,7 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="18">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (18/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354036053267591168" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Köy evleri için 1935'te açılan yarışmanın şartnamesinde şöyle denmişti: “malzeme ve teknik<br>bakımından köylünün kendi kendine yapabileceği bir şekilde olmak, ucuz olmak, köylünün yaşayış tarzına uygun olmak, sıhhi ve kullanışlı olmak ve Türk zevkini ve karakterini okşar<br>olmak”</p>
           </aside>
@@ -327,16 +510,23 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="19">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (19/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354039277206855683" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Günümüze geldikçe mübadele göçmenleri yerleştikçe köy meselesi barajlar nedeniyle taşınan köyler olarak gün yüzüne çıktı. Yıllar önce mimarlık fakültesinden hocam Kerim Çınar'ın anlattığı bir köy projesi aklıma geldi.</p>
           </aside>
 
         <p>Karakaya Barajı'nın su tutma havzasında kalan 11 köy, 1985-1986 yıllarında Konya'nın Karapınar ilçesine taşınmış ve Malatyalı aileler yeni kurulan Yenikent Köyü'ne yerleştirilmişti.</p>
+          <figure class="article-tweet-figure" data-flood="8" data-tweet="20">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t20-1.jpg" alt="Karakaya Barajı sebebiyle 1985–1986'da Konya Karapınar'a taşınan köylerin tek tip ikiz meskenleri (2 fotoğraf)." data-caption="Karakaya Barajı sebebiyle 1985–1986'da Konya Karapınar'a taşınan köylerin tek tip ikiz meskenleri (2 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f8/f8-t20-2.jpg" alt="Karakaya Barajı sebebiyle 1985–1986'da Konya Karapınar'a taşınan köylerin tek tip ikiz meskenleri (2 fotoğraf)." data-caption="Karakaya Barajı sebebiyle 1985–1986'da Konya Karapınar'a taşınan köylerin tek tip ikiz meskenleri (2 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Karakaya Barajı sebebiyle 1985–1986'da Konya Karapınar'a taşınan köylerin tek tip ikiz meskenleri (2 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="8" data-tweet="20">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (20/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354039281292091392" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Karakaya barajının su tutma bölgesinde bulunan 11 köy, 1985-86 yıllarında Konya'nın Karapınar ilçesine taşınmış. Fotoğraflar &quot;facebook, yenikent köyü. ( MALATYALILAR)&quot; sayfasından.</p>
           </aside>
@@ -345,7 +535,7 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="21">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (21/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354039723858292737" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">İki katlı ikiz yapıların bulunduğu evler ilk verildiğinde, köylüler evleri eski yaşamlarına uydurabilmek için uğraşı vermiş ve bir çok ek vb. yaparak bu ihtiyaçlarını gidermeye çalışmışlar.</p>
           </aside>
@@ -354,7 +544,7 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="22">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (22/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354040661591388161" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Yine sayın Çınar'ın verdiği bilgiye göre, Konya'da köylünün doğrudan ev alarak değil de, proje ve para yardımı alarak kendi köyünü inşa ettiği köyler de var. Makaleye ulaşınca bilgileri eklerim.</p>
           </aside>
@@ -363,7 +553,7 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="23">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (23/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354041270344298498" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Sonuç (tamam da sen diyorsun:)): Gün geçtikçe insan kendi evini yapma konusunda eksiliyor. Sadece evi de değil, gıdası, kıyafeti, temel ihtiyaçları vb. bu noktada hazır ev artık herkese daha kolay geliyor. Ancak bitmiş ev üretilebilmesi ancak toplu üretimle mümkün.</p>
           </aside>
@@ -372,7 +562,7 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="24">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (24/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354042037759332352" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Toplu üretim ise tek tip getiriyor (3-4 tip yapıp bunu dağıtmak da tek tip belirteyim). Her iklim, her coğrafya, her aile farklıdır. Farklı istekleri, ihtiyaçları vardır. Bir planlamayı dairesel de, kare de, lineer de yapsanız onlar da yukarıdan bir kişinin nihai kararı olur.</p>
           </aside>
@@ -381,7 +571,7 @@
           <aside class="source-tweet-ref" data-flood="8" data-tweet="25">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2021-01-24 / 2021-01-26 · (25/25)</span>
-              <a href="https://x.com/serknadumna/status/1354026794203164673" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1354042857762512896" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Ülkemiz 200 yıla yakındır köy meselesi için çalışıyor, fikir üretiyor, para harcıyor ancak ne yazık ki ideolojiler de, ekonomik durum da, teknoloji de değişse fasit daireden çıkılamadığı görülüyor.</p>
           </aside>
@@ -400,7 +590,7 @@
           <aside class="source-tweet-ref" data-flood="13" data-tweet="2">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (2/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116312813805420544" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">İşin olabilmesi adına özel müteşebbise gerek olduğunu düşündüm. Bu şirket büyük bir arsa alacak, belediyenin verdiği emsal hakkını isteyene istediği arsa kadar satacak ve bu arsa için gerekli sosyal tesisleri de kendisi yapacaktı.</p>
           </aside>
@@ -409,7 +599,7 @@
           <aside class="source-tweet-ref" data-flood="13" data-tweet="3">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (3/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116312815294402560" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Örneğin bir aile arsa ve emsal satın aldı, ileride oğlu veya kızı için evine ek yapmak istedi diyelim, emsal hakkı olan bir başkasından, emsal alabilecekti. Böylelikle hem mahalle donmayacak hem de alan değişimi devam edecekti.</p>
           </aside>
@@ -418,7 +608,7 @@
           <aside class="source-tweet-ref" data-flood="13" data-tweet="4">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (4/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116312816582123521" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Şirket mimar ve mühendislerle insanların kendi evini yapması için uygun ücretlerle danışmanlık ve proje hizmeti verecek, ahşap, çelik vb. prefabrike malzemelerden ev yapımını kolaylaştıracaktı. Böylelikle her müşteri kendi evini diğer komşuları gibi hayata geçirebilecekti.</p>
           </aside>
@@ -427,7 +617,7 @@
           <aside class="source-tweet-ref" data-flood="13" data-tweet="5">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (5/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116312818054303749" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">İnşai metodlarda benzerlik olacağı için ev yapımı oldukça kolay ve alışılmış hale gelecekti. Şirket profesyoneller aracılığıyla kat sınırı, komşu hakkı vb. durumları kontrol edecek, mahallenin uygun biçimde oluşmasına aracılık yapacaktı.</p>
           </aside>
@@ -436,7 +626,7 @@
           <aside class="source-tweet-ref" data-flood="13" data-tweet="6">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (6/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116312819367075841" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Bu işi hem hayata geçirilebilmesi için ticarileştirmeyi düşünmüş hem de merdivenin ilk basamağı olarak hesaplamıştım. Devlet kapılarını aşındıranlardan değilim bu sebeple işi bu şekilde düşündüm.</p>
           </aside>
@@ -445,7 +635,7 @@
           <aside class="source-tweet-ref" data-flood="13" data-tweet="7">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (7/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116312820675694592" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Eminevim şirketinin geniş bir müşteri portföyü olması ve o zaman (şu anda durumu bilmiyorum) başarılı ev edindirme hizmetleri nedeniyle, bu konuyu onlara sundum ancak cevap alamadım. Sunum arşivde kalmasın, ilgisini çekecek girişimci vb. varsa kullansın diye sunumu paylaşıyorum.</p>
           </aside>
@@ -454,51 +644,94 @@
           <aside class="source-tweet-ref" data-flood="13" data-tweet="8">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (8/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116312822034644992" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Çünkü her ne kadar henüz profesyonel mimarlık serüvenimizin başlarındaki toylukla üretilmiş olsa da bence hala uygulanabilir ve heyecanlandırıcı bir fikir.</p>
           </aside>
 
         <p>Modelin beş merhaleli gelişim şemasında (birinci safhadan beşinci safhaya doğru) emsal haklarının parseller arasında nasıl el değiştirdiği ve ailenin büyümesiyle birlikte yapının nasıl genişlediği riyazî olarak gösterilir. Bu şematik grafiklerde evlerin yan yana muntazam bloklar gibi dizilmiş görünmesi elbette mahallenin hakiki sureti değildir; bunlar yalnızca sistemin işleyiş matematiğini izah eden nazarî çizimlerdir.</p>
+          <figure class="article-tweet-figure" data-flood="13" data-tweet="9">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t9-1.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Arsa, emsal paylaşımı ve organik mahalle kurgusu paftaları — 1. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Arsa, emsal paylaşımı ve organik mahalle kurgusu paftaları — 1. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t9-2.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Arsa, emsal paylaşımı ve organik mahalle kurgusu paftaları — 1. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Arsa, emsal paylaşımı ve organik mahalle kurgusu paftaları — 1. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t9-3.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Arsa, emsal paylaşımı ve organik mahalle kurgusu paftaları — 1. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Arsa, emsal paylaşımı ve organik mahalle kurgusu paftaları — 1. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t9-4.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Arsa, emsal paylaşımı ve organik mahalle kurgusu paftaları — 1. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Arsa, emsal paylaşımı ve organik mahalle kurgusu paftaları — 1. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Kendi evini ve mahallesini kurma sistemi: Arsa, emsal paylaşımı ve organik mahalle kurgusu paftaları — 1. Seri (4 pafta).</figcaption>
+          </figure>
+          <figure class="article-tweet-figure" data-flood="13" data-tweet="10">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t10-1.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Kademeli büyüme ve modüler avlu şemaları — 2. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Kademeli büyüme ve modüler avlu şemaları — 2. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t10-2.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Kademeli büyüme ve modüler avlu şemaları — 2. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Kademeli büyüme ve modüler avlu şemaları — 2. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t10-3.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Kademeli büyüme ve modüler avlu şemaları — 2. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Kademeli büyüme ve modüler avlu şemaları — 2. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t10-4.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Kademeli büyüme ve modüler avlu şemaları — 2. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Kademeli büyüme ve modüler avlu şemaları — 2. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Kendi evini ve mahallesini kurma sistemi: Kademeli büyüme ve modüler avlu şemaları — 2. Seri (4 pafta).</figcaption>
+          </figure>
+          <figure class="article-tweet-figure" data-flood="13" data-tweet="11">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t11-1.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Müşterek yapım usulü ve mahalle silueti etütleri — 3. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Müşterek yapım usulü ve mahalle silueti etütleri — 3. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t11-2.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Müşterek yapım usulü ve mahalle silueti etütleri — 3. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Müşterek yapım usulü ve mahalle silueti etütleri — 3. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t11-3.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Müşterek yapım usulü ve mahalle silueti etütleri — 3. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Müşterek yapım usulü ve mahalle silueti etütleri — 3. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t11-4.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Müşterek yapım usulü ve mahalle silueti etütleri — 3. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Müşterek yapım usulü ve mahalle silueti etütleri — 3. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Kendi evini ve mahallesini kurma sistemi: Müşterek yapım usulü ve mahalle silueti etütleri — 3. Seri (4 pafta).</figcaption>
+          </figure>
+          <figure class="article-tweet-figure" data-flood="13" data-tweet="12">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t12-1.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Katmanlı yerleşim planı ve müşterek donatı kurgusu — 4. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Katmanlı yerleşim planı ve müşterek donatı kurgusu — 4. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t12-2.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Katmanlı yerleşim planı ve müşterek donatı kurgusu — 4. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Katmanlı yerleşim planı ve müşterek donatı kurgusu — 4. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t12-3.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Katmanlı yerleşim planı ve müşterek donatı kurgusu — 4. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Katmanlı yerleşim planı ve müşterek donatı kurgusu — 4. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t12-4.jpg" alt="Kendi evini ve mahallesini kurma sistemi: Katmanlı yerleşim planı ve müşterek donatı kurgusu — 4. Seri (4 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: Katmanlı yerleşim planı ve müşterek donatı kurgusu — 4. Seri (4 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Kendi evini ve mahallesini kurma sistemi: Katmanlı yerleşim planı ve müşterek donatı kurgusu — 4. Seri (4 pafta).</figcaption>
+          </figure>
+          <figure class="article-tweet-figure" data-flood="13" data-tweet="13">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t13-1.jpg" alt="Kendi evini ve mahallesini kurma sistemi: İktisadî işleyiş ve tatbikat modeli özet paftaları — 5. Seri (2 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: İktisadî işleyiş ve tatbikat modeli özet paftaları — 5. Seri (2 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f13/f13-t13-2.jpg" alt="Kendi evini ve mahallesini kurma sistemi: İktisadî işleyiş ve tatbikat modeli özet paftaları — 5. Seri (2 pafta)." data-caption="Kendi evini ve mahallesini kurma sistemi: İktisadî işleyiş ve tatbikat modeli özet paftaları — 5. Seri (2 pafta)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Kendi evini ve mahallesini kurma sistemi: İktisadî işleyiş ve tatbikat modeli özet paftaları — 5. Seri (2 pafta).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="13" data-tweet="9">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (9/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116313166240190465" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">1</p>
           </aside>
           <aside class="source-tweet-ref" data-flood="13" data-tweet="10">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (10/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116313304023162880" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">2</p>
           </aside>
           <aside class="source-tweet-ref" data-flood="13" data-tweet="11">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (11/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116313421279125504" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">3</p>
           </aside>
           <aside class="source-tweet-ref" data-flood="13" data-tweet="12">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (12/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116313563629596672" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">4</p>
           </aside>
           <aside class="source-tweet-ref" data-flood="13" data-tweet="13">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (13/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116313664301277184" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">5</p>
           </aside>
           <aside class="source-tweet-ref" data-flood="13" data-tweet="14">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2019-04-11 · (14/14)</span>
-              <a href="https://x.com/serknadumna/status/1116312812308115456" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1116315641244475392" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Not: Şimdiden not düşmüş olayım, evler kümes gibi yan yana dizilmiş diyenler olacak, o çizim şematik ve matematiksel bir grafiktir. Elbette mahalle o şekilde olmayacak :)</p>
           </aside>
@@ -517,7 +750,7 @@
           <aside class="source-tweet-ref" data-flood="22" data-tweet="2">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-10-17 · (2/8)</span>
-              <a href="https://x.com/sdmim/status/1052486968678998016" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1052486970709090304" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">2) Binalar mülteci kampının içinde, safhalar halinde inşa edilebilir. İnşa biçimi zararsız olduğu için evler sırasıyla sessizce oluşur.</p>
           </aside>
@@ -526,7 +759,7 @@
           <aside class="source-tweet-ref" data-flood="22" data-tweet="3">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-10-17 · (3/8)</span>
-              <a href="https://x.com/sdmim/status/1052486968678998016" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1052486972143427585" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">3) Mülteciler için güzel bir uğraşı olacaktır. İnsanlar katılımcı olacak, hem vakitleri dolacak hem de faydalı bir iş yaptıkları için mutlu olacaklardır. Böylelikle evler hem ucuza mal olacak hem de daha süratli ortaya çıkacaktır.</p>
           </aside>
@@ -535,7 +768,7 @@
           <aside class="source-tweet-ref" data-flood="22" data-tweet="4">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-10-17 · (4/8)</span>
-              <a href="https://x.com/sdmim/status/1052486968678998016" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1052486973947092993" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">4) Evler zaman içinde sırasıyla birbirlerine göre oluşacağından, kampın mekanik havası yerini mahalle ortamına bırakacaktır.</p>
           </aside>
@@ -544,7 +777,7 @@
           <aside class="source-tweet-ref" data-flood="22" data-tweet="5">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-10-17 · (5/8)</span>
-              <a href="https://x.com/sdmim/status/1052486968678998016" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1052486975364767744" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">5) Kullanılacak malzeme doğal ve sürdürülebilir olduğundan, yıllar sonra kamp terkedildiğinde, evler istenirse bölgeye ve doğaya zarar verilmeden kaldırılabilecek, malzemeler farklı amaçla kullanılabilecektir.</p>
           </aside>
@@ -553,7 +786,7 @@
           <aside class="source-tweet-ref" data-flood="22" data-tweet="6">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-10-17 · (6/8)</span>
-              <a href="https://x.com/sdmim/status/1052486968678998016" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1052486976949997568" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">6) Konteynırların ısıtılması ve soğutulması için harcanan enerji büyük oranda azalacaktır. Bir de evler güneş enerjisi ile desteklenirse, çok daha enerji verimli konutlar elde edilebilir</p>
           </aside>
@@ -562,7 +795,7 @@
           <aside class="source-tweet-ref" data-flood="22" data-tweet="7">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-10-17 · (7/8)</span>
-              <a href="https://x.com/sdmim/status/1052486968678998016" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1052486978556575744" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">7) Psikolojik desteğe muhtaç bu insanların, çadır veya konteynırdan çıkıp gerçek evlere yerleşmeleri onlar için büyük destek olacaktır.</p>
           </aside>
@@ -571,7 +804,7 @@
           <aside class="source-tweet-ref" data-flood="22" data-tweet="8">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-10-17 · (8/8)</span>
-              <a href="https://x.com/sdmim/status/1052486968678998016" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1052486979898802177" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">8) Aynı sistemle mülteciler için mescit, sosyal ev gibi mekanlar da üretilebilir.</p>
           </aside>
@@ -582,6 +815,38 @@
   <footer class="site-footer">
     <div class="footer-inner"><p>&copy;2026 by SDMIM</p></div>
   </footer>
+  <div id="article-lightbox" class="article-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="article-lightbox-close" aria-label="Close">&times;</button>
+    <img id="article-lightbox-img" src="" alt="" draggable="false">
+    <div id="article-lightbox-caption" class="article-lightbox-caption"></div>
+  </div>
+  <script>
+    (function() {
+      var lb = document.getElementById('article-lightbox');
+      var lbImg = document.getElementById('article-lightbox-img');
+      var lbCap = document.getElementById('article-lightbox-caption');
+      if (!lb) return;
+      document.addEventListener('click', function(e) {
+        var img = e.target.closest && e.target.closest('.article-tweet-img');
+        if (img) {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lbCap.textContent = img.getAttribute('data-caption') || img.alt || '';
+          lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
+        } else if (e.target === lb || e.target.classList.contains('article-lightbox-close')) {
+          lb.classList.remove('open');
+          lb.setAttribute('aria-hidden', 'true');
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) {
+          lb.classList.remove('open');
+          lb.setAttribute('aria-hidden', 'true');
+        }
+      });
+    })();
+  </script>
   <script src="../js/main.js?v=20261130"></script>
 </body>
 </html>

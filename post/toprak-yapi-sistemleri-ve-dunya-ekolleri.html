@@ -91,6 +91,117 @@
       color: #333;
       font-size: 13.5px;
     }
+    .article-tweet-figure {
+      margin: 16px 0 18px 0;
+      padding: 12px;
+      background: #faf9f7;
+      border: 1px solid #e6e2dc;
+      border-radius: 6px;
+    }
+    .article-tweet-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .article-tweet-grid.grid-1 {
+      grid-template-columns: 1fr;
+    }
+    .article-tweet-grid.grid-2,
+    .article-tweet-grid.grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .article-tweet-grid.grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .article-tweet-img-wrap {
+      overflow: hidden;
+      border-radius: 4px;
+      background: #f0ede8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .article-tweet-img {
+      width: 100%;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    .article-tweet-grid.grid-1 .article-tweet-img {
+      max-height: 540px;
+      object-fit: contain;
+    }
+    .article-tweet-grid.grid-2 .article-tweet-img,
+    .article-tweet-grid.grid-3 .article-tweet-img,
+    .article-tweet-grid.grid-4 .article-tweet-img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .article-tweet-img:hover {
+      transform: scale(1.015);
+      opacity: 0.95;
+    }
+    .article-tweet-caption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #555;
+      font-style: italic;
+    }
+    .article-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 18, 18, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .article-lightbox.open {
+      display: flex;
+    }
+    .article-lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+    .article-lightbox-caption {
+      margin-top: 14px;
+      max-width: 820px;
+      color: #eae6e0;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .article-lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    @media (max-width: 680px) {
+      .article-tweet-grid.grid-2,
+      .article-tweet-grid.grid-3,
+      .article-tweet-grid.grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .article-tweet-grid.grid-2 .article-tweet-img,
+      .article-tweet-grid.grid-3 .article-tweet-img,
+      .article-tweet-grid.grid-4 .article-tweet-img {
+        aspect-ratio: auto;
+        max-height: 420px;
+        object-fit: contain;
+      }
+    }
   </style>
   <!-- Image Right-Click & Drag Protection -->
   <script>
@@ -162,6 +273,12 @@
 
         <h3><strong>Kadim Hafıza ve Toprak Yapıların Tarihçesi</strong></h3>
         <p>Toprakla yapı inşasına olan alaka ve fiilî tatbikat her geçen gün artmaktadır. Bu yükseliş karşısında, meseleye teknik vukufiyeti henüz teşekkül etmemiş okuyucuları ve mimarlık meraklılarını sıhhatli biçimde tenvir etmek maksadıyla toprak yapı nevilerini sistematik bir çerçevede ele almak büyük ehemmiyet taşır.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="1">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t1-1.jpg" alt="Dünya genelinde yeniden yükselen toprak yapı sistemlerine genel bakış." data-caption="Dünya genelinde yeniden yükselen toprak yapı sistemlerine genel bakış." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Dünya genelinde yeniden yükselen toprak yapı sistemlerine genel bakış.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="1">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (1/15)</span>
@@ -171,128 +288,243 @@
           </aside>
 
         <p>Tarihte toprakla yapı inşası M.Ö. 9000 yıllarına kadar uzanır. Anadolu coğrafyasında M.Ö. 8000 tarihli Aşıklı Höyük ve M.Ö. 7500 tarihli Çatalhöyük yerleşimleri, ilk toprak yapıların teşekkül ettiği müstesna medeniyet merkezleridir. Mısır'da M.Ö. 1300 yılında inşa edilmiş II. Ramses'in tonoz çatılı tahıl depolarının aradan geçen binlerce yıla rağmen hâlâ ayakta durması, toprağın tarihî dayanım gücünün canlı şahididir.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="2">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t2-1.jpg" alt="M.Ö. 9000'lerden Aşıklı Höyük, Çatalhöyük ve II. Ramses'in tonozlu tahıl depolarına uzanan kadim toprak yapı tarihi (2 fotoğraf)." data-caption="M.Ö. 9000'lerden Aşıklı Höyük, Çatalhöyük ve II. Ramses'in tonozlu tahıl depolarına uzanan kadim toprak yapı tarihi (2 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t2-2.jpg" alt="M.Ö. 9000'lerden Aşıklı Höyük, Çatalhöyük ve II. Ramses'in tonozlu tahıl depolarına uzanan kadim toprak yapı tarihi (2 fotoğraf)." data-caption="M.Ö. 9000'lerden Aşıklı Höyük, Çatalhöyük ve II. Ramses'in tonozlu tahıl depolarına uzanan kadim toprak yapı tarihi (2 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">M.Ö. 9000'lerden Aşıklı Höyük, Çatalhöyük ve II. Ramses'in tonozlu tahıl depolarına uzanan kadim toprak yapı tarihi (2 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="2">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (2/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1045946507210428416" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Tarihte toprak ile üretim M.Ö.9000 yıllarına kadar gidiyor. Anadolu'da da M.Ö.8000 yıllarında Aşıklı Höyük ve M.Ö.7500 yıllarında Çatalhöyük yerleşimleri ilk toprak yapıların görüldüğü yerler. M.Ö.1300 yılında inşa edilmiş II. Ramses'in tonoz çatılı tahıl depoları hala ayakta.</p>
           </aside>
 
         <p>Toprak ve kerpiç esaslı mimarî mirası ve muasır tatbikatları tasnif ettiğimizde, her biri farklı coğrafya, iklim ve strüktür icaplarına cevap veren on iki temel yapı inşa usulü karşımıza çıkar.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="3">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t3-1.jpg" alt="Toprak (kerpiç) ile yapı inşasında tasnif edilen on iki temel usulün şematik özeti." data-caption="Toprak (kerpiç) ile yapı inşasında tasnif edilen on iki temel usulün şematik özeti." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Toprak (kerpiç) ile yapı inşasında tasnif edilen on iki temel usulün şematik özeti.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="3">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (3/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1045946910975111168" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Toprak (kerpiç) ile yapı üretimi için 12 farklı yöntem sıralayabiliriz.</p>
           </aside>
 
         <h3><strong>On İki Temel Toprak Yapı Tekniği</strong></h3>
         <p>Birinci usul olan oyma ve kazma tekniği, yeryüzünün doğrudan kendisini mekâna dönüştürme sanatıdır. Dünyanın pek çok coğrafyasında insan toplulukları, uygun zemin ve kayaç tabakalarını oyarak son derece korunaklı ve iklimle ahenkli mekânlar vücuda getirmiştir.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="4">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t4-1.jpg" alt="1. Usul — Oyma ve Kazma Tekniği: Zemin ve kayaç tabakalarının doğrudan oyulmasıyla teşekkül eden mekânlar (3 fotoğraf)." data-caption="1. Usul — Oyma ve Kazma Tekniği: Zemin ve kayaç tabakalarının doğrudan oyulmasıyla teşekkül eden mekânlar (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t4-2.jpg" alt="1. Usul — Oyma ve Kazma Tekniği: Zemin ve kayaç tabakalarının doğrudan oyulmasıyla teşekkül eden mekânlar (3 fotoğraf)." data-caption="1. Usul — Oyma ve Kazma Tekniği: Zemin ve kayaç tabakalarının doğrudan oyulmasıyla teşekkül eden mekânlar (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t4-3.jpg" alt="1. Usul — Oyma ve Kazma Tekniği: Zemin ve kayaç tabakalarının doğrudan oyulmasıyla teşekkül eden mekânlar (3 fotoğraf)." data-caption="1. Usul — Oyma ve Kazma Tekniği: Zemin ve kayaç tabakalarının doğrudan oyulmasıyla teşekkül eden mekânlar (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">1. Usul — Oyma ve Kazma Tekniği: Zemin ve kayaç tabakalarının doğrudan oyulmasıyla teşekkül eden mekânlar (3 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="4">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (4/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1045986644237713409" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">1) Oyma, kazma yöntemi. Dünyanın birçok yerinde bu şekilde mekanlar oluşturulmuştur.</p>
           </aside>
 
         <p>İkinci usul olan blok kesme tekniği, bilhassa bünyesi buna elverişli toprak tabakalarının bulunduğu mahallerde tatbik edilir. Bu usulde toprak, yoğrulup kalıplanmaksızın doğrudan yerinde tuğla ebatlarında kesilerek inşa malzemesi olarak kullanılır.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="5">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t5-1.jpg" alt="2. Usul — Blok Kesme Tekniği: Elverişli toprak tabakalarının yerinde tuğla ebatlarında kesilerek örülmesi (2 fotoğraf)." data-caption="2. Usul — Blok Kesme Tekniği: Elverişli toprak tabakalarının yerinde tuğla ebatlarında kesilerek örülmesi (2 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t5-2.jpg" alt="2. Usul — Blok Kesme Tekniği: Elverişli toprak tabakalarının yerinde tuğla ebatlarında kesilerek örülmesi (2 fotoğraf)." data-caption="2. Usul — Blok Kesme Tekniği: Elverişli toprak tabakalarının yerinde tuğla ebatlarında kesilerek örülmesi (2 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">2. Usul — Blok Kesme Tekniği: Elverişli toprak tabakalarının yerinde tuğla ebatlarında kesilerek örülmesi (2 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="5">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (5/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1045995464527675392" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">2) Blok Kesme Yöntemi. Uygun toprağı olan alanlarda, toprak tuğla biçiminde kesilip doğrudan kullanılır.</p>
           </aside>
 
         <p>Üçüncü usul olan doldurma tekniği, hazırlanan toprağın çuval veya benzeri dayanıklı kılıflar içine doldurulup üst üste istiflenmesiyle gerçekleştirilir. Milletlerarası mimarlık literatüründe bu sistem umumiyetle 'Earth Bag' ismiyle anılır.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="6">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-1.jpg" alt="3. Usul — Doldurma Tekniği (Earth Bag): Toprağın dayanıklı çuvallara doldurulup istiflenmesiyle duvar inşası (4 fotoğraf)." data-caption="3. Usul — Doldurma Tekniği (Earth Bag): Toprağın dayanıklı çuvallara doldurulup istiflenmesiyle duvar inşası (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-2.jpg" alt="3. Usul — Doldurma Tekniği (Earth Bag): Toprağın dayanıklı çuvallara doldurulup istiflenmesiyle duvar inşası (4 fotoğraf)." data-caption="3. Usul — Doldurma Tekniği (Earth Bag): Toprağın dayanıklı çuvallara doldurulup istiflenmesiyle duvar inşası (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-3.jpg" alt="3. Usul — Doldurma Tekniği (Earth Bag): Toprağın dayanıklı çuvallara doldurulup istiflenmesiyle duvar inşası (4 fotoğraf)." data-caption="3. Usul — Doldurma Tekniği (Earth Bag): Toprağın dayanıklı çuvallara doldurulup istiflenmesiyle duvar inşası (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-4.jpg" alt="3. Usul — Doldurma Tekniği (Earth Bag): Toprağın dayanıklı çuvallara doldurulup istiflenmesiyle duvar inşası (4 fotoğraf)." data-caption="3. Usul — Doldurma Tekniği (Earth Bag): Toprağın dayanıklı çuvallara doldurulup istiflenmesiyle duvar inşası (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">3. Usul — Doldurma Tekniği (Earth Bag): Toprağın dayanıklı çuvallara doldurulup istiflenmesiyle duvar inşası (4 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="6">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (6/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1045997905268682752" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">3) Doldurma tekniği. Toprağın ,çuval vb. içine doldurulması ile gerçkleştirilir. Genel ismi Earth Bag dir.</p>
           </aside>
 
         <p>Dördüncü usul olan toprak örtü tekniği, günümüzdeki 'yeşil çatı' telakkisinin de tarihî temelini teşkil eder. Bilhassa aşırı sıcak yahut dondurucu soğuk iklimlerde yüksek yalıtım kabiliyeti sebebiyle tercih edilmiş; İskandinavya'dan Himalaya eteklerine kadar geniş bir coğrafyada asırlarca tatbik edilmiştir.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="7">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-1.jpg" alt="4. Usul — Toprak Örtü Tekniği: İskandinavya'dan Himalayalara kadim yeşil çatı ve yüksek yalıtım tatbikatları (4 fotoğraf)." data-caption="4. Usul — Toprak Örtü Tekniği: İskandinavya'dan Himalayalara kadim yeşil çatı ve yüksek yalıtım tatbikatları (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-2.jpg" alt="4. Usul — Toprak Örtü Tekniği: İskandinavya'dan Himalayalara kadim yeşil çatı ve yüksek yalıtım tatbikatları (4 fotoğraf)." data-caption="4. Usul — Toprak Örtü Tekniği: İskandinavya'dan Himalayalara kadim yeşil çatı ve yüksek yalıtım tatbikatları (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-3.jpg" alt="4. Usul — Toprak Örtü Tekniği: İskandinavya'dan Himalayalara kadim yeşil çatı ve yüksek yalıtım tatbikatları (4 fotoğraf)." data-caption="4. Usul — Toprak Örtü Tekniği: İskandinavya'dan Himalayalara kadim yeşil çatı ve yüksek yalıtım tatbikatları (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-4.jpg" alt="4. Usul — Toprak Örtü Tekniği: İskandinavya'dan Himalayalara kadim yeşil çatı ve yüksek yalıtım tatbikatları (4 fotoğraf)." data-caption="4. Usul — Toprak Örtü Tekniği: İskandinavya'dan Himalayalara kadim yeşil çatı ve yüksek yalıtım tatbikatları (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">4. Usul — Toprak Örtü Tekniği: İskandinavya'dan Himalayalara kadim yeşil çatı ve yüksek yalıtım tatbikatları (4 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="7">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (7/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1045999139220336640" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">4) Toprak Örtü tekniği: Günümüz &quot;yeşil çatı&quot; anlayışı bu teknik üzerinden gelişmiştir. Çok sıcak ve soğuk bölgelerde tercih edilmiştir. İskandinavya ve Himalaya gibi bölgelerde çok kullanılır.</p>
           </aside>
 
         <p>Beşinci usul olan sıkıştırılmış toprak (rammed earth), nemli toprağın sağlam kalıplar arasında katman katman dövülerek sıkıştırılmasıyla elde edilir. Fas, Fransa, İspanya ve Çin gibi ülkelerde asırlardır kadim bir usul olarak tatbik edilen bu sistemin günümüzde muasır şekilleri de geliştirilmiştir; icap eden hallerde alçı veya çimento gibi stabilizörlerle takviye edilerek uygulanır.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="8">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-1.jpg" alt="5. Usul — Sıkıştırılmış Toprak (Rammed Earth): Nemli toprağın kalıplar arasında katman katman dövülerek sıkıştırılması (4 fotoğraf)." data-caption="5. Usul — Sıkıştırılmış Toprak (Rammed Earth): Nemli toprağın kalıplar arasında katman katman dövülerek sıkıştırılması (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-2.jpg" alt="5. Usul — Sıkıştırılmış Toprak (Rammed Earth): Nemli toprağın kalıplar arasında katman katman dövülerek sıkıştırılması (4 fotoğraf)." data-caption="5. Usul — Sıkıştırılmış Toprak (Rammed Earth): Nemli toprağın kalıplar arasında katman katman dövülerek sıkıştırılması (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-3.jpg" alt="5. Usul — Sıkıştırılmış Toprak (Rammed Earth): Nemli toprağın kalıplar arasında katman katman dövülerek sıkıştırılması (4 fotoğraf)." data-caption="5. Usul — Sıkıştırılmış Toprak (Rammed Earth): Nemli toprağın kalıplar arasında katman katman dövülerek sıkıştırılması (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-4.jpg" alt="5. Usul — Sıkıştırılmış Toprak (Rammed Earth): Nemli toprağın kalıplar arasında katman katman dövülerek sıkıştırılması (4 fotoğraf)." data-caption="5. Usul — Sıkıştırılmış Toprak (Rammed Earth): Nemli toprağın kalıplar arasında katman katman dövülerek sıkıştırılması (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">5. Usul — Sıkıştırılmış Toprak (Rammed Earth): Nemli toprağın kalıplar arasında katman katman dövülerek sıkıştırılması (4 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="8">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (8/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1046652414206627840" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">5) Sıkıştırma Toprak: Toprağın kalıplar arasında sıkıştırılmasıyla elde edilir. Fas, Fransa, İspanya, Çin gibi ülkelerde geleneksel olarak çok kullanılmıştır. Günümüzde modern şekilleri de vardır. Alçı, çimento gibi stabilizörlerle desteklenir.</p>
           </aside>
 
         <p>Altıncı usul olan sıkıştırılmış toprak tuğla, toprağın bir pres makinesi vasıtasıyla yüksek basınç altında sıkıştırılarak muntazam bloklar haline getirilmesidir. İlk defa 19. asrın başında Fransa'da tatbik edilen bu bloklara CEB (Compressed Earth Block), stabilize edilerek mukavemeti artırılanlarına ise CSEB adı verilir.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="9">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-1.jpg" alt="6. Usul — Sıkıştırılmış Toprak Tuğla (CEB / CSEB): Pres makinesiyle yüksek basınç altında üretilen muntazam toprak bloklar (4 fotoğraf)." data-caption="6. Usul — Sıkıştırılmış Toprak Tuğla (CEB / CSEB): Pres makinesiyle yüksek basınç altında üretilen muntazam toprak bloklar (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-2.jpg" alt="6. Usul — Sıkıştırılmış Toprak Tuğla (CEB / CSEB): Pres makinesiyle yüksek basınç altında üretilen muntazam toprak bloklar (4 fotoğraf)." data-caption="6. Usul — Sıkıştırılmış Toprak Tuğla (CEB / CSEB): Pres makinesiyle yüksek basınç altında üretilen muntazam toprak bloklar (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-3.jpg" alt="6. Usul — Sıkıştırılmış Toprak Tuğla (CEB / CSEB): Pres makinesiyle yüksek basınç altında üretilen muntazam toprak bloklar (4 fotoğraf)." data-caption="6. Usul — Sıkıştırılmış Toprak Tuğla (CEB / CSEB): Pres makinesiyle yüksek basınç altında üretilen muntazam toprak bloklar (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-4.jpg" alt="6. Usul — Sıkıştırılmış Toprak Tuğla (CEB / CSEB): Pres makinesiyle yüksek basınç altında üretilen muntazam toprak bloklar (4 fotoğraf)." data-caption="6. Usul — Sıkıştırılmış Toprak Tuğla (CEB / CSEB): Pres makinesiyle yüksek basınç altında üretilen muntazam toprak bloklar (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">6. Usul — Sıkıştırılmış Toprak Tuğla (CEB / CSEB): Pres makinesiyle yüksek basınç altında üretilen muntazam toprak bloklar (4 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="9">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (9/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1046653700561948672" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">6) Sıkıştırma Toprak Tuğla: Bir makina yardımıyla toprağın sıkıştırılarak blok hale getirilmesidir. İlk olarak 19. yy. başında Fransa'da kullanılmıştır. CEB de denmektedir. Stabilize edilenlerin ise genel adı CSEB dir.</p>
           </aside>
 
         <p>Yedinci usul olan şekillendirme tekniğinde, toprak tabiatı itibarıyla münasip kıvama sahip olduğunda herhangi bir kalıp sıkıştırmasına yahut tuğla dökümüne ihtiyaç duymadan doğrudan el ile biçimlendirilerek duvar örgüsüne tatbik edilir.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="10">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-1.jpg" alt="7. Usul — El ile Şekillendirme Tekniği: Kalıp veya tuğla dökümü olmaksızın uygun kıvamdaki toprağın doğrudan biçimlendirilmesi (4 fotoğraf)." data-caption="7. Usul — El ile Şekillendirme Tekniği: Kalıp veya tuğla dökümü olmaksızın uygun kıvamdaki toprağın doğrudan biçimlendirilmesi (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-2.jpg" alt="7. Usul — El ile Şekillendirme Tekniği: Kalıp veya tuğla dökümü olmaksızın uygun kıvamdaki toprağın doğrudan biçimlendirilmesi (4 fotoğraf)." data-caption="7. Usul — El ile Şekillendirme Tekniği: Kalıp veya tuğla dökümü olmaksızın uygun kıvamdaki toprağın doğrudan biçimlendirilmesi (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-3.jpg" alt="7. Usul — El ile Şekillendirme Tekniği: Kalıp veya tuğla dökümü olmaksızın uygun kıvamdaki toprağın doğrudan biçimlendirilmesi (4 fotoğraf)." data-caption="7. Usul — El ile Şekillendirme Tekniği: Kalıp veya tuğla dökümü olmaksızın uygun kıvamdaki toprağın doğrudan biçimlendirilmesi (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-4.jpg" alt="7. Usul — El ile Şekillendirme Tekniği: Kalıp veya tuğla dökümü olmaksızın uygun kıvamdaki toprağın doğrudan biçimlendirilmesi (4 fotoğraf)." data-caption="7. Usul — El ile Şekillendirme Tekniği: Kalıp veya tuğla dökümü olmaksızın uygun kıvamdaki toprağın doğrudan biçimlendirilmesi (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">7. Usul — El ile Şekillendirme Tekniği: Kalıp veya tuğla dökümü olmaksızın uygun kıvamdaki toprağın doğrudan biçimlendirilmesi (4 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="10">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (10/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1046655350466850816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">7)Şekillendirme Yöntemi: Toprak uygun kıvamda olursa, sıkıştırılmadan veya tuğla haline getirilmeden de kullanılabilir. El ile şekillendirilerek uygulanır.</p>
           </aside>
 
         <p>Sekizinci usul olan yığma toprak (Cob) tekniği, lifle harmanlanmış toprağın yoğun harç topları halinde el yordamıyla üst üste yığılıp kaynaştırılması esasına dayanır ve son derece organik, yekpare duvar formları ortaya koyar.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="11">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-1.jpg" alt="8. Usul — Yığma Toprak (Cob) Tekniği: Lifli toprak harcının toplar halinde üst üste yığılarak yekpare duvarlara dönüştürülmesi (4 fotoğraf)." data-caption="8. Usul — Yığma Toprak (Cob) Tekniği: Lifli toprak harcının toplar halinde üst üste yığılarak yekpare duvarlara dönüştürülmesi (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-2.jpg" alt="8. Usul — Yığma Toprak (Cob) Tekniği: Lifli toprak harcının toplar halinde üst üste yığılarak yekpare duvarlara dönüştürülmesi (4 fotoğraf)." data-caption="8. Usul — Yığma Toprak (Cob) Tekniği: Lifli toprak harcının toplar halinde üst üste yığılarak yekpare duvarlara dönüştürülmesi (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-3.jpg" alt="8. Usul — Yığma Toprak (Cob) Tekniği: Lifli toprak harcının toplar halinde üst üste yığılarak yekpare duvarlara dönüştürülmesi (4 fotoğraf)." data-caption="8. Usul — Yığma Toprak (Cob) Tekniği: Lifli toprak harcının toplar halinde üst üste yığılarak yekpare duvarlara dönüştürülmesi (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-4.jpg" alt="8. Usul — Yığma Toprak (Cob) Tekniği: Lifli toprak harcının toplar halinde üst üste yığılarak yekpare duvarlara dönüştürülmesi (4 fotoğraf)." data-caption="8. Usul — Yığma Toprak (Cob) Tekniği: Lifli toprak harcının toplar halinde üst üste yığılarak yekpare duvarlara dönüştürülmesi (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">8. Usul — Yığma Toprak (Cob) Tekniği: Lifli toprak harcının toplar halinde üst üste yığılarak yekpare duvarlara dönüştürülmesi (4 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="11">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (11/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1046656319355322368" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">8) Yığma Toprak (Cob) Tekniği: Toprak (kerpiç) toplar halinde üst üste yığılarak uygulanır.</p>
           </aside>
 
         <p>Dokuzuncu usul olan kerpiç tuğla tekniği, saman ve su ile kıvamına getirilen toprak harcının ahşap kalıplar vasıtasıyla dökülüp güneşte kurutulmasıyla elde edilir. Anadolu mimarlık tarihinin en yaygın, en köklü ve en tanınmış inşa usulü budur.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="12">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-1.jpg" alt="9. Usul — Kerpiç Tuğla Tekniği: Kalıplanıp güneşte kurutulan ve Anadolu'nun en köklü inşa geleneğini teşkil eden kerpiç (4 fotoğraf)." data-caption="9. Usul — Kerpiç Tuğla Tekniği: Kalıplanıp güneşte kurutulan ve Anadolu'nun en köklü inşa geleneğini teşkil eden kerpiç (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-2.jpg" alt="9. Usul — Kerpiç Tuğla Tekniği: Kalıplanıp güneşte kurutulan ve Anadolu'nun en köklü inşa geleneğini teşkil eden kerpiç (4 fotoğraf)." data-caption="9. Usul — Kerpiç Tuğla Tekniği: Kalıplanıp güneşte kurutulan ve Anadolu'nun en köklü inşa geleneğini teşkil eden kerpiç (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-3.jpg" alt="9. Usul — Kerpiç Tuğla Tekniği: Kalıplanıp güneşte kurutulan ve Anadolu'nun en köklü inşa geleneğini teşkil eden kerpiç (4 fotoğraf)." data-caption="9. Usul — Kerpiç Tuğla Tekniği: Kalıplanıp güneşte kurutulan ve Anadolu'nun en köklü inşa geleneğini teşkil eden kerpiç (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-4.jpg" alt="9. Usul — Kerpiç Tuğla Tekniği: Kalıplanıp güneşte kurutulan ve Anadolu'nun en köklü inşa geleneğini teşkil eden kerpiç (4 fotoğraf)." data-caption="9. Usul — Kerpiç Tuğla Tekniği: Kalıplanıp güneşte kurutulan ve Anadolu'nun en köklü inşa geleneğini teşkil eden kerpiç (4 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">9. Usul — Kerpiç Tuğla Tekniği: Kalıplanıp güneşte kurutulan ve Anadolu'nun en köklü inşa geleneğini teşkil eden kerpiç (4 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="12">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (12/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1046659122383540224" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">9) Kerpiç Tuğla Tekniği: Hazırlanan toprak harcın, kalıp yardımıyla tuğla haline getirilmesidir. Anadolu'nun en yaygın tekniğidir.</p>
           </aside>
 
         <p>Onuncu usul olan örgü tekniği, taşıyıcı bir ahşap strüktürün toprak harçla doldurulup desteklenmesi ve yine toprak esaslı sıvalarla kaplanması suretiyle vücuda getirilir. Memleketimizde kadim yapı sanatının zarif bir kolu olan 'Bağdadî' adıyla bilinir.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="13">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t13-1.jpg" alt="10. Usul — Örgü (Bağdadî) Tekniği: Ahşap taşıyıcı çatının toprak harçla doldurulup sıvanması (3 fotoğraf)." data-caption="10. Usul — Örgü (Bağdadî) Tekniği: Ahşap taşıyıcı çatının toprak harçla doldurulup sıvanması (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t13-2.jpg" alt="10. Usul — Örgü (Bağdadî) Tekniği: Ahşap taşıyıcı çatının toprak harçla doldurulup sıvanması (3 fotoğraf)." data-caption="10. Usul — Örgü (Bağdadî) Tekniği: Ahşap taşıyıcı çatının toprak harçla doldurulup sıvanması (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t13-3.jpg" alt="10. Usul — Örgü (Bağdadî) Tekniği: Ahşap taşıyıcı çatının toprak harçla doldurulup sıvanması (3 fotoğraf)." data-caption="10. Usul — Örgü (Bağdadî) Tekniği: Ahşap taşıyıcı çatının toprak harçla doldurulup sıvanması (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">10. Usul — Örgü (Bağdadî) Tekniği: Ahşap taşıyıcı çatının toprak harçla doldurulup sıvanması (3 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="13">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (13/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1046661385206288384" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">10) Örgü Tekniği: Ahşap bir strüktürün, toprak ile desteklenmesi ve sıvanması ile üretilir. Ülkemizde Bağdadi olarak bilinir.</p>
           </aside>
 
         <p>On birinci usul olan şerbetli saman tekniği, yüksek kil muhtevasına sahip cıvık toprak şerbetiyle harmanlanan bol samanın kalıplar arasında hafif duvarlara dönüştürülmesi ve ardından kerpiç sıva ile kaplanmasıyla inşa edilir.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="14">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t14-1.jpg" alt="11. Usul — Şerbetli Saman (Light Straw Clay) Tekniği: Killi toprak şerbetiyle harmanlanmış samanın kalıplanıp sıvanması (3 fotoğraf)." data-caption="11. Usul — Şerbetli Saman (Light Straw Clay) Tekniği: Killi toprak şerbetiyle harmanlanmış samanın kalıplanıp sıvanması (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t14-2.jpg" alt="11. Usul — Şerbetli Saman (Light Straw Clay) Tekniği: Killi toprak şerbetiyle harmanlanmış samanın kalıplanıp sıvanması (3 fotoğraf)." data-caption="11. Usul — Şerbetli Saman (Light Straw Clay) Tekniği: Killi toprak şerbetiyle harmanlanmış samanın kalıplanıp sıvanması (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t14-3.jpg" alt="11. Usul — Şerbetli Saman (Light Straw Clay) Tekniği: Killi toprak şerbetiyle harmanlanmış samanın kalıplanıp sıvanması (3 fotoğraf)." data-caption="11. Usul — Şerbetli Saman (Light Straw Clay) Tekniği: Killi toprak şerbetiyle harmanlanmış samanın kalıplanıp sıvanması (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">11. Usul — Şerbetli Saman (Light Straw Clay) Tekniği: Killi toprak şerbetiyle harmanlanmış samanın kalıplanıp sıvanması (3 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="14">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (14/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1046662842882101249" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">11) Şerbetli Saman Tekniği: Çok killi, cıvık toprakla birlikte saman ile oluşturulan duvarların, kerpiç ile sıvanması ile oluşturulur.</p>
           </aside>
 
         <p>On ikinci usul olan dökme tekniği ise toprağın muhtelif takviye edici bağlayıcılarla akışkan bir harç haline getirilerek kalıpların arasına dökülmesi suretiyle monolitik duvarların meydana getirilmesidir.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="15">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t15-1.jpg" alt="12. Usul — Dökme Toprak Tekniği: Akışkan toprak harcının bağlayıcılarla takviye edilerek kalıplar arasına dökülmesi (3 fotoğraf)." data-caption="12. Usul — Dökme Toprak Tekniği: Akışkan toprak harcının bağlayıcılarla takviye edilerek kalıplar arasına dökülmesi (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t15-2.jpg" alt="12. Usul — Dökme Toprak Tekniği: Akışkan toprak harcının bağlayıcılarla takviye edilerek kalıplar arasına dökülmesi (3 fotoğraf)." data-caption="12. Usul — Dökme Toprak Tekniği: Akışkan toprak harcının bağlayıcılarla takviye edilerek kalıplar arasına dökülmesi (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t15-3.jpg" alt="12. Usul — Dökme Toprak Tekniği: Akışkan toprak harcının bağlayıcılarla takviye edilerek kalıplar arasına dökülmesi (3 fotoğraf)." data-caption="12. Usul — Dökme Toprak Tekniği: Akışkan toprak harcının bağlayıcılarla takviye edilerek kalıplar arasına dökülmesi (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">12. Usul — Dökme Toprak Tekniği: Akışkan toprak harcının bağlayıcılarla takviye edilerek kalıplar arasına dökülmesi (3 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="15">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @sdmim · 2018-09-29 to 2018-10-01 · (15/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/sdmim/status/1046663552768069632" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">12) Dökme Tekniği: Bir takım güçlendiricillerle birlikte toprağın kalıpların arasına dökülmesi ile meydana getirilir.</p>
           </aside>
@@ -308,92 +540,156 @@
           </aside>
 
         <p>Modern asırda toprak yapıları yeniden dünya mimarlık gündeminin merkezine taşıyan mümtaz şahsiyet Mısırlı mimar Hassan Fathy'dir. Eserlerinde ağırlıklı olarak kerpiç tuğla kullanan Fathy'yi emsallerinden ayıran esas kudret, zincir eğrisi kemer ve kubbe gibi kadim yapı unsurlarını fevkalade bir ahenk ve tektonik incelikle yeniden ihya etmiş olmasıdır.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="2">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t2-1.jpg" alt="Hassan Fathy'nin kerpiç tuğla ile zincir eğrisi kemer ve kubbeleri ahenkle buluşturduğu mimarî eserleri." data-caption="Hassan Fathy'nin kerpiç tuğla ile zincir eğrisi kemer ve kubbeleri ahenkle buluşturduğu mimarî eserleri." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Hassan Fathy'nin kerpiç tuğla ile zincir eğrisi kemer ve kubbeleri ahenkle buluşturduğu mimarî eserleri.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="2">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (2/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637752926868234241" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Dünyada toprak yapıları yeniden gündeme getiren kişi Mısırlı mimar Hassan Fathy'dir. Ağırlıklı olarak kerpiç tuğla kullanmıştır. Onun öne çıktığı nokta ise zincir eğrisi kemer ve kubbe gibi yapı elemanlarını kullanarak mükemmel bir harmoni ortaya koymasıdır.</p>
           </aside>
 
         <p>Sıkıştırılmış toprak sistemi, ekseriyetle daha modern bir mimarî dil olarak tavsif edilse de aslında Türkiye dâhil yeryüzünün hemen her köşesinde asırlardır tatbik edilen kadim bir tekniktir. Günümüzde modern olarak algılanmasının başlıca sebebi; çimento, alçı gibi stabilizasyon katkılarıyla sertleştirilerek keskin, geometrik ve net hatlar sunabilmesidir.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="3">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t3-1.jpg" alt="Kalıplar arasında sıkıştırılarak net mimarî hatlar sunan muasır sıkıştırılmış toprak (rammed earth) uygulamaları (2 fotoğraf)." data-caption="Kalıplar arasında sıkıştırılarak net mimarî hatlar sunan muasır sıkıştırılmış toprak (rammed earth) uygulamaları (2 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t3-2.jpg" alt="Kalıplar arasında sıkıştırılarak net mimarî hatlar sunan muasır sıkıştırılmış toprak (rammed earth) uygulamaları (2 fotoğraf)." data-caption="Kalıplar arasında sıkıştırılarak net mimarî hatlar sunan muasır sıkıştırılmış toprak (rammed earth) uygulamaları (2 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Kalıplar arasında sıkıştırılarak net mimarî hatlar sunan muasır sıkıştırılmış toprak (rammed earth) uygulamaları (2 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="3">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (3/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637754190377132037" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Sıkıştırma toprak ise daha modern olarak tabir edilen bir sistemdir ancak Türkiye dahil tüm dünyada kullanılmış bir tekniktir. Modern olma nedeni ise çimento, alçı vb. stabilizasyonlarla sertleştirilip daha net çizgiler sunma durumudur.</p>
           </aside>
 
         <p>Zamanla dünyada sıkıştırılmış toprak üzerine belirgin mimarî ekoller teşekkül etmiştir. Almanya, Avusturya ve kısmen Fransa hattında şekillenen Orta Avrupa ekolünün tartışmasız öncüsü Avusturyalı usta ve sanatçı Martin Rauch'tur.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="4">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t4-1.jpg" alt="Avrupa sıkıştırılmış toprak ekolünün öncü ismi Avusturyalı usta ve mimar Martin Rauch'un yapı tatbikatı." data-caption="Avrupa sıkıştırılmış toprak ekolünün öncü ismi Avusturyalı usta ve mimar Martin Rauch'un yapı tatbikatı." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Avrupa sıkıştırılmış toprak ekolünün öncü ismi Avusturyalı usta ve mimar Martin Rauch'un yapı tatbikatı.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="4">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (4/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637764335949819905" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Dünyada sıkıştırma toprak üzerine ekoller doğmuştur. Bu ekollerden Alman/Avusturya ve kısmen Fransa olarak baktığımızda başı çeken Avusturyalı Martin Rauch'tur.</p>
           </aside>
 
         <p>Martin Rauch ve onun çizgisini takip eden Alman ekolü, toprağı haricî bağlayıcılarla stabilize etmez; toprağı olduğu gibi, saf haliyle sıkıştırır. Bu usulde uzun vadede —mesela elli yılda iki üç santimetre gibi— hafif bir yüzey erozyonu ve erimesi müşahede edilebilir; fakat buna mukabil strüktür baştan sona halis ve fıtrî kalır.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="5">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t5-1.jpg" alt="Alman ve Avusturya ekolünde stabilizör katılmadan tamamen tabiî haliyle sıkıştırılan toprak duvar dokusu." data-caption="Alman ve Avusturya ekolünde stabilizör katılmadan tamamen tabiî haliyle sıkıştırılan toprak duvar dokusu." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Alman ve Avusturya ekolünde stabilizör katılmadan tamamen tabiî haliyle sıkıştırılan toprak duvar dokusu.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="5">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (5/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637764877274972161" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Martin Rauch ve takipçileri veya benzerleri ya da Alman ekolü diyelim, toprağı stabilize etmezler. Genel olarak toprak olduğu gibi sıkıştırılılır. Bu yöntemde bir tür uzun vadeli erozyon görülür. 50 yılda 2-3 cm gibi. Yüzeyde erime olabilir. Ama sistem tamamen doğaldır.</p>
           </aside>
 
         <p>Rauch, yağmurun tesiriyle doğabilecek bu yüzey aşınmasını frenlemek maksadıyla duvar boyunca yatay erozyon geciktirici unsurlar yerleştirir. Kendi nazarında bu yönü ne kadar merkeze alınmıştır bilinmez; ancak bu yatay hatıl benzeri unsurlar duvara doğru tatbik edildiğinde zelzele mukavemeti bakımından da fevkalade fayda sağlar. Kadim mimarimizdeki almaşık duvar nizamı bunun en beliğ tarihî misalidir.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="6">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t6-1.jpg" alt="Martin Rauch uygulamalarında yüzey erozyonunu geciktiren ve deprem mukavemetine katkı sunan yatay kuşak elemanları." data-caption="Martin Rauch uygulamalarında yüzey erozyonunu geciktiren ve deprem mukavemetine katkı sunan yatay kuşak elemanları." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Martin Rauch uygulamalarında yüzey erozyonunu geciktiren ve deprem mukavemetine katkı sunan yatay kuşak elemanları.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="6">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (6/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637765382889938946" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Rauch bu sebeple yatayda erozyon geciktirici elemanlar kullanır. Rauch durumun ne kadar farkında bilmiyorum ama bu yatay elemanlar duvara doğru uygulandığında depremsellik açısından da oldukça faydalıdır. Buna örnek olarak eski yapılardaki almaşık sistem gösterilebilir.</p>
           </aside>
 
         <p>Hindistan ekolünün öncüsü olarak anılabilecek mühim isim ise Fransız mimar Satprem Maïni'dir. Bilhassa kemer ve kubbe tekniğini derinlemesine öğrenmek üzere bizzat ders aldığım Maïni, hemen her toprak inşa usulüne vakıf nadir mimarlardandır. Hindistan'ın iktisadî ve içtimaî şartları için kolay ve ucuz sistemler geliştiren Maïni, karışımlarında takriben yüzde yedi ila sekiz nisbetinde çimento kullanır.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="7">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t7-1.jpg" alt="Hindistan Auroville Toprak Enstitüsü kurucusu Fransız mimar Satprem Maïni ve kemer-kubbe çalışmaları." data-caption="Hindistan Auroville Toprak Enstitüsü kurucusu Fransız mimar Satprem Maïni ve kemer-kubbe çalışmaları." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Hindistan Auroville Toprak Enstitüsü kurucusu Fransız mimar Satprem Maïni ve kemer-kubbe çalışmaları.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="7">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (7/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637766333927415808" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Hindistan ekolü olarak bahsedebileceğimiz kişi ise Fransız Satprem Maïni'dir. Özellikle kemer, kubbe gibi elemanları öğrenmek için ders aldığım Maïni hemen her tekniğe hakim ender mimarlardandır. Hindistan için kolay ve ucuz sistemler öneren mimar %7-8 civarında çimento kullanır.</p>
           </aside>
 
         <p>Maïni, çimento yerine kireçle stabilizasyon tekniğine de tamamen hâkimdir; ancak Hindistan'ın mahallî imkânları ve süratli inşa ihtiyacı muvacehesinde çimentolu nizamı tavsiye eder. En ziyade CSEB olarak bilinen stabilize edilmiş sıkıştırılmış toprak tuğla modeliyle modern ve dayanıklı yapılar vücuda getirir.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="8">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t8-1.jpg" alt="Satprem Maïni öncülüğünde Hindistan'da sıkıştırılmış toprak blok (CSEB) ile inşa edilen çağdaş yapılar (3 fotoğraf)." data-caption="Satprem Maïni öncülüğünde Hindistan'da sıkıştırılmış toprak blok (CSEB) ile inşa edilen çağdaş yapılar (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t8-2.jpg" alt="Satprem Maïni öncülüğünde Hindistan'da sıkıştırılmış toprak blok (CSEB) ile inşa edilen çağdaş yapılar (3 fotoğraf)." data-caption="Satprem Maïni öncülüğünde Hindistan'da sıkıştırılmış toprak blok (CSEB) ile inşa edilen çağdaş yapılar (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t8-3.jpg" alt="Satprem Maïni öncülüğünde Hindistan'da sıkıştırılmış toprak blok (CSEB) ile inşa edilen çağdaş yapılar (3 fotoğraf)." data-caption="Satprem Maïni öncülüğünde Hindistan'da sıkıştırılmış toprak blok (CSEB) ile inşa edilen çağdaş yapılar (3 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Satprem Maïni öncülüğünde Hindistan'da sıkıştırılmış toprak blok (CSEB) ile inşa edilen çağdaş yapılar (3 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="8">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (8/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637766929074073600" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Maïni çimento yerine kireç tekniğine de hakimdir ancak dediğim gibi Hindistan'da çimentolu sistemi önerir. En çok da CSEB dediğimiz tuğla modeli ile modern yapılar üretir.</p>
           </aside>
 
         <p>Amerika Birleşik Devletleri, Kanada ve Avustralya ekolleri ise ekseriyetle çimento ağırlıklı bir imalat çizgisini benimser. Öyle ki bazı tatbikatlarda karışımın içinde neredeyse hakiki toprak dahi kalmaz; yapı malzemesi sadece kum ve çimento bileşiğine dönüşür. Bununla birlikte bu coğrafyalarda Maïni modelinin takip edildiği tatbikatlara da sıkça rastlanır. Tam bu noktada, saf toprağı savunan Alman ekolü ile yüksek stabilizasyonu esas alan Amerika-Avustralya ekolü arasında ciddî bir nazarî ve teknik münakaşa süregelmektedir.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="9">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t9-1.jpg" alt="ABD, Kanada ve Avustralya ekolünde çimento katkılı sıkıştırılmış toprak uygulamalarından bir örnek." data-caption="ABD, Kanada ve Avustralya ekolünde çimento katkılı sıkıştırılmış toprak uygulamalarından bir örnek." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">ABD, Kanada ve Avustralya ekolünde çimento katkılı sıkıştırılmış toprak uygulamalarından bir örnek.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="9">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (9/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637767461410942976" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">ABD, Kanada, Avustralya gibi ekoller çimento ağırlıklı üretim yapar. Öyle ki bazı modellerde toprak bile yoktur. Sadece kum ve çimento bileşiği bulunur. Ancak Maini modelinin izlendiği de çok görülür. Bu noktada Alman ekolü ile ABD/Avustralya arasında tartışma vardır.</p>
           </aside>
 
         <p>Türkiye'de ise artık pek çok kişinin yakından tanıdığı ALKER sistemi öne çıkar. Prof. Dr. Ruhi Kafesçioğlu ve Prof. Dr. Bilge Işık'ın öncülüğünde geliştirilen bu sistemde toprağı stabilize etmek için çimento yerine alçı ve kireç kullanılır. Bu terkip, çimentolu sistemlere nazaran tabiata çok daha muvafık ve fıtrî bir hal çaresi olarak belirir.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="10">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t10-1.jpg" alt="Türkiye'de Prof. Dr. Ruhi Kafesçioğlu ve Prof. Dr. Bilge Işık öncülüğünde geliştirilen alçı ve kireç katkılı ALKER sistemi (2 fotoğraf)." data-caption="Türkiye'de Prof. Dr. Ruhi Kafesçioğlu ve Prof. Dr. Bilge Işık öncülüğünde geliştirilen alçı ve kireç katkılı ALKER sistemi (2 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t10-2.png" alt="Türkiye'de Prof. Dr. Ruhi Kafesçioğlu ve Prof. Dr. Bilge Işık öncülüğünde geliştirilen alçı ve kireç katkılı ALKER sistemi (2 fotoğraf)." data-caption="Türkiye'de Prof. Dr. Ruhi Kafesçioğlu ve Prof. Dr. Bilge Işık öncülüğünde geliştirilen alçı ve kireç katkılı ALKER sistemi (2 fotoğraf)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Türkiye'de Prof. Dr. Ruhi Kafesçioğlu ve Prof. Dr. Bilge Işık öncülüğünde geliştirilen alçı ve kireç katkılı ALKER sistemi (2 fotoğraf).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="10">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (10/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637767881340461058" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Türkiye'de ise artık birçok insanın bildiği gibi ALKER vardır. Ruhi kafesçioğlu ve Bilge Işık'ın başı çektiği bu sistemde alçı ve kireç kullanılır. Çimentolu sisteme nazaran daha doğal bir çözüm olarak belirir.</p>
           </aside>
 
         <h3><strong>Stabilizasyon, Ömür ve Saha Hakikati</strong></h3>
         <p>Bütün bu ekoller ve tatbikatlarla birlikte bugün elimizde on iki müstakil toprak yapı sistemi mevcuttur. Her bir sistem kendi bünyesinde son derece zengin farklılıklar barındırır ve bu mimarî çeşitlilik yeni arayışlara daima açıktır.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="11">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t11-1.jpg" alt="Dünya genelinde tatbik edilen on iki farklı toprak yapı sisteminin mukayeseli genel şeması." data-caption="Dünya genelinde tatbik edilen on iki farklı toprak yapı sisteminin mukayeseli genel şeması." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Dünya genelinde tatbik edilen on iki farklı toprak yapı sisteminin mukayeseli genel şeması.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="11">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (11/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637768518073565184" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Şimdi bunlarla birlikte 12 adet mevcut toprak yapı sistemi vardır. Her bir sistem kendi içinde oldukça farklılaşır. Bu zenginlik yeniliklere de açıktır.</p>
           </aside>
@@ -402,25 +698,37 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="12">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (12/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637769004105322499" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Deprem sonrası toprak yapılarla ilgili paylaşımlar da arttı. Kiminin Alker'i yücelttiğini, kerpiç tuğlayı ilkel bulduğunu ya da Amerikan sistemini önerdiğini vb. görüyorum. Her bir tekniğin üretiminden üst üste konulmasına kadar farklı değişkenler vardır.</p>
           </aside>
 
         <p>Her tekniğin mimarî ve mühendislik icapları birbirinden ayrılır; ısı yalıtımı, zelzele davranışı ve nem dengesi gibi hususlar müstakil bir nazar gerektirir. Bu tekniklerin her birine saha tecrübesiyle vakıf bir mimar olarak açıkça ifade etmek gerekir ki, aralarında en fıtrî olanı ve ısı yalıtımı en yüksek performansı sunanı hâlâ kerpiç tuğladır.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="13">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t13-1.jpg" alt="Tabiîliği ve yüksek ısı yalıtımıyla öne çıkan kerpiç tuğla duvar tekniğine dair teknik mukayese." data-caption="Tabiîliği ve yüksek ısı yalıtımıyla öne çıkan kerpiç tuğla duvar tekniğine dair teknik mukayese." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Tabiîliği ve yüksek ısı yalıtımıyla öne çıkan kerpiç tuğla duvar tekniğine dair teknik mukayese.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="13">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (13/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637769804231720960" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Her bir tekniğin gereklilikleri farklıdır. Isı yalıtımı, depremsellik vb. konular farklı bakış açısı gerektirir. Her tekniğe hakim biri olarak söylemeliyim ki kerpiç tuğla bunlar arasında en doğalı ve ısı yalıtımı en iyi olandır.</p>
           </aside>
 
         <p>Toprak duvar stabilize edildikçe yoğunluğu artar, buna mukabil nefes alma kabiliyeti ve ısı yalıtımı nisbeti düşer. Öyle ki yoğun çimento ile sıkıştırılmış bazı modern toprak yapılarda ısı yalıtımındaki bu kaybı telafi edebilmek için duvar kesitinin içine ayrıca taş yünü gibi haricî yalıtım levhaları yerleştirmek icap etmektedir.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="14">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t14-1.jpg" alt="Stabilizasyon nispeti arttıkça azalan ısı yalıtımını dengelemek maksadıyla duvar kesitine yerleştirilen yalıtım tatbikatı." data-caption="Stabilizasyon nispeti arttıkça azalan ısı yalıtımını dengelemek maksadıyla duvar kesitine yerleştirilen yalıtım tatbikatı." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Stabilizasyon nispeti arttıkça azalan ısı yalıtımını dengelemek maksadıyla duvar kesitine yerleştirilen yalıtım tatbikatı.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="14">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (14/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637770339835846659" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Stabilize edilen her toprak duvarda nefes alma ve ısı yalıtımı oranı düşer. Öyle ki bazı yerlerde ısı yalıtımını dengelemek için toprak duvarın içine ısı yalıtımı/taş yünü vb. konur.</p>
           </aside>
@@ -429,7 +737,7 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="15">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (15/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637771101102043138" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Sonuç olarak her toprak yapı aynıdır denilemez. 1000 yıl 5000 yıl ömür vb. bu kelimeler her toprak yapı için geçerli değildir. Özellikle beton temel/çatı ile inşa edilen yapılar için kesinlikle geçerli değildir. Bu zamanı tek aşan kerpiç tuğladır.</p>
           </aside>
@@ -438,7 +746,7 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="16">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (16/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637772556873678851" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Toprak yapı yapmaya karar veren bir kişi bir açıdan  tekniğe de karar vermelidir. Bunu uygulayan birisi olarak söylüyorum ki düşünüleni şantiyede uygulamak farklı olabilmekte yani sahanın gereklilikleri her şeyi etkilemektedir.</p>
           </aside>
@@ -447,7 +755,7 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="17">
             <div class="source-tweet-meta">
               <span>Asıl Kayıt · @serknadumna · 2023-03-20 · (17/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
+              <a href="https://x.com/serknadumna/status/1637772558777872386" target="_blank" rel="noopener noreferrer">X'te Gör →</a>
             </div>
             <p class="source-tweet-text">Proje tekniğe uygun çizilmeli, saha ve işçilik şartları doğru değerlendirilmelidir.Her bina tek teknikle inşa edilecek diye bir kaide yok.Bazı yerler sıkıştırma, bazı yerler kerpiç tuğla vb. olabilir.Daha bunun su, elektrik tesisatı vardır. Uygulamayı doğru biçimlendirmek önemli.</p>
           </aside>
@@ -458,6 +766,38 @@
   <footer class="site-footer">
     <div class="footer-inner"><p>&copy;2026 by SDMIM</p></div>
   </footer>
+  <div id="article-lightbox" class="article-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="article-lightbox-close" aria-label="Close">&times;</button>
+    <img id="article-lightbox-img" src="" alt="" draggable="false">
+    <div id="article-lightbox-caption" class="article-lightbox-caption"></div>
+  </div>
+  <script>
+    (function() {
+      var lb = document.getElementById('article-lightbox');
+      var lbImg = document.getElementById('article-lightbox-img');
+      var lbCap = document.getElementById('article-lightbox-caption');
+      if (!lb) return;
+      document.addEventListener('click', function(e) {
+        var img = e.target.closest && e.target.closest('.article-tweet-img');
+        if (img) {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lbCap.textContent = img.getAttribute('data-caption') || img.alt || '';
+          lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
+        } else if (e.target === lb || e.target.classList.contains('article-lightbox-close')) {
+          lb.classList.remove('open');
+          lb.setAttribute('aria-hidden', 'true');
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) {
+          lb.classList.remove('open');
+          lb.setAttribute('aria-hidden', 'true');
+        }
+      });
+    })();
+  </script>
   <script src="../js/main.js?v=20261130"></script>
 </body>
 </html>

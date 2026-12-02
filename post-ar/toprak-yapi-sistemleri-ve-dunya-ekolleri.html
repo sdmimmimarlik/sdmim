@@ -98,6 +98,117 @@
       color: #333;
       font-size: 13.5px;
     }
+    .article-tweet-figure {
+      margin: 16px 0 18px 0;
+      padding: 12px;
+      background: #faf9f7;
+      border: 1px solid #e6e2dc;
+      border-radius: 6px;
+    }
+    .article-tweet-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .article-tweet-grid.grid-1 {
+      grid-template-columns: 1fr;
+    }
+    .article-tweet-grid.grid-2,
+    .article-tweet-grid.grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .article-tweet-grid.grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .article-tweet-img-wrap {
+      overflow: hidden;
+      border-radius: 4px;
+      background: #f0ede8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .article-tweet-img {
+      width: 100%;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    .article-tweet-grid.grid-1 .article-tweet-img {
+      max-height: 540px;
+      object-fit: contain;
+    }
+    .article-tweet-grid.grid-2 .article-tweet-img,
+    .article-tweet-grid.grid-3 .article-tweet-img,
+    .article-tweet-grid.grid-4 .article-tweet-img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .article-tweet-img:hover {
+      transform: scale(1.015);
+      opacity: 0.95;
+    }
+    .article-tweet-caption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #555;
+      font-style: italic;
+    }
+    .article-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 18, 18, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .article-lightbox.open {
+      display: flex;
+    }
+    .article-lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+    .article-lightbox-caption {
+      margin-top: 14px;
+      max-width: 820px;
+      color: #eae6e0;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .article-lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    @media (max-width: 680px) {
+      .article-tweet-grid.grid-2,
+      .article-tweet-grid.grid-3,
+      .article-tweet-grid.grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .article-tweet-grid.grid-2 .article-tweet-img,
+      .article-tweet-grid.grid-3 .article-tweet-img,
+      .article-tweet-grid.grid-4 .article-tweet-img {
+        aspect-ratio: auto;
+        max-height: 420px;
+        object-fit: contain;
+      }
+    }
   </style>
   <!-- Image Right-Click & Drag Protection -->
   <script>
@@ -167,6 +278,12 @@
 
         <h3><strong>الذاكرة العريقة وتاريخ العمارة الترابية</strong></h3>
         <p>يتنامى الإقبال على تشييد المباني الترابية يوماً بعد يوم، وفي ظل هذا التوسع تبرز الحاجة الملحة إلى تقديم عرض منهجي واضح لأنواع البناء بالتراب يتيح لغير المختصين والمهتمين بالعمارة الإلمام بأسس هذا المجال على نحو سليم.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="1">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t1-1.jpg" alt="نظرة عامة على أنظمة البناء بالتراب التي تشهد نهضة متجددة حول العالم." data-caption="نظرة عامة على أنظمة البناء بالتراب التي تشهد نهضة متجددة حول العالم." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">نظرة عامة على أنظمة البناء بالتراب التي تشهد نهضة متجددة حول العالم.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="1">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (1/15)</span>
@@ -176,128 +293,243 @@
           </aside>
 
         <p>يعود تاريخ البناء بالتراب إلى نحو 9000 عام قبل الميلاد؛ ففي الأناضول تُعد مستوطنتا «آشيكلي هويوك» (8000 ق.م) و«تشاتال هويوك» (7500 ق.م) من أوائل المواطن التي شهدت نشأة العمارة الترابية. كما أن صوامع الغلال ذات القباب المقببة التي شيّدها رمسيس الثاني في مصر عام 1300 ق.م لا تزال قائمة حتى اليوم شاهداً حياً على ديمومة هذه المادة.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="2">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t2-1.jpg" alt="التاريخ العريق للبناء بالتراب من أشيقلي هويوك وتشاتال هويوك إلى أقبية رمسيس الثاني (صورتان)." data-caption="التاريخ العريق للبناء بالتراب من أشيقلي هويوك وتشاتال هويوك إلى أقبية رمسيس الثاني (صورتان)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t2-2.jpg" alt="التاريخ العريق للبناء بالتراب من أشيقلي هويوك وتشاتال هويوك إلى أقبية رمسيس الثاني (صورتان)." data-caption="التاريخ العريق للبناء بالتراب من أشيقلي هويوك وتشاتال هويوك إلى أقبية رمسيس الثاني (صورتان)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">التاريخ العريق للبناء بالتراب من أشيقلي هويوك وتشاتال هويوك إلى أقبية رمسيس الثاني (صورتان).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="2">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (2/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1045946507210428416" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Tarihte toprak ile üretim M.Ö.9000 yıllarına kadar gidiyor. Anadolu'da da M.Ö.8000 yıllarında Aşıklı Höyük ve M.Ö.7500 yıllarında Çatalhöyük yerleşimleri ilk toprak yapıların görüldüğü yerler. M.Ö.1300 yılında inşa edilmiş II. Ramses'in tonoz çatılı tahıl depoları hala ayakta.</p>
           </aside>
 
         <p>وعند تصنيف الأساليب التاريخية والمعاصرة للبناء بالتراب واللبن، نجد أمامنا اثنتي عشرة تقنية أساسية متمايزة، تستجيب كل واحدة منها لطبيعة التربة والمناخ ومتطلبات الإنشاء.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="3">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t3-1.jpg" alt="ملخص تخطيطي للطرق الاثنتي عشرة الأساسية في البناء بالتراب." data-caption="ملخص تخطيطي للطرق الاثنتي عشرة الأساسية في البناء بالتراب." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">ملخص تخطيطي للطرق الاثنتي عشرة الأساسية في البناء بالتراب.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="3">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (3/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1045946910975111168" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Toprak (kerpiç) ile yapı üretimi için 12 farklı yöntem sıralayabiliriz.</p>
           </aside>
 
         <h3><strong>اثنتا عشرة تقنية أساسية للبناء بالتراب</strong></h3>
         <p>التقنية الأولى هي أسلوب الحفر والنحت المباشر، حيث تتحول الأرض نفسها إلى فضاء معماري؛ وقد أبدعت شعوب كثيرة في أنحاء العالم مساكن محمية ومتوازنة مناخياً عبر نحت التشكيلات الترابية والصخرية الملائمة.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="4">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t4-1.jpg" alt="الطريقة 1 — الحفر والنحت: فضاءات منحوتة مباشرة في طبقات التربة والصخور الملائمة (3 صور)." data-caption="الطريقة 1 — الحفر والنحت: فضاءات منحوتة مباشرة في طبقات التربة والصخور الملائمة (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t4-2.jpg" alt="الطريقة 1 — الحفر والنحت: فضاءات منحوتة مباشرة في طبقات التربة والصخور الملائمة (3 صور)." data-caption="الطريقة 1 — الحفر والنحت: فضاءات منحوتة مباشرة في طبقات التربة والصخور الملائمة (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t4-3.jpg" alt="الطريقة 1 — الحفر والنحت: فضاءات منحوتة مباشرة في طبقات التربة والصخور الملائمة (3 صور)." data-caption="الطريقة 1 — الحفر والنحت: فضاءات منحوتة مباشرة في طبقات التربة والصخور الملائمة (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 1 — الحفر والنحت: فضاءات منحوتة مباشرة في طبقات التربة والصخور الملائمة (3 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="4">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (4/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1045986644237713409" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">1) Oyma, kazma yöntemi. Dünyanın birçok yerinde bu şekilde mekanlar oluşturulmuştur.</p>
           </aside>
 
         <p>التقنية الثانية هي تقطيع الكتل المباشر؛ ففي المناطق التي تتوفر فيها تربة متماسكة ملائمة، يُقطع التراب مباشرة من الأرض على هيئة قوالب تشبه الطوب ويُستخدم فوراً في البناء دون عجن أو قولبة.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="5">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t5-1.jpg" alt="الطريقة 2 — قطع الكتل الترابية: تقطيع التربة المتماسكة مباشرة إلى قوالب واستخدامها في البناء (صورتان)." data-caption="الطريقة 2 — قطع الكتل الترابية: تقطيع التربة المتماسكة مباشرة إلى قوالب واستخدامها في البناء (صورتان)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t5-2.jpg" alt="الطريقة 2 — قطع الكتل الترابية: تقطيع التربة المتماسكة مباشرة إلى قوالب واستخدامها في البناء (صورتان)." data-caption="الطريقة 2 — قطع الكتل الترابية: تقطيع التربة المتماسكة مباشرة إلى قوالب واستخدامها في البناء (صورتان)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 2 — قطع الكتل الترابية: تقطيع التربة المتماسكة مباشرة إلى قوالب واستخدامها في البناء (صورتان).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="5">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (5/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1045995464527675392" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">2) Blok Kesme Yöntemi. Uygun toprağı olan alanlarda, toprak tuğla biçiminde kesilip doğrudan kullanılır.</p>
           </aside>
 
         <p>التقنية الثالثة هي أسلوب التعبئة، وتتم بحشو التراب داخل أكياس أو أكمام متينة ورصّها فوق بعضها، ويُعرف هذا النظام عالمياً باسم «الأكياس الترابية» (Earth Bag).</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="6">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-1.jpg" alt="الطريقة 3 — تقنية التعبئة بالأكياس (Earth Bag): ملء الأكياس بالتراب ورصّها لبناء الجدران (4 صور)." data-caption="الطريقة 3 — تقنية التعبئة بالأكياس (Earth Bag): ملء الأكياس بالتراب ورصّها لبناء الجدران (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-2.jpg" alt="الطريقة 3 — تقنية التعبئة بالأكياس (Earth Bag): ملء الأكياس بالتراب ورصّها لبناء الجدران (4 صور)." data-caption="الطريقة 3 — تقنية التعبئة بالأكياس (Earth Bag): ملء الأكياس بالتراب ورصّها لبناء الجدران (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-3.jpg" alt="الطريقة 3 — تقنية التعبئة بالأكياس (Earth Bag): ملء الأكياس بالتراب ورصّها لبناء الجدران (4 صور)." data-caption="الطريقة 3 — تقنية التعبئة بالأكياس (Earth Bag): ملء الأكياس بالتراب ورصّها لبناء الجدران (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-4.jpg" alt="الطريقة 3 — تقنية التعبئة بالأكياس (Earth Bag): ملء الأكياس بالتراب ورصّها لبناء الجدران (4 صور)." data-caption="الطريقة 3 — تقنية التعبئة بالأكياس (Earth Bag): ملء الأكياس بالتراب ورصّها لبناء الجدران (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 3 — تقنية التعبئة بالأكياس (Earth Bag): ملء الأكياس بالتراب ورصّها لبناء الجدران (4 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="6">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (6/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1045997905268682752" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">3) Doldurma tekniği. Toprağın ,çuval vb. içine doldurulması ile gerçkleştirilir. Genel ismi Earth Bag dir.</p>
           </aside>
 
         <p>التقنية الرابعة هي أسلوب التغطية الترابية للأسقف، وهو الأصل التاريخي الذي انبثق منه مفهوم «الأسقف الخضراء» المعاصر. وقد شاع اعتماده في المناخات شديدة الحرارة أو شديدة البرودة مثل إسكندنافيا وسفوح الهيمالايا لما يوفره من عزل فائق.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="7">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-1.jpg" alt="الطريقة 4 — تقنية التغطية الترابية: الأسقف الخضراء التقليدية عالية العزل في المناخات القاسية (4 صور)." data-caption="الطريقة 4 — تقنية التغطية الترابية: الأسقف الخضراء التقليدية عالية العزل في المناخات القاسية (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-2.jpg" alt="الطريقة 4 — تقنية التغطية الترابية: الأسقف الخضراء التقليدية عالية العزل في المناخات القاسية (4 صور)." data-caption="الطريقة 4 — تقنية التغطية الترابية: الأسقف الخضراء التقليدية عالية العزل في المناخات القاسية (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-3.jpg" alt="الطريقة 4 — تقنية التغطية الترابية: الأسقف الخضراء التقليدية عالية العزل في المناخات القاسية (4 صور)." data-caption="الطريقة 4 — تقنية التغطية الترابية: الأسقف الخضراء التقليدية عالية العزل في المناخات القاسية (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-4.jpg" alt="الطريقة 4 — تقنية التغطية الترابية: الأسقف الخضراء التقليدية عالية العزل في المناخات القاسية (4 صور)." data-caption="الطريقة 4 — تقنية التغطية الترابية: الأسقف الخضراء التقليدية عالية العزل في المناخات القاسية (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 4 — تقنية التغطية الترابية: الأسقف الخضراء التقليدية عالية العزل في المناخات القاسية (4 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="7">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (7/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1045999139220336640" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">4) Toprak Örtü tekniği: Günümüz &quot;yeşil çatı&quot; anlayışı bu teknik üzerinden gelişmiştir. Çok sıcak ve soğuk bölgelerde tercih edilmiştir. İskandinavya ve Himalaya gibi bölgelerde çok kullanılır.</p>
           </aside>
 
         <p>التقنية الخامسة هي التراب المدكوك (Rammed Earth)، وتُنجز بدكّ التراب الرطب على طبقات بين قوالب متينة. وقد استُخدم هذا الأسلوب تقليدياً على نطاق واسع في المغرب وفرنسا وإسبانيا والصين، كما ظهرت له صيغ معاصرة تُدعّم عند الحاجة بمواد مثبتة كالجبس أو الإسمنت.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="8">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-1.jpg" alt="الطريقة 5 — التراب المدكوك (Rammed Earth): دكّ التراب الرطب على طبقات داخل القوالب (4 صور)." data-caption="الطريقة 5 — التراب المدكوك (Rammed Earth): دكّ التراب الرطب على طبقات داخل القوالب (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-2.jpg" alt="الطريقة 5 — التراب المدكوك (Rammed Earth): دكّ التراب الرطب على طبقات داخل القوالب (4 صور)." data-caption="الطريقة 5 — التراب المدكوك (Rammed Earth): دكّ التراب الرطب على طبقات داخل القوالب (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-3.jpg" alt="الطريقة 5 — التراب المدكوك (Rammed Earth): دكّ التراب الرطب على طبقات داخل القوالب (4 صور)." data-caption="الطريقة 5 — التراب المدكوك (Rammed Earth): دكّ التراب الرطب على طبقات داخل القوالب (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-4.jpg" alt="الطريقة 5 — التراب المدكوك (Rammed Earth): دكّ التراب الرطب على طبقات داخل القوالب (4 صور)." data-caption="الطريقة 5 — التراب المدكوك (Rammed Earth): دكّ التراب الرطب على طبقات داخل القوالب (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 5 — التراب المدكوك (Rammed Earth): دكّ التراب الرطب على طبقات داخل القوالب (4 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="8">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (8/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1046652414206627840" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">5) Sıkıştırma Toprak: Toprağın kalıplar arasında sıkıştırılmasıyla elde edilir. Fas, Fransa, İspanya, Çin gibi ülkelerde geleneksel olarak çok kullanılmıştır. Günümüzde modern şekilleri de vardır. Alçı, çimento gibi stabilizörlerle desteklenir.</p>
           </aside>
 
         <p>التقنية السادسة هي الطوب الترابي المضغوط، حيث يُكبس التراب بواسطة مكبس آلي أو يدوي ليغدو كتلاً منتظمة. وقد ظهر هذا النظام لأول مرة في فرنسا مطلع القرن التاسع عشر ويُعرف اختصاراً بـ CEB، أما النسخ المثبتة منه فتُعرف بـ CSEB.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="9">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-1.jpg" alt="الطريقة 6 — الطوب الترابي المضغوط (CEB / CSEB): قوالب منتظمة تُنتج بضغط آلي عالٍ (4 صور)." data-caption="الطريقة 6 — الطوب الترابي المضغوط (CEB / CSEB): قوالب منتظمة تُنتج بضغط آلي عالٍ (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-2.jpg" alt="الطريقة 6 — الطوب الترابي المضغوط (CEB / CSEB): قوالب منتظمة تُنتج بضغط آلي عالٍ (4 صور)." data-caption="الطريقة 6 — الطوب الترابي المضغوط (CEB / CSEB): قوالب منتظمة تُنتج بضغط آلي عالٍ (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-3.jpg" alt="الطريقة 6 — الطوب الترابي المضغوط (CEB / CSEB): قوالب منتظمة تُنتج بضغط آلي عالٍ (4 صور)." data-caption="الطريقة 6 — الطوب الترابي المضغوط (CEB / CSEB): قوالب منتظمة تُنتج بضغط آلي عالٍ (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-4.jpg" alt="الطريقة 6 — الطوب الترابي المضغوط (CEB / CSEB): قوالب منتظمة تُنتج بضغط آلي عالٍ (4 صور)." data-caption="الطريقة 6 — الطوب الترابي المضغوط (CEB / CSEB): قوالب منتظمة تُنتج بضغط آلي عالٍ (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 6 — الطوب الترابي المضغوط (CEB / CSEB): قوالب منتظمة تُنتج بضغط آلي عالٍ (4 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="9">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (9/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1046653700561948672" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">6) Sıkıştırma Toprak Tuğla: Bir makina yardımıyla toprağın sıkıştırılarak blok hale getirilmesidir. İlk olarak 19. yy. başında Fransa'da kullanılmıştır. CEB de denmektedir. Stabilize edilenlerin ise genel adı CSEB dir.</p>
           </aside>
 
         <p>التقنية السابعة هي التشكيل اليدوي المباشر؛ فعندما يتمتع التراب بقوام طبيعي مناسب، يمكن تشكيله باليد مباشرة لبناء الجدران دون الحاجة إلى دكّ ميكانيكي أو تحويله إلى قوالب طوب.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="10">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-1.jpg" alt="الطريقة 7 — التشكيل اليدوي المباشر: تشكيل التراب المرن باليد مباشرة دون قوالب أو طوب (4 صور)." data-caption="الطريقة 7 — التشكيل اليدوي المباشر: تشكيل التراب المرن باليد مباشرة دون قوالب أو طوب (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-2.jpg" alt="الطريقة 7 — التشكيل اليدوي المباشر: تشكيل التراب المرن باليد مباشرة دون قوالب أو طوب (4 صور)." data-caption="الطريقة 7 — التشكيل اليدوي المباشر: تشكيل التراب المرن باليد مباشرة دون قوالب أو طوب (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-3.jpg" alt="الطريقة 7 — التشكيل اليدوي المباشر: تشكيل التراب المرن باليد مباشرة دون قوالب أو طوب (4 صور)." data-caption="الطريقة 7 — التشكيل اليدوي المباشر: تشكيل التراب المرن باليد مباشرة دون قوالب أو طوب (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-4.jpg" alt="الطريقة 7 — التشكيل اليدوي المباشر: تشكيل التراب المرن باليد مباشرة دون قوالب أو طوب (4 صور)." data-caption="الطريقة 7 — التشكيل اليدوي المباشر: تشكيل التراب المرن باليد مباشرة دون قوالب أو طوب (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 7 — التشكيل اليدوي المباشر: تشكيل التراب المرن باليد مباشرة دون قوالب أو طوب (4 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="10">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (10/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1046655350466850816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">7)Şekillendirme Yöntemi: Toprak uygun kıvamda olursa, sıkıştırılmadan veya tuğla haline getirilmeden de kullanılabilir. El ile şekillendirilerek uygulanır.</p>
           </aside>
 
         <p>التقنية الثامنة هي أسلوب التراكم الترابي المعروف بـ «الكوب» (Cob)، حيث تُشكّل خلطة التراب والألياف على هيئة كرات متماسكة تُكدّس فوق بعضها وتُدمج يدوياً لإنتاج جدران عضوية متصلة.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="11">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-1.jpg" alt="الطريقة 8 — التراب المتراكم (Cob): بناء جدران متصلة برصّ كتل من الطين المخلوط بالألياف (4 صور)." data-caption="الطريقة 8 — التراب المتراكم (Cob): بناء جدران متصلة برصّ كتل من الطين المخلوط بالألياف (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-2.jpg" alt="الطريقة 8 — التراب المتراكم (Cob): بناء جدران متصلة برصّ كتل من الطين المخلوط بالألياف (4 صور)." data-caption="الطريقة 8 — التراب المتراكم (Cob): بناء جدران متصلة برصّ كتل من الطين المخلوط بالألياف (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-3.jpg" alt="الطريقة 8 — التراب المتراكم (Cob): بناء جدران متصلة برصّ كتل من الطين المخلوط بالألياف (4 صور)." data-caption="الطريقة 8 — التراب المتراكم (Cob): بناء جدران متصلة برصّ كتل من الطين المخلوط بالألياف (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-4.jpg" alt="الطريقة 8 — التراب المتراكم (Cob): بناء جدران متصلة برصّ كتل من الطين المخلوط بالألياف (4 صور)." data-caption="الطريقة 8 — التراب المتراكم (Cob): بناء جدران متصلة برصّ كتل من الطين المخلوط بالألياف (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 8 — التراب المتراكم (Cob): بناء جدران متصلة برصّ كتل من الطين المخلوط بالألياف (4 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="11">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (11/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1046656319355322368" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">8) Yığma Toprak (Cob) Tekniği: Toprak (kerpiç) toplar halinde üst üste yığılarak uygulanır.</p>
           </aside>
 
         <p>التقنية التاسعة هي طوب اللبن المجفف بالشمس، وتُصنع بصبّ خلطة التراب والقش والماء في قوالب خشبية وتركها تجف طبيعياً، وهو الأسلوب الأكثر انتشاراً وتجذراً في العمارة الأناضولية.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="12">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-1.jpg" alt="الطريقة 9 — الطوب الطيني المجفف بالشمس: أعرق تقاليد البناء الترابي في الأناضول (4 صور)." data-caption="الطريقة 9 — الطوب الطيني المجفف بالشمس: أعرق تقاليد البناء الترابي في الأناضول (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-2.jpg" alt="الطريقة 9 — الطوب الطيني المجفف بالشمس: أعرق تقاليد البناء الترابي في الأناضول (4 صور)." data-caption="الطريقة 9 — الطوب الطيني المجفف بالشمس: أعرق تقاليد البناء الترابي في الأناضول (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-3.jpg" alt="الطريقة 9 — الطوب الطيني المجفف بالشمس: أعرق تقاليد البناء الترابي في الأناضول (4 صور)." data-caption="الطريقة 9 — الطوب الطيني المجفف بالشمس: أعرق تقاليد البناء الترابي في الأناضول (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-4.jpg" alt="الطريقة 9 — الطوب الطيني المجفف بالشمس: أعرق تقاليد البناء الترابي في الأناضول (4 صور)." data-caption="الطريقة 9 — الطوب الطيني المجفف بالشمس: أعرق تقاليد البناء الترابي في الأناضول (4 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 9 — الطوب الطيني المجفف بالشمس: أعرق تقاليد البناء الترابي في الأناضول (4 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="12">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (12/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1046659122383540224" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">9) Kerpiç Tuğla Tekniği: Hazırlanan toprak harcın, kalıp yardımıyla tuğla haline getirilmesidir. Anadolu'nun en yaygın tekniğidir.</p>
           </aside>
 
         <p>التقنية العاشرة هي أسلوب الحشو والضفر على الهيكل الخشبي، حيث يُدعم هيكل خشبي حامل بملاط التراب ويُكسى بلياسة ترابية، ويُعرف هذا الفن التقليدي العريق في تركيا باسم «البغدادي».</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="13">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t13-1.jpg" alt="الطريقة 10 — تقنية الحشو والتكسية (البغدادي): هيكل خشبي محشو ومليّس بمونة التراب (3 صور)." data-caption="الطريقة 10 — تقنية الحشو والتكسية (البغدادي): هيكل خشبي محشو ومليّس بمونة التراب (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t13-2.jpg" alt="الطريقة 10 — تقنية الحشو والتكسية (البغدادي): هيكل خشبي محشو ومليّس بمونة التراب (3 صور)." data-caption="الطريقة 10 — تقنية الحشو والتكسية (البغدادي): هيكل خشبي محشو ومليّس بمونة التراب (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t13-3.jpg" alt="الطريقة 10 — تقنية الحشو والتكسية (البغدادي): هيكل خشبي محشو ومليّس بمونة التراب (3 صور)." data-caption="الطريقة 10 — تقنية الحشو والتكسية (البغدادي): هيكل خشبي محشو ومليّس بمونة التراب (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 10 — تقنية الحشو والتكسية (البغدادي): هيكل خشبي محشو ومليّس بمونة التراب (3 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="13">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (13/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1046661385206288384" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">10) Örgü Tekniği: Ahşap bir strüktürün, toprak ile desteklenmesi ve sıvanması ile üretilir. Ülkemizde Bağdadi olarak bilinir.</p>
           </aside>
 
         <p>التقنية الحادية عشرة هي أسلوب القش المغموس بالروبة الطينية، حيث يُخلط القش الوفير بروبة ترابية عالية الطين لتشكيل جدران خفيفة عالية العزل تُكسى لاحقاً بلياسة ترابية.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="14">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t14-1.jpg" alt="الطريقة 11 — القش المغموس بالطين السائل: خلط القش بروبة طينية غنية وتشكيله ثم تلييسه بالطين (3 صور)." data-caption="الطريقة 11 — القش المغموس بالطين السائل: خلط القش بروبة طينية غنية وتشكيله ثم تلييسه بالطين (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t14-2.jpg" alt="الطريقة 11 — القش المغموس بالطين السائل: خلط القش بروبة طينية غنية وتشكيله ثم تلييسه بالطين (3 صور)." data-caption="الطريقة 11 — القش المغموس بالطين السائل: خلط القش بروبة طينية غنية وتشكيله ثم تلييسه بالطين (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t14-3.jpg" alt="الطريقة 11 — القش المغموس بالطين السائل: خلط القش بروبة طينية غنية وتشكيله ثم تلييسه بالطين (3 صور)." data-caption="الطريقة 11 — القش المغموس بالطين السائل: خلط القش بروبة طينية غنية وتشكيله ثم تلييسه بالطين (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 11 — القش المغموس بالطين السائل: خلط القش بروبة طينية غنية وتشكيله ثم تلييسه بالطين (3 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="14">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (14/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1046662842882101249" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">11) Şerbetli Saman Tekniği: Çok killi, cıvık toprakla birlikte saman ile oluşturulan duvarların, kerpiç ile sıvanması ile oluşturulur.</p>
           </aside>
 
         <p>أما التقنية الثانية عشرة فهي أسلوب الصبّ الترابي، وتقوم على خلط التراب بمواد رابطة مقوية ليصبح قوامه سائلاً يُصبّ بين القوالب لتشكيل جدران مصمتة متجانسة.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="15">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t15-1.jpg" alt="الطريقة 12 — التراب المصبوب: صبّ خلطة ترابية سائلة معززة بمواد رابطة داخل القوالب (3 صور)." data-caption="الطريقة 12 — التراب المصبوب: صبّ خلطة ترابية سائلة معززة بمواد رابطة داخل القوالب (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t15-2.jpg" alt="الطريقة 12 — التراب المصبوب: صبّ خلطة ترابية سائلة معززة بمواد رابطة داخل القوالب (3 صور)." data-caption="الطريقة 12 — التراب المصبوب: صبّ خلطة ترابية سائلة معززة بمواد رابطة داخل القوالب (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t15-3.jpg" alt="الطريقة 12 — التراب المصبوب: صبّ خلطة ترابية سائلة معززة بمواد رابطة داخل القوالب (3 صور)." data-caption="الطريقة 12 — التراب المصبوب: صبّ خلطة ترابية سائلة معززة بمواد رابطة داخل القوالب (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">الطريقة 12 — التراب المصبوب: صبّ خلطة ترابية سائلة معززة بمواد رابطة داخل القوالب (3 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="15">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @sdmim · 2018-09-29 to 2018-10-01 · (15/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/sdmim/status/1046663552768069632" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">12) Dökme Tekniği: Bir takım güçlendiricillerle birlikte toprağın kalıpların arasına dökülmesi ile meydana getirilir.</p>
           </aside>
@@ -313,92 +545,156 @@
           </aside>
 
         <p>إن الشخصية التي أعادت العمارة الترابية إلى صدارة المشهد العالمي في العصر الحديث هي المعماري المصري حسن فتحي، الذي اعتمد أساساً على طوب اللبن، وتفرّد بإحياء العقود والقباب القائمة على المنحنى السلسلي بانسجام معماري بديع.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="2">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t2-1.jpg" alt="عمارة حسن فتحي بالطوب الطيني وما تحققه من تناغم بين الأقواس والقباب." data-caption="عمارة حسن فتحي بالطوب الطيني وما تحققه من تناغم بين الأقواس والقباب." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">عمارة حسن فتحي بالطوب الطيني وما تحققه من تناغم بين الأقواس والقباب.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="2">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (2/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637752926868234241" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Dünyada toprak yapıları yeniden gündeme getiren kişi Mısırlı mimar Hassan Fathy'dir. Ağırlıklı olarak kerpiç tuğla kullanmıştır. Onun öne çıktığı nokta ise zincir eğrisi kemer ve kubbe gibi yapı elemanlarını kullanarak mükemmel bir harmoni ortaya koymasıdır.</p>
           </aside>
 
         <p>وعلى الرغم من أن التراب المدكوك يُوصف غالباً بأنه نظام حديث، فإنه في حقيقته تقنية عريقة استُخدمت في مختلف أنحاء العالم بما فيها تركيا. ويعود وصفه بالحداثة إلى إمكانية تقسيته بمثبتات كالإسمنت أو الجبس لمنح المبنى خطوطاً هندسية حادة وواضحة.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="3">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t3-1.jpg" alt="تطبيقات معاصرة لتقنية التراب المدكوك بين القوالب ذات الخطوط المعمارية الواضحة (صورتان)." data-caption="تطبيقات معاصرة لتقنية التراب المدكوك بين القوالب ذات الخطوط المعمارية الواضحة (صورتان)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t3-2.jpg" alt="تطبيقات معاصرة لتقنية التراب المدكوك بين القوالب ذات الخطوط المعمارية الواضحة (صورتان)." data-caption="تطبيقات معاصرة لتقنية التراب المدكوك بين القوالب ذات الخطوط المعمارية الواضحة (صورتان)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">تطبيقات معاصرة لتقنية التراب المدكوك بين القوالب ذات الخطوط المعمارية الواضحة (صورتان).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="3">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (3/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637754190377132037" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Sıkıştırma toprak ise daha modern olarak tabir edilen bir sistemdir ancak Türkiye dahil tüm dünyada kullanılmış bir tekniktir. Modern olma nedeni ise çimento, alçı vb. stabilizasyonlarla sertleştirilip daha net çizgiler sunma durumudur.</p>
           </aside>
 
         <p>وقد نشأت في العالم مدارس واضحة في عمارة التراب المدكوك؛ ففي النطاق الألماني والنمساوي وجزء من فرنسا، يقف المعماري والفنان النمساوي مارتن راوخ في طليعة هذه المدرسة بلا منازع.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="4">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t4-1.jpg" alt="أعمال البناء بالتراب المدكوك للمعمار والحرفي النمساوي مارتن راوخ رائد المدرسة الأوروبية." data-caption="أعمال البناء بالتراب المدكوك للمعمار والحرفي النمساوي مارتن راوخ رائد المدرسة الأوروبية." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">أعمال البناء بالتراب المدكوك للمعمار والحرفي النمساوي مارتن راوخ رائد المدرسة الأوروبية.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="4">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (4/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637764335949819905" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Dünyada sıkıştırma toprak üzerine ekoller doğmuştur. Bu ekollerden Alman/Avusturya ve kısmen Fransa olarak baktığımızda başı çeken Avusturyalı Martin Rauch'tur.</p>
           </aside>
 
         <p>لا يلجأ مارتن راوخ وتلاميذه في المدرسة الألمانية إلى تثبيت التراب بإضافات إسمنتية، بل يدكونه خالصاً كما هو في الطبيعة. ويُقبل في هذا النهج حدوث تآكل سطحي بطيء على المدى الطويل —نحو سنتيمترين إلى ثلاثة خلال خمسين عاماً— مقابل الحفاظ على فطرية المبنى ونقائه التام.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="5">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t5-1.jpg" alt="نسيج جدار من التراب المدكوك الطبيعي غير المثبت كما في المدرسة الألمانية والنمساوية." data-caption="نسيج جدار من التراب المدكوك الطبيعي غير المثبت كما في المدرسة الألمانية والنمساوية." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">نسيج جدار من التراب المدكوك الطبيعي غير المثبت كما في المدرسة الألمانية والنمساوية.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="5">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (5/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637764877274972161" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Martin Rauch ve takipçileri veya benzerleri ya da Alman ekolü diyelim, toprağı stabilize etmezler. Genel olarak toprak olduğu gibi sıkıştırılılır. Bu yöntemde bir tür uzun vadeli erozyon görülür. 50 yılda 2-3 cm gibi. Yüzeyde erime olabilir. Ama sistem tamamen doğaldır.</p>
           </aside>
 
         <p>ولإبطاء هذا التآكل الناتج عن الأمطار، يُدرج راوخ عناصر أفقية كابحة للتعرية على امتداد الجدار. وسواء أكان البعد الزلزالي مقصوداً لديه أم لا، فإن هذه العناصر الأفقية عند تنفيذها بدقة تحقق فائدة بالغة في مقاومة الزلازل، على غرار نظام المداميك المتناوبة في العمارة التاريخية.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="6">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t6-1.jpg" alt="أحزمة أفقية في جدران مارتن راوخ لإبطاء التعرية وتعزيز المقاومة الزلزالية." data-caption="أحزمة أفقية في جدران مارتن راوخ لإبطاء التعرية وتعزيز المقاومة الزلزالية." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">أحزمة أفقية في جدران مارتن راوخ لإبطاء التعرية وتعزيز المقاومة الزلزالية.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="6">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (6/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637765382889938946" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Rauch bu sebeple yatayda erozyon geciktirici elemanlar kullanır. Rauch durumun ne kadar farkında bilmiyorum ama bu yatay elemanlar duvara doğru uygulandığında depremsellik açısından da oldukça faydalıdır. Buna örnek olarak eski yapılardaki almaşık sistem gösterilebilir.</p>
           </aside>
 
         <p>أما رائد المدرسة الهندية فهو المعماري الفرنسي ساتبريم مايني، الذي تتلمذتُ على يديه شخصياً لإتقان تقنيات العقود والقباب، وهو من القلائل الذين يتقنون معظم أساليب البناء الترابي. ويقترح مايني للهند أنظمة يسيرة وقليلة الكلفة تعتمد على نسبة تتراوح بين 7 و8 بالمئة من الإسمنت.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="7">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t7-1.jpg" alt="المعماري الفرنسي ساتبريم مايني مؤسس معهد أوروفيل للعمارة الترابية ودراساته للأقواس والقباب." data-caption="المعماري الفرنسي ساتبريم مايني مؤسس معهد أوروفيل للعمارة الترابية ودراساته للأقواس والقباب." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">المعماري الفرنسي ساتبريم مايني مؤسس معهد أوروفيل للعمارة الترابية ودراساته للأقواس والقباب.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="7">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (7/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637766333927415808" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Hindistan ekolü olarak bahsedebileceğimiz kişi ise Fransız Satprem Maïni'dir. Özellikle kemer, kubbe gibi elemanları öğrenmek için ders aldığım Maïni hemen her tekniğe hakim ender mimarlardandır. Hindistan için kolay ve ucuz sistemler öneren mimar %7-8 civarında çimento kullanır.</p>
           </aside>
 
         <p>ويمتلك مايني أيضاً إلماماً كاملاً بتقنية التثبيت بالجير بديلاً عن الإسمنت، غير أنه يوصي بالنظام الإسمنتي مراعاةً لواقع الهند، ويُنجز معظم مبانيه المعاصرة بنموذج الطوب الترابي المضغوط المثبت (CSEB).</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="8">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t8-1.jpg" alt="مبانٍ حديثة في الهند مبنية ببلوكات التراب المضغوط المثبت (CSEB) وفق منهج ساتبريم مايني (3 صور)." data-caption="مبانٍ حديثة في الهند مبنية ببلوكات التراب المضغوط المثبت (CSEB) وفق منهج ساتبريم مايني (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t8-2.jpg" alt="مبانٍ حديثة في الهند مبنية ببلوكات التراب المضغوط المثبت (CSEB) وفق منهج ساتبريم مايني (3 صور)." data-caption="مبانٍ حديثة في الهند مبنية ببلوكات التراب المضغوط المثبت (CSEB) وفق منهج ساتبريم مايني (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t8-3.jpg" alt="مبانٍ حديثة في الهند مبنية ببلوكات التراب المضغوط المثبت (CSEB) وفق منهج ساتبريم مايني (3 صور)." data-caption="مبانٍ حديثة في الهند مبنية ببلوكات التراب المضغوط المثبت (CSEB) وفق منهج ساتبريم مايني (3 صور)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">مبانٍ حديثة في الهند مبنية ببلوكات التراب المضغوط المثبت (CSEB) وفق منهج ساتبريم مايني (3 صور).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="8">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (8/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637766929074073600" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Maïni çimento yerine kireç tekniğine de hakimdir ancak dediğim gibi Hindistan'da çimentolu sistemi önerir. En çok da CSEB dediğimiz tuğla modeli ile modern yapılar üretir.</p>
           </aside>
 
         <p>في المقابل، تميل مدارس الولايات المتحدة وكندا وأستراليا إلى الإنتاج المعتمد بكثافة على الإسمنت، حتى إن بعض الخلطات تكاد تخلو من التراب الحقيقي وتقتصر على الرمل والإسمنت، وإن كان نموذج مايني حاضراً فيها أيضاً. ومن هنا يحتدم الجدل النظري والتقني بين المدرسة الألمانية النقية والمدرسة الأمريكية والأسترالية.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="9">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t9-1.jpg" alt="نموذج للبناء بالتراب المدكوك المثبت بالإسمنت في المدرسة الأمريكية والأسترالية." data-caption="نموذج للبناء بالتراب المدكوك المثبت بالإسمنت في المدرسة الأمريكية والأسترالية." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">نموذج للبناء بالتراب المدكوك المثبت بالإسمنت في المدرسة الأمريكية والأسترالية.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="9">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (9/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637767461410942976" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">ABD, Kanada, Avustralya gibi ekoller çimento ağırlıklı üretim yapar. Öyle ki bazı modellerde toprak bile yoktur. Sadece kum ve çimento bileşiği bulunur. Ancak Maini modelinin izlendiği de çok görülür. Bu noktada Alman ekolü ile ABD/Avustralya arasında tartışma vardır.</p>
           </aside>
 
         <p>أما في تركيا، فيبرز نظام «ألكر» (ALKER) الذي طوّره روحي كافسجي أوغلو وبيلجه إيشيك، حيث يُستخدم الجبس والجير لتثبيت التراب، مما يقدّم حلاً أكثر قرباً للفطرة والطبيعة مقارنة بالأنظمة الإسمنتية.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="10">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t10-1.jpg" alt="نظام 'ألكير' (ALKER) التركي للتراب المثبت بالجبس والجير بريادة روحي قفصجي أوغلو وبيلجه إيشيك (صورتان)." data-caption="نظام 'ألكير' (ALKER) التركي للتراب المثبت بالجبس والجير بريادة روحي قفصجي أوغلو وبيلجه إيشيك (صورتان)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t10-2.png" alt="نظام 'ألكير' (ALKER) التركي للتراب المثبت بالجبس والجير بريادة روحي قفصجي أوغلو وبيلجه إيشيك (صورتان)." data-caption="نظام 'ألكير' (ALKER) التركي للتراب المثبت بالجبس والجير بريادة روحي قفصجي أوغلو وبيلجه إيشيك (صورتان)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">نظام 'ألكير' (ALKER) التركي للتراب المثبت بالجبس والجير بريادة روحي قفصجي أوغلو وبيلجه إيشيك (صورتان).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="10">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (10/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637767881340461058" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Türkiye'de ise artık birçok insanın bildiği gibi ALKER vardır. Ruhi kafesçioğlu ve Bilge Işık'ın başı çektiği bu sistemde alçı ve kireç kullanılır. Çimentolu sisteme nazaran daha doğal bir çözüm olarak belirir.</p>
           </aside>
 
         <h3><strong>التثبيت، العمر الافتراضي، وحقيقة الموقع الإنشائي</strong></h3>
         <p>ومع اجتماع هذه المدارس والتطبيقات، يتوفر بين أيدينا اليوم اثنا عشر نظاماً مستقلاً للبناء بالتراب، يحمل كل واحد منها تنوعاً داخلياً واسعاً يظل منفتحاً على التطوير والابتكار.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="11">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t11-1.jpg" alt="مخطط مقارن للأنظمة الاثني عشر المعتمدة عالمياً في البناء بالتراب." data-caption="مخطط مقارن للأنظمة الاثني عشر المعتمدة عالمياً في البناء بالتراب." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">مخطط مقارن للأنظمة الاثني عشر المعتمدة عالمياً في البناء بالتراب.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="11">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (11/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637768518073565184" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Şimdi bunlarla birlikte 12 adet mevcut toprak yapı sistemi vardır. Her bir sistem kendi içinde oldukça farklılaşır. Bu zenginlik yeniliklere de açıktır.</p>
           </aside>
@@ -407,25 +703,37 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="12">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (12/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637769004105322499" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Deprem sonrası toprak yapılarla ilgili paylaşımlar da arttı. Kiminin Alker'i yücelttiğini, kerpiç tuğlayı ilkel bulduğunu ya da Amerikan sistemini önerdiğini vb. görüyorum. Her bir tekniğin üretiminden üst üste konulmasına kadar farklı değişkenler vardır.</p>
           </aside>
 
         <p>إن متطلبات كل تقنية تختلف جذرياً في قضايا العزل الحراري ومقاومة الزلازل، وهو ما يستدعي رؤية متخصصة. وبصفتي ممارساً متقناً لهذه التقنيات، أؤكد أن طوب اللبن يظل الأكثر فطرية والأفضل عزلاً حرارياً بينها جميعاً.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="13">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t13-1.jpg" alt="مقارنة تقنية تبرز تفوق الطوب الطيني الطبيعي في التنفس والعزل الحراري." data-caption="مقارنة تقنية تبرز تفوق الطوب الطيني الطبيعي في التنفس والعزل الحراري." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">مقارنة تقنية تبرز تفوق الطوب الطيني الطبيعي في التنفس والعزل الحراري.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="13">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (13/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637769804231720960" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Her bir tekniğin gereklilikleri farklıdır. Isı yalıtımı, depremsellik vb. konular farklı bakış açısı gerektirir. Her tekniğe hakim biri olarak söylemeliyim ki kerpiç tuğla bunlar arasında en doğalı ve ısı yalıtımı en iyi olandır.</p>
           </aside>
 
         <p>فكلما ازداد تثبيت الجدار الترابي، تراجعت قدرته على التنفس وانخفضت كفاءته في العزل الحراري، حتى إن بعض المباني الحديثة تضطر إلى إدخال ألواح الصوف الصخري داخل الجدار الترابي لتعويض هذا الفقد الحراري.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="14">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t14-1.jpg" alt="تفصيل مقطعي يوضح إضافة العزل الحراري داخل جدران التراب المثبت بنسبة عالية." data-caption="تفصيل مقطعي يوضح إضافة العزل الحراري داخل جدران التراب المثبت بنسبة عالية." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">تفصيل مقطعي يوضح إضافة العزل الحراري داخل جدران التراب المثبت بنسبة عالية.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="14">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (14/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637770339835846659" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Stabilize edilen her toprak duvarda nefes alma ve ısı yalıtımı oranı düşer. Öyle ki bazı yerlerde ısı yalıtımını dengelemek için toprak duvarın içine ısı yalıtımı/taş yünü vb. konur.</p>
           </aside>
@@ -434,7 +742,7 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="15">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (15/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637771101102043138" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Sonuç olarak her toprak yapı aynıdır denilemez. 1000 yıl 5000 yıl ömür vb. bu kelimeler her toprak yapı için geçerli değildir. Özellikle beton temel/çatı ile inşa edilen yapılar için kesinlikle geçerli değildir. Bu zamanı tek aşan kerpiç tuğladır.</p>
           </aside>
@@ -443,7 +751,7 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="16">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (16/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637772556873678851" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Toprak yapı yapmaya karar veren bir kişi bir açıdan  tekniğe de karar vermelidir. Bunu uygulayan birisi olarak söylüyorum ki düşünüleni şantiyede uygulamak farklı olabilmekte yani sahanın gereklilikleri her şeyi etkilemektedir.</p>
           </aside>
@@ -452,7 +760,7 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="17">
             <div class="source-tweet-meta">
               <span>النص الأصلي · @serknadumna · 2023-03-20 · (17/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
+              <a href="https://x.com/serknadumna/status/1637772558777872386" target="_blank" rel="noopener noreferrer">عرض على X ←</a>
             </div>
             <p class="source-tweet-text">Proje tekniğe uygun çizilmeli, saha ve işçilik şartları doğru değerlendirilmelidir.Her bina tek teknikle inşa edilecek diye bir kaide yok.Bazı yerler sıkıştırma, bazı yerler kerpiç tuğla vb. olabilir.Daha bunun su, elektrik tesisatı vardır. Uygulamayı doğru biçimlendirmek önemli.</p>
           </aside>
@@ -463,6 +771,38 @@
   <footer class="site-footer">
     <div class="footer-inner"><p>&copy; 2026 جميع الحقوق محفوظة لمكتب SDMIM | د. معمار سركان دومان</p></div>
   </footer>
+  <div id="article-lightbox" class="article-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="article-lightbox-close" aria-label="Close">&times;</button>
+    <img id="article-lightbox-img" src="" alt="" draggable="false">
+    <div id="article-lightbox-caption" class="article-lightbox-caption"></div>
+  </div>
+  <script>
+    (function() {
+      var lb = document.getElementById('article-lightbox');
+      var lbImg = document.getElementById('article-lightbox-img');
+      var lbCap = document.getElementById('article-lightbox-caption');
+      if (!lb) return;
+      document.addEventListener('click', function(e) {
+        var img = e.target.closest && e.target.closest('.article-tweet-img');
+        if (img) {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lbCap.textContent = img.getAttribute('data-caption') || img.alt || '';
+          lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
+        } else if (e.target === lb || e.target.classList.contains('article-lightbox-close')) {
+          lb.classList.remove('open');
+          lb.setAttribute('aria-hidden', 'true');
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) {
+          lb.classList.remove('open');
+          lb.setAttribute('aria-hidden', 'true');
+        }
+      });
+    })();
+  </script>
   <script src="../js/main.js?v=20261130"></script>
 </body>
 </html>

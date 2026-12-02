@@ -91,6 +91,117 @@
       color: #333;
       font-size: 13.5px;
     }
+    .article-tweet-figure {
+      margin: 16px 0 18px 0;
+      padding: 12px;
+      background: #faf9f7;
+      border: 1px solid #e6e2dc;
+      border-radius: 6px;
+    }
+    .article-tweet-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .article-tweet-grid.grid-1 {
+      grid-template-columns: 1fr;
+    }
+    .article-tweet-grid.grid-2,
+    .article-tweet-grid.grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .article-tweet-grid.grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .article-tweet-img-wrap {
+      overflow: hidden;
+      border-radius: 4px;
+      background: #f0ede8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .article-tweet-img {
+      width: 100%;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    .article-tweet-grid.grid-1 .article-tweet-img {
+      max-height: 540px;
+      object-fit: contain;
+    }
+    .article-tweet-grid.grid-2 .article-tweet-img,
+    .article-tweet-grid.grid-3 .article-tweet-img,
+    .article-tweet-grid.grid-4 .article-tweet-img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .article-tweet-img:hover {
+      transform: scale(1.015);
+      opacity: 0.95;
+    }
+    .article-tweet-caption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #555;
+      font-style: italic;
+    }
+    .article-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 18, 18, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .article-lightbox.open {
+      display: flex;
+    }
+    .article-lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+    .article-lightbox-caption {
+      margin-top: 14px;
+      max-width: 820px;
+      color: #eae6e0;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .article-lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    @media (max-width: 680px) {
+      .article-tweet-grid.grid-2,
+      .article-tweet-grid.grid-3,
+      .article-tweet-grid.grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .article-tweet-grid.grid-2 .article-tweet-img,
+      .article-tweet-grid.grid-3 .article-tweet-img,
+      .article-tweet-grid.grid-4 .article-tweet-img {
+        aspect-ratio: auto;
+        max-height: 420px;
+        object-fit: contain;
+      }
+    }
   </style>
   <!-- Image Right-Click & Drag Protection -->
   <script>
@@ -160,6 +271,12 @@
 
         <h3><strong>Ancient Memory and the History of Earthen Architecture</strong></h3>
         <p>Interest in and execution of earthen construction continue to grow every day. In response to this momentum, it is essential to present a clear, structured taxonomy of earthen building types so that readers and practitioners without prior technical background can grasp the field accurately.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="1">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t1-1.jpg" alt="Overview of earthen construction systems experiencing a global revival." data-caption="Overview of earthen construction systems experiencing a global revival." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Overview of earthen construction systems experiencing a global revival.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="1">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (1/15)</span>
@@ -169,128 +286,243 @@
           </aside>
 
         <p>The history of building with earth stretches back to 9000 BCE. In Anatolia, the settlements of Aşıklı Höyük (c. 8000 BCE) and Çatalhöyük (c. 7500 BCE) stand among the earliest cradles of earthen architecture. In Egypt, the vaulted earthen granaries of Ramesses II, built around 1300 BCE, still stand today as living testimony to the longevity of earth.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="2">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t2-1.jpg" alt="Ancient earthen heritage spanning from Aşıklı Höyük and Çatalhöyük to the vaults of Ramesseum (2 photos)." data-caption="Ancient earthen heritage spanning from Aşıklı Höyük and Çatalhöyük to the vaults of Ramesseum (2 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t2-2.jpg" alt="Ancient earthen heritage spanning from Aşıklı Höyük and Çatalhöyük to the vaults of Ramesseum (2 photos)." data-caption="Ancient earthen heritage spanning from Aşıklı Höyük and Çatalhöyük to the vaults of Ramesseum (2 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Ancient earthen heritage spanning from Aşıklı Höyük and Çatalhöyük to the vaults of Ramesseum (2 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="2">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (2/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1045946507210428416" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Tarihte toprak ile üretim M.Ö.9000 yıllarına kadar gidiyor. Anadolu'da da M.Ö.8000 yıllarında Aşıklı Höyük ve M.Ö.7500 yıllarında Çatalhöyük yerleşimleri ilk toprak yapıların görüldüğü yerler. M.Ö.1300 yılında inşa edilmiş II. Ramses'in tonoz çatılı tahıl depoları hala ayakta.</p>
           </aside>
 
         <p>When we classify both historical traditions and contemporary methods of building with earth and adobe, twelve distinct structural techniques emerge, each tailored to specific soils, climates, and tectonic needs.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="3">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t3-1.jpg" alt="Schematic summary of the twelve fundamental earthen building techniques." data-caption="Schematic summary of the twelve fundamental earthen building techniques." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Schematic summary of the twelve fundamental earthen building techniques.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="3">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (3/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1045946910975111168" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Toprak (kerpiç) ile yapı üretimi için 12 farklı yöntem sıralayabiliriz.</p>
           </aside>
 
         <h3><strong>Twelve Fundamental Earthen Building Techniques</strong></h3>
         <p>The first method is the excavated or dug-out technique, which transforms the ground itself directly into shelter. Across many regions of the world, communities have carved resilient, climatically balanced spaces straight into suitable earth and rock formations.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="4">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t4-1.jpg" alt="Technique 1 — Dug-Out / Excavated Earth: Spaces carved directly into suitable earth and rock strata (3 photos)." data-caption="Technique 1 — Dug-Out / Excavated Earth: Spaces carved directly into suitable earth and rock strata (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t4-2.jpg" alt="Technique 1 — Dug-Out / Excavated Earth: Spaces carved directly into suitable earth and rock strata (3 photos)." data-caption="Technique 1 — Dug-Out / Excavated Earth: Spaces carved directly into suitable earth and rock strata (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t4-3.jpg" alt="Technique 1 — Dug-Out / Excavated Earth: Spaces carved directly into suitable earth and rock strata (3 photos)." data-caption="Technique 1 — Dug-Out / Excavated Earth: Spaces carved directly into suitable earth and rock strata (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 1 — Dug-Out / Excavated Earth: Spaces carved directly into suitable earth and rock strata (3 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="4">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (4/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1045986644237713409" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">1) Oyma, kazma yöntemi. Dünyanın birçok yerinde bu şekilde mekanlar oluşturulmuştur.</p>
           </aside>
 
         <p>The second method is the cut-block technique, practiced in regions blessed with cohesive, naturally consolidated soils. Here, earth is sliced directly from the ground in brick-like blocks and laid without prior kneading or molding.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="5">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t5-1.jpg" alt="Technique 2 — Cut Earth Blocks: Cutting naturally compacted soil strata directly into building blocks (2 photos)." data-caption="Technique 2 — Cut Earth Blocks: Cutting naturally compacted soil strata directly into building blocks (2 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t5-2.jpg" alt="Technique 2 — Cut Earth Blocks: Cutting naturally compacted soil strata directly into building blocks (2 photos)." data-caption="Technique 2 — Cut Earth Blocks: Cutting naturally compacted soil strata directly into building blocks (2 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 2 — Cut Earth Blocks: Cutting naturally compacted soil strata directly into building blocks (2 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="5">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (5/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1045995464527675392" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">2) Blok Kesme Yöntemi. Uygun toprağı olan alanlarda, toprak tuğla biçiminde kesilip doğrudan kullanılır.</p>
           </aside>
 
         <p>The third method is the filled-earth technique, in which soil is packed into sacks or durable sleeves and stacked in courses. In international architectural terminology, this system is widely known as Earth Bag construction.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="6">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-1.jpg" alt="Technique 3 — Earth Bag Technique: Stacking soil-filled bags to form durable load-bearing walls (4 photos)." data-caption="Technique 3 — Earth Bag Technique: Stacking soil-filled bags to form durable load-bearing walls (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-2.jpg" alt="Technique 3 — Earth Bag Technique: Stacking soil-filled bags to form durable load-bearing walls (4 photos)." data-caption="Technique 3 — Earth Bag Technique: Stacking soil-filled bags to form durable load-bearing walls (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-3.jpg" alt="Technique 3 — Earth Bag Technique: Stacking soil-filled bags to form durable load-bearing walls (4 photos)." data-caption="Technique 3 — Earth Bag Technique: Stacking soil-filled bags to form durable load-bearing walls (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t6-4.jpg" alt="Technique 3 — Earth Bag Technique: Stacking soil-filled bags to form durable load-bearing walls (4 photos)." data-caption="Technique 3 — Earth Bag Technique: Stacking soil-filled bags to form durable load-bearing walls (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 3 — Earth Bag Technique: Stacking soil-filled bags to form durable load-bearing walls (4 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="6">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (6/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1045997905268682752" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">3) Doldurma tekniği. Toprağın ,çuval vb. içine doldurulması ile gerçkleştirilir. Genel ismi Earth Bag dir.</p>
           </aside>
 
         <p>The fourth method is the earth-covered roof technique, from which today's 'green roof' movement evolved. Valued for its thermal buffering in extreme heat and bitter cold alike, it has been practiced for centuries from Scandinavia to the Himalayas.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="7">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-1.jpg" alt="Technique 4 — Earth-Covered Roofs: Traditional green roofs offering superior insulation across extreme climates (4 photos)." data-caption="Technique 4 — Earth-Covered Roofs: Traditional green roofs offering superior insulation across extreme climates (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-2.jpg" alt="Technique 4 — Earth-Covered Roofs: Traditional green roofs offering superior insulation across extreme climates (4 photos)." data-caption="Technique 4 — Earth-Covered Roofs: Traditional green roofs offering superior insulation across extreme climates (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-3.jpg" alt="Technique 4 — Earth-Covered Roofs: Traditional green roofs offering superior insulation across extreme climates (4 photos)." data-caption="Technique 4 — Earth-Covered Roofs: Traditional green roofs offering superior insulation across extreme climates (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t7-4.jpg" alt="Technique 4 — Earth-Covered Roofs: Traditional green roofs offering superior insulation across extreme climates (4 photos)." data-caption="Technique 4 — Earth-Covered Roofs: Traditional green roofs offering superior insulation across extreme climates (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 4 — Earth-Covered Roofs: Traditional green roofs offering superior insulation across extreme climates (4 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="7">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (7/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1045999139220336640" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">4) Toprak Örtü tekniği: Günümüz &quot;yeşil çatı&quot; anlayışı bu teknik üzerinden gelişmiştir. Çok sıcak ve soğuk bölgelerde tercih edilmiştir. İskandinavya ve Himalaya gibi bölgelerde çok kullanılır.</p>
           </aside>
 
         <p>The fifth method is rammed earth, produced by compacting damp soil in layers between rigid formwork. Traditionally widespread in Morocco, France, Spain, and China, it also has contemporary variations that are reinforced when needed with stabilizers such as gypsum or cement.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="8">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-1.jpg" alt="Technique 5 — Rammed Earth: Compacting damp soil in layers within sturdy formwork (4 photos)." data-caption="Technique 5 — Rammed Earth: Compacting damp soil in layers within sturdy formwork (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-2.jpg" alt="Technique 5 — Rammed Earth: Compacting damp soil in layers within sturdy formwork (4 photos)." data-caption="Technique 5 — Rammed Earth: Compacting damp soil in layers within sturdy formwork (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-3.jpg" alt="Technique 5 — Rammed Earth: Compacting damp soil in layers within sturdy formwork (4 photos)." data-caption="Technique 5 — Rammed Earth: Compacting damp soil in layers within sturdy formwork (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t8-4.jpg" alt="Technique 5 — Rammed Earth: Compacting damp soil in layers within sturdy formwork (4 photos)." data-caption="Technique 5 — Rammed Earth: Compacting damp soil in layers within sturdy formwork (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 5 — Rammed Earth: Compacting damp soil in layers within sturdy formwork (4 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="8">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (8/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1046652414206627840" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">5) Sıkıştırma Toprak: Toprağın kalıplar arasında sıkıştırılmasıyla elde edilir. Fas, Fransa, İspanya, Çin gibi ülkelerde geleneksel olarak çok kullanılmıştır. Günümüzde modern şekilleri de vardır. Alçı, çimento gibi stabilizörlerle desteklenir.</p>
           </aside>
 
         <p>The sixth method is compressed earth block construction, where soil is pressed into uniform masonry units using a mechanical or hydraulic press. First introduced in early nineteenth-century France, these blocks are known as CEB, while stabilized versions are termed CSEB.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="9">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-1.jpg" alt="Technique 6 — Compressed Earth Blocks (CEB / CSEB): Uniform blocks formed under mechanical press pressure (4 photos)." data-caption="Technique 6 — Compressed Earth Blocks (CEB / CSEB): Uniform blocks formed under mechanical press pressure (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-2.jpg" alt="Technique 6 — Compressed Earth Blocks (CEB / CSEB): Uniform blocks formed under mechanical press pressure (4 photos)." data-caption="Technique 6 — Compressed Earth Blocks (CEB / CSEB): Uniform blocks formed under mechanical press pressure (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-3.jpg" alt="Technique 6 — Compressed Earth Blocks (CEB / CSEB): Uniform blocks formed under mechanical press pressure (4 photos)." data-caption="Technique 6 — Compressed Earth Blocks (CEB / CSEB): Uniform blocks formed under mechanical press pressure (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t9-4.jpg" alt="Technique 6 — Compressed Earth Blocks (CEB / CSEB): Uniform blocks formed under mechanical press pressure (4 photos)." data-caption="Technique 6 — Compressed Earth Blocks (CEB / CSEB): Uniform blocks formed under mechanical press pressure (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 6 — Compressed Earth Blocks (CEB / CSEB): Uniform blocks formed under mechanical press pressure (4 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="9">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (9/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1046653700561948672" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">6) Sıkıştırma Toprak Tuğla: Bir makina yardımıyla toprağın sıkıştırılarak blok hale getirilmesidir. İlk olarak 19. yy. başında Fransa'da kullanılmıştır. CEB de denmektedir. Stabilize edilenlerin ise genel adı CSEB dir.</p>
           </aside>
 
         <p>The seventh method is direct shaping. When soil possesses the right natural consistency, it can be molded directly by hand into walls without mechanical compaction or brick formwork.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="10">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-1.jpg" alt="Technique 7 — Direct Shaping: Hand-forming plastic earth directly into walls without molds or bricks (4 photos)." data-caption="Technique 7 — Direct Shaping: Hand-forming plastic earth directly into walls without molds or bricks (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-2.jpg" alt="Technique 7 — Direct Shaping: Hand-forming plastic earth directly into walls without molds or bricks (4 photos)." data-caption="Technique 7 — Direct Shaping: Hand-forming plastic earth directly into walls without molds or bricks (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-3.jpg" alt="Technique 7 — Direct Shaping: Hand-forming plastic earth directly into walls without molds or bricks (4 photos)." data-caption="Technique 7 — Direct Shaping: Hand-forming plastic earth directly into walls without molds or bricks (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t10-4.jpg" alt="Technique 7 — Direct Shaping: Hand-forming plastic earth directly into walls without molds or bricks (4 photos)." data-caption="Technique 7 — Direct Shaping: Hand-forming plastic earth directly into walls without molds or bricks (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 7 — Direct Shaping: Hand-forming plastic earth directly into walls without molds or bricks (4 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="10">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (10/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1046655350466850816" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">7)Şekillendirme Yöntemi: Toprak uygun kıvamda olursa, sıkıştırılmadan veya tuğla haline getirilmeden de kullanılabilir. El ile şekillendirilerek uygulanır.</p>
           </aside>
 
         <p>The eighth method is stacked earth, widely known as Cob. Fiber-rich earthen mix is formed into dense hand-sized lumps and stacked together while plastic, yielding sculptural, monolithic walls.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="11">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-1.jpg" alt="Technique 8 — Stacked Earth (Cob): Building monolithic organic walls by stacking fibrous earth lumps (4 photos)." data-caption="Technique 8 — Stacked Earth (Cob): Building monolithic organic walls by stacking fibrous earth lumps (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-2.jpg" alt="Technique 8 — Stacked Earth (Cob): Building monolithic organic walls by stacking fibrous earth lumps (4 photos)." data-caption="Technique 8 — Stacked Earth (Cob): Building monolithic organic walls by stacking fibrous earth lumps (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-3.jpg" alt="Technique 8 — Stacked Earth (Cob): Building monolithic organic walls by stacking fibrous earth lumps (4 photos)." data-caption="Technique 8 — Stacked Earth (Cob): Building monolithic organic walls by stacking fibrous earth lumps (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t11-4.jpg" alt="Technique 8 — Stacked Earth (Cob): Building monolithic organic walls by stacking fibrous earth lumps (4 photos)." data-caption="Technique 8 — Stacked Earth (Cob): Building monolithic organic walls by stacking fibrous earth lumps (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 8 — Stacked Earth (Cob): Building monolithic organic walls by stacking fibrous earth lumps (4 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="11">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (11/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1046656319355322368" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">8) Yığma Toprak (Cob) Tekniği: Toprak (kerpiç) toplar halinde üst üste yığılarak uygulanır.</p>
           </aside>
 
         <p>The ninth method is sun-dried adobe brick, made by casting a mixture of earth, straw, and water into wooden molds and curing the bricks in the sun. It remains the most prevalent and deeply rooted building tradition of Anatolia.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="12">
+            <div class="article-tweet-grid grid-4">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-1.jpg" alt="Technique 9 — Adobe Brick: Sun-dried molded mud bricks forming Anatolia's most widespread building tradition (4 photos)." data-caption="Technique 9 — Adobe Brick: Sun-dried molded mud bricks forming Anatolia's most widespread building tradition (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-2.jpg" alt="Technique 9 — Adobe Brick: Sun-dried molded mud bricks forming Anatolia's most widespread building tradition (4 photos)." data-caption="Technique 9 — Adobe Brick: Sun-dried molded mud bricks forming Anatolia's most widespread building tradition (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-3.jpg" alt="Technique 9 — Adobe Brick: Sun-dried molded mud bricks forming Anatolia's most widespread building tradition (4 photos)." data-caption="Technique 9 — Adobe Brick: Sun-dried molded mud bricks forming Anatolia's most widespread building tradition (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t12-4.jpg" alt="Technique 9 — Adobe Brick: Sun-dried molded mud bricks forming Anatolia's most widespread building tradition (4 photos)." data-caption="Technique 9 — Adobe Brick: Sun-dried molded mud bricks forming Anatolia's most widespread building tradition (4 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 9 — Adobe Brick: Sun-dried molded mud bricks forming Anatolia's most widespread building tradition (4 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="12">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (12/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1046659122383540224" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">9) Kerpiç Tuğla Tekniği: Hazırlanan toprak harcın, kalıp yardımıyla tuğla haline getirilmesidir. Anadolu'nun en yaygın tekniğidir.</p>
           </aside>
 
         <p>The tenth method is wattle-and-daub or woven infill, where a structural timber frame is braced, filled, and plastered with earthen mortar. In Turkey, this refined vernacular craft is traditionally known as Bağdadî.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="13">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t13-1.jpg" alt="Technique 10 — Wattle and Daub (Bağdadî): Timber frame infilled and plastered with earthen mortar (3 photos)." data-caption="Technique 10 — Wattle and Daub (Bağdadî): Timber frame infilled and plastered with earthen mortar (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t13-2.jpg" alt="Technique 10 — Wattle and Daub (Bağdadî): Timber frame infilled and plastered with earthen mortar (3 photos)." data-caption="Technique 10 — Wattle and Daub (Bağdadî): Timber frame infilled and plastered with earthen mortar (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t13-3.jpg" alt="Technique 10 — Wattle and Daub (Bağdadî): Timber frame infilled and plastered with earthen mortar (3 photos)." data-caption="Technique 10 — Wattle and Daub (Bağdadî): Timber frame infilled and plastered with earthen mortar (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 10 — Wattle and Daub (Bağdadî): Timber frame infilled and plastered with earthen mortar (3 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="13">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (13/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1046661385206288384" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">10) Örgü Tekniği: Ahşap bir strüktürün, toprak ile desteklenmesi ve sıvanması ile üretilir. Ülkemizde Bağdadi olarak bilinir.</p>
           </aside>
 
         <p>The eleventh method is light straw-clay, formed by coating abundant straw with a fluid, clay-rich slip to build lightweight insulating walls that are subsequently finished with earthen plaster.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="14">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t14-1.jpg" alt="Technique 11 — Light Straw Clay: Straw coated in clay slip, tamped in formwork, and finished with earth plaster (3 photos)." data-caption="Technique 11 — Light Straw Clay: Straw coated in clay slip, tamped in formwork, and finished with earth plaster (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t14-2.jpg" alt="Technique 11 — Light Straw Clay: Straw coated in clay slip, tamped in formwork, and finished with earth plaster (3 photos)." data-caption="Technique 11 — Light Straw Clay: Straw coated in clay slip, tamped in formwork, and finished with earth plaster (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t14-3.jpg" alt="Technique 11 — Light Straw Clay: Straw coated in clay slip, tamped in formwork, and finished with earth plaster (3 photos)." data-caption="Technique 11 — Light Straw Clay: Straw coated in clay slip, tamped in formwork, and finished with earth plaster (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 11 — Light Straw Clay: Straw coated in clay slip, tamped in formwork, and finished with earth plaster (3 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="14">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (14/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1046662842882101249" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">11) Şerbetli Saman Tekniği: Çok killi, cıvık toprakla birlikte saman ile oluşturulan duvarların, kerpiç ile sıvanması ile oluşturulur.</p>
           </aside>
 
         <p>The twelfth method is poured earth, in which soil is blended with specific binders into a pourable consistency and cast between formwork to create monolithic walls.</p>
+          <figure class="article-tweet-figure" data-flood="23" data-tweet="15">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t15-1.jpg" alt="Technique 12 — Poured Earth: Fluid stabilized earth mix cast directly into formwork for monolithic walls (3 photos)." data-caption="Technique 12 — Poured Earth: Fluid stabilized earth mix cast directly into formwork for monolithic walls (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t15-2.jpg" alt="Technique 12 — Poured Earth: Fluid stabilized earth mix cast directly into formwork for monolithic walls (3 photos)." data-caption="Technique 12 — Poured Earth: Fluid stabilized earth mix cast directly into formwork for monolithic walls (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f23/f23-t15-3.jpg" alt="Technique 12 — Poured Earth: Fluid stabilized earth mix cast directly into formwork for monolithic walls (3 photos)." data-caption="Technique 12 — Poured Earth: Fluid stabilized earth mix cast directly into formwork for monolithic walls (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technique 12 — Poured Earth: Fluid stabilized earth mix cast directly into formwork for monolithic walls (3 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="23" data-tweet="15">
             <div class="source-tweet-meta">
               <span>Original Note · @sdmim · 2018-09-29 to 2018-10-01 · (15/15)</span>
-              <a href="https://x.com/sdmim/status/1045945475558506496" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/sdmim/status/1046663552768069632" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">12) Dökme Tekniği: Bir takım güçlendiricillerle birlikte toprağın kalıpların arasına dökülmesi ile meydana getirilir.</p>
           </aside>
@@ -306,92 +538,156 @@
           </aside>
 
         <p>The figure who restored earthen architecture to global prominence in the modern era is the Egyptian architect Hassan Fathy. Working primarily with adobe brick, Fathy distinguished himself by reviving catenary arches and domes with extraordinary tectonic harmony.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="2">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t2-1.jpg" alt="Hassan Fathy's adobe brick architecture harmonizing catenary arches, vaults, and domes." data-caption="Hassan Fathy's adobe brick architecture harmonizing catenary arches, vaults, and domes." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Hassan Fathy's adobe brick architecture harmonizing catenary arches, vaults, and domes.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="2">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (2/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637752926868234241" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Dünyada toprak yapıları yeniden gündeme getiren kişi Mısırlı mimar Hassan Fathy'dir. Ağırlıklı olarak kerpiç tuğla kullanmıştır. Onun öne çıktığı nokta ise zincir eğrisi kemer ve kubbe gibi yapı elemanlarını kullanarak mükemmel bir harmoni ortaya koymasıdır.</p>
           </aside>
 
         <p>Rammed earth is often labeled a more modern system, yet it has been practiced across the entire world, including Turkey, for centuries. Its modern reputation stems mainly from the use of cement, gypsum, or other stabilizers that harden the wall and yield crisp, rectilinear architectural lines.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="3">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t3-1.jpg" alt="Contemporary rammed earth walls compacted in formwork to achieve crisp architectural lines (2 photos)." data-caption="Contemporary rammed earth walls compacted in formwork to achieve crisp architectural lines (2 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t3-2.jpg" alt="Contemporary rammed earth walls compacted in formwork to achieve crisp architectural lines (2 photos)." data-caption="Contemporary rammed earth walls compacted in formwork to achieve crisp architectural lines (2 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Contemporary rammed earth walls compacted in formwork to achieve crisp architectural lines (2 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="3">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (3/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637754190377132037" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Sıkıştırma toprak ise daha modern olarak tabir edilen bir sistemdir ancak Türkiye dahil tüm dünyada kullanılmış bir tekniktir. Modern olma nedeni ise çimento, alçı vb. stabilizasyonlarla sertleştirilip daha net çizgiler sunma durumudur.</p>
           </aside>
 
         <p>Distinct international schools of rammed earth have emerged over time. Across the German, Austrian, and partly French sphere of Central Europe, the undisputed pioneer is the Austrian master builder Martin Rauch.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="4">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t4-1.jpg" alt="Rammed earth craftsmanship led by Austrian master builder Martin Rauch of the Central European school." data-caption="Rammed earth craftsmanship led by Austrian master builder Martin Rauch of the Central European school." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Rammed earth craftsmanship led by Austrian master builder Martin Rauch of the Central European school.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="4">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (4/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637764335949819905" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Dünyada sıkıştırma toprak üzerine ekoller doğmuştur. Bu ekollerden Alman/Avusturya ve kısmen Fransa olarak baktığımızda başı çeken Avusturyalı Martin Rauch'tur.</p>
           </aside>
 
         <p>Martin Rauch and his followers in the German-speaking school refuse to stabilize earth with chemical or cementitious additives; they compact the soil pure, just as it comes from the ground. This approach accepts a slow, long-term surface erosion—roughly two to three centimeters over fifty years—in exchange for a completely pure and natural structure.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="5">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t5-1.jpg" alt="Unstabilized natural rammed earth wall texture characteristic of the German-Austrian school." data-caption="Unstabilized natural rammed earth wall texture characteristic of the German-Austrian school." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Unstabilized natural rammed earth wall texture characteristic of the German-Austrian school.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="5">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (5/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637764877274972161" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Martin Rauch ve takipçileri veya benzerleri ya da Alman ekolü diyelim, toprağı stabilize etmezler. Genel olarak toprak olduğu gibi sıkıştırılılır. Bu yöntemde bir tür uzun vadeli erozyon görülür. 50 yılda 2-3 cm gibi. Yüzeyde erime olabilir. Ama sistem tamamen doğaldır.</p>
           </aside>
 
         <p>To slow rainwater wear, Rauch embeds horizontal erosion-check courses along the wall face. Regardless of how explicitly seismic performance is foregrounded in his discourse, when properly executed these horizontal bands also contribute significantly to earthquake resilience, echoing the alternating masonry courses of historic architecture.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="6">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t6-1.jpg" alt="Horizontal erosion-check bands in Martin Rauch's walls, echoing historic alternating masonry courses." data-caption="Horizontal erosion-check bands in Martin Rauch's walls, echoing historic alternating masonry courses." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Horizontal erosion-check bands in Martin Rauch's walls, echoing historic alternating masonry courses.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="6">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (6/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637765382889938946" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Rauch bu sebeple yatayda erozyon geciktirici elemanlar kullanır. Rauch durumun ne kadar farkında bilmiyorum ama bu yatay elemanlar duvara doğru uygulandığında depremsellik açısından da oldukça faydalıdır. Buna örnek olarak eski yapılardaki almaşık sistem gösterilebilir.</p>
           </aside>
 
         <p>The leading voice of the Indian school is the French architect Satprem Maïni, with whom I personally studied to master earthen vaults and domes. Among the rare architects fluent in nearly every earthen technique, Maïni proposes accessible and affordable systems suited to India, typically incorporating around 7 to 8 percent cement.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="7">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t7-1.jpg" alt="French architect Satprem Maïni of the Auroville Earth Institute and his earthen arch and vault studies." data-caption="French architect Satprem Maïni of the Auroville Earth Institute and his earthen arch and vault studies." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">French architect Satprem Maïni of the Auroville Earth Institute and his earthen arch and vault studies.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="7">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (7/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637766333927415808" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Hindistan ekolü olarak bahsedebileceğimiz kişi ise Fransız Satprem Maïni'dir. Özellikle kemer, kubbe gibi elemanları öğrenmek için ders aldığım Maïni hemen her tekniğe hakim ender mimarlardandır. Hindistan için kolay ve ucuz sistemler öneren mimar %7-8 civarında çimento kullanır.</p>
           </aside>
 
         <p>Maïni is equally adept at lime stabilization, yet given India's economic and practical conditions he generally recommends cement-stabilized mixes. His contemporary buildings rely most prominently on CSEB—compressed stabilized earth blocks.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="8">
+            <div class="article-tweet-grid grid-3">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t8-1.jpg" alt="Modern structures in India built with Compressed Stabilized Earth Blocks (CSEB) under Satprem Maïni's approach (3 photos)." data-caption="Modern structures in India built with Compressed Stabilized Earth Blocks (CSEB) under Satprem Maïni's approach (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t8-2.jpg" alt="Modern structures in India built with Compressed Stabilized Earth Blocks (CSEB) under Satprem Maïni's approach (3 photos)." data-caption="Modern structures in India built with Compressed Stabilized Earth Blocks (CSEB) under Satprem Maïni's approach (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t8-3.jpg" alt="Modern structures in India built with Compressed Stabilized Earth Blocks (CSEB) under Satprem Maïni's approach (3 photos)." data-caption="Modern structures in India built with Compressed Stabilized Earth Blocks (CSEB) under Satprem Maïni's approach (3 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Modern structures in India built with Compressed Stabilized Earth Blocks (CSEB) under Satprem Maïni's approach (3 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="8">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (8/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637766929074073600" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Maïni çimento yerine kireç tekniğine de hakimdir ancak dediğim gibi Hindistan'da çimentolu sistemi önerir. En çok da CSEB dediğimiz tuğla modeli ile modern yapılar üretir.</p>
           </aside>
 
         <p>The United States, Canada, and Australia lean heavily toward cement-rich rammed earth—to such an extent that certain mixes contain virtually no clay-bearing earth at all, consisting essentially of sand and cement. Although Maïni's model is also widely followed there, a lively philosophical and technical debate persists between the pure-earth German school and the heavily stabilized American-Australian school.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="9">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t9-1.jpg" alt="Example of cement-stabilized rammed earth from the North American and Australian school." data-caption="Example of cement-stabilized rammed earth from the North American and Australian school." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Example of cement-stabilized rammed earth from the North American and Australian school.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="9">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (9/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637767461410942976" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">ABD, Kanada, Avustralya gibi ekoller çimento ağırlıklı üretim yapar. Öyle ki bazı modellerde toprak bile yoktur. Sadece kum ve çimento bileşiği bulunur. Ancak Maini modelinin izlendiği de çok görülür. Bu noktada Alman ekolü ile ABD/Avustralya arasında tartışma vardır.</p>
           </aside>
 
         <p>In Turkey, the best-known contemporary system is ALKER, pioneered by Ruhi Kafesçioğlu and Bilge Işık. By stabilizing earth with gypsum and lime rather than Portland cement, ALKER offers a noticeably more natural alternative to cement-heavy systems.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="10">
+            <div class="article-tweet-grid grid-2">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t10-1.jpg" alt="Turkey's ALKER gypsum-lime stabilized earth system pioneered by Ruhi Kafesçioğlu and Bilge Işık (2 photos)." data-caption="Turkey's ALKER gypsum-lime stabilized earth system pioneered by Ruhi Kafesçioğlu and Bilge Işık (2 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t10-2.png" alt="Turkey's ALKER gypsum-lime stabilized earth system pioneered by Ruhi Kafesçioğlu and Bilge Işık (2 photos)." data-caption="Turkey's ALKER gypsum-lime stabilized earth system pioneered by Ruhi Kafesçioğlu and Bilge Işık (2 photos)." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Turkey's ALKER gypsum-lime stabilized earth system pioneered by Ruhi Kafesçioğlu and Bilge Işık (2 photos).</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="10">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (10/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637767881340461058" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Türkiye'de ise artık birçok insanın bildiği gibi ALKER vardır. Ruhi kafesçioğlu ve Bilge Işık'ın başı çektiği bu sistemde alçı ve kireç kullanılır. Çimentolu sisteme nazaran daha doğal bir çözüm olarak belirir.</p>
           </aside>
 
         <h3><strong>Stabilization, Longevity, and On-Site Reality</strong></h3>
         <p>Taken together with these regional schools, twelve established earthen building systems stand at our disposal today. Each system encompasses substantial internal variation, and this richness remains continuously open to thoughtful innovation.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="11">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t11-1.jpg" alt="Comparative overview diagram of the twelve established earthen construction systems worldwide." data-caption="Comparative overview diagram of the twelve established earthen construction systems worldwide." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Comparative overview diagram of the twelve established earthen construction systems worldwide.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="11">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (11/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637768518073565184" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Şimdi bunlarla birlikte 12 adet mevcut toprak yapı sistemi vardır. Her bir sistem kendi içinde oldukça farklılaşır. Bu zenginlik yeniliklere de açıktır.</p>
           </aside>
@@ -400,25 +696,37 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="12">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (12/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637769004105322499" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Deprem sonrası toprak yapılarla ilgili paylaşımlar da arttı. Kiminin Alker'i yücelttiğini, kerpiç tuğlayı ilkel bulduğunu ya da Amerikan sistemini önerdiğini vb. görüyorum. Her bir tekniğin üretiminden üst üste konulmasına kadar farklı değişkenler vardır.</p>
           </aside>
 
         <p>Each method carries distinct structural, thermal, and seismic requirements that demand specialized judgment. Speaking from hands-on mastery of these techniques, sun-dried adobe brick remains the most natural option and delivers the finest thermal insulation among them.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="13">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t13-1.jpg" alt="Technical comparison highlighting adobe brick's unmatched breathability and thermal insulation." data-caption="Technical comparison highlighting adobe brick's unmatched breathability and thermal insulation." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Technical comparison highlighting adobe brick's unmatched breathability and thermal insulation.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="13">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (13/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637769804231720960" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Her bir tekniğin gereklilikleri farklıdır. Isı yalıtımı, depremsellik vb. konular farklı bakış açısı gerektirir. Her tekniğe hakim biri olarak söylemeliyim ki kerpiç tuğla bunlar arasında en doğalı ve ısı yalıtımı en iyi olandır.</p>
           </aside>
 
         <p>Whenever an earthen wall is stabilized, its breathability and thermal insulation decline proportionally. In heavily stabilized modern rammed-earth walls, designers are often forced to insert mineral wool or other supplemental insulation boards inside the wall core just to restore thermal balance.</p>
+          <figure class="article-tweet-figure" data-flood="7" data-tweet="14">
+            <div class="article-tweet-grid grid-1">
+              <div class="article-tweet-img-wrap"><img src="../images/blog-tweets/f7/f7-t14-1.jpg" alt="Wall section detail showing added insulation inside heavily stabilized rammed earth walls." data-caption="Wall section detail showing added insulation inside heavily stabilized rammed earth walls." loading="lazy" draggable="false" class="article-tweet-img"></div>
+            </div>
+            <figcaption class="article-tweet-caption">Wall section detail showing added insulation inside heavily stabilized rammed earth walls.</figcaption>
+          </figure>
           <aside class="source-tweet-ref" data-flood="7" data-tweet="14">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (14/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637770339835846659" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Stabilize edilen her toprak duvarda nefes alma ve ısı yalıtımı oranı düşer. Öyle ki bazı yerlerde ısı yalıtımını dengelemek için toprak duvarın içine ısı yalıtımı/taş yünü vb. konur.</p>
           </aside>
@@ -427,7 +735,7 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="15">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (15/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637771101102043138" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Sonuç olarak her toprak yapı aynıdır denilemez. 1000 yıl 5000 yıl ömür vb. bu kelimeler her toprak yapı için geçerli değildir. Özellikle beton temel/çatı ile inşa edilen yapılar için kesinlikle geçerli değildir. Bu zamanı tek aşan kerpiç tuğladır.</p>
           </aside>
@@ -436,7 +744,7 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="16">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (16/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637772556873678851" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Toprak yapı yapmaya karar veren bir kişi bir açıdan  tekniğe de karar vermelidir. Bunu uygulayan birisi olarak söylüyorum ki düşünüleni şantiyede uygulamak farklı olabilmekte yani sahanın gereklilikleri her şeyi etkilemektedir.</p>
           </aside>
@@ -445,7 +753,7 @@
           <aside class="source-tweet-ref" data-flood="7" data-tweet="17">
             <div class="source-tweet-meta">
               <span>Original Note · @serknadumna · 2023-03-20 · (17/17)</span>
-              <a href="https://x.com/serknadumna/status/1637749652144418816" target="_blank" rel="noopener noreferrer">View on X →</a>
+              <a href="https://x.com/serknadumna/status/1637772558777872386" target="_blank" rel="noopener noreferrer">View on X →</a>
             </div>
             <p class="source-tweet-text">Proje tekniğe uygun çizilmeli, saha ve işçilik şartları doğru değerlendirilmelidir.Her bina tek teknikle inşa edilecek diye bir kaide yok.Bazı yerler sıkıştırma, bazı yerler kerpiç tuğla vb. olabilir.Daha bunun su, elektrik tesisatı vardır. Uygulamayı doğru biçimlendirmek önemli.</p>
           </aside>
@@ -456,6 +764,38 @@
   <footer class="site-footer">
     <div class="footer-inner"><p>&copy;2026 by SDMIM</p></div>
   </footer>
+  <div id="article-lightbox" class="article-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="article-lightbox-close" aria-label="Close">&times;</button>
+    <img id="article-lightbox-img" src="" alt="" draggable="false">
+    <div id="article-lightbox-caption" class="article-lightbox-caption"></div>
+  </div>
+  <script>
+    (function() {
+      var lb = document.getElementById('article-lightbox');
+      var lbImg = document.getElementById('article-lightbox-img');
+      var lbCap = document.getElementById('article-lightbox-caption');
+      if (!lb) return;
+      document.addEventListener('click', function(e) {
+        var img = e.target.closest && e.target.closest('.article-tweet-img');
+        if (img) {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lbCap.textContent = img.getAttribute('data-caption') || img.alt || '';
+          lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
+        } else if (e.target === lb || e.target.classList.contains('article-lightbox-close')) {
+          lb.classList.remove('open');
+          lb.setAttribute('aria-hidden', 'true');
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) {
+          lb.classList.remove('open');
+          lb.setAttribute('aria-hidden', 'true');
+        }
+      });
+    })();
+  </script>
   <script src="../js/main.js?v=20261130"></script>
 </body>
 </html>
