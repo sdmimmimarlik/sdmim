@@ -35,19 +35,13 @@
       resetConfirm: "Elle yaptığınız tüm metraj ve birim fiyat değişiklikleri varsayılana dönecek. Onaylıyor musunuz?",
       waPrefix: "Merhaba SDMIM, sdmim.com üzerinden ön maliyet hesaplaması yaptım:",
       waArea: "Kapalı Büyüklük",
-      waSystem: "Yapı Sistemi",
+      waPref: "Malzeme / Atmosfer Temayülü",
       waFloors: "Kat Düzeni",
       waLevel: "İnce İş Seviyesi",
       waSite: "Arsa / Mevki",
       waScope: "İmalat Tercihi",
       waBand: "Yaklaşık Maliyet Bandı",
       waNote: "Bu aralık çerçevesinde ön görüşme yapmak istiyorum.",
-      systems: {
-        rammed: "Sıkıştırılmış Toprak (Rammed Earth)",
-        adobe: "Kerpiç Yapı",
-        alker: "Alker (Alçı-Kireç-Toprak)",
-        stonewood: "Taş & Masif Ahşap Hibrit"
-      },
       levels: {
         sade: "Sade / Fıtrî Kademe",
         sdmim: "Orta–Üst Müstakil (SDMIM)",
@@ -65,7 +59,7 @@
       floorsLabel: { 1: "Tek Katlı", 2: "İki Katlı" },
       groups: {
         temel: "1. Zemin ve Temel İmalatları",
-        duvar: "2. Taşıyıcı ve Toprak Duvar Sistemi",
+        duvar: "2. Taşıyıcı ve Fıtrî Duvar Sistemi (Mimarî Ahenge Göre)",
         cati: "3. Çatı ve Üst Örtü",
         dograma: "4. Doğrama ve Cephe Açıklıkları",
         tesisat: "5. Mekanik ve Elektrik Tesisatı",
@@ -125,19 +119,13 @@
       resetConfirm: "All manual quantity and unit price edits will be reset to defaults. Continue?",
       waPrefix: "Hello SDMIM, I prepared a preliminary cost estimate on sdmim.com:",
       waArea: "Floor Area",
-      waSystem: "Wall System",
+      waPref: "Material / Atmosphere Preference",
       waFloors: "Stories",
       waLevel: "Finishing Tier",
       waSite: "Site Conditions",
       waScope: "Build Scope",
       waBand: "Estimated Range",
       waNote: "I would like to schedule a preliminary consultation within this budget range.",
-      systems: {
-        rammed: "Rammed Earth",
-        adobe: "Contemporary Adobe",
-        alker: "Alker (Gypsum-Lime-Earth)",
-        stonewood: "Stone & Mass Timber Hybrid"
-      },
       levels: {
         sade: "Essential / Natural Tier",
         sdmim: "Upper-Mid Bespoke (SDMIM)",
@@ -155,7 +143,7 @@
       floorsLabel: { 1: "Single Story", 2: "Two Stories" },
       groups: {
         temel: "1. Excavation & Foundation",
-        duvar: "2. Load-Bearing Earthen Wall System",
+        duvar: "2. Load-Bearing Natural Wall System (Designed in Harmony)",
         cati: "3. Roof Structure & Envelope",
         dograma: "4. Glazing, Windows & Exterior Doors",
         tesisat: "5. Mechanical & Electrical (MEP)",
@@ -215,19 +203,13 @@
       resetConfirm: "سيتم إعادة جميع التعديلات اليدوية للكميات والأسعار إلى القيم الافتراضية. هل توافق؟",
       waPrefix: "مرحباً مكتب SDMIM، قمت بإعداد تقدير أولي للتكلفة عبر موقع sdmim.com:",
       waArea: "المساحة المبنية",
-      waSystem: "نظام البناء",
+      waPref: "التوجه المعماري والمواد المفضلة",
       waFloors: "عدد الطوابق",
       waLevel: "مستوى التشطيب",
       waSite: "طبيعة الأرض والموقع",
       waScope: "نطاق التنفيذ",
       waBand: "نطاق التكلفة التقريبي",
       waNote: "أرغب في تنسيق استشارة أولية ضمن هذا النطاق.",
-      systems: {
-        rammed: "الطين المدكوك (Rammed Earth)",
-        adobe: "الطوب اللبن المعاصر",
-        alker: "الألكر (جبس – جير – طين)",
-        stonewood: "هجين الحجر والخشب المصمت"
-      },
       levels: {
         sade: "المستوى البسيط والفطري",
         sdmim: "المستوى المتوسط–المرتفع (SDMIM)",
@@ -245,7 +227,7 @@
       floorsLabel: { 1: "طابق واحد", 2: "طابقان" },
       groups: {
         temel: "1. الحفريات والأساسات",
-        duvar: "2. نظام الجدران الطينية الحاملة",
+        duvar: "2. نظام الجدران الحاملة الفطرية (بتكوين معماري متناغم)",
         cati: "3. الهيكل العلوي والسقف",
         dograma: "4. النوافذ والزجاج والأبواب الخارجية",
         tesisat: "5. التمديدات الميكانيكية والكهربائية",
@@ -391,6 +373,7 @@
       level: "sdmim",
       site: "duz",
       scope: "anahtar",
+      prefNote: "",
       currency: lang === "tr" ? "TRY" : "USD",
       usdTry: DEFAULT_USD_TRY,
       eurUsd: DEFAULT_EUR_USD,
@@ -403,9 +386,9 @@
     var areaRange = document.getElementById("areaRange");
     var areaInput = document.getElementById("areaInput");
     var areaPill = document.getElementById("areaPill");
-    var wallSelect = document.getElementById("wallCmSelect");
     var floorsSelect = document.getElementById("floorsSelect");
     var scopeSelect = document.getElementById("scopeSelect");
+    var prefNoteInput = document.getElementById("prefNoteInput");
     var usdRateInput = document.getElementById("usdRateInput");
     var rateStatusEl = document.getElementById("rateStatusText");
 
@@ -589,15 +572,17 @@
       // Update WhatsApp link
       var msgLines = [
         T.waPrefix,
-        "• " + T.waArea + ": " + res.geom.area + " m² (" + T.floorsLabel[state.floors] + ", " + state.wallCm + " cm)",
-        "• " + T.waSystem + ": " + T.systems[state.system],
+        "• " + T.waArea + ": " + res.geom.area + " m² (" + T.floorsLabel[state.floors] + ")",
         "• " + T.waLevel + ": " + T.levels[state.level],
         "• " + T.waSite + ": " + T.sites[state.site],
-        "• " + T.waScope + ": " + T.scopes[state.scope],
-        "• " + T.waBand + ": " + bandMainEl.textContent,
-        "",
-        T.waNote
+        "• " + T.waScope + ": " + T.scopes[state.scope]
       ];
+      if (state.prefNote && state.prefNote.trim()) {
+        msgLines.push("• " + T.waPref + ": " + state.prefNote.trim());
+      }
+      msgLines.push("• " + T.waBand + ": " + bandMainEl.textContent);
+      msgLines.push("");
+      msgLines.push(T.waNote);
       waBtn.href = "https://api.whatsapp.com/send?phone=905530648444&text=" + encodeURIComponent(msgLines.join("\n"));
     }
 
@@ -687,8 +672,10 @@
     areaRange.addEventListener("input", function () { syncArea(this.value); });
     areaInput.addEventListener("change", function () { syncArea(this.value); });
 
-    wallSelect.addEventListener("change", function () { state.wallCm = Number(this.value); updateAll(false); });
     floorsSelect.addEventListener("change", function () { state.floors = Number(this.value); updateAll(false); });
+    if (prefNoteInput) {
+      prefNoteInput.addEventListener("input", function () { state.prefNote = this.value; updateAll(true); });
+    }
     scopeSelect.addEventListener("change", function () {
       state.scope = this.value;
       // Clear manual included overrides when switching Kaba <-> Anahtar Teslim

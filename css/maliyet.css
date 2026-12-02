@@ -205,6 +205,38 @@
   gap: 12px;
 }
 
+.cost-inline-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cost-text-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9d3ca;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+.cost-text-input:focus {
+  outline: none;
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 3px rgba(222, 80, 33, 0.12);
+}
+
+.cost-harmony-note {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: #faf7f2;
+  border-inline-start: 3px solid var(--color-terracotta);
+  border-radius: 5px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #544d46;
+}
+
 .cost-select {
   width: 100%;
   padding: 9px 10px;

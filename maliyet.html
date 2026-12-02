@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
 
   <link rel="stylesheet" href="css/style.css?v=20261130">
-  <link rel="stylesheet" href="css/maliyet.css?v=20261202">
+  <link rel="stylesheet" href="css/maliyet.css?v=20261202b">
   <script>
     document.addEventListener('contextmenu', function(e) {
       if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
@@ -109,44 +109,12 @@
         </div>
 
         <div class="cost-field">
-          <div class="cost-label-row">
-            <span class="cost-label">Yapı ve Duvar Sistemi</span>
-          </div>
-          <div class="cost-option-grid">
-            <button type="button" class="cost-option-btn active" data-opt-group="system" data-opt-val="rammed">
-              <strong>Sıkıştırılmış Toprak</strong>
-              <span>Monolitik rammed earth duvar</span>
-            </button>
-            <button type="button" class="cost-option-btn" data-opt-group="system" data-opt-val="adobe">
-              <strong>Kerpiç Yapı</strong>
-              <span>Çağdaş yığma kerpiç blok</span>
-            </button>
-            <button type="button" class="cost-option-btn" data-opt-group="system" data-opt-val="alker">
-              <strong>Alker Sistemi</strong>
-              <span>Alçı–kireç katkılı stabilize toprak</span>
-            </button>
-            <button type="button" class="cost-option-btn" data-opt-group="system" data-opt-val="stonewood">
-              <strong>Taş &amp; Masif Ahşap</strong>
-              <span>Kâgir taş ve masif ahşap hibrit</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="cost-field">
-          <div class="cost-inline-grid">
+          <div class="cost-inline-grid cols-2">
             <div>
               <label class="cost-label" for="floorsSelect" style="display:block; margin-bottom:6px;">Kat Düzeni</label>
               <select id="floorsSelect" class="cost-select">
                 <option value="1" selected>Tek Katlı</option>
                 <option value="2">İki Katlı</option>
-              </select>
-            </div>
-            <div>
-              <label class="cost-label" for="wallCmSelect" style="display:block; margin-bottom:6px;">Duvar Kalınlığı</label>
-              <select id="wallCmSelect" class="cost-select">
-                <option value="40">40 cm</option>
-                <option value="50" selected>50 cm (Standart)</option>
-                <option value="60">60 cm (Yüksek Kütle)</option>
               </select>
             </div>
             <div>
@@ -156,6 +124,16 @@
                 <option value="kaba">Sadece Kaba Yapı</option>
               </select>
             </div>
+          </div>
+        </div>
+
+        <div class="cost-field">
+          <div class="cost-label-row">
+            <label class="cost-label" for="prefNoteInput">Malzeme / Atmosfer Temayülünüz (İsteğe Bağlı)</label>
+          </div>
+          <input type="text" id="prefNoteInput" class="cost-text-input" placeholder="Örn: Toprak dokusu ağır bassın, ahşap sıcaklığı olsun veya tercihinizi yazınız...">
+          <div class="cost-harmony-note">
+            Yapı sistemi ve malzeme kompozisyonu (toprak, taş, ahşap vb. birleşimi); arsanız, iklim şartları ve ihtiyaçlarınız bir <strong>ahenk</strong> içinde gözetilerek teknik olarak SDMIM tarafından tasarlanır.
           </div>
         </div>
 
@@ -317,6 +295,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=20261130"></script>
-  <script src="js/maliyet-motoru.js?v=20261202"></script>
+  <script src="js/maliyet-motoru.js?v=20261202b"></script>
 </body>
 </html>

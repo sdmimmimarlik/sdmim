@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
 
   <link rel="stylesheet" href="css/style.css?v=20261130">
-  <link rel="stylesheet" href="css/maliyet.css?v=20261202">
+  <link rel="stylesheet" href="css/maliyet.css?v=20261202b">
   <script>
     document.addEventListener('contextmenu', function(e) {
       if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
@@ -107,44 +107,12 @@
         </div>
 
         <div class="cost-field">
-          <div class="cost-label-row">
-            <span class="cost-label">Structural Wall System</span>
-          </div>
-          <div class="cost-option-grid">
-            <button type="button" class="cost-option-btn active" data-opt-group="system" data-opt-val="rammed">
-              <strong>Rammed Earth</strong>
-              <span>Monolithic compacted earth walls</span>
-            </button>
-            <button type="button" class="cost-option-btn" data-opt-group="system" data-opt-val="adobe">
-              <strong>Contemporary Adobe</strong>
-              <span>Load-bearing stabilized adobe blocks</span>
-            </button>
-            <button type="button" class="cost-option-btn" data-opt-group="system" data-opt-val="alker">
-              <strong>Alker System</strong>
-              <span>Gypsum-lime stabilized earthen masonry</span>
-            </button>
-            <button type="button" class="cost-option-btn" data-opt-group="system" data-opt-val="stonewood">
-              <strong>Stone &amp; Mass Timber</strong>
-              <span>Natural masonry and solid timber hybrid</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="cost-field">
-          <div class="cost-inline-grid">
+          <div class="cost-inline-grid cols-2">
             <div>
               <label class="cost-label" for="floorsSelect" style="display:block; margin-bottom:6px;">Stories</label>
               <select id="floorsSelect" class="cost-select">
                 <option value="1" selected>Single Story</option>
                 <option value="2">Two Stories</option>
-              </select>
-            </div>
-            <div>
-              <label class="cost-label" for="wallCmSelect" style="display:block; margin-bottom:6px;">Wall Thickness</label>
-              <select id="wallCmSelect" class="cost-select">
-                <option value="40">40 cm</option>
-                <option value="50" selected>50 cm (Standard)</option>
-                <option value="60">60 cm (High Thermal Mass)</option>
               </select>
             </div>
             <div>
@@ -154,6 +122,16 @@
                 <option value="kaba">Structural Shell Only</option>
               </select>
             </div>
+          </div>
+        </div>
+
+        <div class="cost-field">
+          <div class="cost-label-row">
+            <label class="cost-label" for="prefNoteInput">Material / Atmosphere Preference (Optional)</label>
+          </div>
+          <input type="text" id="prefNoteInput" class="cost-text-input" placeholder="e.g., Warm earthen texture, timber ceiling, stone accents...">
+          <div class="cost-harmony-note">
+            The structural system and material composition (earth, stone, timber, etc.) are engineered in <strong>harmony</strong> by SDMIM according to your site, climate, and living needs.
           </div>
         </div>
 
@@ -312,6 +290,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=20261130"></script>
-  <script src="js/maliyet-motoru.js?v=20261202"></script>
+  <script src="js/maliyet-motoru.js?v=20261202b"></script>
 </body>
 </html>
