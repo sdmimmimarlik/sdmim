@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earthen &amp; Rammed Earth House Cost Estimator | SDMIM</title>
+  <meta name="description" content="Interactive line-item quantity and preliminary cost range estimator for monolithic rammed earth, adobe, alker, and stone-timber houses — SDMIM | Dr. Architect Serkan Duman.">
+  <link rel="canonical" href="https://sdmim.com/cost-estimator.html">
+  <link rel="alternate" hreflang="tr" href="https://sdmim.com/maliyet.html">
+  <link rel="alternate" hreflang="en" href="https://sdmim.com/cost-estimator.html">
+  <link rel="alternate" hreflang="ar" href="https://sdmim.com/ar-cost.html">
+  <link rel="alternate" hreflang="x-default" href="https://sdmim.com/maliyet.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sdmim.com/cost-estimator.html">
+  <meta property="og:site_name" content="SDMIM">
+  <meta property="og:title" content="Earthen &amp; Rammed Earth House Cost Estimator | SDMIM">
+  <meta property="og:description" content="Estimate approximate construction budget ranges and customize line-item unit prices for rammed earth and adobe homes.">
+  <meta property="og:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
+
+  <link rel="stylesheet" href="css/style.css?v=20261130">
+  <link rel="stylesheet" href="css/maliyet.css?v=20261202">
+  <script>
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
+    });
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
+    });
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5JCQJNPX9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N5JCQJNPX9');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="en.html" class="logo-brand">SDMIM</a>
+      <div class="header-meta">
+        <div class="social-strip">
+          <a href="https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA" target="_blank" rel="noopener" aria-label="YouTube">
+            <img src="images/youtube.png" alt="YouTube" loading="lazy" draggable="false">
+          </a>
+          <a href="https://www.instagram.com/sdmim_/" target="_blank" rel="noopener" aria-label="Instagram">
+            <img src="images/instagram.png" alt="Instagram" loading="lazy" draggable="false">
+          </a>
+          <a href="https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <img src="images/linkedin.png" alt="LinkedIn" loading="lazy" draggable="false">
+          </a>
+          <a href="https://twitter.com/sdmim" target="_blank" rel="noopener" aria-label="Twitter">
+            <img src="images/twitter.png" alt="Twitter" loading="lazy" draggable="false">
+          </a>
+          <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook">
+            <img src="images/facebook.png" alt="Facebook" loading="lazy" draggable="false">
+          </a>
+        </div>
+        <div class="lang-selector" style="font-size:13px; font-weight:500;"><a href="maliyet.html" style="color:#888; text-decoration:none;">TR</a> | <strong style="color:var(--color-terracotta, #de5021);">EN</strong> | <a href="ar-cost.html" style="color:#888; text-decoration:none;">العربية</a></div>
+        <a href="https://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA">
+          <img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false">
+        </a>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="en.html">SDMIM</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="news.html">News &amp; Media</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="imc.html">IMC</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-container" id="sdmimCostApp" data-lang="en">
+    <section class="cost-hero">
+      <div class="cost-hero-inner">
+        <span class="cost-hero-eyebrow">SDMIM &bull; PRELIMINARY COST &amp; QUANTITY TOOL</span>
+        <h1>Earthen &amp; Rammed Earth House Cost Estimator</h1>
+        <p>Obtain an approximate construction budget range in under a minute based on your plot, wall system, and finishing tier — or expand the line-item schedule below to edit any quantity or unit price directly.</p>
+      </div>
+    </section>
+
+    <div class="cost-workspace">
+      <div class="cost-card">
+        <div class="cost-card-title">
+          <span>Project Parameters</span>
+        </div>
+
+        <div class="cost-field">
+          <div class="cost-label-row">
+            <label class="cost-label" for="areaInput">Gross Built Area (m²)</label>
+            <span class="cost-value-pill" id="areaPill">120 m²</span>
+          </div>
+          <div class="cost-range-row">
+            <input type="range" id="areaRange" class="cost-range" min="50" max="500" step="5" value="120">
+            <input type="number" id="areaInput" class="cost-num-input" min="40" max="1000" step="5" value="120">
+          </div>
+        </div>
+
+        <div class="cost-field">
+          <div class="cost-label-row">
+            <span class="cost-label">Structural Wall System</span>
+          </div>
+          <div class="cost-option-grid">
+            <button type="button" class="cost-option-btn active" data-opt-group="system" data-opt-val="rammed">
+              <strong>Rammed Earth</strong>
+              <span>Monolithic compacted earth walls</span>
+            </button>
+            <button type="button" class="cost-option-btn" data-opt-group="system" data-opt-val="adobe">
+              <strong>Contemporary Adobe</strong>
+              <span>Load-bearing stabilized adobe blocks</span>
+            </button>
+            <button type="button" class="cost-option-btn" data-opt-group="system" data-opt-val="alker">
+              <strong>Alker System</strong>
+              <span>Gypsum-lime stabilized earthen masonry</span>
+            </button>
+            <button type="button" class="cost-option-btn" data-opt-group="system" data-opt-val="stonewood">
+              <strong>Stone &amp; Mass Timber</strong>
+              <span>Natural masonry and solid timber hybrid</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cost-field">
+          <div class="cost-inline-grid">
+            <div>
+              <label class="cost-label" for="floorsSelect" style="display:block; margin-bottom:6px;">Stories</label>
+              <select id="floorsSelect" class="cost-select">
+                <option value="1" selected>Single Story</option>
+                <option value="2">Two Stories</option>
+              </select>
+            </div>
+            <div>
+              <label class="cost-label" for="wallCmSelect" style="display:block; margin-bottom:6px;">Wall Thickness</label>
+              <select id="wallCmSelect" class="cost-select">
+                <option value="40">40 cm</option>
+                <option value="50" selected>50 cm (Standard)</option>
+                <option value="60">60 cm (High Thermal Mass)</option>
+              </select>
+            </div>
+            <div>
+              <label class="cost-label" for="scopeSelect" style="display:block; margin-bottom:6px;">Build Scope</label>
+              <select id="scopeSelect" class="cost-select">
+                <option value="anahtar" selected>Turnkey Complete</option>
+                <option value="kaba">Structural Shell Only</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="cost-field">
+          <div class="cost-label-row">
+            <span class="cost-label">Finishing &amp; Specification Tier</span>
+          </div>
+          <div class="cost-option-grid cols-3">
+            <button type="button" class="cost-option-btn" data-opt-group="level" data-opt-val="sade">
+              <strong>Essential / Natural</strong>
+              <span>Simple timber, lime plaster, modest fittings</span>
+            </button>
+            <button type="button" class="cost-option-btn active" data-opt-group="level" data-opt-val="sdmim">
+              <strong>Upper-Mid (SDMIM)</strong>
+              <span>High insulation, bespoke glazing &amp; MEP</span>
+            </button>
+            <button type="button" class="cost-option-btn" data-opt-group="level" data-opt-val="zisofa">
+              <strong>Quiet Luxury</strong>
+              <span>ZISOFA grade, architectural craft &amp; details</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cost-field">
+          <div class="cost-label-row">
+            <span class="cost-label">Plot, Topography &amp; Site Access</span>
+          </div>
+          <div class="cost-option-grid cols-3">
+            <button type="button" class="cost-option-btn active" data-opt-group="site" data-opt-val="duz">
+              <strong>Flat Plot</strong>
+              <span>Suitable local soil &amp; direct access</span>
+            </button>
+            <button type="button" class="cost-option-btn" data-opt-group="site" data-opt-val="egimli">
+              <strong>Sloped / Haulage</strong>
+              <span>Moderate slope or soil transport needed</span>
+            </button>
+            <button type="button" class="cost-option-btn" data-opt-group="site" data-opt-val="zorlu">
+              <strong>Challenging Site</strong>
+              <span>Harsh climate, remote access or tough soil</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cost-rate-bar">
+          <span id="rateStatusText">Unit prices are anchored in USD and converted dynamically.</span>
+          <div class="cost-rate-controls">
+            <label for="usdRateInput"><strong>1 USD =</strong></label>
+            <input type="number" id="usdRateInput" class="cost-rate-input" step="0.1" min="1" value="43.00">
+            <span>₺</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cost-result-card">
+        <div class="cost-result-eyebrow">APPROXIMATE COST RANGE (±15%)</div>
+        <div class="cost-currency-tabs">
+          <button type="button" class="cost-currency-tab" data-currency="TRY">TL (₺)</button>
+          <button type="button" class="cost-currency-tab active" data-currency="USD">USD ($)</button>
+          <button type="button" class="cost-currency-tab" data-currency="EUR">EUR (€)</button>
+        </div>
+
+        <div class="cost-band-main" id="resBandMain">—</div>
+        <div class="cost-band-sub" id="resBandSub">—</div>
+
+        <div class="cost-kpi-grid">
+          <div class="cost-kpi">
+            <span>Cost Range per m²</span>
+            <strong id="resPerSqm">—</strong>
+          </div>
+          <div class="cost-kpi">
+            <span>Line-Item Baseline</span>
+            <strong id="resPointRef">—</strong>
+          </div>
+          <div class="cost-kpi">
+            <span>Est. Earth Wall Volume</span>
+            <strong id="resWallVol">—</strong>
+          </div>
+          <div class="cost-kpi">
+            <span>Est. Roof Area</span>
+            <strong id="resRoofArea">—</strong>
+          </div>
+        </div>
+
+        <div class="cost-split-bar">
+          <div class="cost-split-shell" id="barShell" style="width:45%;"></div>
+          <div class="cost-split-finish" id="barFinish" style="width:40%;"></div>
+          <div class="cost-split-indirect" id="barIndirect" style="width:15%;"></div>
+        </div>
+        <div class="cost-split-legend">
+          <div class="cost-split-legend-row">
+            <span><i class="cost-dot" style="background:var(--color-terracotta);"></i>Structural Shell (Foundation + Walls + Roof)</span>
+            <strong id="legShell">—</strong>
+          </div>
+          <div class="cost-split-legend-row">
+            <span><i class="cost-dot" style="background:#d8b48e;"></i>Finishes, Glazing &amp; MEP</span>
+            <strong id="legFinish">—</strong>
+          </div>
+          <div class="cost-split-legend-row">
+            <span><i class="cost-dot" style="background:#7d8b96;"></i>Site Logistics &amp; Design Coordination</span>
+            <strong id="legIndirect">—</strong>
+          </div>
+        </div>
+
+        <div class="cost-actions">
+          <a id="sendWhatsappBtn" href="https://api.whatsapp.com/send?phone=905530648444" target="_blank" rel="noopener" class="cost-btn-primary">
+            Send Summary via WhatsApp
+          </a>
+          <button type="button" id="printEstimateBtn" class="cost-btn-secondary">
+            Print / Save as PDF
+          </button>
+        </div>
+
+        <div class="cost-legal-note">
+          This estimate is provided strictly for preliminary budgeting and does not constitute a binding offer or fixed-price quotation. Final pricing requires geotechnical study and full construction drawings.
+        </div>
+      </aside>
+    </div>
+
+    <section class="cost-detail-section">
+      <div class="cost-detail-header">
+        <button type="button" id="detailToggleBtn" class="cost-detail-toggle">
+          Open / Edit Line-Item Quantity &amp; Unit Price Schedule ▼
+        </button>
+        <div class="cost-detail-tools">
+          <button type="button" id="resetOverridesBtn" class="cost-tool-btn">Reset to Default Values</button>
+        </div>
+      </div>
+
+      <div id="detailPanel" class="cost-detail-panel">
+        <div class="cost-detail-intro">
+          <strong>Line-by-Line Customization:</strong> Adjust any item's <strong>quantity</strong>, <strong>unit price</strong>, or <strong>inclusion checkbox</strong> across the 7 trade groups below. Edits are saved locally in your browser and update the summary range in real time.
+        </div>
+        <div id="detailGroupsContainer"></div>
+      </div>
+    </section>
+
+    <section class="cost-exclusions-box">
+      <h3>Items Excluded from This Estimate</h3>
+      <ul class="cost-exclusions-list">
+        <li>Land acquisition and title deed costs</li>
+        <li>Geotechnical soil investigation, piling or deep ground stabilization</li>
+        <li>Retaining walls, perimeter fencing and landscaping</li>
+        <li>Off-site utility connections (power, water, sewer, access road)</li>
+        <li>Municipal permit fees, inspection charges and utility subscriptions</li>
+        <li>Value Added Tax (VAT), loose furniture and appliances</li>
+      </ul>
+      <p class="cost-legal-disclaimer">
+        <strong>Legal Notice:</strong> Developed by SDMIM (Dr. Architect Serkan Duman) solely as an informational planning tool. Displayed quantities and unit prices represent indicative market averages and do not constitute a commercial offer, warranty, or contractual commitment.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy;2026 by SDMIM</p>
+    </div>
+  </footer>
+  <script src="js/main.js?v=20261130"></script>
+  <script src="js/maliyet-motoru.js?v=20261202"></script>
+</body>
+</html>

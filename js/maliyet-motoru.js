@@ -1,0 +1,826 @@
+/* SDMIM Ön Maliyet & Kalem Bazlı Keşif Motoru (TR / EN / AR)
+ * Dr. Mimar Serkan Duman | sdmim.com
+ * Tüm birim fiyatlar USD bazında tutulur; seçilen para birimine (TRY / USD / EUR) anlık çevrilir.
+ * Kullanıcı veya ofis her bir imalat kaleminin metrajını, birim fiyatını ve dahil/hariç durumunu anında düzenleyebilir.
+ */
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "sdmim_maliyet_overrides_v1";
+  var DEFAULT_USD_TRY = 43.0;
+  var DEFAULT_EUR_USD = 1.08; // 1 EUR = 1.08 USD
+  var BAND_RATIO = 0.15;      // ±%15 yaklaşık maliyet bandı
+
+  var I18N = {
+    tr: {
+      currencySymbol: { TRY: "₺", USD: "$", EUR: "€" },
+      bandLabel: "Yaklaşık Maliyet Bandı (±%15)",
+      pointRef: "Kalem Toplamı Referansı",
+      perSqm: "m² Birim Bandı",
+      shellShare: "Kaba Yapı",
+      finishShare: "İnce İş & Tesisat",
+      indirectShare: "Şantiye & Proje",
+      wallVolLabel: "Tahminî Duvar Hacmi",
+      roofAreaLabel: "Tahminî Çatı Alanı",
+      detailOpen: "Kalem Bazlı Metraj ve Birim Fiyat Cetvelini Gizle ▲",
+      detailClosed: "Kalem Bazlı Metraj ve Birim Fiyat Cetvelini Aç / Düzenle ▼",
+      colInclude: "Dahil",
+      colItem: "İmalat Kalemi",
+      colQty: "Metraj",
+      colUnit: "Birim",
+      colPrice: "Birim Fiyat",
+      colTotal: "Tutar",
+      rateLive: "Cari kur yüklendi",
+      rateManual: "Elle girilen / sabit kur",
+      resetConfirm: "Elle yaptığınız tüm metraj ve birim fiyat değişiklikleri varsayılana dönecek. Onaylıyor musunuz?",
+      waPrefix: "Merhaba SDMIM, sdmim.com üzerinden ön maliyet hesaplaması yaptım:",
+      waArea: "Kapalı Büyüklük",
+      waSystem: "Yapı Sistemi",
+      waFloors: "Kat Düzeni",
+      waLevel: "İnce İş Seviyesi",
+      waSite: "Arsa / Mevki",
+      waScope: "İmalat Tercihi",
+      waBand: "Yaklaşık Maliyet Bandı",
+      waNote: "Bu aralık çerçevesinde ön görüşme yapmak istiyorum.",
+      systems: {
+        rammed: "Sıkıştırılmış Toprak (Rammed Earth)",
+        adobe: "Kerpiç Yapı",
+        alker: "Alker (Alçı-Kireç-Toprak)",
+        stonewood: "Taş & Masif Ahşap Hibrit"
+      },
+      levels: {
+        sade: "Sade / Fıtrî Kademe",
+        sdmim: "Orta–Üst Müstakil (SDMIM)",
+        zisofa: "Yüksek Segment / Sessiz Lüks (ZISOFA)"
+      },
+      sites: {
+        duz: "Düz Arsa & Uygun Toprak",
+        egimli: "Eğimli veya Nakliye Gerektiren Arsa",
+        zorlu: "Zorlu Zemin / İklim / Uzak Mevki"
+      },
+      scopes: {
+        kaba: "Sadece Kaba Yapı (Temel + Duvar + Çatı)",
+        anahtar: "Anahtar Teslim"
+      },
+      floorsLabel: { 1: "Tek Katlı", 2: "İki Katlı" },
+      groups: {
+        temel: "1. Zemin ve Temel İmalatları",
+        duvar: "2. Taşıyıcı ve Toprak Duvar Sistemi",
+        cati: "3. Çatı ve Üst Örtü",
+        dograma: "4. Doğrama ve Cephe Açıklıkları",
+        tesisat: "5. Mekanik ve Elektrik Tesisatı",
+        ince: "6. İnce İşler ve İç Mekân",
+        dolayli: "7. Şantiye, Nakliye ve Proje Koordinasyonu"
+      },
+      units: { m3: "m³", m2: "m²", ton: "ton", adet: "adet", mtul: "mtül", pct: "%" },
+      items: {
+        hafriyat: "Temel hafriyatı ve zemin tesviyesi",
+        grobeton: "Grobeton (temel altı koruma betonu)",
+        temel_beton: "Radye / mütemadi temel betonu (C30)",
+        temel_demir: "Temel inşaat demiri ve işçiliği",
+        temel_kalip: "Temel kalıp ve döküm işçiliği",
+        temel_yalitim: "Temel su ve ısı yalıtımı + drenaj",
+        toprak_temin: "Uygun toprak / malzeme temini, eleme ve nakliye",
+        stabilizator: "Stabilizatör / bağlayıcı (kireç, alçı, mineral katkı)",
+        duvar_kalip: "Duvar kalıp sistemi kurulumu / amortismanı",
+        duvar_iscilik: "Toprak sıkıştırma / örme ustalık işçiliği",
+        hatil_icduvar: "Deprem kuşağı, hatıl, lento ve iç bölme duvarları",
+        cati_karkas: "Ahşap / çelik taşıyıcı çatı karkası",
+        cati_yalitim: "Çatı ısı, buhar ve su yalıtımı",
+        cati_kaplama: "Çatı kaplaması, alın tahtası ve yağmur olukları",
+        pencere: "Dış pencere ve sürgü doğramaları + ısıcam",
+        giris_kapisi: "Masif dış giriş kapısı ve cephe detayları",
+        sihhi: "Temiz ve pis su sıhhî tesisatı",
+        elektrik: "Elektrik tesisatı, pano, topraklama ve armatür altyapısı",
+        iklimlendirme: "Isıtma–soğutma sistemi (yerden ısıtma / ısı pompası / soba)",
+        siva: "Kireç / toprak fıtrî sıva ve yüzey koruma",
+        zemin: "Şap ve zemin kaplaması (ahşap / taş / pişmiş toprak)",
+        mutfak: "Mutfak dolabı ve tezgâh imalatı",
+        banyo: "Banyo kaplaması (tadelakt/seramik) ve vitrifiye",
+        ic_kapi: "İç mekân ahşap kapıları ve kasa-pervaz",
+        santiye: "Şantiye kurulumu, ekip konaklama/iaşe, nakliye ve makine (%)",
+        proje: "Mimarî–statik–tesisat proje, şantiye şefliği ve koordinasyon (%)"
+      }
+    },
+    en: {
+      currencySymbol: { TRY: "₺", USD: "$", EUR: "€" },
+      bandLabel: "Approximate Cost Range (±15%)",
+      pointRef: "Line-Item Baseline Total",
+      perSqm: "Cost Range per m²",
+      shellShare: "Structural Shell",
+      finishShare: "Finishes & MEP",
+      indirectShare: "Site & Design",
+      wallVolLabel: "Est. Earth Wall Volume",
+      roofAreaLabel: "Est. Roof Area",
+      detailOpen: "Hide Line-Item Quantity & Unit Price Schedule ▲",
+      detailClosed: "Open / Edit Line-Item Quantity & Unit Price Schedule ▼",
+      colInclude: "Incl.",
+      colItem: "Construction Line Item",
+      colQty: "Quantity",
+      colUnit: "Unit",
+      colPrice: "Unit Price",
+      colTotal: "Subtotal",
+      rateLive: "Live exchange rate loaded",
+      rateManual: "Manual / fallback rate",
+      resetConfirm: "All manual quantity and unit price edits will be reset to defaults. Continue?",
+      waPrefix: "Hello SDMIM, I prepared a preliminary cost estimate on sdmim.com:",
+      waArea: "Floor Area",
+      waSystem: "Wall System",
+      waFloors: "Stories",
+      waLevel: "Finishing Tier",
+      waSite: "Site Conditions",
+      waScope: "Build Scope",
+      waBand: "Estimated Range",
+      waNote: "I would like to schedule a preliminary consultation within this budget range.",
+      systems: {
+        rammed: "Rammed Earth",
+        adobe: "Contemporary Adobe",
+        alker: "Alker (Gypsum-Lime-Earth)",
+        stonewood: "Stone & Mass Timber Hybrid"
+      },
+      levels: {
+        sade: "Essential / Natural Tier",
+        sdmim: "Upper-Mid Bespoke (SDMIM)",
+        zisofa: "Quiet Luxury / High-End (ZISOFA)"
+      },
+      sites: {
+        duz: "Flat Plot & Suitable Local Soil",
+        egimli: "Sloped Plot or Soil Transport Needed",
+        zorlu: "Challenging Soil / Climate / Remote Site"
+      },
+      scopes: {
+        kaba: "Structural Shell Only (Foundation + Walls + Roof)",
+        anahtar: "Turnkey Complete"
+      },
+      floorsLabel: { 1: "Single Story", 2: "Two Stories" },
+      groups: {
+        temel: "1. Excavation & Foundation",
+        duvar: "2. Load-Bearing Earthen Wall System",
+        cati: "3. Roof Structure & Envelope",
+        dograma: "4. Glazing, Windows & Exterior Doors",
+        tesisat: "5. Mechanical & Electrical (MEP)",
+        ince: "6. Interior Finishes & Joinery",
+        dolayli: "7. Site Logistics, Supervision & Design"
+      },
+      units: { m3: "m³", m2: "m²", ton: "ton", adet: "pcs", mtul: "lm", pct: "%" },
+      items: {
+        hafriyat: "Foundation excavation & site grading",
+        grobeton: "Lean blinding concrete",
+        temel_beton: "Raft / strip foundation concrete (C30)",
+        temel_demir: "Foundation reinforcement steel & labor",
+        temel_kalip: "Foundation formwork & pouring labor",
+        temel_yalitim: "Foundation waterproofing, thermal insulation & drainage",
+        toprak_temin: "Suitable soil / aggregate sourcing, screening & haulage",
+        stabilizator: "Natural stabilizer / binder (lime, gypsum, mineral)",
+        duvar_kalip: "Wall formwork system setup & amortization",
+        duvar_iscilik: "Earth compaction / masonry craftsmanship labor",
+        hatil_icduvar: "Seismic bond beams, lintels & interior partitions",
+        cati_karkas: "Timber / steel structural roof framing",
+        cati_yalitim: "Roof thermal, vapor & waterproofing layers",
+        cati_kaplama: "Roofing finish, fascia & rainwater gutters",
+        pencere: "Exterior windows, sliding doors & double glazing",
+        giris_kapisi: "Solid timber entrance door & facade details",
+        sihhi: "Plumbing (potable water & drainage)",
+        elektrik: "Electrical wiring, panel, grounding & lighting rough-in",
+        iklimlendirme: "HVAC / underfloor heating / heat pump / stove system",
+        siva: "Natural lime / earthen plaster & surface protection",
+        zemin: "Screed & flooring (timber / natural stone / ceramic)",
+        mutfak: "Custom kitchen cabinetry & countertop",
+        banyo: "Bathroom finishes (tadelakt/tile) & sanitary ware",
+        ic_kapi: "Interior timber doors & frames",
+        santiye: "Site setup, crew accommodation, logistics & equipment (%)",
+        proje: "Architectural, structural, MEP design & coordination (%)"
+      }
+    },
+    ar: {
+      currencySymbol: { TRY: "₺", USD: "$", EUR: "€" },
+      bandLabel: "نطاق التكلفة التقريبية (±15%)",
+      pointRef: "المرجع الإجمالي للبنود",
+      perSqm: "نطاق تكلفة المتر المربع",
+      shellShare: "الهيكل الإنشائي (عظم)",
+      finishShare: "التشطيبات والتمديدات",
+      indirectShare: "الموقع والتصميم",
+      wallVolLabel: "حجم الجدران التقديري",
+      roofAreaLabel: "مساحة السقف التقديرية",
+      detailOpen: "إخفاء جدول الكميات وأسعار البنود التفصيلية ▲",
+      detailClosed: "فتح وتعديل جدول الكميات وأسعار البنود التفصيلية ▼",
+      colInclude: "مشمول",
+      colItem: "بند التنفيذ",
+      colQty: "الكمية",
+      colUnit: "الوحدة",
+      colPrice: "سعر الوحدة",
+      colTotal: "الإجمالي",
+      rateLive: "تم تحميل سعر الصرف الحالي",
+      rateManual: "سعر صرف يدوي / افتراضي",
+      resetConfirm: "سيتم إعادة جميع التعديلات اليدوية للكميات والأسعار إلى القيم الافتراضية. هل توافق؟",
+      waPrefix: "مرحباً مكتب SDMIM، قمت بإعداد تقدير أولي للتكلفة عبر موقع sdmim.com:",
+      waArea: "المساحة المبنية",
+      waSystem: "نظام البناء",
+      waFloors: "عدد الطوابق",
+      waLevel: "مستوى التشطيب",
+      waSite: "طبيعة الأرض والموقع",
+      waScope: "نطاق التنفيذ",
+      waBand: "نطاق التكلفة التقريبي",
+      waNote: "أرغب في تنسيق استشارة أولية ضمن هذا النطاق.",
+      systems: {
+        rammed: "الطين المدكوك (Rammed Earth)",
+        adobe: "الطوب اللبن المعاصر",
+        alker: "الألكر (جبس – جير – طين)",
+        stonewood: "هجين الحجر والخشب المصمت"
+      },
+      levels: {
+        sade: "المستوى البسيط والفطري",
+        sdmim: "المستوى المتوسط–المرتفع (SDMIM)",
+        zisofa: "الفخامة الهادئة / النخبوي (ZISOFA)"
+      },
+      sites: {
+        duz: "أرض مستوية وتربة محلية صالحة",
+        egimli: "أرض منحدرة أو تتطلب نقل تربة",
+        zorlu: "تربة صعبة / مناخ قاسٍ / موقع بعيد"
+      },
+      scopes: {
+        kaba: "الهيكل الإنشائي فقط (أساسات + جدران + سقف)",
+        anahtar: "تسليم مفتاح كامل"
+      },
+      floorsLabel: { 1: "طابق واحد", 2: "طابقان" },
+      groups: {
+        temel: "1. الحفريات والأساسات",
+        duvar: "2. نظام الجدران الطينية الحاملة",
+        cati: "3. الهيكل العلوي والسقف",
+        dograma: "4. النوافذ والزجاج والأبواب الخارجية",
+        tesisat: "5. التمديدات الميكانيكية والكهربائية",
+        ince: "6. التشطيبات الداخلية والأعمال الخشبية",
+        dolayli: "7. إدارة الموقع واللوجستيات والتصميم"
+      },
+      units: { m3: "م³", m2: "م²", ton: "طن", adet: "عدد", mtul: "م.ط", pct: "%" },
+      items: {
+        hafriyat: "حفر الأساسات وتسوية الأرض",
+        grobeton: "خرسانة النظافة تحت الأساسات",
+        temel_beton: "خرسانة الأساسات المسلحة (C30)",
+        temel_demir: "حديد التسليح للأساسات والمصنعية",
+        temel_kalip: "قوالب الأساسات ومصنعية الصب",
+        temel_yalitim: "العزل المائي والحراري للأساسات والتصريف",
+        toprak_temin: "تأمين التربة الصالحة والغربلة والنقل",
+        stabilizator: "المثبتات الطبيعية (جير، جبس، إضافات معدنية)",
+        duvar_kalip: "نظام قوالب الجدران والتركيب والاستهلاك",
+        duvar_iscilik: "مصنعية الدك أو البناء الطيني الحرفي",
+        hatil_icduvar: "الأحزمة الزلزالية والأعتاب والقواطع الداخلية",
+        cati_karkas: "هيكل السقف الخشبي أو المعدني",
+        cati_yalitim: "العزل الحراري والمائي وعازل البخار للسقف",
+        cati_kaplama: "تغطية السقف والمزاريب",
+        pencere: "النوافذ والأبواب المنزلقة والزجاج المزدوج",
+        giris_kapisi: "باب المدخل الخشبي المصمت وتفاصيل الواجهة",
+        sihhi: "تمديدات المياه الصالحة والصرف الصحي",
+        elektrik: "التمديدات الكهربائية واللوحات والتأريض",
+        iklimlendirme: "نظام التدفئة والتبريد (تدفئة أرضية / مضخة حرارية)",
+        siva: "اللياسة الطبيعية بالجير والطين وحماية الأسطح",
+        zemin: "الأرضيات (خشب طبيعي / حجر / سيراميك)",
+        mutfak: "خزائن المطبخ والسطح",
+        banyo: "تشطيب الحمامات (تادلاكت/سيراميك) والأدوات الصحية",
+        ic_kapi: "الأبواب الخشبية الداخلية وإطاراتها",
+        santiye: "تجهيز الموقع وإقامة الفريق والنقل والمعدات (%)",
+        proje: "التصميم المعماري والإنشائي والإشراف والتنسيق (%)"
+      }
+    }
+  };
+
+  // Baz kalem tanımları (tüm baz birim fiyatlar USD cinsindendir; Orta–Üst SDMIM + Rammed Earth + Düz Arsa referansı)
+  var ITEM_DEFS = [
+    // 1. Zemin ve Temel (kaba)
+    { id: "hafriyat", group: "temel", category: "shell", unit: "m3", baseUsd: 8.5, qtyFn: function (g) { return Math.round(g.footprint * (1.1 + g.slopeExtra)); } },
+    { id: "grobeton", group: "temel", category: "shell", unit: "m3", baseUsd: 88, qtyFn: function (g) { return round1(g.footprint * 1.12 * 0.10); } },
+    { id: "temel_beton", group: "temel", category: "shell", unit: "m3", baseUsd: 108, qtyFn: function (g) { return round1(g.footprint * 1.12 * (g.floors === 2 ? 0.52 : 0.40)); } },
+    { id: "temel_demir", group: "temel", category: "shell", unit: "ton", baseUsd: 780, qtyFn: function (g) { return round1(g.footprint * 1.12 * (g.floors === 2 ? 0.52 : 0.40) * 0.085); } },
+    { id: "temel_kalip", group: "temel", category: "shell", unit: "m2", baseUsd: 28, qtyFn: function (g) { return Math.round(g.perimeter * 1.3 + g.footprint * 0.35); } },
+    { id: "temel_yalitim", group: "temel", category: "shell", unit: "m2", baseUsd: 22, qtyFn: function (g) { return Math.round(g.footprint * 1.15 + g.perimeter * 0.8); } },
+
+    // 2. Toprak / Taşıyıcı Duvar (kaba)
+    { id: "toprak_temin", group: "duvar", category: "shell", unit: "m3", baseUsd: 26, qtyFn: function (g) { return Math.round(g.wallVol * 1.35); }, sysMult: { rammed: 1.0, adobe: 1.15, alker: 1.20, stonewood: 1.65 } },
+    { id: "stabilizator", group: "duvar", category: "shell", unit: "ton", baseUsd: 165, qtyFn: function (g) { return round1(g.wallVol * 0.14); }, sysMult: { rammed: 1.0, adobe: 0.70, alker: 1.35, stonewood: 0.90 } },
+    { id: "duvar_kalip", group: "duvar", category: "shell", unit: "m2", baseUsd: 38, qtyFn: function (g) { return Math.round(g.netExtWall * 2); }, sysMult: { rammed: 1.0, adobe: 0.25, alker: 0.45, stonewood: 0.30 } },
+    { id: "duvar_iscilik", group: "duvar", category: "shell", unit: "m3", baseUsd: 190, qtyFn: function (g) { return round1(g.wallVol); }, sysMult: { rammed: 1.0, adobe: 0.88, alker: 0.95, stonewood: 1.12 } },
+    { id: "hatil_icduvar", group: "duvar", category: "shell", unit: "m2", baseUsd: 56, qtyFn: function (g) { return Math.round(g.intWall + g.perimeter * 0.65 * g.floors); } },
+
+    // 3. Çatı (kaba)
+    { id: "cati_karkas", group: "cati", category: "shell", unit: "m2", baseUsd: 68, qtyFn: function (g) { return Math.round(g.roofArea); } },
+    { id: "cati_yalitim", group: "cati", category: "shell", unit: "m2", baseUsd: 36, qtyFn: function (g) { return Math.round(g.roofArea); } },
+    { id: "cati_kaplama", group: "cati", category: "shell", unit: "m2", baseUsd: 46, qtyFn: function (g) { return Math.round(g.roofArea); } },
+
+    // 4. Doğrama (ince)
+    { id: "pencere", group: "dograma", category: "finish", unit: "m2", baseUsd: 320, qtyFn: function (g) { return Math.round(g.area * 0.22); } },
+    { id: "giris_kapisi", group: "dograma", category: "finish", unit: "adet", baseUsd: 1850, qtyFn: function (g) { return g.area > 200 ? 2 : 1; } },
+
+    // 5. Mekanik & Elektrik (ince)
+    { id: "sihhi", group: "tesisat", category: "finish", unit: "m2", baseUsd: 46, qtyFn: function (g) { return g.area; } },
+    { id: "elektrik", group: "tesisat", category: "finish", unit: "m2", baseUsd: 55, qtyFn: function (g) { return g.area; } },
+    { id: "iklimlendirme", group: "tesisat", category: "finish", unit: "m2", baseUsd: 95, qtyFn: function (g) { return g.area; } },
+
+    // 6. İnce İşler (ince)
+    { id: "siva", group: "ince", category: "finish", unit: "m2", baseUsd: 28, qtyFn: function (g) { return Math.round(g.intWall * 2 + g.netExtWall * 0.45); } },
+    { id: "zemin", group: "ince", category: "finish", unit: "m2", baseUsd: 68, qtyFn: function (g) { return g.area; } },
+    { id: "mutfak", group: "ince", category: "finish", unit: "mtul", baseUsd: 780, qtyFn: function (g) { return Math.max(4, Math.round(g.area / 22)); } },
+    { id: "banyo", group: "ince", category: "finish", unit: "adet", baseUsd: 3300, qtyFn: function (g) { return g.area < 90 ? 1 : (g.area < 175 ? 2 : 3); } },
+    { id: "ic_kapi", group: "ince", category: "finish", unit: "adet", baseUsd: 420, qtyFn: function (g) { return Math.max(4, Math.round(g.area / 18)); } },
+
+    // 7. Dolaylı Giderler (% bazlı)
+    { id: "santiye", group: "dolayli", category: "indirect", unit: "pct", isPercent: true, basePct: 8 },
+    { id: "proje", group: "dolayli", category: "indirect", unit: "pct", isPercent: true, basePct: 10 }
+  ];
+
+  var LEVEL_MULT = {
+    sade: { shell: 0.90, finish: 0.70 },
+    sdmim: { shell: 1.00, finish: 1.00 },
+    zisofa: { shell: 1.18, finish: 1.65 }
+  };
+
+  var SITE_MULT = {
+    duz: { shell: 1.00, finish: 1.00, slopeExtra: 0.0, santiyePct: 8 },
+    egimli: { shell: 1.12, finish: 1.04, slopeExtra: 0.45, santiyePct: 10 },
+    zorlu: { shell: 1.24, finish: 1.10, slopeExtra: 0.85, santiyePct: 13 }
+  };
+
+  function round1(v) {
+    return Math.round(v * 10) / 10;
+  }
+
+  function loadOverrides() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveOverrides(ov) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ov));
+    } catch (e) {}
+  }
+
+  function formatMoney(amount, currency, lang) {
+    var locale = lang === "tr" ? "tr-TR" : (lang === "ar" ? "ar-SA" : "en-US");
+    var rounded = currency === "TRY" ? Math.round(amount / 1000) * 1000 : Math.round(amount / 100) * 100;
+    if (Math.abs(amount) < 5000) rounded = Math.round(amount);
+    var numStr = rounded.toLocaleString(locale);
+    var sym = I18N[lang].currencySymbol[currency] || "";
+    if (currency === "TRY") return numStr + " " + sym;
+    return sym + numStr;
+  }
+
+  function formatExact(amount, currency, lang) {
+    var locale = lang === "tr" ? "tr-TR" : (lang === "ar" ? "ar-SA" : "en-US");
+    var numStr = Math.round(amount).toLocaleString(locale);
+    var sym = I18N[lang].currencySymbol[currency] || "";
+    if (currency === "TRY") return numStr + " " + sym;
+    return sym + numStr;
+  }
+
+  function initCostEstimator() {
+    var root = document.getElementById("sdmimCostApp");
+    if (!root) return;
+
+    var lang = root.getAttribute("data-lang") || "tr";
+    var T = I18N[lang] || I18N.tr;
+
+    var state = {
+      area: 120,
+      system: "rammed",
+      floors: 1,
+      wallCm: 50,
+      level: "sdmim",
+      site: "duz",
+      scope: "anahtar",
+      currency: lang === "tr" ? "TRY" : "USD",
+      usdTry: DEFAULT_USD_TRY,
+      eurUsd: DEFAULT_EUR_USD,
+      rateIsLive: false,
+      detailOpen: false,
+      overrides: loadOverrides()
+    };
+
+    // DOM refs
+    var areaRange = document.getElementById("areaRange");
+    var areaInput = document.getElementById("areaInput");
+    var areaPill = document.getElementById("areaPill");
+    var wallSelect = document.getElementById("wallCmSelect");
+    var floorsSelect = document.getElementById("floorsSelect");
+    var scopeSelect = document.getElementById("scopeSelect");
+    var usdRateInput = document.getElementById("usdRateInput");
+    var rateStatusEl = document.getElementById("rateStatusText");
+
+    var bandMainEl = document.getElementById("resBandMain");
+    var bandSubEl = document.getElementById("resBandSub");
+    var perSqmEl = document.getElementById("resPerSqm");
+    var pointRefEl = document.getElementById("resPointRef");
+    var wallVolEl = document.getElementById("resWallVol");
+    var roofAreaEl = document.getElementById("resRoofArea");
+
+    var barShellEl = document.getElementById("barShell");
+    var barFinishEl = document.getElementById("barFinish");
+    var barIndirectEl = document.getElementById("barIndirect");
+    var legShellEl = document.getElementById("legShell");
+    var legFinishEl = document.getElementById("legFinish");
+    var legIndirectEl = document.getElementById("legIndirect");
+
+    var detailToggleBtn = document.getElementById("detailToggleBtn");
+    var detailPanel = document.getElementById("detailPanel");
+    var detailContainer = document.getElementById("detailGroupsContainer");
+    var resetBtn = document.getElementById("resetOverridesBtn");
+    var printBtn = document.getElementById("printEstimateBtn");
+    var waBtn = document.getElementById("sendWhatsappBtn");
+
+    function usdToDisplay(usdVal) {
+      if (state.currency === "TRY") return usdVal * state.usdTry;
+      if (state.currency === "EUR") return usdVal / state.eurUsd;
+      return usdVal;
+    }
+
+    function displayToUsd(dispVal) {
+      if (state.currency === "TRY") return dispVal / state.usdTry;
+      if (state.currency === "EUR") return dispVal * state.eurUsd;
+      return dispVal;
+    }
+
+    function computeGeometry() {
+      var area = Math.max(30, Math.min(2000, Number(state.area) || 120));
+      var floors = Number(state.floors) || 1;
+      var wallM = (Number(state.wallCm) || 50) / 100;
+      var footprint = floors === 2 ? area * 0.56 : area;
+      var perimeter = 4.05 * Math.sqrt(footprint) * 1.12;
+      var grossExtWall = perimeter * 3.0 * floors;
+      var netExtWall = grossExtWall * 0.82;
+      var intWall = area * 0.85;
+      var wallVol = netExtWall * wallM;
+      var roofArea = footprint * 1.28;
+      var slopeExtra = SITE_MULT[state.site].slopeExtra;
+      return {
+        area: area,
+        floors: floors,
+        wallM: wallM,
+        footprint: footprint,
+        perimeter: perimeter,
+        grossExtWall: grossExtWall,
+        netExtWall: netExtWall,
+        intWall: intWall,
+        wallVol: wallVol,
+        roofArea: roofArea,
+        slopeExtra: slopeExtra
+      };
+    }
+
+    function evaluateAll() {
+      var g = computeGeometry();
+      var lvl = LEVEL_MULT[state.level];
+      var sit = SITE_MULT[state.site];
+      var rows = [];
+
+      var shellUsd = 0;
+      var finishUsd = 0;
+
+      // 1) Direct items
+      ITEM_DEFS.forEach(function (def) {
+        if (def.isPercent) return;
+
+        var ov = state.overrides[def.id] || {};
+        var autoIncluded = state.scope === "anahtar" ? true : (def.category === "shell");
+        var included = typeof ov.included === "boolean" ? ov.included : autoIncluded;
+
+        var autoQty = def.qtyFn(g);
+        var qty = typeof ov.qty === "number" ? ov.qty : autoQty;
+
+        var sysM = def.sysMult ? (def.sysMult[state.system] || 1) : 1;
+        var catM = def.category === "shell" ? (lvl.shell * sit.shell) : (lvl.finish * sit.finish);
+        var autoUnitUsd = Math.round(def.baseUsd * sysM * catM * 10) / 10;
+        var unitUsd = typeof ov.unitUsd === "number" ? ov.unitUsd : autoUnitUsd;
+
+        var totalUsd = included ? qty * unitUsd : 0;
+        if (def.category === "shell") shellUsd += totalUsd;
+        else finishUsd += totalUsd;
+
+        rows.push({
+          def: def,
+          included: included,
+          qty: qty,
+          autoQty: autoQty,
+          unitUsd: unitUsd,
+          autoUnitUsd: autoUnitUsd,
+          totalUsd: totalUsd,
+          qtyEdited: typeof ov.qty === "number",
+          priceEdited: typeof ov.unitUsd === "number"
+        });
+      });
+
+      var directUsd = shellUsd + finishUsd;
+      var indirectUsd = 0;
+
+      // 2) Indirect percentage items
+      ITEM_DEFS.forEach(function (def) {
+        if (!def.isPercent) return;
+        var ov = state.overrides[def.id] || {};
+        var included = typeof ov.included === "boolean" ? ov.included : true;
+        var autoPct = def.id === "santiye" ? sit.santiyePct : def.basePct;
+        var pct = typeof ov.qty === "number" ? ov.qty : autoPct;
+        var totalUsd = included ? (directUsd * pct / 100) : 0;
+        indirectUsd += totalUsd;
+
+        rows.push({
+          def: def,
+          included: included,
+          qty: pct,
+          autoQty: autoPct,
+          unitUsd: 0,
+          autoUnitUsd: 0,
+          totalUsd: totalUsd,
+          qtyEdited: typeof ov.qty === "number",
+          priceEdited: false
+        });
+      });
+
+      var grandUsd = directUsd + indirectUsd;
+      return {
+        geom: g,
+        rows: rows,
+        shellUsd: shellUsd,
+        finishUsd: finishUsd,
+        indirectUsd: indirectUsd,
+        grandUsd: grandUsd
+      };
+    }
+
+    function renderSummary(res) {
+      var lowDisp = usdToDisplay(res.grandUsd * (1 - BAND_RATIO));
+      var highDisp = usdToDisplay(res.grandUsd * (1 + BAND_RATIO));
+      var pointDisp = usdToDisplay(res.grandUsd);
+      var sqmLowDisp = lowDisp / res.geom.area;
+      var sqmHighDisp = highDisp / res.geom.area;
+
+      bandMainEl.textContent = formatMoney(lowDisp, state.currency, lang) + " – " + formatMoney(highDisp, state.currency, lang);
+
+      // Secondary USD/TRY note
+      if (state.currency === "TRY") {
+        var lowUsd = res.grandUsd * (1 - BAND_RATIO);
+        var highUsd = res.grandUsd * (1 + BAND_RATIO);
+        bandSubEl.textContent = "≈ " + formatMoney(lowUsd, "USD", lang) + " – " + formatMoney(highUsd, "USD", lang) + "  (1 USD = " + state.usdTry.toFixed(2) + " ₺)";
+      } else {
+        var lowTry = res.grandUsd * (1 - BAND_RATIO) * state.usdTry;
+        var highTry = res.grandUsd * (1 + BAND_RATIO) * state.usdTry;
+        bandSubEl.textContent = "≈ " + formatMoney(lowTry, "TRY", lang) + " – " + formatMoney(highTry, "TRY", lang);
+      }
+
+      perSqmEl.textContent = formatExact(sqmLowDisp, state.currency, lang) + " – " + formatExact(sqmHighDisp, state.currency, lang);
+      pointRefEl.textContent = formatExact(pointDisp, state.currency, lang);
+      wallVolEl.textContent = Math.round(res.geom.wallVol) + " m³";
+      roofAreaEl.textContent = Math.round(res.geom.roofArea) + " m²";
+
+      var total = res.grandUsd || 1;
+      var pShell = Math.round((res.shellUsd / total) * 100);
+      var pFinish = Math.round((res.finishUsd / total) * 100);
+      var pInd = Math.max(0, 100 - pShell - pFinish);
+
+      barShellEl.style.width = pShell + "%";
+      barFinishEl.style.width = pFinish + "%";
+      barIndirectEl.style.width = pInd + "%";
+
+      legShellEl.textContent = formatExact(usdToDisplay(res.shellUsd), state.currency, lang) + " (%" + pShell + ")";
+      legFinishEl.textContent = formatExact(usdToDisplay(res.finishUsd), state.currency, lang) + " (%" + pFinish + ")";
+      legIndirectEl.textContent = formatExact(usdToDisplay(res.indirectUsd), state.currency, lang) + " (%" + pInd + ")";
+
+      // Update WhatsApp link
+      var msgLines = [
+        T.waPrefix,
+        "• " + T.waArea + ": " + res.geom.area + " m² (" + T.floorsLabel[state.floors] + ", " + state.wallCm + " cm)",
+        "• " + T.waSystem + ": " + T.systems[state.system],
+        "• " + T.waLevel + ": " + T.levels[state.level],
+        "• " + T.waSite + ": " + T.sites[state.site],
+        "• " + T.waScope + ": " + T.scopes[state.scope],
+        "• " + T.waBand + ": " + bandMainEl.textContent,
+        "",
+        T.waNote
+      ];
+      waBtn.href = "https://api.whatsapp.com/send?phone=905530648444&text=" + encodeURIComponent(msgLines.join("\n"));
+    }
+
+    function renderDetailTable(res) {
+      if (!detailContainer) return;
+      var groupOrder = ["temel", "duvar", "cati", "dograma", "tesisat", "ince", "dolayli"];
+      var byGroup = {};
+      groupOrder.forEach(function (gk) { byGroup[gk] = []; });
+      res.rows.forEach(function (r) { byGroup[r.def.group].push(r); });
+
+      var html = "";
+      groupOrder.forEach(function (gk) {
+        var list = byGroup[gk];
+        var gTotalUsd = 0;
+        list.forEach(function (r) { gTotalUsd += r.totalUsd; });
+
+        html += '<div class="cost-group-block">';
+        html += '<div class="cost-group-head"><span>' + T.groups[gk] + '</span><span class="cost-group-subtotal">' + formatExact(usdToDisplay(gTotalUsd), state.currency, lang) + '</span></div>';
+        html += '<div class="cost-table-wrap"><table class="cost-table"><thead><tr>';
+        html += '<th style="width:48px;">' + T.colInclude + '</th>';
+        html += '<th>' + T.colItem + '</th>';
+        html += '<th style="width:96px;">' + T.colQty + '</th>';
+        html += '<th style="width:60px;">' + T.colUnit + '</th>';
+        html += '<th style="width:120px;">' + T.colPrice + ' (' + state.currency + ')</th>';
+        html += '<th style="width:130px;">' + T.colTotal + '</th>';
+        html += '</tr></thead><tbody>';
+
+        list.forEach(function (r) {
+          var dispPrice = r.def.isPercent ? "—" : Math.round(usdToDisplay(r.unitUsd));
+          var rowClass = r.included ? "" : "item-disabled";
+          html += '<tr class="' + rowClass + '" data-item-id="' + r.def.id + '">';
+          html += '<td><input type="checkbox" class="item-check" data-action="toggle" data-id="' + r.def.id + '"' + (r.included ? " checked" : "") + '></td>';
+          html += '<td class="item-name">' + T.items[r.def.id] + '</td>';
+          html += '<td><input type="number" step="' + (r.def.unit === "ton" ? "0.1" : "1") + '" min="0" class="item-input qty-input' + (r.qtyEdited ? " is-edited" : "") + '" data-action="qty" data-id="' + r.def.id + '" value="' + r.qty + '"></td>';
+          html += '<td>' + T.units[r.def.unit] + '</td>';
+          if (r.def.isPercent) {
+            html += '<td style="color:#888;">%</td>';
+          } else {
+            html += '<td><input type="number" step="1" min="0" class="item-input' + (r.priceEdited ? " is-edited" : "") + '" data-action="price" data-id="' + r.def.id + '" value="' + dispPrice + '"></td>';
+          }
+          html += '<td class="item-total-cell">' + formatExact(usdToDisplay(r.totalUsd), state.currency, lang) + '</td>';
+          html += '</tr>';
+        });
+
+        html += '</tbody></table></div></div>';
+      });
+
+      detailContainer.innerHTML = html;
+    }
+
+    function updateAll(skipTableRebuild) {
+      var res = evaluateAll();
+      renderSummary(res);
+      if (!skipTableRebuild) {
+        renderDetailTable(res);
+      } else {
+        // Update totals in place so active input doesn't lose focus
+        var groupSums = {};
+        res.rows.forEach(function (r) {
+          groupSums[r.def.group] = (groupSums[r.def.group] || 0) + r.totalUsd;
+          var tr = detailContainer.querySelector('tr[data-item-id="' + r.def.id + '"]');
+          if (tr) {
+            tr.className = r.included ? "" : "item-disabled";
+            var totCell = tr.querySelector(".item-total-cell");
+            if (totCell) totCell.textContent = formatExact(usdToDisplay(r.totalUsd), state.currency, lang);
+          }
+        });
+        var blocks = detailContainer.querySelectorAll(".cost-group-block");
+        var groupOrder = ["temel", "duvar", "cati", "dograma", "tesisat", "ince", "dolayli"];
+        blocks.forEach(function (b, idx) {
+          var sub = b.querySelector(".cost-group-subtotal");
+          if (sub) sub.textContent = formatExact(usdToDisplay(groupSums[groupOrder[idx]] || 0), state.currency, lang);
+        });
+      }
+    }
+
+    // Bind main controls
+    function syncArea(val) {
+      var n = Math.max(40, Math.min(1000, Number(val) || 120));
+      state.area = n;
+      areaRange.value = Math.min(500, n);
+      areaInput.value = n;
+      areaPill.textContent = n + " m²";
+      updateAll(false);
+    }
+
+    areaRange.addEventListener("input", function () { syncArea(this.value); });
+    areaInput.addEventListener("change", function () { syncArea(this.value); });
+
+    wallSelect.addEventListener("change", function () { state.wallCm = Number(this.value); updateAll(false); });
+    floorsSelect.addEventListener("change", function () { state.floors = Number(this.value); updateAll(false); });
+    scopeSelect.addEventListener("change", function () {
+      state.scope = this.value;
+      // Clear manual included overrides when switching Kaba <-> Anahtar Teslim
+      Object.keys(state.overrides).forEach(function (k) {
+        if (state.overrides[k]) delete state.overrides[k].included;
+      });
+      saveOverrides(state.overrides);
+      updateAll(false);
+    });
+
+    // Option button groups
+    root.querySelectorAll("[data-opt-group]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var grp = this.getAttribute("data-opt-group");
+        var val = this.getAttribute("data-opt-val");
+        state[grp] = val;
+        root.querySelectorAll('[data-opt-group="' + grp + '"]').forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        updateAll(false);
+      });
+    });
+
+    // Currency tabs
+    root.querySelectorAll("[data-currency]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        state.currency = this.getAttribute("data-currency");
+        root.querySelectorAll("[data-currency]").forEach(function (t) {
+          t.classList.toggle("active", t === tab);
+        });
+        updateAll(false);
+      });
+    });
+
+    // USD rate manual override
+    usdRateInput.value = state.usdTry.toFixed(2);
+    usdRateInput.addEventListener("change", function () {
+      var v = Number(this.value);
+      if (v > 1 && v < 1000) {
+        state.usdTry = v;
+        state.rateIsLive = false;
+        if (rateStatusEl) rateStatusEl.textContent = T.rateManual;
+        updateAll(false);
+      }
+    });
+
+    // Detail table toggle
+    detailToggleBtn.addEventListener("click", function () {
+      state.detailOpen = !state.detailOpen;
+      detailPanel.classList.toggle("open", state.detailOpen);
+      detailToggleBtn.textContent = state.detailOpen ? T.detailOpen : T.detailClosed;
+    });
+
+    // Live table edits via event delegation
+    detailContainer.addEventListener("input", function (e) {
+      var el = e.target;
+      var action = el.getAttribute("data-action");
+      var id = el.getAttribute("data-id");
+      if (!action || !id) return;
+
+      if (!state.overrides[id]) state.overrides[id] = {};
+      if (action === "qty") {
+        var q = Number(el.value);
+        if (!isNaN(q) && q >= 0) {
+          state.overrides[id].qty = q;
+          el.classList.add("is-edited");
+        }
+      } else if (action === "price") {
+        var p = Number(el.value);
+        if (!isNaN(p) && p >= 0) {
+          state.overrides[id].unitUsd = displayToUsd(p);
+          el.classList.add("is-edited");
+        }
+      }
+      saveOverrides(state.overrides);
+      updateAll(true);
+    });
+
+    detailContainer.addEventListener("change", function (e) {
+      var el = e.target;
+      if (el.getAttribute("data-action") === "toggle") {
+        var id = el.getAttribute("data-id");
+        if (!state.overrides[id]) state.overrides[id] = {};
+        state.overrides[id].included = el.checked;
+        saveOverrides(state.overrides);
+        updateAll(true);
+      }
+    });
+
+    // Reset overrides
+    resetBtn.addEventListener("click", function () {
+      if (Object.keys(state.overrides).length > 0 && !window.confirm(T.resetConfirm)) return;
+      state.overrides = {};
+      saveOverrides(state.overrides);
+      updateAll(false);
+    });
+
+    // Print / PDF
+    printBtn.addEventListener("click", function () {
+      if (!state.detailOpen) {
+        state.detailOpen = true;
+        detailPanel.classList.add("open");
+        detailToggleBtn.textContent = T.detailOpen;
+      }
+      window.print();
+    });
+
+    // Try fetching live USD/TRY & USD/EUR exchange rate silently
+    if (window.fetch) {
+      fetch("https://open.er-api.com/v6/latest/USD")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.rates && data.rates.TRY) {
+            state.usdTry = Number(data.rates.TRY);
+            if (data.rates.EUR) state.eurUsd = 1 / Number(data.rates.EUR);
+            state.rateIsLive = true;
+            usdRateInput.value = state.usdTry.toFixed(2);
+            if (rateStatusEl) rateStatusEl.textContent = T.rateLive;
+            updateAll(false);
+          }
+        })
+        .catch(function () {});
+    }
+
+    // Initial render
+    detailToggleBtn.textContent = T.detailClosed;
+    updateAll(false);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCostEstimator);
+  } else {
+    initCostEstimator();
+  }
+})();
