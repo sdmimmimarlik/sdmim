@@ -406,6 +406,7 @@
 
     var bandMainEl = document.getElementById("resBandMain");
     var bandSubEl = document.getElementById("resBandSub");
+    var grossSqmEl = document.getElementById("resGrossSqm");
     var modelLabelEl = document.getElementById("resModelLabel");
     var shellBandEl = document.getElementById("resShellBand");
     var shellSqmEl = document.getElementById("resShellSqm");
@@ -570,12 +571,20 @@
       var pointDisp = usdToDisplay(res.grandUsd);
       var sqmLowDisp = lowDisp / res.geom.area;
       var sqmHighDisp = highDisp / res.geom.area;
+      var grossAreaRounded = Math.round(res.geom.grossArea);
+      var grossSqmLowDisp = lowDisp / res.geom.grossArea;
+      var grossSqmHighDisp = highDisp / res.geom.grossArea;
+      var grossSqmPointDisp = pointDisp / res.geom.grossArea;
+      var grossSqmPlain = formatExact(grossSqmLowDisp, "USD", lang) + " – " + formatExact(grossSqmHighDisp, "USD", lang) + " / m² (Baz: " + formatExact(grossSqmPointDisp, "USD", lang) + " / brüt m² · " + grossAreaRounded + " m²)";
 
       if (modelLabelEl && res.workModelInfo) {
         modelLabelEl.textContent = "TOPLAM YAKLAŞIK BÜTÇE (" + res.workModelInfo.label.toUpperCase() + ")";
       }
       bandMainEl.textContent = formatMoney(lowDisp, "USD", lang) + " – " + formatMoney(highDisp, "USD", lang);
       bandSubEl.textContent = "Baz toplam: " + formatExact(pointDisp, "USD", lang);
+      if (grossSqmEl) {
+        grossSqmEl.innerHTML = "Brüt m² Maliyeti: <strong>" + formatExact(grossSqmLowDisp, "USD", lang) + " – " + formatExact(grossSqmHighDisp, "USD", lang) + " / m²</strong> <span style=\"opacity:0.82;\">(Baz: " + formatExact(grossSqmPointDisp, "USD", lang) + " · " + grossAreaRounded + " m² brüt)</span>";
+      }
 
       // Kaba Yapı ayrı bant
       if (shellBandEl) {
@@ -637,6 +646,7 @@
         msgLines.push("• " + T.waPref + ": " + state.prefNote.trim());
       }
       msgLines.push("• Toplam Yaklaşık Bant: " + bandMainEl.textContent);
+      msgLines.push("• Brüt m² Maliyeti: " + grossSqmPlain);
       msgLines.push("");
       msgLines.push(T.waNote);
       waBtn.href = "https://api.whatsapp.com/send?phone=905530648444&text=" + encodeURIComponent(msgLines.join("\n"));
@@ -645,13 +655,14 @@
       var summaryField = document.getElementById("formSummaryField");
       var autoRespField = document.getElementById("formAutoResponse");
       var summaryText = [
-        "Net Kullanım Alanı: " + res.geom.area + " m² (Yaklaşık Brüt: " + Math.round(res.geom.grossArea) + " m², +%10 duvar payı)",
+        "Net Kullanım Alanı: " + res.geom.area + " m² (Yaklaşık Brüt: " + grossAreaRounded + " m², +%15 duvar payı)",
         "Kat Düzeni: " + T.floorsLabel[state.floors],
         "Arsa / Mevki Şartı: " + T.sites[state.site],
         "Çalışma Modeli: " + (res.workModelInfo ? res.workModelInfo.label : ""),
         "1. Kaba Yapı Bandı (±%10): " + (shellBandEl ? shellBandEl.textContent : ""),
         "2. İnce İşçilik (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : ""),
-        "Toplam Yaklaşık Bütçe Bandı (USD): " + bandMainEl.textContent
+        "Toplam Yaklaşık Bütçe Bandı (USD): " + bandMainEl.textContent,
+        "Brüt m² Maliyeti (USD): " + grossSqmPlain
       ].join(" | ");
       if (summaryField) summaryField.value = summaryText;
       if (autoRespField) {
@@ -665,7 +676,7 @@
       var setTxt = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
       var now = new Date();
       setTxt("prDate", now.toLocaleDateString("tr-TR"));
-      setTxt("prArea", res.geom.area + " m² net (duvar kalınlıkları dahil yaklaşık " + Math.round(res.geom.grossArea) + " m² brüt, +%15)");
+      setTxt("prArea", res.geom.area + " m² net (duvar kalınlıkları dahil yaklaşık " + grossAreaRounded + " m² brüt, +%15)");
       setTxt("prFloors", T.floorsLabel[state.floors]);
       setTxt("prSite", T.sites[state.site]);
       setTxt("prLevel", state.scope === "kaba" ? "Hariç Bırakıldı (Yalnız Kaba Yapı)" : T.levels[state.level]);
@@ -676,6 +687,7 @@
       setTxt("prFinishSqm", finishSqmEl ? finishSqmEl.textContent : "");
       setTxt("prTotalLabel", "TOPLAM YAKLAŞIK BÜTÇE (" + (res.workModelInfo ? res.workModelInfo.label.toUpperCase() : "") + ")");
       setTxt("prTotalBand", bandMainEl.textContent);
+      setTxt("prGrossSqm", grossSqmPlain);
       setTxt("prTotalSqm", perSqmEl ? perSqmEl.textContent : "—");
       setTxt("prIndirect", legIndirectEl ? legIndirectEl.textContent : "—");
     }

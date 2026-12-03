@@ -152,6 +152,21 @@
   margin-bottom: 16px;
 }
 
+.cost-gross-sqm-row {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cost-gross-sqm-row strong {
+  color: #ffd5c2;
+  font-weight: 600;
+}
+
 .cost-card-title {
   font-family: var(--font-heading);
   font-size: 17px;
