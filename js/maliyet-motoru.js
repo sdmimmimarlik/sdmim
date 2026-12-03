@@ -640,6 +640,26 @@
       msgLines.push("");
       msgLines.push(T.waNote);
       waBtn.href = "https://api.whatsapp.com/send?phone=905530648444&text=" + encodeURIComponent(msgLines.join("\n"));
+
+      // Alt formun gizli özet ve otomatik ziyaretçi yanıtı alanlarını güncel tut
+      var summaryField = document.getElementById("formSummaryField");
+      var autoRespField = document.getElementById("formAutoResponse");
+      var summaryText = [
+        "Net Kullanım Alanı: " + res.geom.area + " m² (Yaklaşık Brüt: " + Math.round(res.geom.grossArea) + " m², +%10 duvar payı)",
+        "Kat Düzeni: " + T.floorsLabel[state.floors],
+        "Arsa / Mevki Şartı: " + T.sites[state.site],
+        "Çalışma Modeli: " + (res.workModelInfo ? res.workModelInfo.label : ""),
+        "1. Kaba Yapı Bandı (±%15): " + (shellBandEl ? shellBandEl.textContent : ""),
+        "2. İnce İşçilik (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : ""),
+        "Toplam Yaklaşık Bütçe Bandı (USD): " + bandMainEl.textContent
+      ].join(" | ");
+      if (summaryField) summaryField.value = summaryText;
+      if (autoRespField) {
+        autoRespField.value =
+          "Merhaba,\n\nSDMIM (Dr. Mimar Serkan Duman) web sitesi üzerinden oluşturduğunuz ön maliyet icmaliniz ofisimize ulaşmıştır. Hesap özetiniz aşağıdadır:\n\n" +
+          summaryText.replace(/ \| /g, "\n- ") +
+          "\n\nÖnemli Hatırlatma: Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Kesin maliyet arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar.\n\nSDMIM | https://sdmim.com";
+      }
     }
 
     function renderDetailTable(res) {
@@ -852,6 +872,12 @@
       }
       window.print();
     });
+
+    // Form gönderildikten sonra dönen teyit bandını göster
+    var successBanner = document.getElementById("formSuccessBanner");
+    if (successBanner && window.location.search.indexOf("gonderildi=1") !== -1) {
+      successBanner.style.display = "block";
+    }
 
     // Initial render
     detailToggleBtn.textContent = T.detailClosed;

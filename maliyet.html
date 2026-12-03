@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
 
   <link rel="stylesheet" href="css/style.css?v=20261130">
-  <link rel="stylesheet" href="css/maliyet.css?v=20261203">
+  <link rel="stylesheet" href="css/maliyet.css?v=20261203b">
   <script>
     document.addEventListener('contextmenu', function(e) {
       if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
@@ -137,16 +137,6 @@
                 <strong>Zorlu Mevki</strong>
                 <span>Sert iklim, uzak şantiye veya zor zemin</span>
               </button>
-            </div>
-          </div>
-
-          <div class="cost-field">
-            <div class="cost-label-row">
-              <label class="cost-label" for="prefNoteInput">Malzeme / Atmosfer Temayülünüz (İsteğe Bağlı)</label>
-            </div>
-            <input type="text" id="prefNoteInput" class="cost-text-input" placeholder="Örn: Toprak dokusu ağır bassın, ahşap sıcaklığı olsun veya tercihinizi yazınız...">
-            <div class="cost-harmony-note">
-              Yapı sistemi ve malzeme kompozisyonu (toprak, taş, ahşap vb. birleşimi); arsanız, iklim şartları ve ihtiyaçlarınız bir <strong>ahenk</strong> içinde gözetilerek teknik olarak SDMIM tarafından tasarlanır.
             </div>
           </div>
         </div>
@@ -311,6 +301,62 @@
         <strong>Hukukî İhtirazî Kayıt:</strong> SDMIM (Dr. Mimar Serkan Duman) tarafından hazırlanan bu araç, toprak ve fıtrî yapı tasarımı düşünen kimselere ön bütçe öngörüsü sunmak maksadıyla geliştirilmiştir. Ekranda gösterilen metrajlar ve tutarlar piyasa ortalamalarına dayalı temsilî hesaplamalardır; hiçbir surette kesin fiyat garantisi, ticari icap veya sözleşme taahhüdü teşkil etmez.
       </p>
     </section>
+
+    <!-- Alt Bölüm: Ön Görüşme & Bütçe İcmali Gönderme Formu (Hem Ofise Hem Ziyaretçiye + KVKK) -->
+    <section class="cost-inquiry-card" id="maliyetFormSection">
+      <div class="cost-inquiry-head">
+        <h2>Hesap İcmalini Kendinize ve SDMIM Ofisine İletin</h2>
+        <p>Yukarıdaki ön maliyet özetini hem kendi e-posta adresinize kaydetmek hem de ön görüşme için Dr. Mimar Serkan Duman Çalışma Ofisi'ne iletmek isterseniz aşağıdaki bilgileri doldurabilirsiniz.</p>
+      </div>
+
+      <form id="maliyetInquiryForm" action="https://formsubmit.co/sdmimmimarlik@gmail.com" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" value="SDMIM Ön Maliyet Hesap İcmali ve Görüşme Talebi">
+        <input type="hidden" name="_next" value="https://sdmim.com/maliyet.html?gonderildi=1">
+        <input type="hidden" name="_autoresponse" id="formAutoResponse" value="">
+        <input type="hidden" name="Hesap_Ozeti" id="formSummaryField" value="">
+
+        <div class="cost-form-grid">
+          <div class="cost-form-group">
+            <label for="inqName">Ad Soyad *</label>
+            <input type="text" id="inqName" name="Ad_Soyad" class="cost-text-input" placeholder="Adınız ve Soyadınız" required>
+          </div>
+          <div class="cost-form-group">
+            <label for="inqPhone">Telefon *</label>
+            <input type="tel" id="inqPhone" name="Telefon" class="cost-text-input" placeholder="+90 5XX XXX XX XX" required>
+          </div>
+          <div class="cost-form-group">
+            <label for="inqEmail">E-Posta Adresi * <span style="font-weight:300; color:#777;">(İcmal kopyası bu adrese de iletilir)</span></label>
+            <input type="email" id="inqEmail" name="email" class="cost-text-input" placeholder="eposta@adresiniz.com" required>
+          </div>
+          <div class="cost-form-group">
+            <label for="inqLocation">Arsanın Bulunduğu Şehir / Mevki</label>
+            <input type="text" id="inqLocation" name="Arsa_Mevki" class="cost-text-input" placeholder="Örn: Tekirdağ / Çorlu, Muğla / Urla...">
+          </div>
+          <div class="cost-form-group full">
+            <label for="prefNoteInput">Malzeme / Atmosfer Temayülünüz ve Kısa Notunuz (İsteğe Bağlı)</label>
+            <textarea id="prefNoteInput" name="Malzeme_Temayulu_ve_Not" class="cost-textarea" placeholder="Yapı hakkındaki arzunuzu, arsa durumunu veya hususî notunuzu kısaca yazabilirsiniz..."></textarea>
+            <div class="cost-harmony-note">
+              Yapı sistemi ve malzeme kompozisyonu (toprak, taş, ahşap vb. birleşimi); arsanız, iklim şartları ve ihtiyaçlarınız bir <strong>ahenk</strong> içinde gözetilerek teknik olarak SDMIM tarafından tasarlanır.
+            </div>
+          </div>
+        </div>
+
+        <label class="cost-kvkk-box">
+          <input type="checkbox" name="KVKK_ve_Ihtirazi_Kayit_Onayi" value="okudum_onayliyorum" required>
+          <span><strong>KVKK Aydınlatma ve Hukukî Bilgilendirme Onayı:</strong> Bu form vasıtasıyla paylaştığım ad soyad, telefon, e-posta ve proje bilgilerimin; 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) çerçevesinde yalnızca ön maliyet icmalinin tarafıma iletilmesi ve proje talebimin değerlendirilmesi maksadıyla SDMIM (Dr. Mimar Serkan Duman) tarafından işlenmesini kabul ediyorum. Ayrıca bu hesaplamanın yalnızca fikir verme maksatlı yaklaşık bir ön tahmin olduğunu ve bağlayıcı teklif hükmü taşımadığını okudum, onaylıyorum.</span>
+        </label>
+
+        <div id="formSuccessBanner" style="display:none; margin-bottom:16px; padding:14px 16px; background:#edf7ee; border:1px solid #b9dfbe; border-radius:7px; color:#1f5c28; font-size:13.5px;">
+          <strong>İcmaliniz başarıyla iletildi.</strong> Ön maliyet özetiniz hem SDMIM ofisine hem de belirttiğiniz e-posta adresine gönderilmiştir.
+        </div>
+
+        <button type="submit" class="cost-btn-primary" style="max-width:340px;">
+          Hesap İcmalini Gönder (Bana ve SDMIM'e)
+        </button>
+      </form>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -319,6 +365,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=20261130"></script>
-  <script src="js/maliyet-motoru.js?v=20261203"></script>
+  <script src="js/maliyet-motoru.js?v=20261203b"></script>
 </body>
 </html>
