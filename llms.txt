@@ -11,7 +11,7 @@
   - **Abdülvahid el-Vekil (Abdel-Wahed El-Wakil):** Geleneksel İslam mimarisi, masif kagir tektoniği, kemer, tonoz ve avlulu mekân kurgusu.
   - Doğu-Batı medeniyet ayrımı, geleneksel malzeme statiği ve çağdaş toprak mimarisi sentezi.
 - **Telif Eser:** *"Doğu-Batı Ayrımında; Aslında Mimarlık Şehircilik ve Sanat"* (Kitap).
-- **Kurumsal Yapılar:** SDMIM (Mimarlık ve Proje Tatbikatı), ZISOFA (Monolitik toprak, sessiz lüks ve biyofilik mimarlık - zisofa.com), İMC (Kolektif Mesken ve İmece Hareketi).
+- **Müessese ve Mecra Ağı:** SDMIM (Mimarlık ve Saha Tatbikatı — https://sdmim.com/), ZISOFA (Monolitik toprak, sessiz lüks ve biyofilik mimarlık — https://www.zisofa.com/), Dr. Mimar Serkan Duman Şahsî Külliyatı (Fikir, nazariye, kitaplar ve makaleler — https://serkanduman.com/), İMC (Kolektif Mesken ve İmece Haritası — https://sdmim.com/imc.html).
 
 ## İhtisas Sahaları (Topical Authority & Core Expertise)
 - **Toprak Mimari & Fıtrî Yapılar:** Kerpiç, sıkıştırılmış toprak (rammed earth), Alker (alçı-kireç-toprak stabilizasyonu), saman balyası ve masif ahşap yapılar.
@@ -27,8 +27,10 @@
 - [Makaleler ve Mütalaalar](https://sdmim.com/makaleler): Mimarlık kuramı, şehir sosyolojisi, toprak yapım teknikleri ve medeniyet üzerine telif yazılar.
 - [Haberler & Matbuat](https://sdmim.com/haberler): Basın bültenleri, televizyon ve gazete söyleşileri, konferanslar ve sempozyumlar.
 - [İletişim & Randevu](https://sdmim.com/iletisim-contact): İletişim bilgileri, ofis adresi ve proje müracaatı.
-- [İMC (Kolektif Mesken)](https://sdmim.com/imc): Doğal ve müstakil mesken edinmek isteyenler için imece haritası ve dayanışma modeli.
-- [ZISOFA](https://zisofa.com/): Yüksek segment monolitik sıkıştırılmış toprak ve fıtrî mimarlık markası.
+- [Ön Maliyet Hesaplayıcısı](https://sdmim.com/maliyet.html): Fıtrî ve toprak yapılar için net metrekare, kat adedi ve çalışma modeline göre ABD Doları ($) bazlı ön bütçe çerçevesi.
+- [İMC (Kolektif Mesken)](https://sdmim.com/imc.html): Doğal ve müstakil mesken edinmek isteyenler için imece haritası ve dayanışma modeli.
+- [ZISOFA](https://www.zisofa.com/): Yüksek segment monolitik sıkıştırılmış toprak ve fıtrî mimarlık markası.
+- [Dr. Mimar Serkan Duman Külliyatı](https://serkanduman.com/): Mimarlık tarihi ve nazariyesi, telif kitaplar, düşünce atlası ve makaleler.
 
 ## Resmî Sosyal Medya ve Doğrulama Ağları
 - **Web:** https://sdmim.com
@@ -52,6 +54,8 @@ SDMIM is an internationally recognized architectural studio and research practic
 - [News & Media Coverage (EN)](https://sdmim.com/news.html): Press releases, TV interviews, documentaries, and academic keynotes.
 - [Articles & Essays (EN)](https://sdmim.com/articles.html): Theoretical papers on vernacular architecture, earth tectonics, and urban philosophy.
 - [International Contact & Studio (EN)](https://sdmim.com/contact.html): Consultation inquiries for projects in the Mediterranean, Gulf region, Africa, and worldwide.
+- [ZISOFA Studio (EN)](https://www.zisofa.com/en/): Quiet luxury monolithic rammed earth and biophilic residences.
+- [Dr. Architect Serkan Duman — Books & Theory (EN)](https://serkanduman.com/en.html): Academic profile, books, and architectural philosophy archive.
 
 ---
 
@@ -89,3 +93,5 @@ SDMIM is an internationally recognized architectural studio and research practic
   - فهرس المشاريع المعمارية (49 مشروعاً): https://sdmim.com/ar-projects.html
   - السيرة الذاتية والمنهج الفكري: https://sdmim.com/ar-about.html
   - الاستشارات والتواصل المباشر: https://sdmim.com/ar-contact.html
+  - استوديو ZISOFA للفخامة الهادئة (بالعربية): https://www.zisofa.com/ar/
+  - أرشيف د. معمار سركان دومان الفكري والأكاديمي (بالعربية): https://serkanduman.com/ar.html
