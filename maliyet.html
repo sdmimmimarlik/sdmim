@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
 
   <link rel="stylesheet" href="css/style.css?v=20261130">
-  <link rel="stylesheet" href="css/maliyet.css?v=20261203b">
+  <link rel="stylesheet" href="css/maliyet.css?v=20261203c">
   <script>
     document.addEventListener('contextmenu', function(e) {
       if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
@@ -357,6 +357,80 @@
         </button>
       </form>
     </section>
+
+    <!-- Yalnız Yazdır / PDF Kaydet İçin Tek Sayfalık A4 Resmî SDMIM İcmali -->
+    <section class="print-report-sheet" id="printReportSheet" aria-hidden="true">
+      <div class="pr-header">
+        <div>
+          <div class="pr-brand">SDMIM</div>
+          <div class="pr-brand-sub">Dr. Mimar Serkan Duman Çalışma Ofisi &bull; Toprak &amp; Fıtrî Mimarlık</div>
+        </div>
+        <div class="pr-meta">
+          <div><strong>Tarih:</strong> <span id="prDate">—</span></div>
+          <div>sdmim.com/maliyet.html</div>
+        </div>
+      </div>
+
+      <div class="pr-title-bar">
+        <h1>TOPRAK &amp; FITRÎ EV ÖN MALİYET İCMALİ (ABD DOLARI &bull; USD)</h1>
+        <p>Seçilen yapı büyüklüğü, arsa şartları, ince işçilik seviyesi ve SDMIM çalışma modeline göre yaklaşık bütçe aralığı</p>
+      </div>
+
+      <h3 class="pr-section-title">Seçilen Proje Parametreleri</h3>
+      <table class="pr-params-table">
+        <tr><td class="pr-k">İstenen Net Kullanım Alanı</td><td class="pr-v" id="prArea">—</td></tr>
+        <tr><td class="pr-k">Kat Düzeni</td><td class="pr-v" id="prFloors">—</td></tr>
+        <tr><td class="pr-k">Arsa, Eğim ve Mevki Şartı</td><td class="pr-v" id="prSite">—</td></tr>
+        <tr><td class="pr-k">İnce İşçilik ve Donatı Seviyesi</td><td class="pr-v" id="prLevel">—</td></tr>
+        <tr><td class="pr-k">Seçilen Çalışma Modeli</td><td class="pr-v" id="prModel">—</td></tr>
+      </table>
+
+      <h3 class="pr-section-title">Yaklaşık Maliyet Bantları (±%15)</h3>
+      <div class="pr-bands-grid">
+        <div class="pr-band-box">
+          <div class="pr-band-label">1. KABA YAPI (TEMEL + DUVAR + ÇATI)</div>
+          <div class="pr-band-val" id="prShellBand">—</div>
+          <div class="pr-band-sub" id="prShellSqm">—</div>
+        </div>
+        <div class="pr-band-box finish">
+          <div class="pr-band-label">2. İNCE İŞÇİLİK, DOĞRAMA &amp; TESİSAT</div>
+          <div class="pr-band-val" id="prFinishBand">—</div>
+          <div class="pr-band-sub" id="prFinishSqm">—</div>
+        </div>
+      </div>
+
+      <div class="pr-total-box">
+        <div>
+          <div class="pr-band-label" id="prTotalLabel">TOPLAM YAKLAŞIK BÜTÇE</div>
+          <div class="pr-total-val" id="prTotalBand">—</div>
+        </div>
+        <div class="pr-total-right">
+          <div><strong>Toplam Net m² Bandı:</strong> <span id="prTotalSqm">—</span></div>
+          <div><strong>Tasarım, Proje, Şantiye &amp; Model:</strong> <span id="prIndirect">—</span></div>
+        </div>
+      </div>
+
+      <div class="pr-excl-box">
+        <h3 class="pr-section-title" style="margin-bottom:6px;">Hesaplamaya Dahil Olmayan Kalemler (Hariçler)</h3>
+        <ul class="pr-excl-list">
+          <li>Arsa bedeli ve tapu masrafları</li>
+          <li>Jeoteknik zemin etüdü, kazık veya derin zemin ıslahı</li>
+          <li>Bahçe istinat duvarları, çevre duvarı ve peyzaj</li>
+          <li>Şebekeden elektrik, su, kanalizasyon ve yol çekilmesi</li>
+          <li>Belediye ruhsat harçları, yapı denetim ve resmi abonelikler</li>
+          <li>Katma Değer Vergisi (KDV) ve sabit mobilya / beyaz eşya</li>
+        </ul>
+      </div>
+
+      <div class="pr-legal-box">
+        <strong>Önemli Hukukî Uyarı:</strong> Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Ekranda ve bu icmalde gösterilen tutarlar piyasa ortalamalarına dayalı istatistikî ön tahminlerdir; resmî fiyat teklifi, ticari icap veya sözleşme taahhüdü hükmü taşımaz. Kesin maliyet ancak arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar. Yapı sistemi ve malzeme kompozisyonu arsa, iklim ve ihtiyaçlar bir ahenk içinde gözetilerek SDMIM tarafından teknik olarak tasarlanır.
+      </div>
+
+      <div class="pr-footer">
+        <span>SDMIM | Dr. Mimar Serkan Duman Çalışma Ofisi — Çorlu / Tekirdağ</span>
+        <span>+90 553 064 84 44 &bull; sdmimmimarlik@gmail.com &bull; https://sdmim.com</span>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -365,6 +439,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=20261130"></script>
-  <script src="js/maliyet-motoru.js?v=20261203b"></script>
+  <script src="js/maliyet-motoru.js?v=20261203c"></script>
 </body>
 </html>

@@ -940,26 +940,213 @@
   }
 }
 
+/* Dedicated 1-Page A4 Print Report (Hidden on Screen) */
+.print-report-sheet {
+  display: none;
+}
+
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 15mm;
+  }
+  body {
+    background: #fff !important;
+    color: #1a1a1a !important;
+    font-family: 'Roboto', Arial, sans-serif;
+  }
   .site-header,
   .site-footer,
-  .cost-actions,
-  .cost-detail-toggle,
-  .cost-detail-tools {
+  .cost-hero,
+  .cost-workspace,
+  .cost-detail-section,
+  .cost-exclusions-box,
+  .cost-inquiry-card {
     display: none !important;
   }
-  .cost-detail-panel {
+  .main-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-report-sheet {
     display: block !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-  .cost-result-card {
-    background: #fff !important;
-    color: #000 !important;
-    border: 1px solid #ccc;
-    box-shadow: none;
+  .pr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #1e1c1a;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
   }
-  .cost-band-main,
-  .cost-kpi strong,
-  .cost-split-legend {
-    color: #000 !important;
+  .pr-brand {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 5px;
+    color: #1e1c1a;
+    line-height: 1;
+  }
+  .pr-brand-sub {
+    font-size: 10.5px;
+    color: #666;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .pr-meta {
+    text-align: right;
+    font-size: 11px;
+    color: #555;
+    line-height: 1.5;
+  }
+  .pr-title-bar {
+    background: #24211e;
+    color: #fff;
+    padding: 13px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .pr-title-bar h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    margin: 0 0 3px;
+  }
+  .pr-title-bar p {
+    font-size: 11px;
+    color: #e6d8cc;
+    margin: 0;
+  }
+  .pr-section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #de5021;
+    margin: 0 0 8px;
+  }
+  .pr-params-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 12px;
+  }
+  .pr-params-table td {
+    padding: 7px 10px;
+    border: 1px solid #e5dfd7;
+  }
+  .pr-params-table td.pr-k {
+    width: 34%;
+    background: #f8f6f2;
+    font-weight: 500;
+    color: #3a342e;
+  }
+  .pr-params-table td.pr-v {
+    color: #1a1a1a;
+  }
+  .pr-bands-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .pr-band-box {
+    border: 1px solid #dfd9d0;
+    border-left: 4px solid #de5021;
+    background: #faf8f5;
+    border-radius: 6px;
+    padding: 11px 14px;
+  }
+  .pr-band-box.finish {
+    border-left-color: #b58c63;
+  }
+  .pr-band-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: #5c554e;
+    margin-bottom: 4px;
+  }
+  .pr-band-val {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .pr-band-sub {
+    font-size: 11px;
+    color: #666;
+    margin-top: 2px;
+  }
+  .pr-total-box {
+    border: 2px solid #de5021;
+    background: #fdf4f0;
+    border-radius: 6px;
+    padding: 13px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .pr-total-val {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .pr-total-right {
+    text-align: right;
+    font-size: 11.5px;
+    color: #4a433d;
+    line-height: 1.5;
+  }
+  .pr-excl-box {
+    border: 1px solid #e5dfd7;
+    background: #faf9f7;
+    border-radius: 6px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+  }
+  .pr-excl-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 16px;
+    list-style: none;
+    font-size: 11px;
+    color: #3f3a35;
+    margin: 0;
+    padding: 0;
+  }
+  .pr-excl-list li::before {
+    content: "— ";
+    color: #de5021;
+    font-weight: 600;
+  }
+  .pr-legal-box {
+    border: 1px solid #de5021;
+    background: #fff8f5;
+    border-radius: 6px;
+    padding: 10px 13px;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #3a342e;
+    margin-bottom: 14px;
+  }
+  .pr-legal-box strong {
+    color: #b84a27;
+  }
+  .pr-footer {
+    border-top: 1px solid #ddd;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #666;
   }
 }

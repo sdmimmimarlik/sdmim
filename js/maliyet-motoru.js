@@ -660,6 +660,24 @@
           summaryText.replace(/ \| /g, "\n- ") +
           "\n\nÖnemli Hatırlatma: Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Kesin maliyet arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar.\n\nSDMIM | https://sdmim.com";
       }
+
+      // Tek sayfalık A4 PDF yazdırma şablonunu canlı doldur
+      var setTxt = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+      var now = new Date();
+      setTxt("prDate", now.toLocaleDateString("tr-TR"));
+      setTxt("prArea", res.geom.area + " m² net (duvar kalınlıkları dahil yaklaşık " + Math.round(res.geom.grossArea) + " m² brüt, +%10)");
+      setTxt("prFloors", T.floorsLabel[state.floors]);
+      setTxt("prSite", T.sites[state.site]);
+      setTxt("prLevel", state.scope === "kaba" ? "Hariç Bırakıldı (Yalnız Kaba Yapı)" : T.levels[state.level]);
+      setTxt("prModel", res.workModelInfo ? res.workModelInfo.label : "");
+      setTxt("prShellBand", shellBandEl ? shellBandEl.textContent : "—");
+      setTxt("prShellSqm", shellSqmEl ? shellSqmEl.textContent : "");
+      setTxt("prFinishBand", finishBandEl ? finishBandEl.textContent : "—");
+      setTxt("prFinishSqm", finishSqmEl ? finishSqmEl.textContent : "");
+      setTxt("prTotalLabel", "TOPLAM YAKLAŞIK BÜTÇE (" + (res.workModelInfo ? res.workModelInfo.label.toUpperCase() : "") + ")");
+      setTxt("prTotalBand", bandMainEl.textContent);
+      setTxt("prTotalSqm", perSqmEl ? perSqmEl.textContent : "—");
+      setTxt("prIndirect", legIndirectEl ? legIndirectEl.textContent : "—");
     }
 
     function renderDetailTable(res) {
