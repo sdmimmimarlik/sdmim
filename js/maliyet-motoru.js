@@ -891,6 +891,18 @@
       window.print();
     });
 
+    // ZISOFA'dan ?seviye=zisofa ile gelindiyse Yüksek Segment (ZISOFA) + 1. Anahtar Teslim otomatik seçilsin
+    if (window.location.search.indexOf("seviye=zisofa") !== -1) {
+      state.level = "zisofa";
+      state.workModel = "anahtar";
+      root.querySelectorAll('[data-opt-group="level"]').forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-opt-val") === "zisofa");
+      });
+      root.querySelectorAll('[data-opt-group="workModel"]').forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-opt-val") === "anahtar");
+      });
+    }
+
     // Form gönderildikten sonra dönen teyit bandını göster
     var successBanner = document.getElementById("formSuccessBanner");
     if (successBanner && window.location.search.indexOf("gonderildi=1") !== -1) {
