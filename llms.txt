@@ -54,6 +54,7 @@ SDMIM is an internationally recognized architectural studio and research practic
 - [News & Media Coverage (EN)](https://sdmim.com/news.html): Press releases, TV interviews, documentaries, and academic keynotes.
 - [Articles & Essays (EN)](https://sdmim.com/articles.html): Theoretical papers on vernacular architecture, earth tectonics, and urban philosophy.
 - [International Contact & Studio (EN)](https://sdmim.com/contact.html): Consultation inquiries for projects in the Mediterranean, Gulf region, Africa, and worldwide.
+- [Earthen Home Cost Estimator (EN)](https://sdmim.com/cost.html): Preliminary USD budget calculator for structural shell, finishes, and working models.
 - [ZISOFA Studio (EN)](https://www.zisofa.com/en/): Quiet luxury monolithic rammed earth and biophilic residences.
 - [Dr. Architect Serkan Duman — Books & Theory (EN)](https://serkanduman.com/en.html): Academic profile, books, and architectural philosophy archive.
 
@@ -93,5 +94,6 @@ SDMIM is an internationally recognized architectural studio and research practic
   - فهرس المشاريع المعمارية (49 مشروعاً): https://sdmim.com/ar-projects.html
   - السيرة الذاتية والمنهج الفكري: https://sdmim.com/ar-about.html
   - الاستشارات والتواصل المباشر: https://sdmim.com/ar-contact.html
+  - حاسبة التكلفة الأولية (بالعربية): https://sdmim.com/ar-cost.html
   - استوديو ZISOFA للفخامة الهادئة (بالعربية): https://www.zisofa.com/ar/
   - أرشيف د. معمار سركان دومان الفكري والأكاديمي (بالعربية): https://serkanduman.com/ar.html

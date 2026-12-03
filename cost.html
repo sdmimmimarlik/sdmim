@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earthen &amp; Natural Home Preliminary Cost Estimator | SDMIM</title>
+  <meta name="description" content="Preliminary budget estimator in USD for monolithic rammed earth, adobe, Alker, stone, and timber homes — SDMIM | Dr. Architect Serkan Duman.">
+  <link rel="canonical" href="https://sdmim.com/cost.html">
+  <link rel="alternate" hreflang="tr" href="https://sdmim.com/maliyet.html">
+  <link rel="alternate" hreflang="en" href="https://sdmim.com/cost.html">
+  <link rel="alternate" hreflang="ar" href="https://sdmim.com/ar-cost.html">
+  <link rel="alternate" hreflang="x-default" href="https://sdmim.com/maliyet.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sdmim.com/cost.html">
+  <meta property="og:site_name" content="SDMIM">
+  <meta property="og:title" content="Earthen &amp; Natural Home Preliminary Cost Estimator | SDMIM">
+  <meta property="og:description" content="Estimate approximate structural shell, finishing, and turnkey budgets in USD for rammed earth and natural homes.">
+  <meta property="og:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
+
+  <link rel="stylesheet" href="css/style.css?v=20261130">
+  <link rel="stylesheet" href="css/maliyet.css?v=20261203d">
+  <script>
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
+    });
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5JCQJNPX9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N5JCQJNPX9');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="en.html" class="logo-brand">SDMIM</a>
+      <div class="header-meta">
+        <div class="social-strip">
+          <a href="https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA" target="_blank" rel="noopener" aria-label="YouTube"><img src="images/youtube.png" alt="YouTube" loading="lazy" draggable="false"></a>
+          <a href="https://www.instagram.com/sdmim_/" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram.png" alt="Instagram" loading="lazy" draggable="false"></a>
+          <a href="https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="images/linkedin.png" alt="LinkedIn" loading="lazy" draggable="false"></a>
+          <a href="https://twitter.com/sdmim" target="_blank" rel="noopener" aria-label="Twitter"><img src="images/twitter.png" alt="Twitter" loading="lazy" draggable="false"></a>
+          <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook.png" alt="Facebook" loading="lazy" draggable="false"></a>
+        </div>
+        <div class="lang-selector" style="font-size:13px; font-weight:500;"><a href="maliyet.html" style="color:#888; text-decoration:none;">TR</a> | <strong style="color:var(--color-terracotta, #de5021);">EN</strong> | <a href="ar-cost.html" style="color:#888; text-decoration:none;">العربية</a></div>
+        <a href="https://www.zisofa.com/en/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA">
+          <img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false">
+        </a>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main Menu">
+      <ul class="nav-links">
+        <li><a href="en.html">SDMIM</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cost.html" class="active">Cost Estimator</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-container" id="sdmimCostApp" data-lang="en">
+    <section class="cost-hero">
+      <div class="cost-hero-inner">
+        <span class="cost-hero-eyebrow">SDMIM &bull; PRELIMINARY COST &amp; BUDGET TOOL</span>
+        <h1>Earthen &amp; Natural Home Cost Estimator</h1>
+        <p>View an approximate budget range in USD in under a minute based on floor area, site conditions, finishing tier, and working model.</p>
+      </div>
+    </section>
+
+    <div class="cost-workspace">
+      <div class="cost-left-col">
+        <div class="cost-card">
+          <div class="cost-card-title">
+            <span>1. Building Size &amp; Structural Shell Parameters</span>
+          </div>
+
+          <div class="cost-field">
+            <div class="cost-label-row">
+              <label class="cost-label" for="areaInput">Desired Net Usable Area (Net m²)</label>
+              <span class="cost-value-pill" id="areaPill">100 m²</span>
+            </div>
+            <div class="cost-range-row">
+              <input type="range" id="areaRange" class="cost-range" min="50" max="500" step="5" value="100">
+              <input type="number" id="areaInput" class="cost-num-input" min="40" max="1000" step="5" value="100">
+            </div>
+            <div class="cost-field-hint" id="grossHintText">
+              Entered value is <strong>100 m² net</strong> usable area; calculated on approx. <strong>115 m² gross</strong> built area (+15% wall thickness).
+            </div>
+          </div>
+
+          <div class="cost-field">
+            <label class="cost-label" for="floorsSelect" style="display:block; margin-bottom:6px;">Stories</label>
+            <select id="floorsSelect" class="cost-select">
+              <option value="1" selected>Single Story</option>
+              <option value="2">Two Stories</option>
+            </select>
+          </div>
+
+          <div class="cost-field">
+            <div class="cost-label-row">
+              <span class="cost-label">Site, Slope &amp; Location Conditions</span>
+            </div>
+            <div class="cost-option-grid cols-3">
+              <button type="button" class="cost-option-btn active" data-opt-group="site" data-opt-val="duz">
+                <strong>Flat Plot</strong>
+                <span>Suitable local soil &amp; easy access</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="site" data-opt-val="egimli">
+                <strong>Sloped / Haulage</strong>
+                <span>Moderate slope or external soil transport</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="site" data-opt-val="zorlu">
+                <strong>Challenging Site</strong>
+                <span>Harsh climate, remote site or difficult soil</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cost-card" id="finishCard">
+          <div class="cost-card-title">
+            <span>2. Finishes, Glazing &amp; MEP Systems</span>
+            <label class="cost-toggle-pill">
+              <input type="checkbox" id="includeFinishCheck" checked>
+              <span>Include in Estimate</span>
+            </label>
+          </div>
+
+          <div class="cost-card-body">
+            <div class="cost-field">
+              <div class="cost-label-row">
+                <span class="cost-label">Finishing &amp; Fit-Out Tier</span>
+              </div>
+              <div class="cost-option-grid cols-3">
+                <button type="button" class="cost-option-btn" data-opt-group="level" data-opt-val="sade">
+                  <strong>Essential / Natural</strong>
+                  <span>Simple timber, lime plaster, modest fit-out</span>
+                </button>
+                <button type="button" class="cost-option-btn active" data-opt-group="level" data-opt-val="sdmim">
+                  <strong>Upper-Mid (SDMIM)</strong>
+                  <span>High insulation, refined joinery &amp; MEP</span>
+                </button>
+                <button type="button" class="cost-option-btn" data-opt-group="level" data-opt-val="zisofa">
+                  <strong>High-End (ZISOFA)</strong>
+                  <span>Bespoke quiet luxury detailing &amp; craft</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="cost-rate-bar">
+              <span><strong>Currency:</strong> All quantity and unit price calculations are computed directly in <strong>US Dollars ($ USD)</strong>.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cost-card">
+          <div class="cost-card-title">
+            <span>3. Working Model Preference</span>
+          </div>
+          <div class="cost-field">
+            <div class="cost-option-grid cols-3">
+              <button type="button" class="cost-option-btn active" data-opt-group="workModel" data-opt-val="danismanlik">
+                <strong>1. Advisory &amp; Consultancy</strong>
+                <span>Most budget-friendly: you manage procurement &amp; crews; we handle design and key milestone supervision.</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="workModel" data-opt-val="organizasyon">
+                <strong>2. Site Management</strong>
+                <span>SDMIM manages the construction site; you pay suppliers and craftsmen directly.</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="workModel" data-opt-val="anahtar">
+                <strong>3. Turnkey Delivery</strong>
+                <span>SDMIM takes full responsibility from architectural design through turnkey handover.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cost-result-card">
+        <div class="cost-result-eyebrow">PRELIMINARY COST SUMMARY (USD &bull; ±10%)</div>
+
+        <div class="cost-split-boxes">
+          <div class="cost-split-box box-shell">
+            <div class="cost-split-box-label">1. STRUCTURAL SHELL (FOUNDATION + WALLS + ROOF)</div>
+            <div class="cost-split-box-val" id="resShellBand">—</div>
+            <div class="cost-split-box-sub" id="resShellSqm">—</div>
+          </div>
+          <div class="cost-split-box box-finish">
+            <div class="cost-split-box-label">2. FINISHES, GLAZING &amp; MEP</div>
+            <div class="cost-split-box-val" id="resFinishBand">—</div>
+            <div class="cost-split-box-sub" id="resFinishSqm">—</div>
+          </div>
+        </div>
+
+        <div class="cost-total-box">
+          <div class="cost-result-eyebrow" id="resModelLabel" style="margin-bottom:4px;">TOTAL ESTIMATED BUDGET (1. ADVISORY &amp; CONSULTANCY)</div>
+          <div class="cost-band-main" id="resBandMain" style="font-size:24px; margin-bottom:2px;">—</div>
+          <div class="cost-band-sub" id="resBandSub" style="margin-bottom:0;">—</div>
+          <div class="cost-gross-sqm-row" id="resGrossSqm">—</div>
+        </div>
+
+        <div class="cost-actions">
+          <a id="sendWhatsappBtn" href="https://api.whatsapp.com/send?phone=905530648444" target="_blank" rel="noopener" class="cost-btn-primary">
+            Send Summary via WhatsApp
+          </a>
+          <button type="button" id="printEstimateBtn" class="cost-btn-secondary">
+            Print Summary / Save PDF
+          </button>
+        </div>
+
+        <div class="cost-legal-note">
+          <strong>Important Notice:</strong> This calculation is approximate and non-binding, intended solely for preliminary guidance. It does not constitute a formal quotation or contractual offer; exact costs are established only after site study and working drawings.
+        </div>
+      </aside>
+    </div>
+
+    <section class="cost-detail-section" id="officeDetailSection" style="display:none;">
+      <div class="cost-detail-header">
+        <button type="button" id="detailToggleBtn" class="cost-detail-toggle">
+          Open / Edit Line-Item Quantity &amp; Unit Price Schedule ▼
+        </button>
+        <div class="cost-detail-tools">
+          <button type="button" id="resetOverridesBtn" class="cost-tool-btn">Reset to Defaults</button>
+        </div>
+      </div>
+      <div id="detailPanel" class="cost-detail-panel">
+        <div class="cost-detail-intro">
+          <strong>Line-by-Line Editing:</strong> Adjust quantities, unit prices, or inclusion flags across all 7 construction groups. Changes are saved locally in your browser.
+        </div>
+        <div id="detailGroupsContainer"></div>
+      </div>
+    </section>
+
+    <section class="cost-exclusions-box">
+      <h3>Items Excluded from This Estimate</h3>
+      <ul class="cost-exclusions-list">
+        <li>Land purchase cost and title deed fees</li>
+        <li>Geotechnical soil investigation, piling, or deep ground improvement</li>
+        <li>Retaining walls, perimeter fencing, and landscaping</li>
+        <li>Utility connections from public grids (power, water, sewage, access road)</li>
+        <li>Municipal permit fees, building inspection, and official subscriptions</li>
+        <li>Sanitary fixtures, faucets, switches, sockets, and decorative lighting</li>
+        <li>Value Added Tax (VAT), loose furniture, and appliances</li>
+      </ul>
+      <p class="cost-legal-disclaimer">
+        <strong>Legal Disclaimer:</strong> Developed by SDMIM (Dr. Architect Serkan Duman) to provide a preliminary budget perspective for earthen and natural building projects. Displayed figures are indicative estimates based on market averages and do not constitute a binding offer or fixed-price guarantee.
+      </p>
+    </section>
+
+    <section class="cost-inquiry-card" id="maliyetFormSection">
+      <div class="cost-inquiry-head">
+        <h2>Send This Summary to Yourself &amp; SDMIM Studio</h2>
+        <p>Complete the form below to receive a copy of your preliminary budget summary by email and initiate a consultation with Dr. Architect Serkan Duman's studio.</p>
+      </div>
+
+      <form id="maliyetInquiryForm" action="https://formsubmit.co/sdmimmimarlik@gmail.com" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" value="SDMIM Preliminary Cost Summary & Consultation Request (EN)">
+        <input type="hidden" name="_next" value="https://sdmim.com/cost.html?gonderildi=1">
+        <input type="hidden" name="_autoresponse" id="formAutoResponse" value="">
+        <input type="hidden" name="Estimate_Summary" id="formSummaryField" value="">
+
+        <div class="cost-form-grid">
+          <div class="cost-form-group">
+            <label for="inqName">Full Name *</label>
+            <input type="text" id="inqName" name="Full_Name" class="cost-text-input" placeholder="Your Full Name" required>
+          </div>
+          <div class="cost-form-group">
+            <label for="inqPhone">Phone / WhatsApp * <span style="font-weight:300; color:#777;">(Required)</span></label>
+            <input type="tel" id="inqPhone" name="Phone" class="cost-text-input" placeholder="+1 / +44 / +90 ..." minlength="10" pattern="[0-9+\-\s\(\)]{10,22}" required>
+          </div>
+          <div class="cost-form-group">
+            <label for="inqEmail">Email Address * <span style="font-weight:300; color:#777;">(Required — Summary copy sent here)</span></label>
+            <input type="email" id="inqEmail" name="email" class="cost-text-input" placeholder="name@example.com" required>
+          </div>
+          <div class="cost-form-group">
+            <label for="inqLocation">Project Country / City / Region</label>
+            <input type="text" id="inqLocation" name="Project_Location" class="cost-text-input" placeholder="e.g., Bodrum, Riyadh, Provence...">
+          </div>
+          <div class="cost-form-group full">
+            <label for="prefNoteInput">Material / Atmosphere Preferences &amp; Notes (Optional)</label>
+            <textarea id="prefNoteInput" name="Notes" class="cost-textarea" placeholder="Share your site context, timeline, or architectural aspirations..."></textarea>
+            <div class="cost-harmony-note">
+              The structural system and natural material composition (rammed earth, stone, timber) are engineered in architectural <strong>harmony</strong> with your land, climate, and program by SDMIM.
+            </div>
+          </div>
+        </div>
+
+        <label class="cost-kvkk-box">
+          <input type="checkbox" name="Data_Privacy_and_Disclaimer_Consent" value="accepted" required>
+          <span><strong>Privacy &amp; Legal Notice Consent:</strong> I consent to SDMIM (Dr. Architect Serkan Duman) processing my submitted contact and project details solely to deliver this preliminary summary and evaluate my inquiry. I acknowledge that this estimate is indicative only and non-binding.</span>
+        </label>
+
+        <div id="formErrorBanner" role="alert" style="display:none; margin-bottom:16px; padding:13px 16px; background:#fdeeee; border:1px solid #e7b5b5; border-radius:7px; color:#8b1e1e; font-size:13.5px;"></div>
+
+        <div id="formSuccessBanner" style="display:none; margin-bottom:16px; padding:14px 16px; background:#edf7ee; border:1px solid #b9dfbe; border-radius:7px; color:#1f5c28; font-size:13.5px;">
+          <strong>Summary sent successfully.</strong> Your preliminary cost overview has been delivered to both SDMIM Studio and your email address.
+        </div>
+
+        <button type="submit" class="cost-btn-primary" style="max-width:340px;">
+          Send Summary (To Me &amp; SDMIM)
+        </button>
+      </form>
+    </section>
+
+    <section class="print-report-sheet" id="printReportSheet" aria-hidden="true">
+      <div class="pr-header">
+        <div>
+          <div class="pr-brand">SDMIM</div>
+          <div class="pr-brand-sub">Dr. Architect Serkan Duman Studio &bull; Earthen &amp; Natural Architecture</div>
+        </div>
+        <div class="pr-meta">
+          <div><strong>Date:</strong> <span id="prDate">—</span></div>
+          <div>sdmim.com/cost.html</div>
+        </div>
+      </div>
+
+      <div class="pr-title-bar">
+        <h1>EARTHEN &amp; NATURAL HOME PRELIMINARY COST SUMMARY (USD)</h1>
+        <p>Approximate budget range based on selected floor area, site conditions, finishing tier, and working model</p>
+      </div>
+
+      <h3 class="pr-section-title">Selected Project Parameters</h3>
+      <table class="pr-params-table">
+        <tr><td class="pr-k">Desired Net Usable Area</td><td class="pr-v" id="prArea">—</td></tr>
+        <tr><td class="pr-k">Stories</td><td class="pr-v" id="prFloors">—</td></tr>
+        <tr><td class="pr-k">Site &amp; Location Conditions</td><td class="pr-v" id="prSite">—</td></tr>
+        <tr><td class="pr-k">Finishing Tier</td><td class="pr-v" id="prLevel">—</td></tr>
+        <tr><td class="pr-k">Working Model</td><td class="pr-v" id="prModel">—</td></tr>
+      </table>
+
+      <h3 class="pr-section-title">Approximate Cost Ranges (±10%)</h3>
+      <div class="pr-bands-grid">
+        <div class="pr-band-box">
+          <div class="pr-band-label">1. STRUCTURAL SHELL (FOUNDATION + WALLS + ROOF)</div>
+          <div class="pr-band-val" id="prShellBand">—</div>
+          <div class="pr-band-sub" id="prShellSqm">—</div>
+        </div>
+        <div class="pr-band-box finish">
+          <div class="pr-band-label">2. FINISHES, GLAZING &amp; MEP</div>
+          <div class="pr-band-val" id="prFinishBand">—</div>
+          <div class="pr-band-sub" id="prFinishSqm">—</div>
+        </div>
+      </div>
+
+      <div class="pr-total-box">
+        <div>
+          <div class="pr-band-label" id="prTotalLabel">TOTAL ESTIMATED BUDGET</div>
+          <div class="pr-total-val" id="prTotalBand">—</div>
+        </div>
+        <div class="pr-total-right">
+          <div><strong>Cost per Gross m²:</strong> <span id="prGrossSqm">—</span></div>
+        </div>
+      </div>
+
+      <div class="pr-excl-box">
+        <h3 class="pr-section-title" style="margin-bottom:6px;">Excluded Items</h3>
+        <ul class="pr-excl-list">
+          <li>Land cost, title deed fees, and geotechnical soil survey</li>
+          <li>Retaining walls, perimeter fencing, landscaping, and utility grid extensions</li>
+          <li>Municipal permit fees, building inspection, VAT, loose furniture, and appliances</li>
+          <li>Sanitary ware, faucets, switches, sockets, and decorative lighting fixtures</li>
+        </ul>
+      </div>
+
+      <div class="pr-legal-box">
+        <strong>Legal Notice:</strong> This calculation is approximate and non-binding, intended solely for preliminary orientation. Exact costs are determined only after site study and detailed working drawings.
+      </div>
+
+      <div class="pr-footer">
+        <span>SDMIM | Dr. Architect Serkan Duman Studio — Türkiye</span>
+        <span>+90 553 064 84 44 &bull; bilgi@sdmim.com &bull; https://sdmim.com/en.html</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy;2026 by SDMIM</p>
+    </div>
+  </footer>
+  <script src="js/main.js?v=20261130"></script>
+  <script src="js/maliyet-motoru.js?v=20261203j"></script>
+</body>
+</html>

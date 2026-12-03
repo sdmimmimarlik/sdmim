@@ -96,7 +96,7 @@
     },
     en: {
       currencySymbol: { TRY: "₺", USD: "$", EUR: "€" },
-      bandLabel: "Approximate Cost Range (±15%)",
+      bandLabel: "Approximate Cost Range (±10%)",
       pointRef: "Line-Item Baseline Total",
       perSqm: "Cost Range per m²",
       shellShare: "Structural Shell",
@@ -156,6 +156,8 @@
         temel_demir: "Foundation reinforcement steel & labor",
         temel_kalip: "Foundation formwork & pouring labor",
         temel_yalitim: "Foundation waterproofing, thermal insulation & drainage",
+        duvar_ana: "Load-bearing natural exterior wall system (material, formwork & labor)",
+        ara_doseme: "Two-story intermediate floor slab (timber / structural frame)",
         toprak_temin: "Suitable soil / aggregate sourcing, screening & haulage",
         stabilizator: "Natural stabilizer / binder (lime, gypsum, mineral)",
         duvar_kalip: "Wall formwork system setup & amortization",
@@ -180,7 +182,7 @@
     },
     ar: {
       currencySymbol: { TRY: "₺", USD: "$", EUR: "€" },
-      bandLabel: "نطاق التكلفة التقريبية (±15%)",
+      bandLabel: "نطاق التكلفة التقريبية (±10%)",
       pointRef: "المرجع الإجمالي للبنود",
       perSqm: "نطاق تكلفة المتر المربع",
       shellShare: "الهيكل الإنشائي (عظم)",
@@ -240,6 +242,8 @@
         temel_demir: "حديد التسليح للأساسات والمصنعية",
         temel_kalip: "قوالب الأساسات ومصنعية الصب",
         temel_yalitim: "العزل المائي والحراري للأساسات والتصريف",
+        duvar_ana: "نظام الجدران الخارجية الحاملة الفطرية (المواد والقوالب والمصنعية)",
+        ara_doseme: "سقف الطابق الأوسط للمباني ذات الطابقين",
         toprak_temin: "تأمين التربة الصالحة والغربلة والنقل",
         stabilizator: "المثبتات الطبيعية (جير، جبس، إضافات معدنية)",
         duvar_kalip: "نظام قوالب الجدران والتركيب والاستهلاك",
@@ -306,9 +310,9 @@
   ];
 
   var WORK_MODEL_PCT = {
-    danismanlik: { pct: 5, label: "1. Danışmanlık & Müşavirlik" },
-    organizasyon: { pct: 20, label: "2. Şantiye Organizasyonu" },
-    anahtar: { pct: 40, label: "3. Anahtar Teslim" }
+    danismanlik: { pct: 5, label: "1. Danışmanlık & Müşavirlik", en: "1. Advisory & Consultancy", ar: "1. الاستشارات والإشراف الفني" },
+    organizasyon: { pct: 20, label: "2. Şantiye Organizasyonu", en: "2. Site Management", ar: "2. إدارة وتنظيم الموقع" },
+    anahtar: { pct: 40, label: "3. Anahtar Teslim", en: "3. Turnkey Delivery", ar: "3. تسليم المفتاح الكامل" }
   };
 
   var LEVEL_MULT = {
@@ -575,15 +579,74 @@
       var grossSqmLowDisp = lowDisp / res.geom.grossArea;
       var grossSqmHighDisp = highDisp / res.geom.grossArea;
       var grossSqmPointDisp = pointDisp / res.geom.grossArea;
-      var grossSqmPlain = formatExact(grossSqmLowDisp, "USD", lang) + " – " + formatExact(grossSqmHighDisp, "USD", lang) + " / m² (Baz: " + formatExact(grossSqmPointDisp, "USD", lang) + " / brüt m² · " + grossAreaRounded + " m²)";
+      var wmLabel = res.workModelInfo ? (lang === "en" ? res.workModelInfo.en : (lang === "ar" ? res.workModelInfo.ar : res.workModelInfo.label)) : "";
+      var L = lang === "en" ? {
+        grossPlain: function (lo, hi, pt, ga) { return lo + " – " + hi + " / m² (Base: " + pt + " / gross m² · " + ga + " m²)"; },
+        totalHeading: "TOTAL ESTIMATED BUDGET (" + wmLabel.toUpperCase() + ")",
+        baseTotal: "Baseline total: ",
+        grossHtml: function (lo, hi, pt, ga) { return "Cost per Gross m²: <strong>" + lo + " – " + hi + " / m²</strong> <span style=\"opacity:0.82;\">(Base: " + pt + " · " + ga + " m² gross)</span>"; },
+        perGross: "per gross m²: ",
+        excluded: "Excluded",
+        shellOnlySub: "Structural shell only",
+        grossHint: function (a, g) { return "Entered value is <strong>" + a + " m² net</strong> usable area; calculated on approx. <strong>" + g + " m² gross</strong> built area (+15% wall thickness)."; },
+        waWorkModel: "Working Model",
+        waShellBand: "Structural Shell Range",
+        waFinish: "Finishes & MEP",
+        waTotal: "Total Estimated Range",
+        waGrossSqm: "Cost per Gross m²",
+        prArea: function (a, g) { return a + " m² net (approx. " + g + " m² gross incl. walls, +15%)"; },
+        prExcluded: "Excluded (Structural Shell Only)",
+        dateLocale: "en-US",
+        autoGreet: "Hello,\n\nYour preliminary cost summary prepared on SDMIM (Dr. Architect Serkan Duman) has been received by our studio. Summary below:\n\n",
+        autoDisclaimer: "\n\nImportant Notice: This estimate is approximate and non-binding, intended for preliminary guidance only. Exact costs are established after site study and working drawings.\n\nSDMIM | https://sdmim.com/en.html"
+      } : (lang === "ar" ? {
+        grossPlain: function (lo, hi, pt, ga) { return lo + " – " + hi + " / م² (الأساس: " + pt + " / م² إجمالي · " + ga + " م²)"; },
+        totalHeading: "الميزانية التقديرية الإجمالية (" + wmLabel + ")",
+        baseTotal: "المجموع الأساسي: ",
+        grossHtml: function (lo, hi, pt, ga) { return "تكلفة المتر الإجمالي: <strong>" + lo + " – " + hi + " / م²</strong> <span style=\"opacity:0.82;\">(الأساس: " + pt + " · " + ga + " م² إجمالي)</span>"; },
+        perGross: "للمتر الإجمالي: ",
+        excluded: "مستبعد",
+        shellOnlySub: "يتم حساب الهيكل الإنشائي فقط",
+        grossHint: function (a, g) { return "القيمة المدخلة هي <strong>" + a + " م² صافي</strong>؛ يتم الحساب على حوالي <strong>" + g + " م² إجمالي</strong> شاملاً سماكة الجدران (+15%)."; },
+        waWorkModel: "نموذج العمل",
+        waShellBand: "نطاق الهيكل الإنشائي",
+        waFinish: "التشطيبات والتمديدات",
+        waTotal: "النطاق الإجمالي التقريبي",
+        waGrossSqm: "تكلفة المتر الإجمالي",
+        prArea: function (a, g) { return a + " م² صافي (حوالي " + g + " م² إجمالي شاملاً الجدران، +15%)"; },
+        prExcluded: "مستبعد (الهيكل الإنشائي فقط)",
+        dateLocale: "ar-SA",
+        autoGreet: "مرحباً،\n\nلقد وصلنا ملخص التكلفة التقديرية الذي أعددتموه عبر موقع مكتب SDMIM (د. معمار سركان دومان). إليكم الملخص:\n\n",
+        autoDisclaimer: "\n\nتنبيه مهم: هذا التقدير تقريبي وغير ملزم والغرض منه إعطاء تصور أولي فقط؛ وتُحدَّد التكلفة النهائية بعد دراسة الأرض والمخططات التنفيذية.\n\nSDMIM | https://sdmim.com/ar.html"
+      } : {
+        grossPlain: function (lo, hi, pt, ga) { return lo + " – " + hi + " / m² (Baz: " + pt + " / brüt m² · " + ga + " m²)"; },
+        totalHeading: "TOPLAM YAKLAŞIK BÜTÇE (" + wmLabel.toUpperCase() + ")",
+        baseTotal: "Baz toplam: ",
+        grossHtml: function (lo, hi, pt, ga) { return "Brüt m² Maliyeti: <strong>" + lo + " – " + hi + " / m²</strong> <span style=\"opacity:0.82;\">(Baz: " + pt + " · " + ga + " m² brüt)</span>"; },
+        perGross: "brüt m² başına: ",
+        excluded: "Hariç Bırakıldı",
+        shellOnlySub: "Yalnız kaba yapı hesaplanıyor",
+        grossHint: function (a, g) { return "Girilen değer <strong>" + a + " m² net</strong> kullanım alanıdır; duvar kalınlıkları dahil yaklaşık <strong>" + g + " m² brüt</strong> yapı alanı (+%15) üzerinden hesaplanır."; },
+        waWorkModel: "Çalışma Modeli",
+        waShellBand: "Kaba Yapı Bandı",
+        waFinish: "İnce İşçilik",
+        waTotal: "Toplam Yaklaşık Bant",
+        waGrossSqm: "Brüt m² Maliyeti",
+        prArea: function (a, g) { return a + " m² net (duvar kalınlıkları dahil yaklaşık " + g + " m² brüt, +%15)"; },
+        prExcluded: "Hariç Bırakıldı (Yalnız Kaba Yapı)",
+        dateLocale: "tr-TR",
+        autoGreet: "Merhaba,\n\nSDMIM (Dr. Mimar Serkan Duman) web sitesi üzerinden oluşturduğunuz ön maliyet icmaliniz ofisimize ulaşmıştır. Hesap özetiniz aşağıdadır:\n\n",
+        autoDisclaimer: "\n\nÖnemli Hatırlatma: Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Kesin maliyet arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar.\n\nSDMIM | https://sdmim.com"
+      });
+      var grossSqmPlain = L.grossPlain(formatExact(grossSqmLowDisp, "USD", lang), formatExact(grossSqmHighDisp, "USD", lang), formatExact(grossSqmPointDisp, "USD", lang), grossAreaRounded);
 
       if (modelLabelEl && res.workModelInfo) {
-        modelLabelEl.textContent = "TOPLAM YAKLAŞIK BÜTÇE (" + res.workModelInfo.label.toUpperCase() + ")";
+        modelLabelEl.textContent = L.totalHeading;
       }
       bandMainEl.textContent = formatMoney(lowDisp, "USD", lang) + " – " + formatMoney(highDisp, "USD", lang);
-      bandSubEl.textContent = "Baz toplam: " + formatExact(pointDisp, "USD", lang);
+      bandSubEl.textContent = L.baseTotal + formatExact(pointDisp, "USD", lang);
       if (grossSqmEl) {
-        grossSqmEl.innerHTML = "Brüt m² Maliyeti: <strong>" + formatExact(grossSqmLowDisp, "USD", lang) + " – " + formatExact(grossSqmHighDisp, "USD", lang) + " / m²</strong> <span style=\"opacity:0.82;\">(Baz: " + formatExact(grossSqmPointDisp, "USD", lang) + " · " + grossAreaRounded + " m² brüt)</span>";
+        grossSqmEl.innerHTML = L.grossHtml(formatExact(grossSqmLowDisp, "USD", lang), formatExact(grossSqmHighDisp, "USD", lang), formatExact(grossSqmPointDisp, "USD", lang), grossAreaRounded);
       }
 
       // Kaba Yapı ayrı bant (Brüt m² üzerinden)
@@ -592,21 +655,21 @@
         var sHigh = res.shellUsd * (1 + BAND_RATIO);
         shellBandEl.textContent = formatMoney(sLow, "USD", lang) + " – " + formatMoney(sHigh, "USD", lang);
         if (shellSqmEl) {
-          shellSqmEl.textContent = "brüt m² başına: " + formatExact(sLow / res.geom.grossArea, "USD", lang) + " – " + formatExact(sHigh / res.geom.grossArea, "USD", lang);
+          shellSqmEl.textContent = L.perGross + formatExact(sLow / res.geom.grossArea, "USD", lang) + " – " + formatExact(sHigh / res.geom.grossArea, "USD", lang);
         }
       }
 
       // İnce İşçilik ayrı bant (Brüt m² üzerinden)
       if (finishBandEl) {
         if (res.finishUsd <= 0) {
-          finishBandEl.textContent = "Hariç Bırakıldı";
-          if (finishSqmEl) finishSqmEl.textContent = "Yalnız kaba yapı hesaplanıyor";
+          finishBandEl.textContent = L.excluded;
+          if (finishSqmEl) finishSqmEl.textContent = L.shellOnlySub;
         } else {
           var fLow = res.finishUsd * (1 - BAND_RATIO);
           var fHigh = res.finishUsd * (1 + BAND_RATIO);
           finishBandEl.textContent = formatMoney(fLow, "USD", lang) + " – " + formatMoney(fHigh, "USD", lang);
           if (finishSqmEl) {
-            finishSqmEl.textContent = "brüt m² başına: " + formatExact(fLow / res.geom.grossArea, "USD", lang) + " – " + formatExact(fHigh / res.geom.grossArea, "USD", lang);
+            finishSqmEl.textContent = L.perGross + formatExact(fLow / res.geom.grossArea, "USD", lang) + " – " + formatExact(fHigh / res.geom.grossArea, "USD", lang);
           }
         }
       }
@@ -617,7 +680,7 @@
       if (roofAreaEl) roofAreaEl.textContent = Math.round(res.geom.roofArea) + " m²";
       if (grossHintEl) {
         var gArea = Math.round(res.geom.grossArea);
-        grossHintEl.innerHTML = "Girilen değer <strong>" + res.geom.area + " m² net</strong> kullanım alanıdır; duvar kalınlıkları dahil yaklaşık <strong>" + gArea + " m² brüt</strong> yapı alanı (+%15) üzerinden hesaplanır.";
+        grossHintEl.innerHTML = L.grossHint(res.geom.area, gArea);
       }
 
       var total = res.grandUsd || 1;
@@ -636,17 +699,17 @@
       // Update WhatsApp link
       var msgLines = [
         T.waPrefix,
-        "• " + T.waArea + ": " + res.geom.area + " m² net (~" + Math.round(res.geom.grossArea) + " m² brüt, " + T.floorsLabel[state.floors] + ")",
+        "• " + T.waArea + ": " + res.geom.area + " m² net (~" + Math.round(res.geom.grossArea) + " m² gross, " + T.floorsLabel[state.floors] + ")",
         "• " + T.waSite + ": " + T.sites[state.site],
-        "• Çalışma Modeli: " + (res.workModelInfo ? res.workModelInfo.label : ""),
-        "• Kaba Yapı Bandı: " + (shellBandEl ? shellBandEl.textContent : ""),
-        "• İnce İşçilik (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : "")
+        "• " + L.waWorkModel + ": " + wmLabel,
+        "• " + L.waShellBand + ": " + (shellBandEl ? shellBandEl.textContent : ""),
+        "• " + L.waFinish + " (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : "")
       ];
       if (state.prefNote && state.prefNote.trim()) {
         msgLines.push("• " + T.waPref + ": " + state.prefNote.trim());
       }
-      msgLines.push("• Toplam Yaklaşık Bant: " + bandMainEl.textContent);
-      msgLines.push("• Brüt m² Maliyeti: " + grossSqmPlain);
+      msgLines.push("• " + L.waTotal + ": " + bandMainEl.textContent);
+      msgLines.push("• " + L.waGrossSqm + ": " + grossSqmPlain);
       msgLines.push("");
       msgLines.push(T.waNote);
       waBtn.href = "https://api.whatsapp.com/send?phone=905530648444&text=" + encodeURIComponent(msgLines.join("\n"));
@@ -655,37 +718,34 @@
       var summaryField = document.getElementById("formSummaryField");
       var autoRespField = document.getElementById("formAutoResponse");
       var summaryText = [
-        "Net Kullanım Alanı: " + res.geom.area + " m² (Yaklaşık Brüt: " + grossAreaRounded + " m², +%15 duvar payı)",
-        "Kat Düzeni: " + T.floorsLabel[state.floors],
-        "Arsa / Mevki Şartı: " + T.sites[state.site],
-        "Çalışma Modeli: " + (res.workModelInfo ? res.workModelInfo.label : ""),
-        "1. Kaba Yapı Bandı (±%10): " + (shellBandEl ? shellBandEl.textContent : ""),
-        "2. İnce İşçilik (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : ""),
-        "Toplam Yaklaşık Bütçe Bandı (USD): " + bandMainEl.textContent,
-        "Brüt m² Maliyeti (USD): " + grossSqmPlain
+        T.waArea + ": " + res.geom.area + " m² (~" + grossAreaRounded + " m² gross)",
+        T.waFloors + ": " + T.floorsLabel[state.floors],
+        T.waSite + ": " + T.sites[state.site],
+        L.waWorkModel + ": " + wmLabel,
+        "1. " + L.waShellBand + " (±10%): " + (shellBandEl ? shellBandEl.textContent : ""),
+        "2. " + L.waFinish + " (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : ""),
+        L.waTotal + " (USD): " + bandMainEl.textContent,
+        L.waGrossSqm + " (USD): " + grossSqmPlain
       ].join(" | ");
       if (summaryField) summaryField.value = summaryText;
       if (autoRespField) {
-        autoRespField.value =
-          "Merhaba,\n\nSDMIM (Dr. Mimar Serkan Duman) web sitesi üzerinden oluşturduğunuz ön maliyet icmaliniz ofisimize ulaşmıştır. Hesap özetiniz aşağıdadır:\n\n" +
-          summaryText.replace(/ \| /g, "\n- ") +
-          "\n\nÖnemli Hatırlatma: Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Kesin maliyet arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar.\n\nSDMIM | https://sdmim.com";
+        autoRespField.value = L.autoGreet + summaryText.replace(/ \| /g, "\n- ") + L.autoDisclaimer;
       }
 
       // Tek sayfalık A4 PDF yazdırma şablonunu canlı doldur
       var setTxt = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
       var now = new Date();
-      setTxt("prDate", now.toLocaleDateString("tr-TR"));
-      setTxt("prArea", res.geom.area + " m² net (duvar kalınlıkları dahil yaklaşık " + grossAreaRounded + " m² brüt, +%15)");
+      setTxt("prDate", now.toLocaleDateString(L.dateLocale));
+      setTxt("prArea", L.prArea(res.geom.area, grossAreaRounded));
       setTxt("prFloors", T.floorsLabel[state.floors]);
       setTxt("prSite", T.sites[state.site]);
-      setTxt("prLevel", state.scope === "kaba" ? "Hariç Bırakıldı (Yalnız Kaba Yapı)" : T.levels[state.level]);
-      setTxt("prModel", res.workModelInfo ? res.workModelInfo.label : "");
+      setTxt("prLevel", state.scope === "kaba" ? L.prExcluded : T.levels[state.level]);
+      setTxt("prModel", wmLabel);
       setTxt("prShellBand", shellBandEl ? shellBandEl.textContent : "—");
       setTxt("prShellSqm", shellSqmEl ? shellSqmEl.textContent : "");
       setTxt("prFinishBand", finishBandEl ? finishBandEl.textContent : "—");
       setTxt("prFinishSqm", finishSqmEl ? finishSqmEl.textContent : "");
-      setTxt("prTotalLabel", "TOPLAM YAKLAŞIK BÜTÇE (" + (res.workModelInfo ? res.workModelInfo.label.toUpperCase() : "") + ")");
+      setTxt("prTotalLabel", L.totalHeading);
       setTxt("prTotalBand", bandMainEl.textContent);
       setTxt("prGrossSqm", grossSqmPlain);
       setTxt("prTotalSqm", perSqmEl ? perSqmEl.textContent : "—");

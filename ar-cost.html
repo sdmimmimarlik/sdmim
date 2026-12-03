@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة التكلفة الأولية للمنازل الطينية والطبيعية | SDMIM</title>
+  <meta name="description" content="أداة تقدير الميزانية الأولية بالدولار الأمريكي لمنازل الطين المدكوك (Rammed Earth) والطوب اللبن والحجر والخشب — مكتب SDMIM | د. معمار سركان دومان.">
+  <link rel="canonical" href="https://sdmim.com/ar-cost.html">
+  <link rel="alternate" hreflang="tr" href="https://sdmim.com/maliyet.html">
+  <link rel="alternate" hreflang="en" href="https://sdmim.com/cost.html">
+  <link rel="alternate" hreflang="ar" href="https://sdmim.com/ar-cost.html">
+  <link rel="alternate" hreflang="x-default" href="https://sdmim.com/maliyet.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sdmim.com/ar-cost.html">
+  <meta property="og:site_name" content="SDMIM">
+  <meta property="og:title" content="حاسبة التكلفة الأولية للمنازل الطينية والطبيعية | SDMIM">
+  <meta property="og:description" content="احصل على تقدير تقريبي للهيكل الإنشائي والتشطيبات وتسليم المفتاح بالدولار الأمريكي في دقيقة واحدة.">
+  <meta property="og:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
+
+  <link rel="stylesheet" href="css/style.css?v=20261130">
+  <link rel="stylesheet" href="css/maliyet.css?v=20261203d">
+  <style>
+    body { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; }
+    .cost-option-btn { text-align: right; }
+    .cost-exclusions-list, .pr-excl-list { padding-right: 20px; padding-left: 0; }
+  </style>
+  <script>
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
+    });
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5JCQJNPX9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N5JCQJNPX9');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="ar.html" class="logo-brand" dir="ltr">SDMIM</a>
+      <div class="header-meta">
+        <div class="social-strip" dir="ltr">
+          <a href="https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA" target="_blank" rel="noopener" aria-label="YouTube"><img src="images/youtube.png" alt="YouTube" loading="lazy" draggable="false"></a>
+          <a href="https://www.instagram.com/sdmim_/" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram.png" alt="Instagram" loading="lazy" draggable="false"></a>
+          <a href="https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="images/linkedin.png" alt="LinkedIn" loading="lazy" draggable="false"></a>
+          <a href="https://twitter.com/sdmim" target="_blank" rel="noopener" aria-label="Twitter"><img src="images/twitter.png" alt="Twitter" loading="lazy" draggable="false"></a>
+          <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook.png" alt="Facebook" loading="lazy" draggable="false"></a>
+        </div>
+        <div class="lang-selector" dir="ltr" style="font-size:13px; font-weight:500;"><a href="maliyet.html" style="color:#888; text-decoration:none;">TR</a> | <a href="cost.html" style="color:#888; text-decoration:none;">EN</a> | <strong style="color:var(--color-terracotta, #de5021);">العربية</strong></div>
+        <a href="https://www.zisofa.com/ar/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA">
+          <img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false">
+        </a>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="القائمة الرئيسية">
+      <ul class="nav-links">
+        <li><a href="ar.html">الرئيسية</a></li>
+        <li><a href="ar-projects.html">المشاريع</a></li>
+        <li><a href="ar-about.html">عن المكتب</a></li>
+        <li><a href="ar-news.html">الأخبار</a></li>
+        <li><a href="ar-articles.html">المقالات</a></li>
+        <li><a href="ar-contact.html">اتصل بنا</a></li>
+        <li><a href="ar-cost.html" class="active">حاسبة التكلفة</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-container" id="sdmimCostApp" data-lang="ar">
+    <section class="cost-hero">
+      <div class="cost-hero-inner">
+        <span class="cost-hero-eyebrow">SDMIM &bull; أداة التقدير الأولي للتكلفة</span>
+        <h1>حاسبة التكلفة الأولية للمنازل الطينية والطبيعية</h1>
+        <p>تعرّف على نطاق الميزانية التقريبي بالدولار الأمريكي في دقيقة واحدة، مع فصل تقدير الهيكل الإنشائي عن التشطيبات ونموذج العمل.</p>
+      </div>
+    </section>
+
+    <div class="cost-workspace">
+      <div class="cost-left-col">
+        <div class="cost-card">
+          <div class="cost-card-title">
+            <span>1. مساحة المبنى ومعطيات الهيكل الإنشائي</span>
+          </div>
+
+          <div class="cost-field">
+            <div class="cost-label-row">
+              <label class="cost-label" for="areaInput">المساحة الصافية المطلوبة (م² صافي)</label>
+              <span class="cost-value-pill" id="areaPill">100 m²</span>
+            </div>
+            <div class="cost-range-row">
+              <input type="range" id="areaRange" class="cost-range" min="50" max="500" step="5" value="100">
+              <input type="number" id="areaInput" class="cost-num-input" min="40" max="1000" step="5" value="100">
+            </div>
+            <div class="cost-field-hint" id="grossHintText">
+              القيمة المدخلة هي <strong>100 م² صافي</strong>؛ يتم الحساب على حوالي <strong>115 م² إجمالي</strong> شاملاً سماكة الجدران (+15%).
+            </div>
+          </div>
+
+          <div class="cost-field">
+            <label class="cost-label" for="floorsSelect" style="display:block; margin-bottom:6px;">عدد الطوابق</label>
+            <select id="floorsSelect" class="cost-select">
+              <option value="1" selected>طابق واحد</option>
+              <option value="2">طابقان</option>
+            </select>
+          </div>
+
+          <div class="cost-field">
+            <div class="cost-label-row">
+              <span class="cost-label">طبيعة الأرض والموقع</span>
+            </div>
+            <div class="cost-option-grid cols-3">
+              <button type="button" class="cost-option-btn active" data-opt-group="site" data-opt-val="duz">
+                <strong>أرض مستوية</strong>
+                <span>تربة محلية صالحة ووصول سهل</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="site" data-opt-val="egimli">
+                <strong>منحدرة / نقل تربة</strong>
+                <span>انحدار متوسط أو توريد تربة من الخارج</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="site" data-opt-val="zorlu">
+                <strong>موقع صعب</strong>
+                <span>مناخ قاسٍ أو موقع بعيد أو تربة صعبة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cost-card" id="finishCard">
+          <div class="cost-card-title">
+            <span>2. التشطيبات والنوافذ والتمديدات</span>
+            <label class="cost-toggle-pill">
+              <input type="checkbox" id="includeFinishCheck" checked>
+              <span>تضمين في الحساب</span>
+            </label>
+          </div>
+
+          <div class="cost-card-body">
+            <div class="cost-field">
+              <div class="cost-label-row">
+                <span class="cost-label">مستوى التشطيب والتجهيز</span>
+              </div>
+              <div class="cost-option-grid cols-3">
+                <button type="button" class="cost-option-btn" data-opt-group="level" data-opt-val="sade">
+                  <strong>بسيط / فطري</strong>
+                  <span>أخشاب طبيعية ولياسة جيرية وتجهيز عملي</span>
+                </button>
+                <button type="button" class="cost-option-btn active" data-opt-group="level" data-opt-val="sdmim">
+                  <strong>متوسط–مرتفع (SDMIM)</strong>
+                  <span>عزل عالٍ ونوافذ وتمديدات متقنة</span>
+                </button>
+                <button type="button" class="cost-option-btn" data-opt-group="level" data-opt-val="zisofa">
+                  <strong>نخبوي (ZISOFA)</strong>
+                  <span>فخامة هادئة وتفاصيل معمارية خاصة</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="cost-rate-bar">
+              <span><strong>العملة:</strong> تُجرى جميع حسابات الكميات والأسعار مباشرةً بـ <strong>الدولار الأمريكي ($ USD)</strong>.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cost-card">
+          <div class="cost-card-title">
+            <span>3. نموذج العمل المفضل</span>
+          </div>
+          <div class="cost-field">
+            <div class="cost-option-grid cols-3">
+              <button type="button" class="cost-option-btn active" data-opt-group="workModel" data-opt-val="danismanlik">
+                <strong>1. الاستشارات والإشراف الفني</strong>
+                <span>الخيار الأوفر: التوريد والعمالة من طرفكم، والتصميم والإشراف في المراحل الحرجة من مكتبنا.</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="workModel" data-opt-val="organizasyon">
+                <strong>2. إدارة وتنظيم الموقع</strong>
+                <span>يدير مكتب SDMIM الموقع بالكامل، وتدفعون للموردين والحرفيين مباشرةً.</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="workModel" data-opt-val="anahtar">
+                <strong>3. تسليم المفتاح الكامل</strong>
+                <span>يتولى مكتب SDMIM كافة المراحل من التصميم حتى التسليم النهائي.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cost-result-card">
+        <div class="cost-result-eyebrow">ملخص التكلفة التقريبية (USD &bull; ±10%)</div>
+
+        <div class="cost-split-boxes">
+          <div class="cost-split-box box-shell">
+            <div class="cost-split-box-label">1. الهيكل الإنشائي (أساسات + جدران + سقف)</div>
+            <div class="cost-split-box-val" id="resShellBand" dir="ltr">—</div>
+            <div class="cost-split-box-sub" id="resShellSqm">—</div>
+          </div>
+          <div class="cost-split-box box-finish">
+            <div class="cost-split-box-label">2. التشطيبات والنوافذ والتمديدات</div>
+            <div class="cost-split-box-val" id="resFinishBand" dir="ltr">—</div>
+            <div class="cost-split-box-sub" id="resFinishSqm">—</div>
+          </div>
+        </div>
+
+        <div class="cost-total-box">
+          <div class="cost-result-eyebrow" id="resModelLabel" style="margin-bottom:4px;">الميزانية التقديرية الإجمالية</div>
+          <div class="cost-band-main" id="resBandMain" dir="ltr" style="font-size:24px; margin-bottom:2px;">—</div>
+          <div class="cost-band-sub" id="resBandSub" style="margin-bottom:0;">—</div>
+          <div class="cost-gross-sqm-row" id="resGrossSqm">—</div>
+        </div>
+
+        <div class="cost-actions">
+          <a id="sendWhatsappBtn" href="https://api.whatsapp.com/send?phone=905530648444" target="_blank" rel="noopener" class="cost-btn-primary">
+            إرسال الملخص عبر واتساب
+          </a>
+          <button type="button" id="printEstimateBtn" class="cost-btn-secondary">
+            طباعة الملخص / حفظ PDF
+          </button>
+        </div>
+
+        <div class="cost-legal-note">
+          <strong>تنبيه مهم:</strong> هذا التقدير تقريبي وغير ملزم، والغرض منه إعطاء تصور أولي فقط. لا يُعد عرض سعر رسمياً أو التزاماً تعاقدياً؛ إذ تُحدَّد التكلفة النهائية بعد دراسة الأرض وإعداد المخططات التنفيذية.
+        </div>
+      </aside>
+    </div>
+
+    <section class="cost-detail-section" id="officeDetailSection" style="display:none;">
+      <div class="cost-detail-header">
+        <button type="button" id="detailToggleBtn" class="cost-detail-toggle">
+          فتح وتعديل جدول الكميات وأسعار البنود التفصيلية ▼
+        </button>
+        <div class="cost-detail-tools">
+          <button type="button" id="resetOverridesBtn" class="cost-tool-btn">العودة للقيم الافتراضية</button>
+        </div>
+      </div>
+      <div id="detailPanel" class="cost-detail-panel">
+        <div class="cost-detail-intro">
+          <strong>إمكانية التعديل بنداً ببند:</strong> يمكنكم تعديل الكميات أو أسعار الوحدات مباشرةً، ويتم تحديث النطاق التقديري فوراً.
+        </div>
+        <div id="detailGroupsContainer"></div>
+      </div>
+    </section>
+
+    <section class="cost-exclusions-box">
+      <h3>بنود غير مشمولة في هذا التقدير (المستثنيات)</h3>
+      <ul class="cost-exclusions-list">
+        <li>قيمة الأرض ورسوم التسجيل العقاري</li>
+        <li>فحص التربة الجيوتقني أو الخوازيق وتحسين التربة العميق</li>
+        <li>الأسوار الخارجية والجدران الاستنادية وتنسيق الحدائق</li>
+        <li>تمديد الكهرباء والمياه والصرف الصحي والطرق من الشبكات العامة</li>
+        <li>رسوم التراخيص البلدية والإشراف الرسمي والاشتراكات</li>
+        <li>الأدوات الصحية والخلاطات والمفاتيح والإنارة الديكورية</li>
+        <li>ضريبة القيمة المضافة والأثاث المتحرك والأجهزة المنزلية</li>
+      </ul>
+      <p class="cost-legal-disclaimer">
+        <strong>إخلاء مسؤولية قانوني:</strong> أُعدت هذه الأداة من قبل مكتب SDMIM (د. معمار سركان دومان) لتقديم تصور أولي لتكاليف العمارة الطينية والطبيعية. الأرقام المعروضة تقديرات استرشادية مبنية على متوسطات السوق ولا تُشكل عرضاً ملزماً أو ضماناً لسعر نهائي.
+      </p>
+    </section>
+
+    <section class="cost-inquiry-card" id="maliyetFormSection">
+      <div class="cost-inquiry-head">
+        <h2>أرسل هذا الملخص إلى بريدك وإلى مكتب SDMIM</h2>
+        <p>املأ البيانات التالية لتصلك نسخة من ملخص التكلفة على بريدك الإلكتروني ولبدء الاستشارة الأولية مع مكتب د. معمار سركان دومان.</p>
+      </div>
+
+      <form id="maliyetInquiryForm" action="https://formsubmit.co/sdmimmimarlik@gmail.com" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" value="SDMIM Preliminary Cost Summary & Consultation Request (AR)">
+        <input type="hidden" name="_next" value="https://sdmim.com/ar-cost.html?gonderildi=1">
+        <input type="hidden" name="_autoresponse" id="formAutoResponse" value="">
+        <input type="hidden" name="Estimate_Summary" id="formSummaryField" value="">
+
+        <div class="cost-form-grid">
+          <div class="cost-form-group">
+            <label for="inqName">الاسم الكامل *</label>
+            <input type="text" id="inqName" name="Full_Name" class="cost-text-input" placeholder="الاسم واللقب" required>
+          </div>
+          <div class="cost-form-group">
+            <label for="inqPhone">رقم الهاتف / واتساب * <span style="font-weight:300; color:#777;">(إلزامي)</span></label>
+            <input type="tel" id="inqPhone" name="Phone" class="cost-text-input" dir="ltr" placeholder="+966 / +971 / +90 ..." minlength="10" pattern="[0-9+\-\s\(\)]{10,22}" required>
+          </div>
+          <div class="cost-form-group">
+            <label for="inqEmail">البريد الإلكتروني * <span style="font-weight:300; color:#777;">(إلزامي — تُرسل نسخة الملخص إليه)</span></label>
+            <input type="email" id="inqEmail" name="email" class="cost-text-input" dir="ltr" placeholder="name@example.com" required>
+          </div>
+          <div class="cost-form-group">
+            <label for="inqLocation">الدولة / المدينة / موقع المشروع</label>
+            <input type="text" id="inqLocation" name="Project_Location" class="cost-text-input" placeholder="مثال: الرياض، العلا، دبي، إسطنبول...">
+          </div>
+          <div class="cost-form-group full">
+            <label for="prefNoteInput">ملاحظاتكم وتوجهكم المعماري (اختياري)</label>
+            <textarea id="prefNoteInput" name="Notes" class="cost-textarea" placeholder="اكتبوا باختصار طبيعة الأرض أو الجدول الزمني أو متطلباتكم الخاصة..."></textarea>
+            <div class="cost-harmony-note">
+              يُصمَّم النظام الإنشائي وتوليفة المواد الطبيعية (طين مدكوك، حجر، خشب) في <strong>تناغم معماري</strong> مع أرضكم ومناخكم واحتياجاتكم عبر مكتب SDMIM.
+            </div>
+          </div>
+        </div>
+
+        <label class="cost-kvkk-box">
+          <input type="checkbox" name="Data_Privacy_and_Disclaimer_Consent" value="accepted" required>
+          <span><strong>الموافقة على الخصوصية والإقرار القانوني:</strong> أوافق على معالجة بيانات التواصل والمشروع المقدمة عبر هذا النموذج من قبل مكتب SDMIM (د. معمار سركان دومان) لغرض إرسال الملخص التقديري ودراسة الطلب فقط، وأقر بأن هذا التقدير استرشادي وغير ملزم.</span>
+        </label>
+
+        <div id="formErrorBanner" role="alert" style="display:none; margin-bottom:16px; padding:13px 16px; background:#fdeeee; border:1px solid #e7b5b5; border-radius:7px; color:#8b1e1e; font-size:13.5px;"></div>
+
+        <div id="formSuccessBanner" style="display:none; margin-bottom:16px; padding:14px 16px; background:#edf7ee; border:1px solid #b9dfbe; border-radius:7px; color:#1f5c28; font-size:13.5px;">
+          <strong>تم إرسال الملخص بنجاح.</strong> وصلت نسخة من التقدير الأولي إلى مكتب SDMIM وإلى بريدكم الإلكتروني.
+        </div>
+
+        <button type="submit" class="cost-btn-primary" style="max-width:340px;">
+          إرسال الملخص (لي ولمكتب SDMIM)
+        </button>
+      </form>
+    </section>
+
+    <section class="print-report-sheet" id="printReportSheet" aria-hidden="true">
+      <div class="pr-header">
+        <div>
+          <div class="pr-brand" dir="ltr">SDMIM</div>
+          <div class="pr-brand-sub">مكتب د. معمار سركان دومان &bull; العمارة الطينية والطبيعية</div>
+        </div>
+        <div class="pr-meta">
+          <div><strong>التاريخ:</strong> <span id="prDate">—</span></div>
+          <div dir="ltr">sdmim.com/ar-cost.html</div>
+        </div>
+      </div>
+
+      <div class="pr-title-bar">
+        <h1>ملخص التكلفة الأولية للمنازل الطينية والطبيعية (USD)</h1>
+        <p>نطاق الميزانية التقريبي وفق المساحة وطبيعة الأرض ومستوى التشطيب ونموذج العمل المختار</p>
+      </div>
+
+      <h3 class="pr-section-title">معطيات المشروع المختارة</h3>
+      <table class="pr-params-table">
+        <tr><td class="pr-k">المساحة الصافية المطلوبة</td><td class="pr-v" id="prArea">—</td></tr>
+        <tr><td class="pr-k">عدد الطوابق</td><td class="pr-v" id="prFloors">—</td></tr>
+        <tr><td class="pr-k">طبيعة الأرض والموقع</td><td class="pr-v" id="prSite">—</td></tr>
+        <tr><td class="pr-k">مستوى التشطيب</td><td class="pr-v" id="prLevel">—</td></tr>
+        <tr><td class="pr-k">نموذج العمل</td><td class="pr-v" id="prModel">—</td></tr>
+      </table>
+
+      <h3 class="pr-section-title">نطاقات التكلفة التقريبية (±10%)</h3>
+      <div class="pr-bands-grid">
+        <div class="pr-band-box">
+          <div class="pr-band-label">1. الهيكل الإنشائي</div>
+          <div class="pr-band-val" id="prShellBand" dir="ltr">—</div>
+          <div class="pr-band-sub" id="prShellSqm">—</div>
+        </div>
+        <div class="pr-band-box finish">
+          <div class="pr-band-label">2. التشطيبات والتمديدات</div>
+          <div class="pr-band-val" id="prFinishBand" dir="ltr">—</div>
+          <div class="pr-band-sub" id="prFinishSqm">—</div>
+        </div>
+      </div>
+
+      <div class="pr-total-box">
+        <div>
+          <div class="pr-band-label" id="prTotalLabel">الميزانية التقديرية الإجمالية</div>
+          <div class="pr-total-val" id="prTotalBand" dir="ltr">—</div>
+        </div>
+        <div class="pr-total-right">
+          <div><strong>تكلفة المتر الإجمالي:</strong> <span id="prGrossSqm">—</span></div>
+        </div>
+      </div>
+
+      <div class="pr-legal-box">
+        <strong>تنبيه قانوني:</strong> هذا الحساب تقريبي وغير ملزم والغرض منه إعطاء تصور أولي فقط؛ وتُحدَّد التكلفة النهائية بعد دراسة الأرض والمخططات التنفيذية.
+      </div>
+
+      <div class="pr-footer">
+        <span>SDMIM | مكتب د. معمار سركان دومان</span>
+        <span dir="ltr">+90 553 064 84 44 &bull; bilgi@sdmim.com &bull; https://sdmim.com/ar.html</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy;2026 by SDMIM</p>
+    </div>
+  </footer>
+  <script src="js/main.js?v=20261130"></script>
+  <script src="js/maliyet-motoru.js?v=20261203j"></script>
+</body>
+</html>
