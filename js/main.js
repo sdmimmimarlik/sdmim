@@ -268,4 +268,81 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Blog Post Social Share Bar (Otomatik TR / EN / AR)
+  const postContent = document.querySelector('.post-container .post-content');
+  if (postContent && !document.querySelector('.post-share-bar')) {
+    const htmlLang = (document.documentElement.lang || '').toLowerCase();
+    const pathname = window.location.pathname || '';
+    const lang = (htmlLang.startsWith('ar') || pathname.includes('/post-ar/'))
+      ? 'ar'
+      : ((htmlLang.startsWith('en') || pathname.includes('/post-en/')) ? 'en' : 'tr');
+
+    const labels = {
+      tr: { title: 'Bu Yazıyı Paylaş', copy: 'Bağlantıyı Kopyala', copied: 'Kopyalandı ✓' },
+      en: { title: 'Share This Article', copy: 'Copy Link', copied: 'Copied ✓' },
+      ar: { title: 'مشاركة هذا المقال', copy: 'نسخ الرابط', copied: 'تم النسخ ✓' }
+    }[lang];
+
+    const h1El = document.querySelector('.post-header h1');
+    const pageTitle = h1El ? h1El.textContent.trim() : document.title;
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    const shareUrl = (canonicalEl && canonicalEl.href) ? canonicalEl.href : window.location.href;
+    const encUrl = encodeURIComponent(shareUrl);
+    const encTitle = encodeURIComponent(pageTitle);
+    const encWa = encodeURIComponent(pageTitle + '\n' + shareUrl);
+
+    const shareBar = document.createElement('div');
+    shareBar.className = 'post-share-bar';
+    shareBar.setAttribute('aria-label', labels.title);
+    shareBar.innerHTML = `
+      <span class="post-share-label">${labels.title}</span>
+      <div class="post-share-buttons">
+        <a class="post-share-btn" href="https://twitter.com/intent/tweet?text=${encTitle}&url=${encUrl}&via=sdmim" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>X</span>
+        </a>
+        <a class="post-share-btn" href="https://wa.me/?text=${encWa}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.32h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a class="post-share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="post-share-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encUrl}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+          <span>Facebook</span>
+        </a>
+        <button type="button" class="post-share-btn post-share-copy" aria-label="${labels.copy}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          <span>${labels.copy}</span>
+        </button>
+      </div>
+    `;
+
+    postContent.insertAdjacentElement('afterend', shareBar);
+
+    const copyBtn = shareBar.querySelector('.post-share-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const span = copyBtn.querySelector('span');
+        const done = () => {
+          copyBtn.classList.add('copied');
+          if (span) span.textContent = labels.copied;
+          setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            if (span) span.textContent = labels.copy;
+          }, 2400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(done).catch(() => {
+            window.prompt(labels.copy, shareUrl);
+          });
+        } else {
+          window.prompt(labels.copy, shareUrl);
+        }
+      });
+    }
+  }
 });
