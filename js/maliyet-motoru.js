@@ -9,12 +9,12 @@
   var STORAGE_KEY = "sdmim_maliyet_overrides_v1";
   var DEFAULT_USD_TRY = 43.0;
   var DEFAULT_EUR_USD = 1.08; // 1 EUR = 1.08 USD
-  var BAND_RATIO = 0.15;      // ±%15 yaklaşık maliyet bandı
+  var BAND_RATIO = 0.10;      // ±%10 yaklaşık maliyet bandı
 
   var I18N = {
     tr: {
       currencySymbol: { TRY: "₺", USD: "$", EUR: "€" },
-      bandLabel: "Yaklaşık Maliyet Bandı (±%15)",
+      bandLabel: "Yaklaşık Maliyet Bandı (±%10)",
       pointRef: "Kalem Toplamı Referansı",
       perSqm: "m² Birim Bandı",
       shellShare: "Kaba Yapı",
@@ -444,7 +444,7 @@
 
     function computeGeometry() {
       var netArea = Math.max(30, Math.min(2000, Number(state.area) || 100));
-      var grossArea = netArea * 1.10; // +%10 duvar kalınlığı eklenir (ör. 100 m² net -> 110 m² brüt)
+      var grossArea = netArea * 1.15; // +%15 duvar kalınlığı eklenir (ör. 100 m² net -> 115 m² brüt)
       var floors = Number(state.floors) || 1;
       var wallM = (Number(state.wallCm) || 50) / 100;
       var footprint = floors === 2 ? (grossArea / 2) : grossArea; // Tek katlı: 110 m², İki katlı: 55 m²
@@ -608,7 +608,7 @@
       if (roofAreaEl) roofAreaEl.textContent = Math.round(res.geom.roofArea) + " m²";
       if (grossHintEl) {
         var gArea = Math.round(res.geom.grossArea);
-        grossHintEl.innerHTML = "Girilen değer <strong>" + res.geom.area + " m² net</strong> kullanım alanıdır; duvar kalınlıkları dahil yaklaşık <strong>" + gArea + " m² brüt</strong> yapı alanı (+%10) üzerinden hesaplanır.";
+        grossHintEl.innerHTML = "Girilen değer <strong>" + res.geom.area + " m² net</strong> kullanım alanıdır; duvar kalınlıkları dahil yaklaşık <strong>" + gArea + " m² brüt</strong> yapı alanı (+%15) üzerinden hesaplanır.";
       }
 
       var total = res.grandUsd || 1;
@@ -649,7 +649,7 @@
         "Kat Düzeni: " + T.floorsLabel[state.floors],
         "Arsa / Mevki Şartı: " + T.sites[state.site],
         "Çalışma Modeli: " + (res.workModelInfo ? res.workModelInfo.label : ""),
-        "1. Kaba Yapı Bandı (±%15): " + (shellBandEl ? shellBandEl.textContent : ""),
+        "1. Kaba Yapı Bandı (±%10): " + (shellBandEl ? shellBandEl.textContent : ""),
         "2. İnce İşçilik (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : ""),
         "Toplam Yaklaşık Bütçe Bandı (USD): " + bandMainEl.textContent
       ].join(" | ");
@@ -665,7 +665,7 @@
       var setTxt = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
       var now = new Date();
       setTxt("prDate", now.toLocaleDateString("tr-TR"));
-      setTxt("prArea", res.geom.area + " m² net (duvar kalınlıkları dahil yaklaşık " + Math.round(res.geom.grossArea) + " m² brüt, +%10)");
+      setTxt("prArea", res.geom.area + " m² net (duvar kalınlıkları dahil yaklaşık " + Math.round(res.geom.grossArea) + " m² brüt, +%15)");
       setTxt("prFloors", T.floorsLabel[state.floors]);
       setTxt("prSite", T.sites[state.site]);
       setTxt("prLevel", state.scope === "kaba" ? "Hariç Bırakıldı (Yalnız Kaba Yapı)" : T.levels[state.level]);
