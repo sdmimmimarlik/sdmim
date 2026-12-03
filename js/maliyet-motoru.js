@@ -306,9 +306,9 @@
   ];
 
   var WORK_MODEL_PCT = {
-    anahtar: { pct: 40, label: "1. Anahtar Teslim" },
+    danismanlik: { pct: 5, label: "1. Danışmanlık & Müşavirlik" },
     organizasyon: { pct: 20, label: "2. Şantiye Organizasyonu" },
-    danismanlik: { pct: 5, label: "3. Danışmanlık & Müşavirlik" }
+    anahtar: { pct: 40, label: "3. Anahtar Teslim" }
   };
 
   var LEVEL_MULT = {
@@ -375,7 +375,7 @@
       level: "sdmim",
       site: "duz",
       scope: "anahtar",
-      workModel: "anahtar",
+      workModel: "danismanlik",
       prefNote: "",
       currency: "USD",
       usdTry: DEFAULT_USD_TRY,
@@ -548,7 +548,7 @@
 
       // 3) Çalışma Modeli Payı: (İnşaat + Tasarım/Proje + Şantiye) üzerine %40 / %20 / %5
       var subBeforeModel = directUsd + indirectUsd;
-      var wm = WORK_MODEL_PCT[state.workModel] || WORK_MODEL_PCT.anahtar;
+      var wm = WORK_MODEL_PCT[state.workModel] || WORK_MODEL_PCT.danismanlik;
       var modelFeeUsd = subBeforeModel * (wm.pct / 100);
       indirectUsd += modelFeeUsd;
 
