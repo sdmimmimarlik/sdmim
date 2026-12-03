@@ -427,6 +427,56 @@
     #turkey-map .leaflet-tile-pane {
       filter: grayscale(100%) contrast(0.92) brightness(1.06);
     }
+    .zoom-scale-badge {
+      font-size: 0.78rem;
+      background: #f0f4f8;
+      color: #334e68;
+      border: 1px solid #bcccdc;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .imc-geo-label {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #829ab1;
+      color: #102a43;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(16, 42, 67, 0.14);
+      pointer-events: none;
+      transform: translate(10px, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .imc-geo-label--village {
+      background: rgba(16, 42, 67, 0.92);
+      border-color: #102a43;
+      color: #ffffff;
+      font-size: 11px;
+    }
+    .imc-geo-label-sub {
+      font-weight: 400;
+      opacity: 0.8;
+      font-size: 10px;
+    }
+    .leaflet-tooltip.imc-hover-tip {
+      background: rgba(16, 42, 67, 0.95);
+      color: #fff;
+      border: 1px solid #486581;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      box-shadow: 0 4px 12px rgba(16, 42, 67, 0.22);
+    }
+    .leaflet-tooltip.imc-hover-tip::before {
+      border-top-color: rgba(16, 42, 67, 0.95);
+    }
 
     /* Form Bölümü: Merkezî ve Ferah */
     .form-wrapper {
@@ -1164,6 +1214,7 @@
           </span>
         </div>
         <div class="map-controls-info">
+          <span class="zoom-scale-badge" id="zoom-scale-badge" title="Yaklaştıkça ilçe ve köy havzaları belirir">Ölçek: Türkiye</span>
           <button type="button" class="scope-btn active" id="btn-tr" onclick="setMapScope('tr')">Türkiye'ye Odakla</button>
           <button type="button" class="scope-btn" id="btn-map-refresh" onclick="loadLiveMapData(true)" title="Kasayı Şimdi Sorgula">🔄 Yenile</button>
           <span class="live-count" id="point-count">Yükleniyor...</span>
@@ -1247,7 +1298,7 @@
           </p>
           <ul>
             <li><strong>Rumuz ile Görünürlük:</strong> İsminiz, e-postanız ve paylaştıysanız telefon numaranız haritada asla yer almaz; yalnızca belirlediğiniz rumuz görünür. Telefon numarası isteğe bağlı olup erişim kontrollü dijital kasada saklanır.</li>
-            <li><strong>Havza Temsili:</strong> Parsel ya da ada bilgisi alenîleşmez; sadece hedeflenen ilçe ve havza umumi hatlarıyla haritada parlar.</li>
+            <li><strong>Havza Temsili:</strong> Parsel ya da ada bilgisi alenîleşmez; yalnızca katılımcının beyan ettiği ilçe veya köy havzası temsilî olarak haritada parlar.</li>
             <li><strong>Karşılıklı Rızaya Dayalı Rabıta:</strong> İki taraf da tasdik etmedikçe doğrudan temas kurulmaz; ilk tanışma talepleri sistem üzerinden anonim ve şifreli iletilir.</li>
           </ul>
         </div>
@@ -1736,27 +1787,122 @@
       }
     }
 
-    // Yüksek Grafik Dilli Mimari İşaretçi Katmanı (Temizlenebilir ve Dinamik)
+    // Yüksek Grafik Dilli Mimari İşaretçi ve Yakınlaştırmaya Duyarlı Etiket Katmanları
     const markersGroup = L.layerGroup().addTo(map);
+    const zoomLabelsGroup = L.layerGroup().addTo(map);
+    let currentRenderedPoints = [];
 
-    // Türkiye Havza ve Şehir Koordinat Kütüğü (Canlı Katılımcıları Doğru Coğrafyaya Yerleştirir)
-    const HAVZA_COORDS = {
-      // Hususî İlçeler & Havzalar
-      "hendek": [40.80, 30.75], "ayvacik": [39.60, 26.40], "ahmetce": [39.58, 26.35],
-      "gudul": [40.21, 32.24], "garipce": [40.22, 32.20], "hacilar": [38.64, 35.45],
-      "havran": [39.56, 27.10], "koycegiz": [36.96, 28.68], "beysehir": [37.68, 31.72],
-      "urla": [38.32, 26.76], "seferihisar": [38.20, 26.84], "iznik": [40.43, 29.72],
-      "orhangazi": [40.49, 29.31], "mudanya": [40.37, 28.88], "bodrum": [37.04, 27.43],
-      "fethiye": [36.62, 29.12], "datca": [36.73, 27.69], "milas": [37.31, 27.78],
-      "kas": [36.20, 29.64], "kalkan": [36.26, 29.41], "alanya": [36.54, 32.00],
-      "manavgat": [36.79, 31.44], "didim": [37.38, 27.27], "kusadasi": [37.86, 27.26],
-      "cesme": [38.32, 26.30], "karaburun": [38.64, 26.51], "dikili": [39.07, 26.89],
-      "bergama": [39.12, 27.18], "edremit": [39.59, 27.02], "burhaniye": [39.50, 26.97],
-      "geyve": [40.51, 30.29], "sapanca": [40.69, 30.26], "tarakli": [40.40, 30.45],
-      "nallihan": [40.18, 31.35], "beypazari": [40.17, 31.92], "cubuk": [40.24, 33.03],
-      "haymana": [39.43, 32.50], "polatli": [39.58, 32.14],
+    // Türkçe Karakterlere Tam Duyarlı Metin Sadeleştirici (İ/I/ı birleşik nokta hatasını önler)
+    function normalizeGeoText(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/İ/g, 'i').replace(/I/g, 'i').replace(/ı/g, 'i')
+        .replace(/Ğ/g, 'g').replace(/ğ/g, 'g')
+        .replace(/Ü/g, 'u').replace(/ü/g, 'u')
+        .replace(/Ş/g, 's').replace(/ş/g, 's')
+        .replace(/Ö/g, 'o').replace(/ö/g, 'o')
+        .replace(/Ç/g, 'c').replace(/ç/g, 'c')
+        .toLowerCase()
+        .replace(/[\u0307]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
 
-      // 81 Vilayet Merkezi
+    // "(İkamet: ...)" kısmını hedef havzadan ayırır
+    function stripIkamet(havzaText) {
+      if (!havzaText) return "";
+      return String(havzaText).replace(/\(\s*İkamet\s*:[^)]*\)/gi, '').replace(/\(\s*ikamet\s*:[^)]*\)/gi, '').trim();
+    }
+
+    // 1. Kademe: Bileşik Köy / Mahalle / Hususî Havza Koordinatları (Doğrulanmış Gerçek Koordinatlar)
+    const SPECIFIC_COORDS = {
+      "ankara gudul garipce": { coords: [40.1906, 32.2152], level: "village", label: "Garipçe", sub: "Güdül" },
+      "kayseri hacilar akyazi": { coords: [38.6539, 35.4513], level: "village", label: "Akyazı", sub: "Hacılar" },
+      "manisa kula ibrahimaga": { coords: [38.6322, 28.6689], level: "village", label: "İbrahimağa", sub: "Kula" },
+      "kirklareli pinarhisar akoren": { coords: [41.7023, 27.5604], level: "village", label: "Akören", sub: "Pınarhisar" },
+      "kirklareli kavakli": { coords: [41.6556, 27.1719], level: "village", label: "Kavaklı", sub: "Kırklareli" },
+      "bursa harmancik kocapinar": { coords: [39.6144, 29.0776], level: "village", label: "Kocapınar", sub: "Harmancık" },
+      "isparta egirdir barla": { coords: [38.0191, 30.7816], level: "village", label: "Barla", sub: "Eğirdir" },
+      "bingol karliova devecik": { coords: [39.1630, 40.8575], level: "village", label: "Devecik", sub: "Karlıova" },
+      "konya selcuklu saraykoy": { coords: [37.8984, 32.3990], level: "village", label: "Sarayköy", sub: "Selçuklu" },
+      "mersin tarsus sandal": { coords: [37.1770, 34.7805], level: "village", label: "Sandal", sub: "Tarsus" },
+      "bolu merkez yenimahalle": { coords: [40.7362, 31.6085], level: "village", label: "Yenimahalle", sub: "Bolu" },
+      "kocaeli karamursel yalova ciftlikkoy": { coords: [40.6779, 29.4697], level: "district", label: "Karamürsel–Çiftlikköy", sub: "Havza" },
+      "ayvacik ahmetce": { coords: [39.58, 26.35], level: "village", label: "Ahmetçe", sub: "Ayvacık" }
+    };
+
+    // 2. Kademe: Köy ve İlçe Koordinat Kütüğü (Sağdan Sola En Özelden Genele Eşleştirilir)
+    const DISTRICT_VILLAGE_COORDS = {
+      // Köyler & Beldeler
+      "garipce": { coords: [40.1906, 32.2152], level: "village", label: "Garipçe" },
+      "ahmetce": { coords: [39.58, 26.35], level: "village", label: "Ahmetçe" },
+      "ibrahimaga": { coords: [38.6322, 28.6689], level: "village", label: "İbrahimağa" },
+      "kavakli": { coords: [41.6556, 27.1719], level: "village", label: "Kavaklı" },
+      "akoren": { coords: [41.7023, 27.5604], level: "village", label: "Akören" },
+      "kocapinar": { coords: [39.6144, 29.0776], level: "village", label: "Kocapınar" },
+      "barla": { coords: [38.0191, 30.7816], level: "village", label: "Barla" },
+      "devecik": { coords: [39.1630, 40.8575], level: "village", label: "Devecik" },
+      "saraykoy": { coords: [37.8984, 32.3990], level: "village", label: "Sarayköy" },
+      "sandal": { coords: [37.1770, 34.7805], level: "village", label: "Sandal" },
+      // İlçeler
+      "hendek": { coords: [40.80, 30.75], level: "district", label: "Hendek" },
+      "ayvacik": { coords: [39.60, 26.40], level: "district", label: "Ayvacık" },
+      "gudul": { coords: [40.21, 32.24], level: "district", label: "Güdül" },
+      "hacilar": { coords: [38.64, 35.45], level: "district", label: "Hacılar" },
+      "havran": { coords: [39.56, 27.10], level: "district", label: "Havran" },
+      "koycegiz": { coords: [36.96, 28.68], level: "district", label: "Köyceğiz" },
+      "beysehir": { coords: [37.68, 31.72], level: "district", label: "Beyşehir" },
+      "meram": { coords: [37.8680, 32.4947], level: "district", label: "Meram" },
+      "selcuklu": { coords: [37.8769, 32.4874], level: "district", label: "Selçuklu" },
+      "golbasi": { coords: [39.7925, 32.8067], level: "district", label: "Gölbaşı" },
+      "dosemealti": { coords: [37.0230, 30.6013], level: "district", label: "Döşemealtı" },
+      "gazipasa": { coords: [36.2683, 32.3175], level: "district", label: "Gazipaşa" },
+      "gokceada": { coords: [40.2004, 25.9085], level: "district", label: "Gökçeada" },
+      "sariveliler": { coords: [36.6985, 32.6182], level: "district", label: "Sarıveliler" },
+      "carsamba": { coords: [41.1983, 36.7270], level: "district", label: "Çarşamba" },
+      "karamursel": { coords: [40.6913, 29.6166], level: "district", label: "Karamürsel" },
+      "ciftlikkoy": { coords: [40.6645, 29.3229], level: "district", label: "Çiftlikköy" },
+      "tarsus": { coords: [36.9165, 34.8951], level: "district", label: "Tarsus" },
+      "kula": { coords: [38.5469, 28.6474], level: "district", label: "Kula" },
+      "pinarhisar": { coords: [41.6255, 27.5158], level: "district", label: "Pınarhisar" },
+      "harmancik": { coords: [39.6772, 29.1538], level: "district", label: "Harmancık" },
+      "egirdir": { coords: [37.8176, 30.8684], level: "district", label: "Eğirdir" },
+      "karliova": { coords: [39.2946, 41.0102], level: "district", label: "Karlıova" },
+      "eyup": { coords: [41.0478, 28.9327], level: "district", label: "Eyüpsultan" },
+      "eyupsultan": { coords: [41.0478, 28.9327], level: "district", label: "Eyüpsultan" },
+      "urla": { coords: [38.32, 26.76], level: "district", label: "Urla" },
+      "seferihisar": { coords: [38.20, 26.84], level: "district", label: "Seferihisar" },
+      "iznik": { coords: [40.43, 29.72], level: "district", label: "İznik" },
+      "orhangazi": { coords: [40.49, 29.31], level: "district", label: "Orhangazi" },
+      "mudanya": { coords: [40.37, 28.88], level: "district", label: "Mudanya" },
+      "bodrum": { coords: [37.04, 27.43], level: "district", label: "Bodrum" },
+      "fethiye": { coords: [36.62, 29.12], level: "district", label: "Fethiye" },
+      "datca": { coords: [36.73, 27.69], level: "district", label: "Datça" },
+      "milas": { coords: [37.31, 27.78], level: "district", label: "Milas" },
+      "kas": { coords: [36.20, 29.64], level: "district", label: "Kaş" },
+      "kalkan": { coords: [36.26, 29.41], level: "district", label: "Kalkan" },
+      "alanya": { coords: [36.54, 32.00], level: "district", label: "Alanya" },
+      "manavgat": { coords: [36.79, 31.44], level: "district", label: "Manavgat" },
+      "didim": { coords: [37.38, 27.27], level: "district", label: "Didim" },
+      "kusadasi": { coords: [37.86, 27.26], level: "district", label: "Kuşadası" },
+      "cesme": { coords: [38.32, 26.30], level: "district", label: "Çeşme" },
+      "karaburun": { coords: [38.64, 26.51], level: "district", label: "Karaburun" },
+      "dikili": { coords: [39.07, 26.89], level: "district", label: "Dikili" },
+      "bergama": { coords: [39.12, 27.18], level: "district", label: "Bergama" },
+      "edremit": { coords: [39.59, 27.02], level: "district", label: "Edremit" },
+      "burhaniye": { coords: [39.50, 26.97], level: "district", label: "Burhaniye" },
+      "geyve": { coords: [40.51, 30.29], level: "district", label: "Geyve" },
+      "sapanca": { coords: [40.69, 30.26], level: "district", label: "Sapanca" },
+      "tarakli": { coords: [40.40, 30.45], level: "district", label: "Taraklı" },
+      "nallihan": { coords: [40.18, 31.35], level: "district", label: "Nallıhan" },
+      "beypazari": { coords: [40.17, 31.92], level: "district", label: "Beypazarı" },
+      "cubuk": { coords: [40.24, 33.03], level: "district", label: "Çubuk" },
+      "haymana": { coords: [39.43, 32.50], level: "district", label: "Haymana" },
+      "polatli": { coords: [39.58, 32.14], level: "district", label: "Polatlı" }
+    };
+
+    // 3. Kademe: 81 Vilayet Merkezi (Yalnızca İl Girildiyse veya İlçe/Köy Henüz Çözülmediyse)
+    const PROVINCE_COORDS = {
       "adana": [37.00, 35.32], "adiyaman": [37.76, 38.27], "afyon": [38.76, 30.54], "afyonkarahisar": [38.76, 30.54],
       "agri": [39.72, 43.05], "amasya": [40.65, 35.83], "ankara": [39.93, 32.85], "antalya": [36.89, 30.71],
       "artvin": [41.18, 41.82], "aydin": [37.85, 27.84], "balikesir": [39.65, 27.88], "bilecik": [40.14, 29.98],
@@ -1781,22 +1927,198 @@
       "karabuk": [41.20, 32.63], "kilis": [36.72, 37.12], "osmaniye": [37.07, 36.25], "duzce": [40.84, 31.16]
     };
 
-    function getCoordsFromHavza(text) {
-      if (!text) return [39.1 + (Math.random() - 0.5) * 0.1, 35.3 + (Math.random() - 0.5) * 0.1];
-      const clean = text.toLowerCase()
-        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
-        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
-        .replace(/[^a-z0-9]/g, ' ');
-      const words = clean.split(/\s+/).filter(Boolean);
-      for (const w of words) {
-        if (HAVZA_COORDS[w]) {
-          const base = HAVZA_COORDS[w];
-          const jitterLat = (Math.random() - 0.5) * 0.03;
-          const jitterLng = (Math.random() - 0.5) * 0.03;
-          return [base[0] + jitterLat, base[1] + jitterLng];
+    // Sabit (Deterministik) Mahremiyet Sapması: Sayfa yenilendikçe noktalar zıplamaz, parsel ifşa olmaz
+    function deterministicJitter(seedStr, level) {
+      let hash = 2166136261;
+      const s = String(seedStr || "imc");
+      for (let i = 0; i < s.length; i++) {
+        hash ^= s.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const angle = ((hash >>> 0) % 360) * (Math.PI / 180);
+      const radiusFactor = 0.35 + (((hash >>> 8) & 0xff) / 255) * 0.65;
+      const maxDeg = level === "village" ? 0.0045 : (level === "district" ? 0.011 : (level === "city" ? 0.022 : 0.08));
+      return [
+        Math.sin(angle) * maxDeg * radiusFactor,
+        Math.cos(angle) * maxDeg * radiusFactor
+      ];
+    }
+
+    // İstemci Tarafı Önbellekli Otomatik Köy/İlçe Çözümleyici (Yeni girilen bilinmeyen köyler için)
+    const GEO_CACHE_KEY = "imc_geo_cache_v1";
+    function loadGeoCache() {
+      try { return JSON.parse(localStorage.getItem(GEO_CACHE_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function saveGeoCache(cache) {
+      try { localStorage.setItem(GEO_CACHE_KEY, JSON.stringify(cache)); } catch (e) {}
+    }
+
+    const pendingGeoQueue = [];
+    const queuedGeoKeys = new Set();
+    let isGeoWorkerRunning = false;
+
+    function queueLiveGeocode(cleanTarget, normKey, levelHint) {
+      if (!cleanTarget || !normKey || queuedGeoKeys.has(normKey)) return;
+      queuedGeoKeys.add(normKey);
+      pendingGeoQueue.push({ cleanTarget, normKey, levelHint });
+      if (!isGeoWorkerRunning) processGeoQueue();
+    }
+
+    async function processGeoQueue() {
+      if (isGeoWorkerRunning) return;
+      isGeoWorkerRunning = true;
+      const cache = loadGeoCache();
+
+      while (pendingGeoQueue.length > 0) {
+        const job = pendingGeoQueue.shift();
+        if (cache[job.normKey]) continue;
+
+        const queryStr = job.cleanTarget
+          .replace(/[\/\-|]+/g, ', ')
+          .replace(/\b(köyü|koyu|mahallesi|mah\.?|ilçesi|ilcesi)\b/gi, '')
+          .replace(/\s+/g, ' ')
+          .trim() + ", Türkiye";
+
+        try {
+          const resp = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=tr&q=" + encodeURIComponent(queryStr));
+          if (resp.ok) {
+            const arr = await resp.json();
+            if (Array.isArray(arr) && arr.length > 0) {
+              const lat = parseFloat(arr[0].lat);
+              const lng = parseFloat(arr[0].lon);
+              if (!isNaN(lat) && !isNaN(lng)) {
+                cache[job.normKey] = { coords: [lat, lng], level: job.levelHint || "village" };
+                saveGeoCache(cache);
+                // İlgili noktaların koordinatlarını güncelle ve haritayı tazele
+                let updated = false;
+                currentRenderedPoints.forEach(pt => {
+                  if (pt._geoNormKey === job.normKey) {
+                    const jit = deterministicJitter(pt.rumuz + "|" + pt.cleanTarget, job.levelHint || "village");
+                    pt.lat = lat + jit[0];
+                    pt.lng = lng + jit[1];
+                    pt.geoLevel = job.levelHint || "village";
+                    updated = true;
+                  }
+                });
+                if (updated) renderPoints(currentRenderedPoints);
+              }
+            }
+          }
+        } catch (err) {
+          // Ağ hatasında sessizce mevcut il/ilçe konumunu korur
+        }
+        await new Promise(r => setTimeout(r, 1100));
+      }
+      isGeoWorkerRunning = false;
+    }
+
+    // Hedef Havzayı Çözümle (Önce Sunucu Koordinatı -> Sonra Bileşik Köy -> Sağdan Sola Köy/İlçe -> Önbellek -> İl)
+    function resolvePointGeo(item) {
+      const cleanTarget = stripIkamet(item.havza || "");
+      const norm = normalizeGeoText(cleanTarget);
+      const rawParts = cleanTarget
+        .split(/[\/,\-|]+/)
+        .map(s => s.replace(/\b(köyü|koyu|mahallesi|mah\.?|ilçesi|ilcesi|merkez|arası|arasi|gibi|sehirler|şehirler|türkiye|turkiye)\b/gi, '').trim())
+        .filter(Boolean);
+
+      // Etiket çıkarımı
+      let inferredLevel = rawParts.length >= 3 ? "village" : (rawParts.length === 2 ? "district" : "city");
+      let shortLabel = rawParts.length > 0 ? rawParts[rawParts.length - 1] : cleanTarget;
+      let subLabel = rawParts.length >= 2 ? rawParts[rawParts.length - 2] : "";
+
+      if (/henuz karar|karar vermedik|belirsiz/i.test(norm) || !norm) {
+        const jit = deterministicJitter(item.rumuz, "undecided");
+        return {
+          lat: 39.1 + jit[0], lng: 35.3 + jit[1],
+          level: "undecided", label: "Havza Arayışı", sub: "",
+          cleanTarget: cleanTarget || "Belirtilen Havza", normKey: norm
+        };
+      }
+
+      // 0. Sunucudan (Google Apps Script) doğrudan çözülmüş enlem/boylam geldiyse kullan
+      const srvLat = parseFloat(item.lat);
+      const srvLng = parseFloat(item.lng);
+      if (!isNaN(srvLat) && !isNaN(srvLng) && srvLat > 35 && srvLat < 43 && srvLng > 25 && srvLng < 46) {
+        const lvl = item.geoLevel || inferredLevel;
+        const jit = deterministicJitter(item.rumuz + "|" + cleanTarget, lvl);
+        return {
+          lat: srvLat + jit[0], lng: srvLng + jit[1],
+          level: lvl, label: shortLabel, sub: subLabel,
+          cleanTarget, normKey: norm
+        };
+      }
+
+      // 1. Bileşik Köy/Havza Kütüğü
+      for (const key in SPECIFIC_COORDS) {
+        const tokens = key.split(" ");
+        if (tokens.every(t => norm.includes(t))) {
+          const hit = SPECIFIC_COORDS[key];
+          const jit = deterministicJitter(item.rumuz + "|" + cleanTarget, hit.level);
+          return {
+            lat: hit.coords[0] + jit[0], lng: hit.coords[1] + jit[1],
+            level: hit.level, label: hit.label, sub: hit.sub || subLabel,
+            cleanTarget, normKey: norm
+          };
         }
       }
-      return [39.1 + (Math.random() - 0.5) * 0.5, 35.3 + (Math.random() - 0.5) * 0.5];
+
+      // 2. Yerel Önbellek (Daha önce Nominatim ile çözülmüş yeni köyler)
+      const geoCache = loadGeoCache();
+      if (geoCache[norm] && Array.isArray(geoCache[norm].coords)) {
+        const hit = geoCache[norm];
+        const jit = deterministicJitter(item.rumuz + "|" + cleanTarget, hit.level || inferredLevel);
+        return {
+          lat: hit.coords[0] + jit[0], lng: hit.coords[1] + jit[1],
+          level: hit.level || inferredLevel, label: shortLabel, sub: subLabel,
+          cleanTarget, normKey: norm
+        };
+      }
+
+      // 3. Sağdan Sola (En Özelden Genele: Köy -> İlçe) Eşleştirme
+      const words = norm.split(/\s+/).filter(Boolean);
+      for (let i = words.length - 1; i >= 0; i--) {
+        const w = words[i];
+        if (DISTRICT_VILLAGE_COORDS[w]) {
+          const hit = DISTRICT_VILLAGE_COORDS[w];
+          const jit = deterministicJitter(item.rumuz + "|" + cleanTarget, hit.level);
+          // Eğer 3+ parça (köy) girilmiş ama sadece ilçe eşleştiyse, arka planda köyü de çöz
+          if (rawParts.length >= 3 && hit.level === "district") {
+            queueLiveGeocode(cleanTarget, norm, "village");
+          }
+          return {
+            lat: hit.coords[0] + jit[0], lng: hit.coords[1] + jit[1],
+            level: hit.level, label: hit.label, sub: subLabel && normalizeGeoText(subLabel) !== w ? subLabel : "",
+            cleanTarget, normKey: norm
+          };
+        }
+      }
+
+      // 4. Vilayet Merkezi Eşleştirmesi (ve eğer ilçe/köy bilgisi de varsa arka planda otomatik çözümle)
+      for (let i = words.length - 1; i >= 0; i--) {
+        const w = words[i];
+        if (PROVINCE_COORDS[w]) {
+          const base = PROVINCE_COORDS[w];
+          const hasMoreSpecific = rawParts.length >= 2 && !/^(merkez|turkiye)$/i.test(normalizeGeoText(rawParts[rawParts.length - 1]));
+          if (hasMoreSpecific) {
+            queueLiveGeocode(cleanTarget, norm, rawParts.length >= 3 ? "village" : "district");
+          }
+          const jit = deterministicJitter(item.rumuz + "|" + cleanTarget, "city");
+          return {
+            lat: base[0] + jit[0], lng: base[1] + jit[1],
+            level: "city", label: rawParts[0] || cleanTarget, sub: "",
+            cleanTarget, normKey: norm
+          };
+        }
+      }
+
+      // 5. Hiç eşleşmeyen yeni bir köy/ilçe adı (ör. tek başına köy/ilçe yazıldıysa) -> Canlı çözümle
+      queueLiveGeocode(cleanTarget, norm, inferredLevel);
+      const jit = deterministicJitter(item.rumuz + "|" + cleanTarget, "city");
+      return {
+        lat: 39.1 + jit[0], lng: 35.3 + jit[1],
+        level: "city", label: shortLabel, sub: subLabel,
+        cleanTarget, normKey: norm
+      };
     }
 
     function escapePopupHtml(str) {
@@ -1900,13 +2222,88 @@
       return res;
     }
 
+    // Yakınlaştırmaya (Zoom) Duyarlı İlçe ve Köy Etiket Katmanı
+    function updateZoomLabels() {
+      zoomLabelsGroup.clearLayers();
+      const z = map.getZoom();
+
+      const scaleBadge = document.getElementById('zoom-scale-badge');
+      if (scaleBadge) {
+        if (z <= 7) scaleBadge.textContent = 'Ölçek: Türkiye Geneli';
+        else if (z <= 10) scaleBadge.textContent = 'Ölçek: İlçe Havzaları';
+        else scaleBadge.textContent = 'Ölçek: Köy & Mahalle';
+      }
+
+      if (z < 8 || !currentRenderedPoints.length) return;
+
+      const bounds = map.getBounds().pad(0.15);
+      const grouped = new Map();
+
+      currentRenderedPoints.forEach(pt => {
+        if (!bounds.contains([pt.lat, pt.lng])) return;
+        if (pt.geoLevel === "undecided") return;
+
+        // Zoom 8-10: İlçe ölçeği (ilçe ve köy noktaları ilçe/havza etiketiyle görünür)
+        // Zoom 11+: Köy & Mahalle ölçeği (girilen köyler hususî koyu etiketle görünür)
+        if (z < 11 && pt.geoLevel === "city") return;
+
+        const isVillageMode = z >= 11 && pt.geoLevel === "village";
+        const displayLabel = isVillageMode
+          ? pt.geoLabel
+          : (pt.geoLevel === "village" && pt.geoSub ? pt.geoSub : pt.geoLabel);
+        const displaySub = isVillageMode ? pt.geoSub : "";
+        if (!displayLabel) return;
+
+        const key = (isVillageMode ? "v:" : "d:") + normalizeGeoText(displayLabel);
+        if (!grouped.has(key)) {
+          grouped.set(key, {
+            latSum: pt.lat,
+            lngSum: pt.lng,
+            count: 1,
+            label: displayLabel,
+            sub: displaySub,
+            isVillage: isVillageMode
+          });
+        } else {
+          const g = grouped.get(key);
+          g.latSum += pt.lat;
+          g.lngSum += pt.lng;
+          g.count += 1;
+        }
+      });
+
+      grouped.forEach(g => {
+        const avgLat = g.latSum / g.count;
+        const avgLng = g.lngSum / g.count;
+        const countBadge = g.count > 1 ? ` (${g.count})` : "";
+        const subHtml = g.sub ? `<span class="imc-geo-label-sub">· ${escapePopupHtml(g.sub)}</span>` : "";
+        const cls = g.isVillage ? "imc-geo-label imc-geo-label--village" : "imc-geo-label";
+
+        const labelIcon = L.divIcon({
+          className: "",
+          html: `<div class="${cls}">${escapePopupHtml(g.label)}${countBadge}${subHtml}</div>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
+        });
+
+        L.marker([avgLat, avgLng], {
+          icon: labelIcon,
+          interactive: false,
+          keyboard: false
+        }).addTo(zoomLabelsGroup);
+      });
+    }
+
+    map.on('zoomend moveend', updateZoomLabels);
+
     // Yüksek Grafik Dilli Mimari İşaretçiler (Çift Halka: Slate-Blue Halka + Beyaz Çekirdek)
     function renderPoints(points) {
+      currentRenderedPoints = points;
       markersGroup.clearLayers();
       points.forEach(pt => {
         // Dış Işıma / Hare
         L.circleMarker([pt.lat, pt.lng], {
-          radius: 14,
+          radius: pt.geoLevel === "village" ? 13 : 14,
           fillColor: "#334e68",
           color: "#627d98",
           weight: 1.5,
@@ -1923,6 +2320,13 @@
           opacity: 1,
           fillOpacity: 1
         }).addTo(markersGroup);
+
+        const tipLabel = pt.cleanTarget ? `${pt.rumuz} — ${pt.cleanTarget}` : pt.rumuz;
+        marker.bindTooltip(escapePopupHtml(tipLabel), {
+          direction: "top",
+          offset: [0, -8],
+          className: "imc-hover-tip"
+        });
 
         const popupContent = `
           <div class="map-popup-header">${escapePopupHtml(pt.rumuz)}</div>
@@ -1942,6 +2346,9 @@
 
         marker.bindPopup(popupContent);
       });
+
+      // Yakınlaştırma Etiketlerini Güncelle
+      updateZoomLabels();
 
       // Sayaç Güncelle
       const countEl = document.getElementById('point-count');
@@ -1968,15 +2375,20 @@
             if (result && result.success && Array.isArray(result.data)) {
               const livePoints = [];
               result.data.forEach(item => {
-                const coords = getCoordsFromHavza(item.havza);
+                const geo = resolvePointGeo(item);
                 const meskenParsed = parseMeskenDetails(item.mesken);
                 const notParsed = parseNotDetails(item.not);
                 const zanaatParsed = parseZanaatDetails(item.zanaat);
 
                 const dynPoint = {
                   rumuz: item.rumuz,
-                  lat: coords[0],
-                  lng: coords[1],
+                  lat: geo.lat,
+                  lng: geo.lng,
+                  geoLevel: geo.level,
+                  geoLabel: geo.label,
+                  geoSub: geo.sub,
+                  cleanTarget: geo.cleanTarget,
+                  _geoNormKey: geo.normKey,
                   target: item.havza || "Belirtilen Havza",
                   household: meskenParsed.household,
                   arsa: meskenParsed.arsa,
