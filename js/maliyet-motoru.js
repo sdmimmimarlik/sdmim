@@ -921,6 +921,58 @@
       successBanner.style.display = "block";
     }
 
+    // Sıkı form doğrulama kalkanı: geçerli e-posta ve telefon yazmayan formu gönderemez
+    var inquiryForm = document.getElementById("maliyetInquiryForm");
+    if (inquiryForm) {
+      var inqName = document.getElementById("inqName");
+      var inqPhone = document.getElementById("inqPhone");
+      var inqEmail = document.getElementById("inqEmail");
+      var errBanner = document.getElementById("formErrorBanner");
+
+      var showFormErr = function (msg, focusEl) {
+        if (errBanner) {
+          errBanner.textContent = msg;
+          errBanner.style.display = "block";
+        }
+        if (focusEl) focusEl.focus();
+      };
+      var clearFormErr = function () {
+        if (errBanner) {
+          errBanner.textContent = "";
+          errBanner.style.display = "none";
+        }
+      };
+
+      [inqName, inqPhone, inqEmail].forEach(function (el) {
+        if (el) el.addEventListener("input", clearFormErr);
+      });
+
+      inquiryForm.addEventListener("submit", function (e) {
+        clearFormErr();
+        var nameVal = inqName ? inqName.value.trim() : "";
+        var phoneRaw = inqPhone ? inqPhone.value.trim() : "";
+        var phoneDigits = phoneRaw.replace(/\D/g, "");
+        var emailVal = inqEmail ? inqEmail.value.trim() : "";
+        var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
+
+        if (nameVal.length < 2) {
+          e.preventDefault();
+          showFormErr("Lütfen adınızı ve soyadınızı eksiksiz giriniz.", inqName);
+          return;
+        }
+        if (!phoneRaw || /[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(phoneRaw) || phoneDigits.length < 10) {
+          e.preventDefault();
+          showFormErr("Lütfen en az 10 haneli geçerli bir telefon numarası giriniz (Örn: +90 5XX XXX XX XX).", inqPhone);
+          return;
+        }
+        if (!emailVal || !emailOk) {
+          e.preventDefault();
+          showFormErr("Lütfen geçerli bir e-posta adresi giriniz (Örn: adiniz@alanadi.com).", inqEmail);
+          return;
+        }
+      });
+    }
+
     // Initial render
     detailToggleBtn.textContent = T.detailClosed;
     updateAll(false);

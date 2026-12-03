@@ -297,11 +297,11 @@
             <input type="text" id="inqName" name="Ad_Soyad" class="cost-text-input" placeholder="Adınız ve Soyadınız" required>
           </div>
           <div class="cost-form-group">
-            <label for="inqPhone">Telefon *</label>
-            <input type="tel" id="inqPhone" name="Telefon" class="cost-text-input" placeholder="+90 5XX XXX XX XX" required>
+            <label for="inqPhone">Telefon * <span style="font-weight:300; color:#777;">(Zorunlu)</span></label>
+            <input type="tel" id="inqPhone" name="Telefon" class="cost-text-input" placeholder="+90 5XX XXX XX XX" minlength="10" pattern="[0-9+\-\s\(\)]{10,22}" title="Lütfen en az 10 haneli geçerli bir telefon numarası giriniz." required>
           </div>
           <div class="cost-form-group">
-            <label for="inqEmail">E-Posta Adresi * <span style="font-weight:300; color:#777;">(İcmal kopyası bu adrese de iletilir)</span></label>
+            <label for="inqEmail">E-Posta Adresi * <span style="font-weight:300; color:#777;">(Zorunlu — İcmal kopyası bu adrese iletilir)</span></label>
             <input type="email" id="inqEmail" name="email" class="cost-text-input" placeholder="eposta@adresiniz.com" required>
           </div>
           <div class="cost-form-group">
@@ -321,6 +321,8 @@
           <input type="checkbox" name="KVKK_ve_Ihtirazi_Kayit_Onayi" value="okudum_onayliyorum" required>
           <span><strong>KVKK Aydınlatma ve Hukukî Bilgilendirme Onayı:</strong> Bu form vasıtasıyla paylaştığım ad soyad, telefon, e-posta ve proje bilgilerimin; 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) çerçevesinde yalnızca ön maliyet icmalinin tarafıma iletilmesi ve proje talebimin değerlendirilmesi maksadıyla SDMIM (Dr. Mimar Serkan Duman) tarafından işlenmesini kabul ediyorum. Ayrıca bu hesaplamanın yalnızca fikir verme maksatlı yaklaşık bir ön tahmin olduğunu ve bağlayıcı teklif hükmü taşımadığını okudum, onaylıyorum.</span>
         </label>
+
+        <div id="formErrorBanner" role="alert" style="display:none; margin-bottom:16px; padding:13px 16px; background:#fdeeee; border:1px solid #e7b5b5; border-radius:7px; color:#8b1e1e; font-size:13.5px;"></div>
 
         <div id="formSuccessBanner" style="display:none; margin-bottom:16px; padding:14px 16px; background:#edf7ee; border:1px solid #b9dfbe; border-radius:7px; color:#1f5c28; font-size:13.5px;">
           <strong>İcmaliniz başarıyla iletildi.</strong> Ön maliyet özetiniz hem SDMIM ofisine hem de belirttiğiniz e-posta adresine gönderilmiştir.
@@ -412,6 +414,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=20261130"></script>
-  <script src="js/maliyet-motoru.js?v=20261203h"></script>
+  <script src="js/maliyet-motoru.js?v=20261203i"></script>
 </body>
 </html>
