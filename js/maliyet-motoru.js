@@ -74,10 +74,8 @@
         temel_demir: "Temel inşaat demiri ve işçiliği",
         temel_kalip: "Temel kalıp ve döküm işçiliği",
         temel_yalitim: "Temel su ve ısı yalıtımı + drenaj",
-        toprak_temin: "Uygun toprak / malzeme temini, eleme ve nakliye",
-        stabilizator: "Stabilizatör / bağlayıcı (kireç, alçı, mineral katkı)",
-        duvar_kalip: "Duvar kalıp sistemi kurulumu / amortismanı",
-        duvar_iscilik: "Toprak sıkıştırma / örme ustalık işçiliği",
+        duvar_ana: "Taşıyıcı fıtrî dış duvar sistemi (klasik betonarme duvar × 2,5 bazında; malzeme, kalıp ve işçilik dahil)",
+        ara_doseme: "İki katlı yapı ara kat döşemesi (ahşap/betonarme karkas)",
         hatil_icduvar: "Deprem kuşağı, hatıl, lento ve iç bölme duvarları",
         cati_karkas: "Ahşap / çelik taşıyıcı çatı karkası",
         cati_yalitim: "Çatı ısı, buhar ve su yalıtımı",
@@ -268,25 +266,23 @@
 
   // Baz kalem tanımları (tüm baz birim fiyatlar USD cinsindendir; Orta–Üst SDMIM + Rammed Earth + Düz Arsa referansı)
   var ITEM_DEFS = [
-    // 1. Zemin ve Temel (kaba)
+    // 1. Zemin ve Radye Temel (kaba) — temelAlani = (netAlan * 1.10) / floors
     { id: "hafriyat", group: "temel", category: "shell", unit: "m3", baseUsd: 8.5, qtyFn: function (g) { return Math.round(g.footprint * (1.1 + g.slopeExtra)); } },
-    { id: "grobeton", group: "temel", category: "shell", unit: "m3", baseUsd: 88, qtyFn: function (g) { return round1(g.footprint * 1.12 * 0.10); } },
-    { id: "temel_beton", group: "temel", category: "shell", unit: "m3", baseUsd: 108, qtyFn: function (g) { return round1(g.footprint * 1.12 * (g.floors === 2 ? 0.52 : 0.40)); } },
-    { id: "temel_demir", group: "temel", category: "shell", unit: "ton", baseUsd: 780, qtyFn: function (g) { return round1(g.footprint * 1.12 * (g.floors === 2 ? 0.52 : 0.40) * 0.085); } },
-    { id: "temel_kalip", group: "temel", category: "shell", unit: "m2", baseUsd: 28, qtyFn: function (g) { return Math.round(g.perimeter * 1.3 + g.footprint * 0.35); } },
-    { id: "temel_yalitim", group: "temel", category: "shell", unit: "m2", baseUsd: 22, qtyFn: function (g) { return Math.round(g.footprint * 1.15 + g.perimeter * 0.8); } },
+    { id: "grobeton", group: "temel", category: "shell", unit: "m3", baseUsd: 88, qtyFn: function (g) { return round1(g.footprint * 0.10); } },
+    { id: "temel_beton", group: "temel", category: "shell", unit: "m3", baseUsd: 108, qtyFn: function (g) { return round1(g.footprint * (g.floors === 2 ? 0.50 : 0.40)); } },
+    { id: "temel_demir", group: "temel", category: "shell", unit: "ton", baseUsd: 780, qtyFn: function (g) { return round1(g.footprint * (g.floors === 2 ? 0.50 : 0.40) * 0.085); } },
+    { id: "temel_kalip", group: "temel", category: "shell", unit: "m2", baseUsd: 28, qtyFn: function (g) { return Math.round(g.perimeter * 0.8 + g.footprint * 0.25); } },
+    { id: "temel_yalitim", group: "temel", category: "shell", unit: "m2", baseUsd: 22, qtyFn: function (g) { return Math.round(g.footprint * 1.10 + g.perimeter * 0.6); } },
 
-    // 2. Toprak / Taşıyıcı Duvar (kaba)
-    { id: "toprak_temin", group: "duvar", category: "shell", unit: "m3", baseUsd: 26, qtyFn: function (g) { return Math.round(g.wallVol * 1.35); }, sysMult: { rammed: 1.0, adobe: 1.15, alker: 1.20, stonewood: 1.65 } },
-    { id: "stabilizator", group: "duvar", category: "shell", unit: "ton", baseUsd: 165, qtyFn: function (g) { return round1(g.wallVol * 0.14); }, sysMult: { rammed: 1.0, adobe: 0.70, alker: 1.35, stonewood: 0.90 } },
-    { id: "duvar_kalip", group: "duvar", category: "shell", unit: "m2", baseUsd: 38, qtyFn: function (g) { return Math.round(g.netExtWall * 2); }, sysMult: { rammed: 1.0, adobe: 0.25, alker: 0.45, stonewood: 0.30 } },
-    { id: "duvar_iscilik", group: "duvar", category: "shell", unit: "m3", baseUsd: 190, qtyFn: function (g) { return round1(g.wallVol); }, sysMult: { rammed: 1.0, adobe: 0.88, alker: 0.95, stonewood: 1.12 } },
-    { id: "hatil_icduvar", group: "duvar", category: "shell", unit: "m2", baseUsd: 56, qtyFn: function (g) { return Math.round(g.intWall + g.perimeter * 0.65 * g.floors); } },
+    // 2. Taşıyıcı Fıtrî Duvar Sistemi (kaba) — 3x3m klasik betonarme karkas (40x40 kolon + kiriş + tuğla dolgu = ~$64/m²) × 2,5 = $160/duvar m²
+    { id: "duvar_ana", group: "duvar", category: "shell", unit: "m2", baseUsd: 160, qtyFn: function (g) { return Math.round(g.netExtWall); } },
+    { id: "ara_doseme", group: "duvar", category: "shell", unit: "m2", baseUsd: 120, qtyFn: function (g) { return g.floors === 2 ? Math.round(g.footprint) : 0; } },
+    { id: "hatil_icduvar", group: "duvar", category: "shell", unit: "m2", baseUsd: 60, qtyFn: function (g) { return Math.round(g.intWall + g.perimeter * 0.5 * g.floors); } },
 
-    // 3. Çatı (kaba)
-    { id: "cati_karkas", group: "cati", category: "shell", unit: "m2", baseUsd: 68, qtyFn: function (g) { return Math.round(g.roofArea); } },
-    { id: "cati_yalitim", group: "cati", category: "shell", unit: "m2", baseUsd: 36, qtyFn: function (g) { return Math.round(g.roofArea); } },
-    { id: "cati_kaplama", group: "cati", category: "shell", unit: "m2", baseUsd: 46, qtyFn: function (g) { return Math.round(g.roofArea); } },
+    // 3. Klasik Kırma Ahşap Çatı (kaba) — toplam $115 / çatı m²
+    { id: "cati_karkas", group: "cati", category: "shell", unit: "m2", baseUsd: 55, qtyFn: function (g) { return Math.round(g.roofArea); } },
+    { id: "cati_yalitim", group: "cati", category: "shell", unit: "m2", baseUsd: 25, qtyFn: function (g) { return Math.round(g.roofArea); } },
+    { id: "cati_kaplama", group: "cati", category: "shell", unit: "m2", baseUsd: 35, qtyFn: function (g) { return Math.round(g.roofArea); } },
 
     // 4. Doğrama (ince)
     { id: "pencere", group: "dograma", category: "finish", unit: "m2", baseUsd: 320, qtyFn: function (g) { return Math.round(g.area * 0.22); } },
@@ -304,10 +300,16 @@
     { id: "banyo", group: "ince", category: "finish", unit: "adet", baseUsd: 3300, qtyFn: function (g) { return g.area < 90 ? 1 : (g.area < 175 ? 2 : 3); } },
     { id: "ic_kapi", group: "ince", category: "finish", unit: "adet", baseUsd: 420, qtyFn: function (g) { return Math.max(4, Math.round(g.area / 18)); } },
 
-    // 7. Dolaylı Giderler (% bazlı)
-    { id: "santiye", group: "dolayli", category: "indirect", unit: "pct", isPercent: true, basePct: 8 },
-    { id: "proje", group: "dolayli", category: "indirect", unit: "pct", isPercent: true, basePct: 10 }
+    // 7. Dolaylı Giderler (Tasarım/Proje brüt m² bazlı sabit + Şantiye % + Çalışma Modeli %)
+    { id: "proje", group: "dolayli", category: "indirect", unit: "m2", baseUsd: 85, isFixedIndirect: true, qtyFn: function (g) { return Math.round(g.grossArea); } },
+    { id: "santiye", group: "dolayli", category: "indirect", unit: "pct", isPercent: true, basePct: 8 }
   ];
+
+  var WORK_MODEL_PCT = {
+    anahtar: { pct: 40, label: "1. Anahtar Teslim" },
+    organizasyon: { pct: 20, label: "2. Şantiye Organizasyonu" },
+    danismanlik: { pct: 5, label: "3. Danışmanlık & Müşavirlik" }
+  };
 
   var LEVEL_MULT = {
     sade: { shell: 0.90, finish: 0.70 },
@@ -366,15 +368,16 @@
     var T = I18N[lang] || I18N.tr;
 
     var state = {
-      area: 120,
+      area: 100,
       system: "rammed",
       floors: 1,
       wallCm: 50,
       level: "sdmim",
       site: "duz",
       scope: "anahtar",
+      workModel: "anahtar",
       prefNote: "",
-      currency: lang === "tr" ? "TRY" : "USD",
+      currency: "USD",
       usdTry: DEFAULT_USD_TRY,
       eurUsd: DEFAULT_EUR_USD,
       rateIsLive: false,
@@ -382,18 +385,32 @@
       overrides: loadOverrides()
     };
 
+    // Ofis kontrolü için ?detay=1 varsa kalem cetvelini görünür yap
+    var officeDetailSection = document.getElementById("officeDetailSection");
+    if (officeDetailSection && window.location.search.indexOf("detay=1") !== -1) {
+      officeDetailSection.style.display = "block";
+    }
+
     // DOM refs
     var areaRange = document.getElementById("areaRange");
     var areaInput = document.getElementById("areaInput");
     var areaPill = document.getElementById("areaPill");
+    var grossHintEl = document.getElementById("grossHintText");
     var floorsSelect = document.getElementById("floorsSelect");
     var scopeSelect = document.getElementById("scopeSelect");
+    var includeFinishCheck = document.getElementById("includeFinishCheck");
+    var finishCard = document.getElementById("finishCard");
     var prefNoteInput = document.getElementById("prefNoteInput");
     var usdRateInput = document.getElementById("usdRateInput");
     var rateStatusEl = document.getElementById("rateStatusText");
 
     var bandMainEl = document.getElementById("resBandMain");
     var bandSubEl = document.getElementById("resBandSub");
+    var modelLabelEl = document.getElementById("resModelLabel");
+    var shellBandEl = document.getElementById("resShellBand");
+    var shellSqmEl = document.getElementById("resShellSqm");
+    var finishBandEl = document.getElementById("resFinishBand");
+    var finishSqmEl = document.getElementById("resFinishSqm");
     var perSqmEl = document.getElementById("resPerSqm");
     var pointRefEl = document.getElementById("resPointRef");
     var wallVolEl = document.getElementById("resWallVol");
@@ -426,19 +443,21 @@
     }
 
     function computeGeometry() {
-      var area = Math.max(30, Math.min(2000, Number(state.area) || 120));
+      var netArea = Math.max(30, Math.min(2000, Number(state.area) || 100));
+      var grossArea = netArea * 1.10; // +%10 duvar kalınlığı eklenir (ör. 100 m² net -> 110 m² brüt)
       var floors = Number(state.floors) || 1;
       var wallM = (Number(state.wallCm) || 50) / 100;
-      var footprint = floors === 2 ? area * 0.56 : area;
+      var footprint = floors === 2 ? (grossArea / 2) : grossArea; // Tek katlı: 110 m², İki katlı: 55 m²
       var perimeter = 4.05 * Math.sqrt(footprint) * 1.12;
       var grossExtWall = perimeter * 3.0 * floors;
       var netExtWall = grossExtWall * 0.82;
-      var intWall = area * 0.85;
+      var intWall = netArea * 0.85;
       var wallVol = netExtWall * wallM;
-      var roofArea = footprint * 1.28;
+      var roofArea = footprint * 1.32; // Klasik kırma ahşap çatı (saçak + eğim payı)
       var slopeExtra = SITE_MULT[state.site].slopeExtra;
       return {
-        area: area,
+        area: netArea,
+        grossArea: grossArea,
         floors: floors,
         wallM: wallM,
         footprint: footprint,
@@ -463,7 +482,7 @@
 
       // 1) Direct items
       ITEM_DEFS.forEach(function (def) {
-        if (def.isPercent) return;
+        if (def.isPercent || def.isFixedIndirect) return;
 
         var ov = state.overrides[def.id] || {};
         var autoIncluded = state.scope === "anahtar" ? true : (def.category === "shell");
@@ -497,28 +516,40 @@
       var directUsd = shellUsd + finishUsd;
       var indirectUsd = 0;
 
-      // 2) Indirect percentage items
+      // 2) Fixed indirect (Tasarım & Proje — brüt m² bazlı, kaba/ince değişse de sabit) + % Şantiye
       ITEM_DEFS.forEach(function (def) {
-        if (!def.isPercent) return;
+        if (!def.isPercent && !def.isFixedIndirect) return;
         var ov = state.overrides[def.id] || {};
         var included = typeof ov.included === "boolean" ? ov.included : true;
-        var autoPct = def.id === "santiye" ? sit.santiyePct : def.basePct;
-        var pct = typeof ov.qty === "number" ? ov.qty : autoPct;
-        var totalUsd = included ? (directUsd * pct / 100) : 0;
-        indirectUsd += totalUsd;
-
-        rows.push({
-          def: def,
-          included: included,
-          qty: pct,
-          autoQty: autoPct,
-          unitUsd: 0,
-          autoUnitUsd: 0,
-          totalUsd: totalUsd,
-          qtyEdited: typeof ov.qty === "number",
-          priceEdited: false
-        });
+        if (def.isFixedIndirect) {
+          var autoQ = def.qtyFn(g);
+          var q = typeof ov.qty === "number" ? ov.qty : autoQ;
+          var u = typeof ov.unitUsd === "number" ? ov.unitUsd : def.baseUsd;
+          var tot = included ? q * u : 0;
+          indirectUsd += tot;
+          rows.push({
+            def: def, included: included, qty: q, autoQty: autoQ,
+            unitUsd: u, autoUnitUsd: def.baseUsd, totalUsd: tot,
+            qtyEdited: typeof ov.qty === "number", priceEdited: typeof ov.unitUsd === "number"
+          });
+        } else {
+          var autoPct = def.id === "santiye" ? sit.santiyePct : def.basePct;
+          var pct = typeof ov.qty === "number" ? ov.qty : autoPct;
+          var totalUsd = included ? (directUsd * pct / 100) : 0;
+          indirectUsd += totalUsd;
+          rows.push({
+            def: def, included: included, qty: pct, autoQty: autoPct,
+            unitUsd: 0, autoUnitUsd: 0, totalUsd: totalUsd,
+            qtyEdited: typeof ov.qty === "number", priceEdited: false
+          });
+        }
       });
+
+      // 3) Çalışma Modeli Payı: (İnşaat + Tasarım/Proje + Şantiye) üzerine %40 / %20 / %5
+      var subBeforeModel = directUsd + indirectUsd;
+      var wm = WORK_MODEL_PCT[state.workModel] || WORK_MODEL_PCT.anahtar;
+      var modelFeeUsd = subBeforeModel * (wm.pct / 100);
+      indirectUsd += modelFeeUsd;
 
       var grandUsd = directUsd + indirectUsd;
       return {
@@ -527,6 +558,8 @@
         shellUsd: shellUsd,
         finishUsd: finishUsd,
         indirectUsd: indirectUsd,
+        modelFeeUsd: modelFeeUsd,
+        workModelInfo: wm,
         grandUsd: grandUsd
       };
     }
@@ -538,23 +571,45 @@
       var sqmLowDisp = lowDisp / res.geom.area;
       var sqmHighDisp = highDisp / res.geom.area;
 
-      bandMainEl.textContent = formatMoney(lowDisp, state.currency, lang) + " – " + formatMoney(highDisp, state.currency, lang);
+      if (modelLabelEl && res.workModelInfo) {
+        modelLabelEl.textContent = "TOPLAM YAKLAŞIK BÜTÇE (" + res.workModelInfo.label.toUpperCase() + ")";
+      }
+      bandMainEl.textContent = formatMoney(lowDisp, "USD", lang) + " – " + formatMoney(highDisp, "USD", lang);
+      bandSubEl.textContent = "Baz toplam: " + formatExact(pointDisp, "USD", lang);
 
-      // Secondary USD/TRY note
-      if (state.currency === "TRY") {
-        var lowUsd = res.grandUsd * (1 - BAND_RATIO);
-        var highUsd = res.grandUsd * (1 + BAND_RATIO);
-        bandSubEl.textContent = "≈ " + formatMoney(lowUsd, "USD", lang) + " – " + formatMoney(highUsd, "USD", lang) + "  (1 USD = " + state.usdTry.toFixed(2) + " ₺)";
-      } else {
-        var lowTry = res.grandUsd * (1 - BAND_RATIO) * state.usdTry;
-        var highTry = res.grandUsd * (1 + BAND_RATIO) * state.usdTry;
-        bandSubEl.textContent = "≈ " + formatMoney(lowTry, "TRY", lang) + " – " + formatMoney(highTry, "TRY", lang);
+      // Kaba Yapı ayrı bant
+      if (shellBandEl) {
+        var sLow = res.shellUsd * (1 - BAND_RATIO);
+        var sHigh = res.shellUsd * (1 + BAND_RATIO);
+        shellBandEl.textContent = formatMoney(sLow, "USD", lang) + " – " + formatMoney(sHigh, "USD", lang);
+        if (shellSqmEl) {
+          shellSqmEl.textContent = "m² başına: " + formatExact(sLow / res.geom.area, "USD", lang) + " – " + formatExact(sHigh / res.geom.area, "USD", lang);
+        }
       }
 
-      perSqmEl.textContent = formatExact(sqmLowDisp, state.currency, lang) + " – " + formatExact(sqmHighDisp, state.currency, lang);
-      pointRefEl.textContent = formatExact(pointDisp, state.currency, lang);
-      wallVolEl.textContent = Math.round(res.geom.wallVol) + " m³";
-      roofAreaEl.textContent = Math.round(res.geom.roofArea) + " m²";
+      // İnce İşçilik ayrı bant
+      if (finishBandEl) {
+        if (res.finishUsd <= 0) {
+          finishBandEl.textContent = "Hariç Bırakıldı";
+          if (finishSqmEl) finishSqmEl.textContent = "Yalnız kaba yapı hesaplanıyor";
+        } else {
+          var fLow = res.finishUsd * (1 - BAND_RATIO);
+          var fHigh = res.finishUsd * (1 + BAND_RATIO);
+          finishBandEl.textContent = formatMoney(fLow, "USD", lang) + " – " + formatMoney(fHigh, "USD", lang);
+          if (finishSqmEl) {
+            finishSqmEl.textContent = "m² başına: " + formatExact(fLow / res.geom.area, "USD", lang) + " – " + formatExact(fHigh / res.geom.area, "USD", lang);
+          }
+        }
+      }
+
+      if (perSqmEl) perSqmEl.textContent = formatExact(sqmLowDisp, "USD", lang) + " – " + formatExact(sqmHighDisp, "USD", lang);
+      if (pointRefEl) pointRefEl.textContent = formatExact(pointDisp, "USD", lang);
+      if (wallVolEl) wallVolEl.textContent = Math.round(res.geom.wallVol) + " m³";
+      if (roofAreaEl) roofAreaEl.textContent = Math.round(res.geom.roofArea) + " m²";
+      if (grossHintEl) {
+        var gArea = Math.round(res.geom.grossArea);
+        grossHintEl.innerHTML = "Girilen değer <strong>" + res.geom.area + " m² net</strong> kullanım alanıdır; duvar kalınlıkları dahil yaklaşık <strong>" + gArea + " m² brüt</strong> yapı alanı (+%10) üzerinden hesaplanır.";
+      }
 
       var total = res.grandUsd || 1;
       var pShell = Math.round((res.shellUsd / total) * 100);
@@ -572,15 +627,16 @@
       // Update WhatsApp link
       var msgLines = [
         T.waPrefix,
-        "• " + T.waArea + ": " + res.geom.area + " m² (" + T.floorsLabel[state.floors] + ")",
-        "• " + T.waLevel + ": " + T.levels[state.level],
+        "• " + T.waArea + ": " + res.geom.area + " m² net (~" + Math.round(res.geom.grossArea) + " m² brüt, " + T.floorsLabel[state.floors] + ")",
         "• " + T.waSite + ": " + T.sites[state.site],
-        "• " + T.waScope + ": " + T.scopes[state.scope]
+        "• Çalışma Modeli: " + (res.workModelInfo ? res.workModelInfo.label : ""),
+        "• Kaba Yapı Bandı: " + (shellBandEl ? shellBandEl.textContent : ""),
+        "• İnce İşçilik (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : "")
       ];
       if (state.prefNote && state.prefNote.trim()) {
         msgLines.push("• " + T.waPref + ": " + state.prefNote.trim());
       }
-      msgLines.push("• " + T.waBand + ": " + bandMainEl.textContent);
+      msgLines.push("• Toplam Yaklaşık Bant: " + bandMainEl.textContent);
       msgLines.push("");
       msgLines.push(T.waNote);
       waBtn.href = "https://api.whatsapp.com/send?phone=905530648444&text=" + encodeURIComponent(msgLines.join("\n"));
@@ -676,15 +732,27 @@
     if (prefNoteInput) {
       prefNoteInput.addEventListener("input", function () { state.prefNote = this.value; updateAll(true); });
     }
-    scopeSelect.addEventListener("change", function () {
-      state.scope = this.value;
-      // Clear manual included overrides when switching Kaba <-> Anahtar Teslim
-      Object.keys(state.overrides).forEach(function (k) {
-        if (state.overrides[k]) delete state.overrides[k].included;
+    if (scopeSelect) {
+      scopeSelect.addEventListener("change", function () {
+        state.scope = this.value;
+        Object.keys(state.overrides).forEach(function (k) {
+          if (state.overrides[k]) delete state.overrides[k].included;
+        });
+        saveOverrides(state.overrides);
+        updateAll(false);
       });
-      saveOverrides(state.overrides);
-      updateAll(false);
-    });
+    }
+    if (includeFinishCheck) {
+      includeFinishCheck.addEventListener("change", function () {
+        state.scope = this.checked ? "anahtar" : "kaba";
+        if (finishCard) finishCard.classList.toggle("is-muted", !this.checked);
+        Object.keys(state.overrides).forEach(function (k) {
+          if (state.overrides[k]) delete state.overrides[k].included;
+        });
+        saveOverrides(state.overrides);
+        updateAll(false);
+      });
+    }
 
     // Option button groups
     root.querySelectorAll("[data-opt-group]").forEach(function (btn) {
@@ -710,17 +778,19 @@
       });
     });
 
-    // USD rate manual override
-    usdRateInput.value = state.usdTry.toFixed(2);
-    usdRateInput.addEventListener("change", function () {
-      var v = Number(this.value);
-      if (v > 1 && v < 1000) {
-        state.usdTry = v;
-        state.rateIsLive = false;
-        if (rateStatusEl) rateStatusEl.textContent = T.rateManual;
-        updateAll(false);
-      }
-    });
+    // USD rate manual override (only if element exists)
+    if (usdRateInput) {
+      usdRateInput.value = state.usdTry.toFixed(2);
+      usdRateInput.addEventListener("change", function () {
+        var v = Number(this.value);
+        if (v > 1 && v < 1000) {
+          state.usdTry = v;
+          state.rateIsLive = false;
+          if (rateStatusEl) rateStatusEl.textContent = T.rateManual;
+          updateAll(false);
+        }
+      });
+    }
 
     // Detail table toggle
     detailToggleBtn.addEventListener("click", function () {
@@ -782,23 +852,6 @@
       }
       window.print();
     });
-
-    // Try fetching live USD/TRY & USD/EUR exchange rate silently
-    if (window.fetch) {
-      fetch("https://open.er-api.com/v6/latest/USD")
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) {
-          if (data && data.rates && data.rates.TRY) {
-            state.usdTry = Number(data.rates.TRY);
-            if (data.rates.EUR) state.eurUsd = 1 / Number(data.rates.EUR);
-            state.rateIsLive = true;
-            usdRateInput.value = state.usdTry.toFixed(2);
-            if (rateStatusEl) rateStatusEl.textContent = T.rateLive;
-            updateAll(false);
-          }
-        })
-        .catch(function () {});
-    }
 
     // Initial render
     detailToggleBtn.textContent = T.detailClosed;

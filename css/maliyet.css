@@ -58,12 +58,98 @@
   align-items: start;
 }
 
+.cost-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .cost-card {
   background: #ffffff;
   border: 1px solid #e7e3dd;
   border-radius: 10px;
   padding: 26px;
   box-shadow: 0 2px 12px rgba(20, 16, 12, 0.04);
+}
+
+.cost-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #3a342e;
+  background: #f6f3ee;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid #e2dcd3;
+}
+
+.cost-toggle-pill input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-terracotta);
+  cursor: pointer;
+}
+
+.cost-card.is-muted .cost-card-body {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.cost-split-boxes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cost-split-box {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  padding: 13px 15px;
+}
+
+.cost-split-box.box-shell {
+  border-inline-start: 4px solid var(--color-terracotta);
+}
+
+.cost-split-box.box-finish {
+  border-inline-start: 4px solid #d8b48e;
+}
+
+.cost-split-box-label {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 4px;
+}
+
+.cost-split-box-val {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.cost-split-box-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 2px;
+}
+
+.cost-total-box {
+  background: rgba(222, 80, 33, 0.16);
+  border: 1px solid rgba(243, 166, 136, 0.42);
+  border-radius: 8px;
+  padding: 14px 15px;
+  margin-bottom: 16px;
 }
 
 .cost-card-title {
@@ -235,6 +321,17 @@
   font-size: 12.5px;
   line-height: 1.55;
   color: #544d46;
+}
+
+.cost-field-hint {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #5e5750;
+  background: #f8f6f2;
+  padding: 8px 11px;
+  border-radius: 6px;
+  border: 1px solid #eae4dc;
 }
 
 .cost-select {
@@ -470,11 +567,17 @@
 
 .cost-legal-note {
   margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 11.5px;
+  padding: 12px 14px;
+  background: rgba(222, 80, 33, 0.14);
+  border: 1px solid rgba(243, 166, 136, 0.45);
+  border-radius: 7px;
+  font-size: 12.5px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.68);
+  color: #fff2ec;
+}
+
+.cost-legal-note strong {
+  color: #ffb899;
 }
 
 /* Detailed Line-Item Table Section */

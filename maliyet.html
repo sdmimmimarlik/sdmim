@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
 
   <link rel="stylesheet" href="css/style.css?v=20261130">
-  <link rel="stylesheet" href="css/maliyet.css?v=20261202b">
+  <link rel="stylesheet" href="css/maliyet.css?v=20261203">
   <script>
     document.addEventListener('contextmenu', function(e) {
       if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
@@ -74,6 +74,7 @@
         <li><a href="haberler.html">Haberler</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="iletisim-contact.html">İletişim</a></li>
+        <li><a href="maliyet.html" class="active">Ön Maliyet</a></li>
         <li><a href="imc.html">İMC</a></li>
       </ul>
     </nav>
@@ -84,135 +85,164 @@
       <div class="cost-hero-inner">
         <span class="cost-hero-eyebrow">SDMIM &bull; ÖN MALİYET VE METRAJ ARACI</span>
         <h1>Toprak &amp; Fıtrî Ev Ön Maliyet Hesaplayıcısı</h1>
-        <p>Arsa, duvar sistemi ve ince iş tercihlerinize göre yaklaşık bütçe aralığını bir dakikada görün; dilerseniz aşağıdaki kalem bazlı metraj ve birim fiyat cetvelini açarak her imalatı tek tek düzenleyin.</p>
+        <p>Arsa ve ince iş tercihlerinize göre yaklaşık bütçe aralığını bir dakikada görün; kaba yapı ve ince işçilik tahminlerini ayrı ayrı inceleyin.</p>
       </div>
     </section>
 
     <div class="cost-workspace">
-      <!-- Sol: Tercihler -->
-      <div class="cost-card">
-        <div class="cost-card-title">
-          <span>Yapı Parametreleri</span>
-        </div>
-
-        <div class="cost-field">
-          <div class="cost-label-row">
-            <label class="cost-label" for="areaInput">Kapalı Kullanım Büyüklüğü (Brüt m²)</label>
-            <span class="cost-value-pill" id="areaPill">120 m²</span>
+      <!-- Sol: İki Ayrı Kutu (1. Kaba Yapı & Ana Parametreler, 2. İnce İşçilik) -->
+      <div class="cost-left-col">
+        <!-- Kutu 1: Ana Yapı & Kaba Yapı Parametreleri -->
+        <div class="cost-card">
+          <div class="cost-card-title">
+            <span>1. Yapı Büyüklüğü ve Kaba Yapı Parametreleri</span>
           </div>
-          <div class="cost-range-row">
-            <input type="range" id="areaRange" class="cost-range" min="50" max="500" step="5" value="120">
-            <input type="number" id="areaInput" class="cost-num-input" min="40" max="1000" step="5" value="120">
-          </div>
-        </div>
 
-        <div class="cost-field">
-          <div class="cost-inline-grid cols-2">
-            <div>
-              <label class="cost-label" for="floorsSelect" style="display:block; margin-bottom:6px;">Kat Düzeni</label>
-              <select id="floorsSelect" class="cost-select">
-                <option value="1" selected>Tek Katlı</option>
-                <option value="2">İki Katlı</option>
-              </select>
+          <div class="cost-field">
+            <div class="cost-label-row">
+              <label class="cost-label" for="areaInput">İstenen Net Kullanım Alanı (Net m²)</label>
+              <span class="cost-value-pill" id="areaPill">100 m²</span>
             </div>
-            <div>
-              <label class="cost-label" for="scopeSelect" style="display:block; margin-bottom:6px;">İmalat Tercihi</label>
-              <select id="scopeSelect" class="cost-select">
-                <option value="anahtar" selected>Anahtar Teslim</option>
-                <option value="kaba">Sadece Kaba Yapı</option>
-              </select>
+            <div class="cost-range-row">
+              <input type="range" id="areaRange" class="cost-range" min="50" max="500" step="5" value="100">
+              <input type="number" id="areaInput" class="cost-num-input" min="40" max="1000" step="5" value="100">
+            </div>
+            <div class="cost-field-hint" id="grossHintText">
+              Girilen değer <strong>100 m² net</strong> kullanım alanıdır; duvar kalınlıkları dahil yaklaşık <strong>110 m² brüt</strong> yapı alanı (+%10) üzerinden hesaplanır.
             </div>
           </div>
-        </div>
 
-        <div class="cost-field">
-          <div class="cost-label-row">
-            <label class="cost-label" for="prefNoteInput">Malzeme / Atmosfer Temayülünüz (İsteğe Bağlı)</label>
+          <div class="cost-field">
+            <label class="cost-label" for="floorsSelect" style="display:block; margin-bottom:6px;">Kat Düzeni</label>
+            <select id="floorsSelect" class="cost-select">
+              <option value="1" selected>Tek Katlı</option>
+              <option value="2">İki Katlı</option>
+            </select>
           </div>
-          <input type="text" id="prefNoteInput" class="cost-text-input" placeholder="Örn: Toprak dokusu ağır bassın, ahşap sıcaklığı olsun veya tercihinizi yazınız...">
-          <div class="cost-harmony-note">
-            Yapı sistemi ve malzeme kompozisyonu (toprak, taş, ahşap vb. birleşimi); arsanız, iklim şartları ve ihtiyaçlarınız bir <strong>ahenk</strong> içinde gözetilerek teknik olarak SDMIM tarafından tasarlanır.
-          </div>
-        </div>
 
-        <div class="cost-field">
-          <div class="cost-label-row">
-            <span class="cost-label">İnce İş ve Donatı Seviyesi</span>
+          <div class="cost-field">
+            <div class="cost-label-row">
+              <span class="cost-label">Arsa, Eğim ve Mevki Şartları</span>
+            </div>
+            <div class="cost-option-grid cols-3">
+              <button type="button" class="cost-option-btn active" data-opt-group="site" data-opt-val="duz">
+                <strong>Düz Arsa</strong>
+                <span>Uygun yerel toprak ve kolay ulaşım</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="site" data-opt-val="egimli">
+                <strong>Eğimli / Nakliyeli</strong>
+                <span>Orta eğim veya dışarıdan toprak nakli</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="site" data-opt-val="zorlu">
+                <strong>Zorlu Mevki</strong>
+                <span>Sert iklim, uzak şantiye veya zor zemin</span>
+              </button>
+            </div>
           </div>
-          <div class="cost-option-grid cols-3">
-            <button type="button" class="cost-option-btn" data-opt-group="level" data-opt-val="sade">
-              <strong>Sade / Fıtrî</strong>
-              <span>Yalın ahşap, kireç sıva, mütevazı donatı</span>
-            </button>
-            <button type="button" class="cost-option-btn active" data-opt-group="level" data-opt-val="sdmim">
-              <strong>Orta–Üst (SDMIM)</strong>
-              <span>Yüksek yalıtım, vasıflı doğrama ve tesisat</span>
-            </button>
-            <button type="button" class="cost-option-btn" data-opt-group="level" data-opt-val="zisofa">
-              <strong>Yüksek Segment</strong>
-              <span>ZISOFA çizgisi, hususî detay &amp; sessiz lüks</span>
-            </button>
-          </div>
-        </div>
 
-        <div class="cost-field">
-          <div class="cost-label-row">
-            <span class="cost-label">Arsa, Eğim ve Mevki Şartları</span>
-          </div>
-          <div class="cost-option-grid cols-3">
-            <button type="button" class="cost-option-btn active" data-opt-group="site" data-opt-val="duz">
-              <strong>Düz Arsa</strong>
-              <span>Uygun yerel toprak ve kolay ulaşım</span>
-            </button>
-            <button type="button" class="cost-option-btn" data-opt-group="site" data-opt-val="egimli">
-              <strong>Eğimli / Nakliyeli</strong>
-              <span>Orta eğim veya dışarıdan toprak nakli</span>
-            </button>
-            <button type="button" class="cost-option-btn" data-opt-group="site" data-opt-val="zorlu">
-              <strong>Zorlu Mevki</strong>
-              <span>Sert iklim, uzak şantiye veya zor zemin</span>
-            </button>
+          <div class="cost-field">
+            <div class="cost-label-row">
+              <label class="cost-label" for="prefNoteInput">Malzeme / Atmosfer Temayülünüz (İsteğe Bağlı)</label>
+            </div>
+            <input type="text" id="prefNoteInput" class="cost-text-input" placeholder="Örn: Toprak dokusu ağır bassın, ahşap sıcaklığı olsun veya tercihinizi yazınız...">
+            <div class="cost-harmony-note">
+              Yapı sistemi ve malzeme kompozisyonu (toprak, taş, ahşap vb. birleşimi); arsanız, iklim şartları ve ihtiyaçlarınız bir <strong>ahenk</strong> içinde gözetilerek teknik olarak SDMIM tarafından tasarlanır.
+            </div>
           </div>
         </div>
 
-        <div class="cost-rate-bar">
-          <span id="rateStatusText">Birim fiyatlar USD bazlıdır; cari kur ile hesaplanır.</span>
-          <div class="cost-rate-controls">
-            <label for="usdRateInput"><strong>1 USD =</strong></label>
-            <input type="number" id="usdRateInput" class="cost-rate-input" step="0.1" min="1" value="43.00">
-            <span>₺</span>
+        <!-- Kutu 2: İnce İşçilik ve Donatı (Ayrı Kutu) -->
+        <div class="cost-card" id="finishCard">
+          <div class="cost-card-title">
+            <span>2. İnce İşçilik, Doğrama ve Tesisat</span>
+            <label class="cost-toggle-pill">
+              <input type="checkbox" id="includeFinishCheck" checked>
+              <span>Hesaba Dahil Et</span>
+            </label>
+          </div>
+
+          <div class="cost-card-body">
+            <div class="cost-field">
+              <div class="cost-label-row">
+                <span class="cost-label">İnce İşçilik ve Donatı Seviyesi</span>
+              </div>
+              <div class="cost-option-grid cols-3">
+                <button type="button" class="cost-option-btn" data-opt-group="level" data-opt-val="sade">
+                  <strong>Sade / Fıtrî</strong>
+                  <span>Yalın ahşap, kireç sıva, mütevazı donatı</span>
+                </button>
+                <button type="button" class="cost-option-btn active" data-opt-group="level" data-opt-val="sdmim">
+                  <strong>Orta–Üst (SDMIM)</strong>
+                  <span>Yüksek yalıtım, vasıflı doğrama ve tesisat</span>
+                </button>
+                <button type="button" class="cost-option-btn" data-opt-group="level" data-opt-val="zisofa">
+                  <strong>Yüksek Segment</strong>
+                  <span>ZISOFA çizgisi, hususî detay &amp; sessiz lüks</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="cost-rate-bar">
+              <span><strong>Para Birimi:</strong> Tüm metraj ve birim fiyat hesaplamaları doğrudan <strong>ABD Doları ($)</strong> üzerinden yapılır.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kutu 3: SDMIM 3 Çalışma Modeli Tercihi -->
+        <div class="cost-card">
+          <div class="cost-card-title">
+            <span>3. Çalışma Modeli Tercihi</span>
+          </div>
+          <div class="cost-field">
+            <div class="cost-option-grid cols-3">
+              <button type="button" class="cost-option-btn active" data-opt-group="workModel" data-opt-val="anahtar">
+                <strong>1. Anahtar Teslim</strong>
+                <span>Tasarımdan teslime bütün merhaleleri ve şantiye mesuliyetini SDMIM üstlenir.</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="workModel" data-opt-val="organizasyon">
+                <strong>2. Şantiye Organizasyonu</strong>
+                <span>Şantiyeyi SDMIM yönetir; malzeme ve usta ödemelerini doğrudan siz yaparsınız.</span>
+              </button>
+              <button type="button" class="cost-option-btn" data-opt-group="workModel" data-opt-val="danismanlik">
+                <strong>3. Danışmanlık &amp; Müşavirlik</strong>
+                <span>En bütçe dostu model: tedarik ve usta sizden, proje ve kritik merhale müşavirliği bizden.</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Sağ: Netice Paneli -->
+      <!-- Sağ: Netice Paneli (Kaba ve İnce Ayrı + Toplam) -->
       <aside class="cost-result-card">
-        <div class="cost-result-eyebrow">YAKLAŞIK MALİYET BANDI (±%15)</div>
-        <div class="cost-currency-tabs">
-          <button type="button" class="cost-currency-tab active" data-currency="TRY">TL (₺)</button>
-          <button type="button" class="cost-currency-tab" data-currency="USD">USD ($)</button>
-          <button type="button" class="cost-currency-tab" data-currency="EUR">EUR (€)</button>
+        <div class="cost-result-eyebrow">YAKLAŞIK MALİYET ÖZETİ (USD &bull; ±%15)</div>
+
+        <div class="cost-split-boxes">
+          <div class="cost-split-box box-shell">
+            <div class="cost-split-box-label">1. KABA YAPI (TEMEL + DUVAR + ÇATI)</div>
+            <div class="cost-split-box-val" id="resShellBand">—</div>
+            <div class="cost-split-box-sub" id="resShellSqm">—</div>
+          </div>
+          <div class="cost-split-box box-finish">
+            <div class="cost-split-box-label">2. İNCE İŞÇİLİK, DOĞRAMA &amp; TESİSAT</div>
+            <div class="cost-split-box-val" id="resFinishBand">—</div>
+            <div class="cost-split-box-sub" id="resFinishSqm">—</div>
+          </div>
         </div>
 
-        <div class="cost-band-main" id="resBandMain">—</div>
-        <div class="cost-band-sub" id="resBandSub">—</div>
+        <div class="cost-total-box">
+          <div class="cost-result-eyebrow" id="resModelLabel" style="margin-bottom:4px;">TOPLAM YAKLAŞIK BÜTÇE (1. ANAHTAR TESLİM)</div>
+          <div class="cost-band-main" id="resBandMain" style="font-size:24px; margin-bottom:2px;">—</div>
+          <div class="cost-band-sub" id="resBandSub" style="margin-bottom:0;">—</div>
+        </div>
 
         <div class="cost-kpi-grid">
           <div class="cost-kpi">
-            <span>m² Birim Bandı</span>
+            <span>Toplam Net m² Bandı</span>
             <strong id="resPerSqm">—</strong>
           </div>
           <div class="cost-kpi">
-            <span>Kalem Yekûnu (Baz)</span>
-            <strong id="resPointRef">—</strong>
-          </div>
-          <div class="cost-kpi">
-            <span>Tahminî Duvar Hacmi</span>
-            <strong id="resWallVol">—</strong>
-          </div>
-          <div class="cost-kpi">
-            <span>Tahminî Çatı Alanı</span>
-            <strong id="resRoofArea">—</strong>
+            <span>Tasarım, Proje, Şantiye &amp; Model</span>
+            <strong id="legIndirect">—</strong>
           </div>
         </div>
 
@@ -223,16 +253,12 @@
         </div>
         <div class="cost-split-legend">
           <div class="cost-split-legend-row">
-            <span><i class="cost-dot" style="background:var(--color-terracotta);"></i>Kaba Yapı (Temel + Duvar + Çatı)</span>
+            <span><i class="cost-dot" style="background:var(--color-terracotta);"></i>Kaba Yapı Payı</span>
             <strong id="legShell">—</strong>
           </div>
           <div class="cost-split-legend-row">
-            <span><i class="cost-dot" style="background:#d8b48e;"></i>İnce İşler, Doğrama &amp; Tesisat</span>
+            <span><i class="cost-dot" style="background:#d8b48e;"></i>İnce İşçilik Payı</span>
             <strong id="legFinish">—</strong>
-          </div>
-          <div class="cost-split-legend-row">
-            <span><i class="cost-dot" style="background:#7d8b96;"></i>Şantiye, Nakliye &amp; Proje Payı</span>
-            <strong id="legIndirect">—</strong>
           </div>
         </div>
 
@@ -246,13 +272,13 @@
         </div>
 
         <div class="cost-legal-note">
-          Bu aralık fikir verme maksatlı istatistikî bir ön tahmindir; resmî teklif veya bağlayıcı taahhüt hükmü taşımaz. Kesin maliyet yalnızca arsa etüdü ve uygulama projesi metrajıyla belirlenir.
+          <strong>Önemli Uyarı:</strong> Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Resmî teklif veya sözleşme taahhüdü hükmü taşımaz; kesin maliyet ancak arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar.
         </div>
       </aside>
     </div>
 
-    <!-- Kalem Bazlı Metraj ve Birim Fiyat Cetveli -->
-    <section class="cost-detail-section">
+    <!-- Kalem Bazlı Metraj ve Birim Fiyat Cetveli (Ziyaretçiye gizli; yalnız ?detay=1 ile ofis kontrolü için görünür) -->
+    <section class="cost-detail-section" id="officeDetailSection" style="display:none;">
       <div class="cost-detail-header">
         <button type="button" id="detailToggleBtn" class="cost-detail-toggle">
           Kalem Bazlı Metraj ve Birim Fiyat Cetvelini Aç / Düzenle ▼
@@ -293,6 +319,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=20261130"></script>
-  <script src="js/maliyet-motoru.js?v=20261202b"></script>
+  <script src="js/maliyet-motoru.js?v=20261203"></script>
 </body>
 </html>
