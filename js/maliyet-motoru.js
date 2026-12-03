@@ -586,17 +586,17 @@
         grossSqmEl.innerHTML = "Brüt m² Maliyeti: <strong>" + formatExact(grossSqmLowDisp, "USD", lang) + " – " + formatExact(grossSqmHighDisp, "USD", lang) + " / m²</strong> <span style=\"opacity:0.82;\">(Baz: " + formatExact(grossSqmPointDisp, "USD", lang) + " · " + grossAreaRounded + " m² brüt)</span>";
       }
 
-      // Kaba Yapı ayrı bant
+      // Kaba Yapı ayrı bant (Brüt m² üzerinden)
       if (shellBandEl) {
         var sLow = res.shellUsd * (1 - BAND_RATIO);
         var sHigh = res.shellUsd * (1 + BAND_RATIO);
         shellBandEl.textContent = formatMoney(sLow, "USD", lang) + " – " + formatMoney(sHigh, "USD", lang);
         if (shellSqmEl) {
-          shellSqmEl.textContent = "m² başına: " + formatExact(sLow / res.geom.area, "USD", lang) + " – " + formatExact(sHigh / res.geom.area, "USD", lang);
+          shellSqmEl.textContent = "brüt m² başına: " + formatExact(sLow / res.geom.grossArea, "USD", lang) + " – " + formatExact(sHigh / res.geom.grossArea, "USD", lang);
         }
       }
 
-      // İnce İşçilik ayrı bant
+      // İnce İşçilik ayrı bant (Brüt m² üzerinden)
       if (finishBandEl) {
         if (res.finishUsd <= 0) {
           finishBandEl.textContent = "Hariç Bırakıldı";
@@ -606,7 +606,7 @@
           var fHigh = res.finishUsd * (1 + BAND_RATIO);
           finishBandEl.textContent = formatMoney(fLow, "USD", lang) + " – " + formatMoney(fHigh, "USD", lang);
           if (finishSqmEl) {
-            finishSqmEl.textContent = "m² başına: " + formatExact(fLow / res.geom.area, "USD", lang) + " – " + formatExact(fHigh / res.geom.area, "USD", lang);
+            finishSqmEl.textContent = "brüt m² başına: " + formatExact(fLow / res.geom.grossArea, "USD", lang) + " – " + formatExact(fHigh / res.geom.grossArea, "USD", lang);
           }
         }
       }
@@ -625,13 +625,13 @@
       var pFinish = Math.round((res.finishUsd / total) * 100);
       var pInd = Math.max(0, 100 - pShell - pFinish);
 
-      barShellEl.style.width = pShell + "%";
-      barFinishEl.style.width = pFinish + "%";
-      barIndirectEl.style.width = pInd + "%";
+      if (barShellEl) barShellEl.style.width = pShell + "%";
+      if (barFinishEl) barFinishEl.style.width = pFinish + "%";
+      if (barIndirectEl) barIndirectEl.style.width = pInd + "%";
 
-      legShellEl.textContent = formatExact(usdToDisplay(res.shellUsd), state.currency, lang) + " (%" + pShell + ")";
-      legFinishEl.textContent = formatExact(usdToDisplay(res.finishUsd), state.currency, lang) + " (%" + pFinish + ")";
-      legIndirectEl.textContent = formatExact(usdToDisplay(res.indirectUsd), state.currency, lang) + " (%" + pInd + ")";
+      if (legShellEl) legShellEl.textContent = formatExact(usdToDisplay(res.shellUsd), state.currency, lang) + " (%" + pShell + ")";
+      if (legFinishEl) legFinishEl.textContent = formatExact(usdToDisplay(res.finishUsd), state.currency, lang) + " (%" + pFinish + ")";
+      if (legIndirectEl) legIndirectEl.textContent = formatExact(usdToDisplay(res.indirectUsd), state.currency, lang) + " (%" + pInd + ")";
 
       // Update WhatsApp link
       var msgLines = [
