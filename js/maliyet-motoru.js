@@ -386,8 +386,36 @@
       eurUsd: DEFAULT_EUR_USD,
       rateIsLive: false,
       detailOpen: false,
+      referralSource: "",
       overrides: loadOverrides()
     };
+
+    // Geliş kaynağını (?kaynak=... veya ?seviye=zisofa) otomatik yakala
+    (function detectSource() {
+      var qs = window.location.search || "";
+      var m = qs.match(/[?&]kaynak=([^&]+)/i);
+      var raw = m ? decodeURIComponent(m[1]).trim() : "";
+      if (!raw && qs.indexOf("seviye=zisofa") !== -1) raw = "zisofa";
+      var map = {
+        "zisofa": "zisofa.com (İletişim / Ön Yatırım)",
+        "zisofa-blog": "zisofa.com (Perspektif Yazısı)",
+        "zisofa-5adim": "zisofa.com (5 Adımda Doğal Yaşam)",
+        "zisofa-sifa": "zisofa.com (Şifa Veren Yapılar)",
+        "zisofa-zamansizlik": "zisofa.com (Zamansızlık Sanatı)",
+        "serkanduman-deprem": "serkanduman.com (Deprem Raporu)",
+        "serkanduman-makaleler": "serkanduman.com (Makaleler)",
+        "serkanduman-atlas": "serkanduman.com (Düşünce Atlası)",
+        "serkanduman-basin": "serkanduman.com (Basın Arşivi)",
+        "serkanduman-arsiv": "serkanduman.com (SDMIM Müze Arşivi)",
+        "sdmim-post": "sdmim.com (Makale / Blog)"
+      };
+      if (raw) {
+        state.referralSource = map[raw] || raw;
+        try { sessionStorage.setItem("sdmim_ref_source", state.referralSource); } catch (e) {}
+      } else {
+        try { state.referralSource = sessionStorage.getItem("sdmim_ref_source") || ""; } catch (e) {}
+      }
+    })();
 
     // Ofis kontrolü için ?detay=1 varsa kalem cetvelini görünür yap
     var officeDetailSection = document.getElementById("officeDetailSection");
@@ -708,6 +736,10 @@
       if (state.prefNote && state.prefNote.trim()) {
         msgLines.push("• " + T.waPref + ": " + state.prefNote.trim());
       }
+      if (state.referralSource) {
+        var refLbl = lang === "en" ? "Referral Source" : (lang === "ar" ? "مصدر الزيارة" : "Geliş Kaynağı");
+        msgLines.push("• " + refLbl + ": " + state.referralSource);
+      }
       msgLines.push("• " + L.waTotal + ": " + bandMainEl.textContent);
       msgLines.push("• " + L.waGrossSqm + ": " + grossSqmPlain);
       msgLines.push("");
@@ -726,7 +758,7 @@
         "2. " + L.waFinish + " (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : ""),
         L.waTotal + " (USD): " + bandMainEl.textContent,
         L.waGrossSqm + " (USD): " + grossSqmPlain
-      ].join(" | ");
+      ].concat(state.referralSource ? [(lang === "en" ? "Referral Source: " : (lang === "ar" ? "مصدر الزيارة: " : "Geliş Kaynağı: ")) + state.referralSource] : []).join(" | ");
       if (summaryField) summaryField.value = summaryText;
       if (autoRespField) {
         autoRespField.value = L.autoGreet + summaryText.replace(/ \| /g, "\n- ") + L.autoDisclaimer;
