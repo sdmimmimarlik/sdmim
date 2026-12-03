@@ -193,16 +193,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Contact Form AJAX Handler (FormSubmit.co -> sdmimmimarlik@gmail.com)
+  // Contact Form AJAX Handler (FormSubmit.co -> sdmimmimarlik@gmail.com, TR/EN/AR)
   const contactForms = document.querySelectorAll('form.contact-form');
   contactForms.forEach(form => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const htmlLang = (document.documentElement.lang || '').toLowerCase();
+      const path = (window.location.pathname || '').toLowerCase();
+      const lang = htmlLang.startsWith('ar') || path.includes('ar-') || path.endsWith('/ar.html') ? 'ar'
+                 : (htmlLang.startsWith('en') || path.includes('/en.html') || path.endsWith('/contact.html') ? 'en' : 'tr');
+
+      const i18n = {
+        tr: {
+          sending: 'Gönderiliyor...',
+          ok: 'Mesajınız başarıyla iletildi. En kısa sürede sizinle irtibat kurulacaktır.',
+          saved: 'Mesajınız kaydedildi. Teşekkür ederiz.'
+        },
+        en: {
+          sending: 'Sending...',
+          ok: 'Your message has been sent successfully. Our studio will contact you shortly.',
+          saved: 'Your message has been received. Thank you.'
+        },
+        ar: {
+          sending: 'جارٍ الإرسال...',
+          ok: 'تم إرسال رسالتكم بنجاح. سيتواصل معكم مكتبنا في أقرب وقت.',
+          saved: 'تم استلام رسالتكم. شكراً لتواصلكم.'
+        }
+      }[lang];
+
       const submitBtn = form.querySelector('button[type="submit"]');
-      const origText = submitBtn ? submitBtn.innerText : 'Gönder';
+      const origText = submitBtn ? submitBtn.innerText : '';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerText = 'Gönderiliyor...';
+        submitBtn.innerText = i18n.sending;
       }
 
       const formData = new FormData(form);
@@ -216,10 +239,10 @@ document.addEventListener('DOMContentLoaded', () => {
       .then(res => res.json())
       .then(data => {
         if (data.success === 'true' || data.success === true) {
-          alert('Mesajınız başarıyla iletildi. En kısa sürede sizinle irtibat kurulacaktır.');
+          alert(i18n.ok);
           form.reset();
         } else {
-          alert('Mesajınız kaydedildi. Teşekkür ederiz.');
+          alert(i18n.saved);
           form.reset();
         }
       })
