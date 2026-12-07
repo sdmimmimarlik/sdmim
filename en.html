@@ -227,7 +227,25 @@
 
     @media (max-width: 960px) {
       .hero-container { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px 36px; }
+      .hero-gateway-grid { grid-template-columns: 1fr; }
       .v2-footer .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    .hero-gateway-wrap { max-width: var(--v-container); margin: 0 auto; padding: 0 24px 32px; }
+    .hero-gateway-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hero-gateway-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 22px; background: #fff; border: 1px solid var(--v-line-strong); border-left: 3px solid var(--v-terracotta); border-radius: 6px; text-decoration: none; color: var(--v-ink); transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .hero-gateway-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -14px rgba(26,25,23,0.22); border-color: var(--v-terracotta); }
+    .hero-gateway-card.is-imc { border-left-color: #2b1f17; background: var(--v-surface); }
+    .hero-gateway-card.is-imc:hover { border-color: #2b1f17; }
+    .hero-gateway-kicker { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--v-terracotta); margin-bottom: 4px; }
+    .hero-gateway-card.is-imc .hero-gateway-kicker { color: #5a3e2b; }
+    .hero-gateway-title { font-family: var(--v-serif); font-size: 21px; font-weight: 600; line-height: 1.2; color: var(--v-ink); margin-bottom: 4px; }
+    .hero-gateway-desc { font-size: 13px; line-height: 1.5; color: var(--v-muted); margin: 0; }
+    .hero-gateway-cta { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 4px; font-size: 12.5px; font-weight: 600; white-space: nowrap; background: var(--v-terracotta); color: #fff; }
+    .hero-gateway-card.is-imc .hero-gateway-cta { background: #2b1f17; }
+    @media (max-width: 640px) {
+      .hero-gateway-wrap { padding: 0 16px 24px; }
+      .hero-gateway-card { flex-direction: column; align-items: flex-start; padding: 15px 16px; gap: 12px; }
+      .hero-gateway-cta { width: 100%; justify-content: center; }
     }
     @media (max-width: 640px) {
       .site-header .header-inner { padding: 12px 16px 0; }
@@ -321,6 +339,27 @@
           <a href="projeler/kocalar-evi.html" id="heroCaptionLink">View Project →</a>
         </figcaption>
       </figure>
+    </div>
+
+    <div class="hero-gateway-wrap" aria-label="First Steps">
+      <div class="hero-gateway-grid">
+        <a href="cost.html" class="hero-gateway-card">
+          <div>
+            <span class="hero-gateway-kicker">Preliminary Cost Estimator</span>
+            <div class="hero-gateway-title">First Step Toward Your Natural Home</div>
+            <p class="hero-gateway-desc">See an indicative USD budget range in seconds based on net area, number of storeys, and finish tier.</p>
+          </div>
+          <span class="hero-gateway-cta">Estimate Cost →</span>
+        </a>
+        <a href="imc.html" class="hero-gateway-card is-imc">
+          <div>
+            <span class="hero-gateway-kicker">IMC · Live Collective Settlement Map</span>
+            <div class="hero-gateway-title">Explore the Live Settlement Network</div>
+            <p class="hero-gateway-desc">Discover like-minded families and artisans aiming for detached earthen homes on our interactive map.</p>
+          </div>
+          <span class="hero-gateway-cta">View Live Map →</span>
+        </a>
+      </div>
     </div>
   </section>
 

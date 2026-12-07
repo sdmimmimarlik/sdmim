@@ -406,7 +406,25 @@
 
     @media (max-width: 960px) {
       .hero-container { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px 36px; }
+      .hero-gateway-grid { grid-template-columns: 1fr; }
       .v2-footer .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    .hero-gateway-wrap { max-width: var(--v-container); margin: 0 auto; padding: 0 24px 32px; }
+    .hero-gateway-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hero-gateway-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 22px; background: #fff; border: 1px solid var(--v-line-strong); border-right: 3px solid var(--v-terracotta); border-radius: 6px; text-decoration: none; color: var(--v-ink); transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .hero-gateway-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -14px rgba(26,25,23,0.22); border-color: var(--v-terracotta); }
+    .hero-gateway-card.is-alt { border-right-color: #2b1f17; background: var(--v-surface); }
+    .hero-gateway-card.is-alt:hover { border-color: #2b1f17; }
+    .hero-gateway-kicker { display: block; font-size: 11px; font-weight: 700; color: var(--v-terracotta); margin-bottom: 4px; }
+    .hero-gateway-card.is-alt .hero-gateway-kicker { color: #5a3e2b; }
+    .hero-gateway-title { font-family: 'Tajawal', 'Cairo', sans-serif; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--v-ink); margin-bottom: 4px; }
+    .hero-gateway-desc { font-size: 13px; line-height: 1.6; color: var(--v-muted); margin: 0; }
+    .hero-gateway-cta { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 4px; font-size: 12.5px; font-weight: 700; white-space: nowrap; background: var(--v-terracotta); color: #fff; }
+    .hero-gateway-card.is-alt .hero-gateway-cta { background: #2b1f17; }
+    @media (max-width: 640px) {
+      .hero-gateway-wrap { padding: 0 16px 24px; }
+      .hero-gateway-card { flex-direction: column; align-items: flex-start; padding: 15px 16px; gap: 12px; }
+      .hero-gateway-cta { width: 100%; justify-content: center; }
     }
     @media (max-width: 640px) {
       .site-header .header-inner { padding: 12px 16px 0; }
@@ -499,6 +517,27 @@
           <a href="projeler/kocalar-evi.html" id="heroCaptionLink">عرض المشروع ←</a>
         </figcaption>
       </figure>
+    </div>
+
+    <div class="hero-gateway-wrap" aria-label="الخطوة الأولى">
+      <div class="hero-gateway-grid">
+        <a href="ar-cost.html" class="hero-gateway-card">
+          <div>
+            <span class="hero-gateway-kicker">حاسبة التكلفة التقديرية</span>
+            <div class="hero-gateway-title">الخطوة الأولى نحو مسكنك الفطري المستقل</div>
+            <p class="hero-gateway-desc">تعرّف خلال ثوانٍ على نطاق الميزانية التقديرية بالدولار الأمريكي وفق المساحة الصافية وعدد الطوابق ومستوى التشطيب.</p>
+          </div>
+          <span class="hero-gateway-cta">احسب التكلفة ←</span>
+        </a>
+        <a href="ar-contact.html#contactForm" class="hero-gateway-card is-alt">
+          <div>
+            <span class="hero-gateway-kicker">استشارة معمارية ومشاريع خاصة</span>
+            <div class="hero-gateway-title">ناقش مشروعك الطيني مع د. سركان دومان</div>
+            <p class="hero-gateway-desc">تصميم فلل الطين المدكوك والمنتجعات البيئية في الخليج والعالم العربي وفق أعلى المعايير الهندسية.</p>
+          </div>
+          <span class="hero-gateway-cta">طلب استشارة ←</span>
+        </a>
+      </div>
     </div>
   </section>
 

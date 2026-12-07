@@ -161,70 +161,95 @@
       font-weight: 600;
     }
 
-    /* Üst Başlık & Gezinti */
+    /* Üst Başlık & Gezinti (Kompakt — Haritayı ilk ekrana taşır) */
     .imece-header {
       background: var(--toprak-koyu);
       color: #fff;
-      padding: 26px 20px;
-      border-bottom: 4px solid var(--altin-vurgu);
+      padding: 16px 20px;
+      border-bottom: 3px solid var(--altin-vurgu);
     }
     .imece-hero-flex {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 32px;
-      max-width: 720px;
+      gap: 24px;
+      max-width: 760px;
       margin: 0 auto;
     }
     .imece-hero-text {
       text-align: left;
     }
     .imece-hero-text h1 {
-      margin: 0 0 4px 0;
-      font-size: 2.3rem;
+      margin: 0 0 2px 0;
+      font-size: 1.9rem;
       letter-spacing: 3px;
       font-weight: 700;
       color: #ffffff;
       line-height: 1.1;
     }
     .imece-hero-text .hero-sub {
-      font-size: 1.22rem;
+      font-size: 1.06rem;
       font-weight: 600;
       color: #f2eee8;
-      margin: 0 0 4px 0;
+      margin: 0 0 2px 0;
       line-height: 1.3;
     }
     .imece-hero-text .hero-tag {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       color: #dfd7cc;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       margin: 0;
     }
     .imece-hero-img-box {
       flex-shrink: 0;
     }
     .imece-hero-img-box img {
-      width: 124px;
+      width: 84px;
       height: auto;
       object-fit: contain;
-      border-radius: 8px;
+      border-radius: 6px;
       display: block;
       background: #ffffff;
-      padding: 6px;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+      padding: 5px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
     }
     @media (max-width: 580px) {
+      .imece-header {
+        padding: 12px 14px;
+      }
       .imece-hero-flex {
-        flex-direction: column-reverse;
-        gap: 16px;
-        text-align: center;
+        flex-direction: row;
+        gap: 14px;
+        text-align: left;
       }
       .imece-hero-text {
-        text-align: center;
+        text-align: left;
+      }
+      .imece-hero-text h1 {
+        font-size: 1.45rem;
+      }
+      .imece-hero-text .hero-sub {
+        font-size: 0.92rem;
+      }
+      .imece-hero-text .hero-tag {
+        font-size: 0.74rem;
       }
       .imece-hero-img-box img {
-        width: 100px;
-        margin: 0 auto;
+        width: 62px;
+      }
+      .container {
+        padding: 14px 12px 24px;
+      }
+      .author-epigraph {
+        padding: 10px 14px !important;
+        margin-bottom: 12px !important;
+      }
+      .author-epigraph blockquote {
+        font-size: 0.96rem !important;
+      }
+      .author-epigraph cite {
+        font-size: 0.76rem !important;
+        margin-top: 4px !important;
       }
     }
     .nav-back {
@@ -1112,7 +1137,7 @@
           <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook.png" alt="Facebook" loading="lazy" draggable="false"></a>
         </div>
         <div class="lang-selector" style="font-size:13px; font-weight:500;"><strong style="color:var(--color-terracotta, #de5021);">TR</strong> | <a href="en.html" style="color:#888; text-decoration:none;">EN</a> | <a href="ar.html" style="color:#888; text-decoration:none;">العربية</a></div>
-        <a href="http://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA"><img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false"></a>
+        <a href="https://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA"><img src="images/zisofa.png" alt="ZISOFA Logo" loading="lazy" draggable="false"></a>
       </div>
     </div>
     <nav class="header-nav" aria-label="Ana Menü">
@@ -1124,6 +1149,7 @@
         <li><a href="haberler.html">Haberler</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="iletisim-contact.html">İletişim</a></li>
+        <li><a href="maliyet.html">Ön Maliyet</a></li>
         <li><a href="imc.html" class="active">İMC</a></li>
       </ul>
     </nav>
@@ -1145,11 +1171,48 @@
 
   <div class="container">
 
-    <!-- Müellif İktibası / Epigraf -->
-    <figure class="author-epigraph">
-      <blockquote>“Şehirler köyleşmeli, köyler şehirleşmelidir.”</blockquote>
+    <!-- Müellif İktibası / Epigraf (Kompakt) -->
+    <figure class="author-epigraph" style="padding:14px 22px; margin:0 0 16px 0;">
+      <blockquote style="font-size:1.12rem;">“Şehirler köyleşmeli, köyler şehirleşmelidir.”</blockquote>
       <cite>— Dr. Mimar Serkan Duman</cite>
     </figure>
+
+    <!-- MERKEZÎ HARİTA SAHNESİ (Doğrudan İlk Ekranda) -->
+    <div class="map-stage" style="margin-bottom:20px;">
+      <div class="map-stage-header">
+        <div class="map-stage-title">
+          <h3 style="margin:0;">İMC Canlı İmece ve Niyet Haritası</h3>
+          <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; color:#10b981; font-weight:600; background:rgba(16,185,129,0.1); padding:3px 8px; border-radius:12px; border:1px solid rgba(16,185,129,0.25);">
+            <span style="width:7px; height:7px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981; display:inline-block;"></span> Canlı
+          </span>
+        </div>
+        <div class="map-controls-info">
+          <span class="zoom-scale-badge" id="zoom-scale-badge" title="Yaklaştıkça ilçe ve köy havzaları belirir">Ölçek: Türkiye</span>
+          <button type="button" class="scope-btn active" id="btn-tr" onclick="setMapScope('tr')">Türkiye'ye Odakla</button>
+          <button type="button" class="scope-btn" id="btn-map-refresh" onclick="loadLiveMapData(true)" title="Kasayı Şimdi Sorgula">🔄 Yenile</button>
+          <span class="live-count" id="point-count">Yükleniyor...</span>
+        </div>
+      </div>
+      
+      <div id="turkey-map" tabindex="0" role="region" aria-label="İMC Canlı İmece ve Niyet Haritası"></div>
+      
+      <div class="map-stage-foot">
+        <span>* Fare tekerleği, klavye (+ / -) veya dokunmatik ekranlarda iki parmakla haritayı serbestçe yakınlaştırıp uzaklaştırabilirsiniz.</span>
+        <span>Grafik Tipoloji: Mimari Monokrom</span>
+      </div>
+    </div>
+
+    <!-- TEK TIKLA FORMA İNİŞ VE ÖN MALİYET ŞERİDİ -->
+    <div class="jump-to-form-bar">
+      <div class="jump-to-form-text">
+        <strong>Siz de bu haritada yerinizi almak ister misiniz?</strong>
+        <span>Haritadaki niyet kümelenmelerini inceleyebilir, doğrudan kayıt formuna inebilir yahut ön maliyet çerçevesini görebilirsiniz.</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <a href="#imc-kayit-formu" class="jump-to-form-btn" onclick="scrollToImcForm(event)">Haritada Yerinizi Alın ↓</a>
+        <a href="maliyet.html" class="jump-to-form-btn" style="background:#ffffff; color:var(--toprak-koyu); border:1px solid var(--toprak-koyu);">Ön Maliyet Hesapla →</a>
+      </div>
+    </div>
 
     <!-- İMC Hızlı İzah ve 4 Merhale -->
     <section class="imece-intro-card">
@@ -1202,40 +1265,6 @@
           Harita üzerinde yalnızca belirleyeceğiniz <strong>Rumuz</strong> görünür. Diğer katılımcılar sizinle ancak karşılıklı rızanız dahilinde, sistem üzerinden anonim tanışma talebiyle irtibat kurabilir.
         </p>
       </div>
-    </div>
-
-    <!-- MERKEZÎ HARİTA SAHNESİ -->
-    <div class="map-stage">
-      <div class="map-stage-header">
-        <div class="map-stage-title">
-          <h3 style="margin:0;">İMC Canlı İmece ve Niyet Haritası</h3>
-          <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; color:#10b981; font-weight:600; background:rgba(16,185,129,0.1); padding:3px 8px; border-radius:12px; border:1px solid rgba(16,185,129,0.25);">
-            <span style="width:7px; height:7px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981; display:inline-block;"></span> Canlı
-          </span>
-        </div>
-        <div class="map-controls-info">
-          <span class="zoom-scale-badge" id="zoom-scale-badge" title="Yaklaştıkça ilçe ve köy havzaları belirir">Ölçek: Türkiye</span>
-          <button type="button" class="scope-btn active" id="btn-tr" onclick="setMapScope('tr')">Türkiye'ye Odakla</button>
-          <button type="button" class="scope-btn" id="btn-map-refresh" onclick="loadLiveMapData(true)" title="Kasayı Şimdi Sorgula">🔄 Yenile</button>
-          <span class="live-count" id="point-count">Yükleniyor...</span>
-        </div>
-      </div>
-      
-      <div id="turkey-map" tabindex="0" role="region" aria-label="İMC Canlı İmece ve Niyet Haritası"></div>
-      
-      <div class="map-stage-foot">
-        <span>* Fare tekerleği, klavye (+ / -) veya dokunmatik ekranlarda iki parmakla haritayı serbestçe yakınlaştırıp uzaklaştırabilirsiniz.</span>
-        <span>Grafik Tipoloji: Mimari Monokrom</span>
-      </div>
-    </div>
-
-    <!-- TEK TIKLA FORMA İNİŞ ŞERİDİ -->
-    <div class="jump-to-form-bar">
-      <div class="jump-to-form-text">
-        <strong>Siz de bu haritada yerinizi almak ister misiniz?</strong>
-        <span>Aşağıdaki fikrî zemini inceleyebilir yahut doğrudan kayıt formuna inebilirsiniz.</span>
-      </div>
-      <a href="#imc-kayit-formu" class="jump-to-form-btn" onclick="scrollToImcForm(event)">Haritada Yerinizi Alın ↓</a>
     </div>
     <!-- İMC MANİFESTOSU VE FİKRÎ ZEMİN (Derinlik Arayanlar İçin) -->
     <section class="manifesto-section">
