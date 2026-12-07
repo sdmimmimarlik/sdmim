@@ -35,13 +35,16 @@
       "@type": "ArchitecturalStudio",
       "@id": "https://sdmim.com/#organization",
       "name": "SDMIM",
-      "alternateName": ["Serkan Duman Mimarlık", "SDMIM Architecture"],
+      "alternateName": [
+        "Serkan Duman Mimarlık",
+        "SDMIM Architecture"
+      ],
       "url": "https://sdmim.com/",
       "logo": "https://sdmim.com/images/sdmim-share-logo.jpg",
       "image": "https://sdmim.com/images/sdmim-share-logo.jpg",
       "description": "International and regional architectural studio led by Dr. Architect Serkan Duman specializing in earthen architecture, rammed earth, adobe, alker, and biophilic natural buildings.",
       "founder": {
-        "@id": "https://sdmim.com/#founder"
+        "@id": "https://serkanduman.com/#person"
       },
       "address": {
         "@type": "PostalAddress",
@@ -50,15 +53,44 @@
         "addressRegion": "Tekirdağ",
         "addressCountry": "TR"
       },
-      "telephone": ["+90 282 654 14 13", "+90 553 064 84 44"],
-      "email": "bilgi@sdmim.com"
+      "telephone": [
+        "+90 282 654 14 13",
+        "+90 553 064 84 44"
+      ],
+      "email": "bilgi@sdmim.com",
+      "brand": {
+        "@type": "Brand",
+        "@id": "https://www.zisofa.com/#organization",
+        "name": "ZISOFA",
+        "url": "https://www.zisofa.com/"
+      }
     },
     {
       "@type": "Person",
-      "@id": "https://sdmim.com/#founder",
+      "@id": "https://serkanduman.com/#person",
       "name": "Dr. Architect Serkan Duman",
       "jobTitle": "Architect & Academic",
-      "honorificPrefix": "Dr. Architect"
+      "honorificPrefix": "Dr. Architect",
+      "worksFor": [
+        {
+          "@type": "ArchitecturalStudio",
+          "@id": "https://sdmim.com/#organization",
+          "name": "SDMIM Mimarlık",
+          "url": "https://sdmim.com/",
+          "brand": {
+            "@type": "Brand",
+            "@id": "https://www.zisofa.com/#organization",
+            "name": "ZISOFA",
+            "url": "https://www.zisofa.com/"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.zisofa.com/#organization",
+          "name": "ZISOFA",
+          "url": "https://www.zisofa.com/"
+        }
+      ]
     },
     {
       "@type": "WebPage",
