@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
 
   <link rel="stylesheet" href="css/style.css?v=20261130">
-  <link rel="stylesheet" href="css/maliyet.css?v=20261203d">
+  <link rel="stylesheet" href="css/maliyet.css?v=20261204a">
   <script>
     document.addEventListener('contextmenu', function(e) {
       if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
@@ -175,7 +175,7 @@
             </div>
 
             <div class="cost-rate-bar">
-              <span><strong>Para Birimi:</strong> Tüm metraj ve birim fiyat hesaplamaları doğrudan <strong>ABD Doları ($)</strong> üzerinden yapılır.</span>
+              <span><strong>Para Birimi &amp; Kur:</strong> Tüm metraj ve birim fiyat hesaplamaları doğrudan <strong>ABD Doları ($)</strong> üzerinden yapılır; netice ekranında cari döviz kuru ile anlık <strong>Türk Lirasına (₺)</strong> çevrilir.</span>
             </div>
           </div>
         </div>
@@ -206,26 +206,36 @@
 
       <!-- Sağ: Netice Paneli (Kaba ve İnce Ayrı + Toplam) -->
       <aside class="cost-result-card">
-        <div class="cost-result-eyebrow">YAKLAŞIK MALİYET ÖZETİ (USD &bull; ±%10)</div>
+        <div class="cost-result-top">
+          <div class="cost-result-eyebrow" id="resHeaderEyebrow">YAKLAŞIK MALİYET ÖZETİ (TL &bull; ±%10)</div>
+          <div class="cost-currency-tabs cost-currency-tabs-compact" role="group" aria-label="Para Birimi">
+            <button type="button" class="cost-currency-tab active" data-currency="TRY">₺ TL</button>
+            <button type="button" class="cost-currency-tab" data-currency="USD">$ USD</button>
+          </div>
+        </div>
 
         <div class="cost-split-boxes">
           <div class="cost-split-box box-shell">
             <div class="cost-split-box-label">1. KABA YAPI (TEMEL + DUVAR + ÇATI)</div>
             <div class="cost-split-box-val" id="resShellBand">—</div>
+            <div class="cost-split-box-alt" id="resShellAlt">—</div>
             <div class="cost-split-box-sub" id="resShellSqm">—</div>
           </div>
           <div class="cost-split-box box-finish">
             <div class="cost-split-box-label">2. İNCE İŞÇİLİK, DOĞRAMA &amp; TESİSAT</div>
             <div class="cost-split-box-val" id="resFinishBand">—</div>
+            <div class="cost-split-box-alt" id="resFinishAlt">—</div>
             <div class="cost-split-box-sub" id="resFinishSqm">—</div>
           </div>
         </div>
 
         <div class="cost-total-box">
           <div class="cost-result-eyebrow" id="resModelLabel" style="margin-bottom:4px;">TOPLAM YAKLAŞIK BÜTÇE (1. DANIŞMANLIK &amp; MÜŞAVİRLİK)</div>
-          <div class="cost-band-main" id="resBandMain" style="font-size:24px; margin-bottom:2px;">—</div>
+          <div class="cost-band-main" id="resBandMain" style="font-size:22px; margin-bottom:2px;">—</div>
+          <div class="cost-band-alt" id="resBandAlt">—</div>
           <div class="cost-band-sub" id="resBandSub" style="margin-bottom:0;">—</div>
           <div class="cost-gross-sqm-row" id="resGrossSqm">—</div>
+          <div class="cost-rate-badge" id="resRateBadge">Cari kur yükleniyor…</div>
         </div>
 
         <div class="cost-actions">
@@ -238,7 +248,7 @@
         </div>
 
         <div class="cost-legal-note">
-          <strong>Önemli Uyarı:</strong> Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Resmî teklif veya sözleşme taahhüdü hükmü taşımaz; kesin maliyet ancak arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar.
+          <strong>Önemli Uyarı:</strong> Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Türk Lirası tutarları yalnızca anlık fikir verme maksadıyla cari kurdan çevrilir; esas hesaplama ABD Doları ($) bazlı olup kur değişimleri sebebiyle TL karşılıkları bağlayıcı değildir. Kesin maliyet ancak arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar.
         </div>
       </aside>
     </div>
@@ -275,7 +285,7 @@
         <li>Katma Değer Vergisi (KDV) ve sabit mobilya / beyaz eşya</li>
       </ul>
       <p class="cost-legal-disclaimer">
-        <strong>Hukukî İhtirazî Kayıt:</strong> SDMIM (Dr. Mimar Serkan Duman) tarafından hazırlanan bu araç, toprak ve fıtrî yapı tasarımı düşünen kimselere ön bütçe öngörüsü sunmak maksadıyla geliştirilmiştir. Ekranda gösterilen metrajlar ve tutarlar piyasa ortalamalarına dayalı temsilî hesaplamalardır; hiçbir surette kesin fiyat garantisi, ticari icap veya sözleşme taahhüdü teşkil etmez.
+        <strong>Hukukî İhtirazî Kayıt:</strong> SDMIM (Dr. Mimar Serkan Duman) tarafından hazırlanan bu araç, toprak ve fıtrî yapı tasarımı düşünen kimselere ön bütçe öngörüsü sunmak maksadıyla geliştirilmiştir. Ekranda gösterilen metrajlar ve tutarlar piyasa ortalamalarına dayalı temsilî hesaplamalardır; tüm birim fiyatlar ABD Doları ($) esaslı olup Türk Lirası karşılıkları yalnızca anlık bilgilendirme maksadıyla cari kurdan çevrilmiştir. Kur değişimleri sebebiyle TL tutarları bağlayıcı olmadığı gibi bu ekran hiçbir surette kesin fiyat garantisi, ticari icap veya sözleşme taahhüdü teşkil etmez.
       </p>
     </section>
 
@@ -346,12 +356,13 @@
         </div>
         <div class="pr-meta">
           <div><strong>Tarih:</strong> <span id="prDate">—</span></div>
+          <div id="prRateLine"><strong>Esas Kur:</strong> —</div>
           <div>sdmim.com/maliyet.html</div>
         </div>
       </div>
 
       <div class="pr-title-bar">
-        <h1>TOPRAK &amp; FITRÎ EV ÖN MALİYET İCMALİ (ABD DOLARI &bull; USD)</h1>
+        <h1>TOPRAK &amp; FITRÎ EV ÖN MALİYET İCMALİ (TL &amp; USD)</h1>
         <p>Seçilen yapı büyüklüğü, arsa şartları, ince işçilik seviyesi ve SDMIM çalışma modeline göre yaklaşık bütçe aralığı</p>
       </div>
 
@@ -369,11 +380,13 @@
         <div class="pr-band-box">
           <div class="pr-band-label">1. KABA YAPI (TEMEL + DUVAR + ÇATI)</div>
           <div class="pr-band-val" id="prShellBand">—</div>
+          <div class="pr-band-alt" id="prShellAlt">—</div>
           <div class="pr-band-sub" id="prShellSqm">—</div>
         </div>
         <div class="pr-band-box finish">
           <div class="pr-band-label">2. İNCE İŞÇİLİK, DOĞRAMA &amp; TESİSAT</div>
           <div class="pr-band-val" id="prFinishBand">—</div>
+          <div class="pr-band-alt" id="prFinishAlt">—</div>
           <div class="pr-band-sub" id="prFinishSqm">—</div>
         </div>
       </div>
@@ -382,6 +395,7 @@
         <div>
           <div class="pr-band-label" id="prTotalLabel">TOPLAM YAKLAŞIK BÜTÇE</div>
           <div class="pr-total-val" id="prTotalBand">—</div>
+          <div class="pr-total-alt" id="prTotalAlt">—</div>
         </div>
         <div class="pr-total-right">
           <div><strong>Brüt m² Maliyeti:</strong> <span id="prGrossSqm">—</span></div>
@@ -402,7 +416,7 @@
       </div>
 
       <div class="pr-legal-box">
-        <strong>Önemli Hukukî Uyarı:</strong> Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Ekranda ve bu icmalde gösterilen tutarlar piyasa ortalamalarına dayalı istatistikî ön tahminlerdir; resmî fiyat teklifi, ticari icap veya sözleşme taahhüdü hükmü taşımaz. Kesin maliyet ancak arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar. Yapı sistemi ve malzeme kompozisyonu arsa, iklim ve ihtiyaçlar bir ahenk içinde gözetilerek SDMIM tarafından teknik olarak tasarlanır.
+        <strong>Önemli Hukukî Uyarı:</strong> Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Tüm birim fiyatlar ABD Doları ($) esaslı olup Türk Lirası tutarları yalnızca icmal tarihindeki cari kurdan bilgilendirme maksadıyla çevrilmiştir; kur değişimleri sebebiyle TL karşılıkları bağlayıcı değildir. Ekranda ve bu icmalde gösterilen tutarlar piyasa ortalamalarına dayalı istatistikî ön tahminlerdir; resmî fiyat teklifi, ticari icap veya sözleşme taahhüdü hükmü taşımaz. Kesin maliyet ancak arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar. Yapı sistemi ve malzeme kompozisyonu arsa, iklim ve ihtiyaçlar bir ahenk içinde gözetilerek SDMIM tarafından teknik olarak tasarlanır.
       </div>
 
       <div class="pr-footer">
@@ -418,6 +432,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=20261130"></script>
-  <script src="js/maliyet-motoru.js?v=20261203k"></script>
+  <script src="js/maliyet-motoru.js?v=20261204a"></script>
 </body>
 </html>

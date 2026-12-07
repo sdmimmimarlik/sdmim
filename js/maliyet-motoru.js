@@ -7,7 +7,9 @@
   "use strict";
 
   var STORAGE_KEY = "sdmim_maliyet_overrides_v1";
-  var DEFAULT_USD_TRY = 43.0;
+  var RATE_CACHE_KEY = "sdmim_usd_try_rate_v1";
+  var RATE_CACHE_TTL_MS = 60 * 60 * 1000; // 1 saat önbellek
+  var DEFAULT_USD_TRY = 51.0; // Cari API ulaşılamazsa emniyet referans kuru
   var DEFAULT_EUR_USD = 1.08; // 1 EUR = 1.08 USD
   var BAND_RATIO = 0.10;      // ±%10 yaklaşık maliyet bandı
 
@@ -348,8 +350,14 @@
 
   function formatMoney(amount, currency, lang) {
     var locale = lang === "tr" ? "tr-TR" : (lang === "ar" ? "ar-SA" : "en-US");
-    var rounded = currency === "TRY" ? Math.round(amount / 1000) * 1000 : Math.round(amount / 100) * 100;
-    if (Math.abs(amount) < 5000) rounded = Math.round(amount);
+    var rounded;
+    if (currency === "TRY") {
+      if (Math.abs(amount) >= 100000) rounded = Math.round(amount / 10000) * 10000;
+      else if (Math.abs(amount) >= 5000) rounded = Math.round(amount / 1000) * 1000;
+      else rounded = Math.round(amount);
+    } else {
+      rounded = Math.abs(amount) >= 5000 ? Math.round(amount / 100) * 100 : Math.round(amount);
+    }
     var numStr = rounded.toLocaleString(locale);
     var sym = I18N[lang].currencySymbol[currency] || "";
     if (currency === "TRY") return numStr + " " + sym;
@@ -381,10 +389,11 @@
       scope: "anahtar",
       workModel: "danismanlik",
       prefNote: "",
-      currency: "USD",
+      currency: (lang === "tr" ? "TRY" : "USD"),
       usdTry: DEFAULT_USD_TRY,
       eurUsd: DEFAULT_EUR_USD,
       rateIsLive: false,
+      rateDateStr: "",
       detailOpen: false,
       referralSource: "",
       overrides: loadOverrides()
@@ -437,12 +446,17 @@
     var rateStatusEl = document.getElementById("rateStatusText");
 
     var bandMainEl = document.getElementById("resBandMain");
+    var bandAltEl = document.getElementById("resBandAlt");
     var bandSubEl = document.getElementById("resBandSub");
     var grossSqmEl = document.getElementById("resGrossSqm");
+    var rateBadgeEl = document.getElementById("resRateBadge");
+    var headerEyebrowEl = document.getElementById("resHeaderEyebrow");
     var modelLabelEl = document.getElementById("resModelLabel");
     var shellBandEl = document.getElementById("resShellBand");
+    var shellAltEl = document.getElementById("resShellAlt");
     var shellSqmEl = document.getElementById("resShellSqm");
     var finishBandEl = document.getElementById("resFinishBand");
+    var finishAltEl = document.getElementById("resFinishAlt");
     var finishSqmEl = document.getElementById("resFinishSqm");
     var perSqmEl = document.getElementById("resPerSqm");
     var pointRefEl = document.getElementById("resPointRef");
@@ -463,10 +477,14 @@
     var printBtn = document.getElementById("printEstimateBtn");
     var waBtn = document.getElementById("sendWhatsappBtn");
 
-    function usdToDisplay(usdVal) {
-      if (state.currency === "TRY") return usdVal * state.usdTry;
-      if (state.currency === "EUR") return usdVal / state.eurUsd;
+    function convertFromUsd(usdVal, curr) {
+      if (curr === "TRY") return usdVal * state.usdTry;
+      if (curr === "EUR") return usdVal / state.eurUsd;
       return usdVal;
+    }
+
+    function usdToDisplay(usdVal) {
+      return convertFromUsd(usdVal, state.currency);
     }
 
     function displayToUsd(dispVal) {
@@ -598,15 +616,26 @@
     }
 
     function renderSummary(res) {
-      var lowDisp = usdToDisplay(res.grandUsd * (1 - BAND_RATIO));
-      var highDisp = usdToDisplay(res.grandUsd * (1 + BAND_RATIO));
-      var pointDisp = usdToDisplay(res.grandUsd);
+      var dualMode = (lang === "tr");
+      var primaryCurr = dualMode ? state.currency : "USD";
+      var secondaryCurr = primaryCurr === "TRY" ? "USD" : "TRY";
+
+      var lowDisp = convertFromUsd(res.grandUsd * (1 - BAND_RATIO), primaryCurr);
+      var highDisp = convertFromUsd(res.grandUsd * (1 + BAND_RATIO), primaryCurr);
+      var pointDisp = convertFromUsd(res.grandUsd, primaryCurr);
+      var lowAlt = convertFromUsd(res.grandUsd * (1 - BAND_RATIO), secondaryCurr);
+      var highAlt = convertFromUsd(res.grandUsd * (1 + BAND_RATIO), secondaryCurr);
+      var pointAlt = convertFromUsd(res.grandUsd, secondaryCurr);
+
       var sqmLowDisp = lowDisp / res.geom.area;
       var sqmHighDisp = highDisp / res.geom.area;
       var grossAreaRounded = Math.round(res.geom.grossArea);
       var grossSqmLowDisp = lowDisp / res.geom.grossArea;
       var grossSqmHighDisp = highDisp / res.geom.grossArea;
       var grossSqmPointDisp = pointDisp / res.geom.grossArea;
+      var grossSqmLowAlt = lowAlt / res.geom.grossArea;
+      var grossSqmHighAlt = highAlt / res.geom.grossArea;
+
       var wmLabel = res.workModelInfo ? (lang === "en" ? res.workModelInfo.en : (lang === "ar" ? res.workModelInfo.ar : res.workModelInfo.label)) : "";
       var L = lang === "en" ? {
         grossPlain: function (lo, hi, pt, ga) { return lo + " – " + hi + " / m² (Base: " + pt + " / gross m² · " + ga + " m²)"; },
@@ -650,7 +679,10 @@
         grossPlain: function (lo, hi, pt, ga) { return lo + " – " + hi + " / m² (Baz: " + pt + " / brüt m² · " + ga + " m²)"; },
         totalHeading: "TOPLAM YAKLAŞIK BÜTÇE (" + wmLabel.toUpperCase() + ")",
         baseTotal: "Baz toplam: ",
-        grossHtml: function (lo, hi, pt, ga) { return "Brüt m² Maliyeti: <strong>" + lo + " – " + hi + " / m²</strong> <span style=\"opacity:0.82;\">(Baz: " + pt + " · " + ga + " m² brüt)</span>"; },
+        grossHtml: function (lo, hi, pt, ga, altRange) {
+          var extra = altRange ? " · ≈ " + altRange : "";
+          return "Brüt m² Maliyeti: <strong>" + lo + " – " + hi + " / m²</strong> <span style=\"opacity:0.84;\">(Baz: " + pt + extra + " · " + ga + " m² brüt)</span>";
+        },
         perGross: "brüt m² başına: ",
         excluded: "Hariç Bırakıldı",
         shellOnlySub: "Yalnız kaba yapı hesaplanıyor",
@@ -664,46 +696,79 @@
         prExcluded: "Hariç Bırakıldı (Yalnız Kaba Yapı)",
         dateLocale: "tr-TR",
         autoGreet: "Merhaba,\n\nSDMIM (Dr. Mimar Serkan Duman) web sitesi üzerinden oluşturduğunuz ön maliyet icmaliniz ofisimize ulaşmıştır. Hesap özetiniz aşağıdadır:\n\n",
-        autoDisclaimer: "\n\nÖnemli Hatırlatma: Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Kesin maliyet arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar.\n\nSDMIM | https://sdmim.com"
+        autoDisclaimer: "\n\nÖnemli Hatırlatma: Bu hesap yaklaşıktır, hiçbir bağlayıcılığı yoktur; maksat yalnızca fikir vermektir. Tüm hesaplamalar ABD Doları ($) esaslı olup Türk Lirası tutarları icmal tarihindeki cari kurdan bilgilendirme maksadıyla çevrilmiştir; kur değişimleri sebebiyle TL karşılıkları bağlayıcı değildir. Kesin maliyet arsa etüdü ve uygulama projesi metrajıyla ortaya çıkar.\n\nSDMIM | https://sdmim.com"
       });
-      var grossSqmPlain = L.grossPlain(formatExact(grossSqmLowDisp, "USD", lang), formatExact(grossSqmHighDisp, "USD", lang), formatExact(grossSqmPointDisp, "USD", lang), grossAreaRounded);
 
+      var grossAltRangeStr = dualMode ? (formatExact(grossSqmLowAlt, secondaryCurr, lang) + " – " + formatExact(grossSqmHighAlt, secondaryCurr, lang)) : "";
+      var grossSqmPlain = L.grossPlain(formatExact(grossSqmLowDisp, primaryCurr, lang), formatExact(grossSqmHighDisp, primaryCurr, lang), formatExact(grossSqmPointDisp, primaryCurr, lang), grossAreaRounded);
+      if (dualMode) {
+        grossSqmPlain += " [≈ " + grossAltRangeStr + " / m²]";
+      }
+
+      if (headerEyebrowEl && dualMode) {
+        headerEyebrowEl.textContent = "YAKLAŞIK MALİYET ÖZETİ (" + (primaryCurr === "TRY" ? "TL" : "USD") + " • ±%10)";
+      }
       if (modelLabelEl && res.workModelInfo) {
         modelLabelEl.textContent = L.totalHeading;
       }
-      bandMainEl.textContent = formatMoney(lowDisp, "USD", lang) + " – " + formatMoney(highDisp, "USD", lang);
-      bandSubEl.textContent = L.baseTotal + formatExact(pointDisp, "USD", lang);
+
+      var totalMainStr = formatMoney(lowDisp, primaryCurr, lang) + " – " + formatMoney(highDisp, primaryCurr, lang);
+      var totalAltStr = dualMode ? ("≈ " + formatMoney(lowAlt, secondaryCurr, lang) + " – " + formatMoney(highAlt, secondaryCurr, lang)) : "";
+      bandMainEl.textContent = totalMainStr;
+      if (bandAltEl) bandAltEl.textContent = totalAltStr;
+      bandSubEl.textContent = L.baseTotal + formatExact(pointDisp, primaryCurr, lang) + (dualMode ? (" (≈ " + formatExact(pointAlt, secondaryCurr, lang) + ")") : "");
       if (grossSqmEl) {
-        grossSqmEl.innerHTML = L.grossHtml(formatExact(grossSqmLowDisp, "USD", lang), formatExact(grossSqmHighDisp, "USD", lang), formatExact(grossSqmPointDisp, "USD", lang), grossAreaRounded);
+        grossSqmEl.innerHTML = L.grossHtml(formatExact(grossSqmLowDisp, primaryCurr, lang), formatExact(grossSqmHighDisp, primaryCurr, lang), formatExact(grossSqmPointDisp, primaryCurr, lang), grossAreaRounded, grossAltRangeStr);
+      }
+
+      var rateNumStr = state.usdTry.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      var rateShortInfo = "1 $ = " + rateNumStr + " ₺" + (state.rateDateStr ? (" (" + state.rateDateStr + ")") : "");
+      if (rateBadgeEl && dualMode) {
+        rateBadgeEl.textContent = (state.rateIsLive ? "Cari kur: " : "Referans kur: ") + rateShortInfo + " • Hesaplama ABD Doları ($) esaslıdır";
       }
 
       // Kaba Yapı ayrı bant (Brüt m² üzerinden)
+      var shellAltStr = "";
       if (shellBandEl) {
-        var sLow = res.shellUsd * (1 - BAND_RATIO);
-        var sHigh = res.shellUsd * (1 + BAND_RATIO);
-        shellBandEl.textContent = formatMoney(sLow, "USD", lang) + " – " + formatMoney(sHigh, "USD", lang);
+        var sLowP = convertFromUsd(res.shellUsd * (1 - BAND_RATIO), primaryCurr);
+        var sHighP = convertFromUsd(res.shellUsd * (1 + BAND_RATIO), primaryCurr);
+        var sLowA = convertFromUsd(res.shellUsd * (1 - BAND_RATIO), secondaryCurr);
+        var sHighA = convertFromUsd(res.shellUsd * (1 + BAND_RATIO), secondaryCurr);
+        shellBandEl.textContent = formatMoney(sLowP, primaryCurr, lang) + " – " + formatMoney(sHighP, primaryCurr, lang);
+        if (dualMode) {
+          shellAltStr = "≈ " + formatMoney(sLowA, secondaryCurr, lang) + " – " + formatMoney(sHighA, secondaryCurr, lang);
+          if (shellAltEl) shellAltEl.textContent = shellAltStr;
+        }
         if (shellSqmEl) {
-          shellSqmEl.textContent = L.perGross + formatExact(sLow / res.geom.grossArea, "USD", lang) + " – " + formatExact(sHigh / res.geom.grossArea, "USD", lang);
+          shellSqmEl.textContent = L.perGross + formatExact(sLowP / res.geom.grossArea, primaryCurr, lang) + " – " + formatExact(sHighP / res.geom.grossArea, primaryCurr, lang);
         }
       }
 
       // İnce İşçilik ayrı bant (Brüt m² üzerinden)
+      var finishAltStr = "";
       if (finishBandEl) {
         if (res.finishUsd <= 0) {
           finishBandEl.textContent = L.excluded;
+          if (finishAltEl) finishAltEl.textContent = "";
           if (finishSqmEl) finishSqmEl.textContent = L.shellOnlySub;
         } else {
-          var fLow = res.finishUsd * (1 - BAND_RATIO);
-          var fHigh = res.finishUsd * (1 + BAND_RATIO);
-          finishBandEl.textContent = formatMoney(fLow, "USD", lang) + " – " + formatMoney(fHigh, "USD", lang);
+          var fLowP = convertFromUsd(res.finishUsd * (1 - BAND_RATIO), primaryCurr);
+          var fHighP = convertFromUsd(res.finishUsd * (1 + BAND_RATIO), primaryCurr);
+          var fLowA = convertFromUsd(res.finishUsd * (1 - BAND_RATIO), secondaryCurr);
+          var fHighA = convertFromUsd(res.finishUsd * (1 + BAND_RATIO), secondaryCurr);
+          finishBandEl.textContent = formatMoney(fLowP, primaryCurr, lang) + " – " + formatMoney(fHighP, primaryCurr, lang);
+          if (dualMode) {
+            finishAltStr = "≈ " + formatMoney(fLowA, secondaryCurr, lang) + " – " + formatMoney(fHighA, secondaryCurr, lang);
+            if (finishAltEl) finishAltEl.textContent = finishAltStr;
+          }
           if (finishSqmEl) {
-            finishSqmEl.textContent = L.perGross + formatExact(fLow / res.geom.grossArea, "USD", lang) + " – " + formatExact(fHigh / res.geom.grossArea, "USD", lang);
+            finishSqmEl.textContent = L.perGross + formatExact(fLowP / res.geom.grossArea, primaryCurr, lang) + " – " + formatExact(fHighP / res.geom.grossArea, primaryCurr, lang);
           }
         }
       }
 
-      if (perSqmEl) perSqmEl.textContent = formatExact(sqmLowDisp, "USD", lang) + " – " + formatExact(sqmHighDisp, "USD", lang);
-      if (pointRefEl) pointRefEl.textContent = formatExact(pointDisp, "USD", lang);
+      if (perSqmEl) perSqmEl.textContent = formatExact(sqmLowDisp, primaryCurr, lang) + " – " + formatExact(sqmHighDisp, primaryCurr, lang);
+      if (pointRefEl) pointRefEl.textContent = formatExact(pointDisp, primaryCurr, lang);
       if (wallVolEl) wallVolEl.textContent = Math.round(res.geom.wallVol) + " m³";
       if (roofAreaEl) roofAreaEl.textContent = Math.round(res.geom.roofArea) + " m²";
       if (grossHintEl) {
@@ -720,18 +785,22 @@
       if (barFinishEl) barFinishEl.style.width = pFinish + "%";
       if (barIndirectEl) barIndirectEl.style.width = pInd + "%";
 
-      if (legShellEl) legShellEl.textContent = formatExact(usdToDisplay(res.shellUsd), state.currency, lang) + " (%" + pShell + ")";
-      if (legFinishEl) legFinishEl.textContent = formatExact(usdToDisplay(res.finishUsd), state.currency, lang) + " (%" + pFinish + ")";
-      if (legIndirectEl) legIndirectEl.textContent = formatExact(usdToDisplay(res.indirectUsd), state.currency, lang) + " (%" + pInd + ")";
+      if (legShellEl) legShellEl.textContent = formatExact(usdToDisplay(res.shellUsd), primaryCurr, lang) + " (%" + pShell + ")";
+      if (legFinishEl) legFinishEl.textContent = formatExact(usdToDisplay(res.finishUsd), primaryCurr, lang) + " (%" + pFinish + ")";
+      if (legIndirectEl) legIndirectEl.textContent = formatExact(usdToDisplay(res.indirectUsd), primaryCurr, lang) + " (%" + pInd + ")";
+
+      var shellSummaryStr = (shellBandEl ? shellBandEl.textContent : "") + (shellAltStr ? (" (" + shellAltStr + ")") : "");
+      var finishSummaryStr = (finishBandEl ? finishBandEl.textContent : "") + (finishAltStr ? (" (" + finishAltStr + ")") : "");
+      var totalSummaryStr = totalMainStr + (totalAltStr ? (" (" + totalAltStr + ")") : "");
 
       // Update WhatsApp link
       var msgLines = [
         T.waPrefix,
-        "• " + T.waArea + ": " + res.geom.area + " m² net (~" + Math.round(res.geom.grossArea) + " m² gross, " + T.floorsLabel[state.floors] + ")",
+        "• " + T.waArea + ": " + res.geom.area + " m² net (~" + Math.round(res.geom.grossArea) + " m² brüt, " + T.floorsLabel[state.floors] + ")",
         "• " + T.waSite + ": " + T.sites[state.site],
         "• " + L.waWorkModel + ": " + wmLabel,
-        "• " + L.waShellBand + ": " + (shellBandEl ? shellBandEl.textContent : ""),
-        "• " + L.waFinish + " (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : "")
+        "• " + L.waShellBand + ": " + shellSummaryStr,
+        "• " + L.waFinish + " (" + T.levels[state.level] + "): " + finishSummaryStr
       ];
       if (state.prefNote && state.prefNote.trim()) {
         msgLines.push("• " + T.waPref + ": " + state.prefNote.trim());
@@ -740,8 +809,11 @@
         var refLbl = lang === "en" ? "Referral Source" : (lang === "ar" ? "مصدر الزيارة" : "Geliş Kaynağı");
         msgLines.push("• " + refLbl + ": " + state.referralSource);
       }
-      msgLines.push("• " + L.waTotal + ": " + bandMainEl.textContent);
+      msgLines.push("• " + L.waTotal + ": " + totalSummaryStr);
       msgLines.push("• " + L.waGrossSqm + ": " + grossSqmPlain);
+      if (dualMode) {
+        msgLines.push("• Esas Alınan Kur: " + rateShortInfo + " (USD esaslı)");
+      }
       msgLines.push("");
       msgLines.push(T.waNote);
       waBtn.href = "https://api.whatsapp.com/send?phone=905530648444&text=" + encodeURIComponent(msgLines.join("\n"));
@@ -749,16 +821,23 @@
       // Alt formun gizli özet ve otomatik ziyaretçi yanıtı alanlarını güncel tut
       var summaryField = document.getElementById("formSummaryField");
       var autoRespField = document.getElementById("formAutoResponse");
-      var summaryText = [
-        T.waArea + ": " + res.geom.area + " m² (~" + grossAreaRounded + " m² gross)",
+      var summaryParts = [
+        T.waArea + ": " + res.geom.area + " m² (~" + grossAreaRounded + " m² " + (lang === "tr" ? "brüt" : "gross") + ")",
         T.waFloors + ": " + T.floorsLabel[state.floors],
         T.waSite + ": " + T.sites[state.site],
         L.waWorkModel + ": " + wmLabel,
-        "1. " + L.waShellBand + " (±10%): " + (shellBandEl ? shellBandEl.textContent : ""),
-        "2. " + L.waFinish + " (" + T.levels[state.level] + "): " + (finishBandEl ? finishBandEl.textContent : ""),
-        L.waTotal + " (USD): " + bandMainEl.textContent,
-        L.waGrossSqm + " (USD): " + grossSqmPlain
-      ].concat(state.referralSource ? [(lang === "en" ? "Referral Source: " : (lang === "ar" ? "مصدر الزيارة: " : "Geliş Kaynağı: ")) + state.referralSource] : []).join(" | ");
+        "1. " + L.waShellBand + " (±10%): " + shellSummaryStr,
+        "2. " + L.waFinish + " (" + T.levels[state.level] + "): " + finishSummaryStr,
+        L.waTotal + ": " + totalSummaryStr,
+        L.waGrossSqm + ": " + grossSqmPlain
+      ];
+      if (dualMode) {
+        summaryParts.push("Esas Kur: " + rateShortInfo);
+      }
+      if (state.referralSource) {
+        summaryParts.push((lang === "en" ? "Referral Source: " : (lang === "ar" ? "مصدر الزيارة: " : "Geliş Kaynağı: ")) + state.referralSource);
+      }
+      var summaryText = summaryParts.join(" | ");
       if (summaryField) summaryField.value = summaryText;
       if (autoRespField) {
         autoRespField.value = L.autoGreet + summaryText.replace(/ \| /g, "\n- ") + L.autoDisclaimer;
@@ -768,17 +847,24 @@
       var setTxt = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
       var now = new Date();
       setTxt("prDate", now.toLocaleDateString(L.dateLocale));
+      var prRateLine = document.getElementById("prRateLine");
+      if (prRateLine && dualMode) {
+        prRateLine.innerHTML = "<strong>Esas Kur:</strong> " + rateShortInfo;
+      }
       setTxt("prArea", L.prArea(res.geom.area, grossAreaRounded));
       setTxt("prFloors", T.floorsLabel[state.floors]);
       setTxt("prSite", T.sites[state.site]);
       setTxt("prLevel", state.scope === "kaba" ? L.prExcluded : T.levels[state.level]);
       setTxt("prModel", wmLabel);
       setTxt("prShellBand", shellBandEl ? shellBandEl.textContent : "—");
+      setTxt("prShellAlt", shellAltStr);
       setTxt("prShellSqm", shellSqmEl ? shellSqmEl.textContent : "");
       setTxt("prFinishBand", finishBandEl ? finishBandEl.textContent : "—");
+      setTxt("prFinishAlt", finishAltStr);
       setTxt("prFinishSqm", finishSqmEl ? finishSqmEl.textContent : "");
       setTxt("prTotalLabel", L.totalHeading);
-      setTxt("prTotalBand", bandMainEl.textContent);
+      setTxt("prTotalBand", totalMainStr);
+      setTxt("prTotalAlt", totalAltStr);
       setTxt("prGrossSqm", grossSqmPlain);
       setTxt("prTotalSqm", perSqmEl ? perSqmEl.textContent : "—");
       setTxt("prIndirect", legIndirectEl ? legIndirectEl.textContent : "—");
@@ -1065,9 +1151,63 @@
       });
     }
 
+    // Cari USD/TRY kurunu çek (yalnız Türkçe sayfada; 1 saat önbellek + çift kaynak yedekli)
+    function fetchLiveUsdTry() {
+      if (lang !== "tr") return;
+      var applyLiveRate = function (rate, dateStr, saveCache) {
+        if (!rate || isNaN(rate) || rate < 10 || rate > 500) return false;
+        state.usdTry = rate;
+        state.rateIsLive = true;
+        state.rateDateStr = dateStr || new Date().toLocaleDateString("tr-TR");
+        if (usdRateInput) usdRateInput.value = rate.toFixed(2);
+        if (rateStatusEl) rateStatusEl.textContent = T.rateLive;
+        if (saveCache) {
+          try {
+            localStorage.setItem(RATE_CACHE_KEY, JSON.stringify({
+              rate: rate,
+              dateStr: state.rateDateStr,
+              ts: Date.now()
+            }));
+          } catch (e) {}
+        }
+        updateAll(false);
+        return true;
+      };
+
+      try {
+        var cachedRaw = localStorage.getItem(RATE_CACHE_KEY);
+        if (cachedRaw) {
+          var cached = JSON.parse(cachedRaw);
+          if (cached && cached.rate && cached.ts && (Date.now() - cached.ts) < RATE_CACHE_TTL_MS) {
+            if (applyLiveRate(Number(cached.rate), cached.dateStr, false)) return;
+          }
+        }
+      } catch (e) {}
+
+      if (typeof window.fetch !== "function") return;
+      var todayStr = new Date().toLocaleDateString("tr-TR");
+
+      fetch("https://open.er-api.com/v6/latest/USD")
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (data) {
+          var rate = data && data.rates && Number(data.rates.TRY);
+          if (!applyLiveRate(rate, todayStr, true)) return Promise.reject();
+        })
+        .catch(function () {
+          fetch("https://api.frankfurter.app/latest?from=USD&to=TRY")
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+            .then(function (data) {
+              var rate = data && data.rates && Number(data.rates.TRY);
+              applyLiveRate(rate, todayStr, true);
+            })
+            .catch(function () { /* emniyet referans kuru yürürlükte kalır */ });
+        });
+    }
+
     // Initial render
     detailToggleBtn.textContent = T.detailClosed;
     updateAll(false);
+    fetchLiveUsdTry();
   }
 
   if (document.readyState === "loading") {
