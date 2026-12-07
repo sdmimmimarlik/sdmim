@@ -81,7 +81,7 @@
       "@type": "Person",
       "@id": "https://sdmim.com/#founder",
       "name": "Dr. Mimar Serkan Duman",
-      "url": "https://serkanduman.com/", "https://www.wikidata.org/wiki/Q142378059",
+      "url": "https://serkanduman.com/",
       "jobTitle": "Mimar & Akademisyen",
       "honorificPrefix": "Dr. Mimar",
       "alumniOf": {
@@ -149,7 +149,7 @@
 }
 </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261130">
+  <link rel="stylesheet" href="css/style.css?v=20261207">
   <!-- Image Right-Click & Drag Protection -->
   <script>
     document.addEventListener('contextmenu', function(e) {
@@ -177,7 +177,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
   <style>
     :root {
       --bg: #ffffff;
@@ -185,7 +186,7 @@
       --surface-warm: #f2ede6;
       --ink: #1a1917;
       --ink-muted: #5c5852;
-      --ink-soft: #858079;
+      --ink-soft: #5e5a54;
       --line: #e6e1d9;
       --line-strong: #d4cdc2;
       --terracotta: #b84a27;
@@ -344,6 +345,7 @@
       transition: color 0.2s, border-color 0.2s;
     }
     .nav-links a:hover { color: var(--ink); }
+    .nav-links li a.active,
     .nav-links a.active {
       color: var(--ink);
       font-weight: 500;
@@ -853,7 +855,7 @@
       text-decoration: none;
     }
     .footer-ecosystem a:hover { color: #e28460; }
-    .footer-ecosystem span { color: #8c857b; }
+    .footer-ecosystem span { color: #a69f95; }
 
     .footer-heading {
       font-size: 11px;
@@ -897,7 +899,7 @@
       justify-content: space-between;
       gap: 12px;
       font-size: 12px;
-      color: #857e75;
+      color: #a69f95;
     }
 
     @media (max-width: 960px) {
@@ -1028,22 +1030,22 @@
           <button type="button" class="hero-arrow next" id="heroNext" aria-label="Sonraki proje">&#8250;</button>
 
           <a href="projeler/kocalar-evi.html" class="hero-slide active" data-title="KOCALAR EVİ" data-meta="Doğal Yapı Projesi, 2023" data-href="projeler/kocalar-evi.html">
-            <img src="images/galeri/6bd410_e5ec31d5e0f0494cad0be925260d81ca~mv2.jpg" alt="Kocalar Evi — SDMIM Doğal Yapı Projesi" draggable="false">
+            <img src="images/web/6bd410_e5ec31d5e0f0494cad0be925260d81ca~mv2.webp" alt="Kocalar Evi — SDMIM Doğal Yapı Projesi" fetchpriority="high" decoding="async" draggable="false">
           </a>
           <a href="projeler/malavi-kerpic-yardim-konutlari.html" class="hero-slide" data-title="MALAVİ KERPİÇ YARDIM KONUTLARI" data-meta="Kerpiç Saha Tatbikatı, 2026" data-href="projeler/malavi-kerpic-yardim-konutlari.html">
-            <img src="images/malavi/malavi-acilis-drone-01.jpg" alt="Malavi Kerpiç Yardım Konutları — SDMIM" draggable="false">
+            <img src="images/web/malavi-acilis-drone-01.webp" alt="Malavi Kerpiç Yardım Konutları — SDMIM" loading="lazy" decoding="async" draggable="false">
           </a>
           <a href="projeler/ucgen-ev.html" class="hero-slide" data-title="ÜÇGEN EV" data-meta="Hibrit Toprak Yapı Projesi, 2026" data-href="projeler/ucgen-ev.html">
-            <img src="images/galeri/6bd410_eba5fa0d329242afba48ff5a74c24c36~mv2.jpg" alt="Üçgen Ev — SDMIM Hibrit Yapı Projesi" draggable="false">
+            <img src="images/web/6bd410_eba5fa0d329242afba48ff5a74c24c36~mv2.webp" alt="Üçgen Ev — SDMIM Hibrit Yapı Projesi" loading="lazy" decoding="async" draggable="false">
           </a>
           <a href="projeler/asilsoy-evi.html" class="hero-slide" data-title="ASILSOY EVİ" data-meta="Doğal Yapı Projesi, 2023" data-href="projeler/asilsoy-evi.html">
-            <img src="images/galeri/6bd410_0ae474f314734a8b8df85a29c3540f7b~mv2.jpg" alt="Asılsoy Evi — SDMIM Doğal Yapı Projesi" draggable="false">
+            <img src="images/web/6bd410_0ae474f314734a8b8df85a29c3540f7b~mv2.webp" alt="Asılsoy Evi — SDMIM Doğal Yapı Projesi" loading="lazy" decoding="async" draggable="false">
           </a>
           <a href="projeler/kursunlar-evi.html" class="hero-slide" data-title="KURŞUNLAR EVİ" data-meta="Tamamlanan Toprak Yapı, 2022" data-href="projeler/kursunlar-evi.html">
-            <img src="images/kursunlar-evi/kursunlar-evi-02-tamamlanan-toprak-yapi.jpg" alt="Kurşunlar Evi — SDMIM Toprak Yapı" draggable="false">
+            <img src="images/web/kursunlar-evi-02-tamamlanan-toprak-yapi.webp" alt="Kurşunlar Evi — SDMIM Toprak Yapı" loading="lazy" decoding="async" draggable="false">
           </a>
           <a href="projeler/kemalpasada-ev.html" class="hero-slide" data-title="KEMALPAŞA'DA EV" data-meta="Kerpiç &amp; Ahşap Uygulama, 2023" data-href="projeler/kemalpasada-ev.html">
-            <img src="images/kemalpasada-ev/kemalpasa-ev-05-ahsap-ve-sivali-cephe.jpg" alt="Kemalpaşa'da Ev — SDMIM" draggable="false">
+            <img src="images/web/kemalpasa-ev-05-ahsap-ve-sivali-cephe.webp" alt="Kemalpaşa'da Ev — SDMIM" loading="lazy" decoding="async" draggable="false">
           </a>
         </div>
         <figcaption class="hero-caption">
@@ -1085,7 +1087,7 @@
       <a href="projeler/ucgen-ev.html" class="project-card" data-category="dogal" data-year="2026">
         <div class="project-card-thumb">
           <span class="project-date-pill">2026</span>
-          <img src="images/galeri/6bd410_eba5fa0d329242afba48ff5a74c24c36~mv2.jpg" alt="ÜÇGEN EV" loading="lazy">
+          <img src="images/web/6bd410_eba5fa0d329242afba48ff5a74c24c36~mv2.webp" alt="ÜÇGEN EV" loading="lazy" decoding="async">
         </div>
         <div class="project-card-info">
           <span class="card-kicker">Doğal Yapı Projesi</span>
@@ -1096,7 +1098,7 @@
       <a href="projeler/malavi-kerpic-yardim-konutlari.html" class="project-card" data-category="dogal" data-year="2026">
         <div class="project-card-thumb">
           <span class="project-date-pill">2026</span>
-          <img src="images/malavi/malavi-acilis-drone-01.jpg" alt="MALAVİ KERPİÇ YARDIM KONUTLARI" loading="lazy">
+          <img src="images/web/malavi-acilis-drone-01.webp" alt="MALAVİ KERPİÇ YARDIM KONUTLARI" loading="lazy" decoding="async">
         </div>
         <div class="project-card-info">
           <span class="card-kicker">Doğal Yapı Projesi</span>
@@ -1107,7 +1109,7 @@
       <a href="projeler/hamidiye-kulliyesi.html" class="project-card" data-category="dogal" data-year="2025">
         <div class="project-card-thumb">
           <span class="project-date-pill">2025</span>
-          <img src="images/galeri/6bd410_e1903562e2564442821d868b2d55d2d0~mv2.jpg" alt="HAMİDİYE KÜLLİYESİ" loading="lazy">
+          <img src="images/web/6bd410_e1903562e2564442821d868b2d55d2d0~mv2.webp" alt="HAMİDİYE KÜLLİYESİ" loading="lazy" decoding="async">
         </div>
         <div class="project-card-info">
           <span class="card-kicker">Doğal Yapı Projesi</span>
@@ -1118,7 +1120,7 @@
       <a href="projeler/kemalpasada-ev.html" class="project-card" data-category="dogal" data-year="2023">
         <div class="project-card-thumb">
           <span class="project-date-pill">2023</span>
-          <img src="images/kemalpasada-ev/kemalpasa-ev-05-ahsap-ve-sivali-cephe.jpg" alt="KEMALPAŞA'DA EV" loading="lazy">
+          <img src="images/web/kemalpasa-ev-05-ahsap-ve-sivali-cephe.webp" alt="KEMALPAŞA'DA EV" loading="lazy" decoding="async">
         </div>
         <div class="project-card-info">
           <span class="card-kicker">Doğal Yapı Projesi</span>
@@ -1129,7 +1131,7 @@
       <a href="projeler/kocalar-evi.html" class="project-card" data-category="dogal" data-year="2023">
         <div class="project-card-thumb">
           <span class="project-date-pill">2023</span>
-          <img src="images/galeri/6bd410_e5ec31d5e0f0494cad0be925260d81ca~mv2.jpg" alt="KOCALAR EVİ" loading="lazy">
+          <img src="images/web/6bd410_e5ec31d5e0f0494cad0be925260d81ca~mv2.webp" alt="KOCALAR EVİ" loading="lazy" decoding="async">
         </div>
         <div class="project-card-info">
           <span class="card-kicker">Doğal Yapı Projesi</span>
@@ -1140,7 +1142,7 @@
       <a href="projeler/asilsoy-evi.html" class="project-card" data-category="dogal" data-year="2023">
         <div class="project-card-thumb">
           <span class="project-date-pill">2023</span>
-          <img src="images/galeri/6bd410_0ae474f314734a8b8df85a29c3540f7b~mv2.jpg" alt="ASILSOY EVİ" loading="lazy">
+          <img src="images/web/6bd410_0ae474f314734a8b8df85a29c3540f7b~mv2.webp" alt="ASILSOY EVİ" loading="lazy" decoding="async">
         </div>
         <div class="project-card-info">
           <span class="card-kicker">Doğal Yapı Projesi</span>
@@ -1151,7 +1153,7 @@
       <a href="projeler/senkoy-evi.html" class="project-card" data-category="dogal" data-year="2023">
         <div class="project-card-thumb">
           <span class="project-date-pill">2023</span>
-          <img src="images/galeri/6bd410_8e81c79ea2ec4b15999543368dabb2e0~mv2.jpg" alt="ŞENKÖY EVİ" loading="lazy">
+          <img src="images/web/6bd410_8e81c79ea2ec4b15999543368dabb2e0~mv2.webp" alt="ŞENKÖY EVİ" loading="lazy">
         </div>
         <div class="project-card-info">
           <span class="card-kicker">Doğal Yapı Projesi</span>
@@ -1173,7 +1175,7 @@
       <a href="projeler/kursunlar-evi.html" class="project-card" data-category="dogal" data-year="2022">
         <div class="project-card-thumb">
           <span class="project-date-pill">2022</span>
-          <img src="images/kursunlar-evi/kursunlar-evi-02-tamamlanan-toprak-yapi.jpg" alt="KURŞUNLAR EVİ" loading="lazy">
+          <img src="images/web/kursunlar-evi-02-tamamlanan-toprak-yapi.webp" alt="KURŞUNLAR EVİ" loading="lazy" decoding="async">
         </div>
         <div class="project-card-info">
           <span class="card-kicker">Doğal Yapı Projesi</span>
@@ -1780,14 +1782,17 @@
         let touchStartX = 0;
 
         dotsEl.innerHTML = slides.map((_, i) =>
-          '<button type="button" class="hero-dot' + (i === 0 ? ' active' : '') + '" aria-label="Proje ' + (i + 1) + '"></button>'
+          '<button type="button" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" class="hero-dot' + (i === 0 ? ' active' : '') + '" aria-label="Proje ' + (i + 1) + '"></button>'
         ).join('');
         const dots = Array.from(dotsEl.querySelectorAll('.hero-dot'));
 
         function showSlide(n) {
           idx = (n + slides.length) % slides.length;
           slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+          dots.forEach((d, i) => {
+            d.classList.toggle('active', i === idx);
+            d.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+          });
           const active = slides[idx];
           const numStr = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
           counterEl.textContent = numStr;

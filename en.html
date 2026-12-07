@@ -105,7 +105,7 @@
 }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261130">
+  <link rel="stylesheet" href="css/style.css?v=20261207">
   <script>
     document.addEventListener('contextmenu', function(e) {
       if (e.target.tagName === 'IMG' || e.target.closest('.gallery-item') || e.target.closest('.lightbox-modal') || e.target.closest('.project-card-image')) {
@@ -130,14 +130,15 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
   <style id="sdmim-vitrin-v2">
     :root {
       --v-bg: #ffffff;
       --v-surface: #f7f5f2;
       --v-ink: #1a1917;
       --v-muted: #5c5852;
-      --v-soft: #858079;
+      --v-soft: #5e5a54;
       --v-line: #e6e1d9;
       --v-line-strong: #d4cdc2;
       --v-terracotta: #b84a27;
@@ -167,6 +168,7 @@
     .site-header .nav-links::-webkit-scrollbar { display: none; }
     .site-header .nav-links a { display: inline-block; padding: 12px 0; font-size: 13.5px; color: var(--v-muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
     .site-header .nav-links a:hover { color: var(--v-ink); }
+    .site-header .nav-links li a.active,
     .site-header .nav-links a.active { color: var(--v-ink); font-weight: 500; border-bottom-color: var(--v-terracotta); }
     .site-header .nav-links a.nav-imc { color: var(--v-terracotta); font-weight: 500; }
 
@@ -212,14 +214,14 @@
     .v2-footer .footer-ecosystem { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
     .v2-footer .footer-ecosystem a { color: #e4ded5; text-decoration: none; }
     .v2-footer .footer-ecosystem a:hover { color: #e28460; }
-    .v2-footer .footer-ecosystem span { color: #8c857b; }
+    .v2-footer .footer-ecosystem span { color: #a69f95; }
     .v2-footer .footer-heading { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
     .v2-footer .footer-nav { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; padding: 0; margin: 0; }
     .v2-footer .footer-nav a { color: #b7b0a5; text-decoration: none; }
     .v2-footer .footer-nav a:hover { color: #fff; }
     .v2-footer .footer-contact { font-size: 13.5px; line-height: 1.75; color: #b7b0a5; }
     .v2-footer .footer-contact a { color: #e4ded5; text-decoration: none; }
-    .v2-footer .footer-bottom { max-width: var(--v-container); margin: 0 auto; padding: 18px 24px 26px; border-top: 1px solid #2b2926; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #857e75; }
+    .v2-footer .footer-bottom { max-width: var(--v-container); margin: 0 auto; padding: 18px 24px 26px; border-top: 1px solid #2b2926; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #a69f95; }
     .kvkk-box { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 18px; padding: 12px 14px; background: #f8f6f3; border: 1px solid #e4dfd7; border-radius: 6px; font-size: 12.5px; line-height: 1.55; color: #4a4641; }
     .kvkk-box input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; accent-color: #b84a27; }
 
@@ -304,17 +306,17 @@
           <span class="hero-slide-counter" id="heroCounter">01 / 06</span>
           <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="Previous project">&#8249;</button>
           <button type="button" class="hero-arrow next" id="heroNext" aria-label="Next project">&#8250;</button>
-          <a href="projeler/kocalar-evi.html" class="hero-slide active" data-title="KOCALAR HOUSE" data-meta="Earthen Architecture, 2023" data-href="projeler/kocalar-evi.html"><img src="images/galeri/6bd410_e5ec31d5e0f0494cad0be925260d81ca~mv2.jpg" alt="Kocalar House — SDMIM" draggable="false"></a>
-          <a href="projeler/malavi-kerpic-yardim-konutlari.html" class="hero-slide" data-title="MALAWI ADOBE RESIDENCES" data-meta="Field Construction, 2026" data-href="projeler/malavi-kerpic-yardim-konutlari.html"><img src="images/malavi/malavi-acilis-drone-01.jpg" alt="Malawi Adobe Residences — SDMIM" draggable="false"></a>
-          <a href="projeler/ucgen-ev.html" class="hero-slide" data-title="TRIANGLE HOUSE" data-meta="Hybrid Earthen Residence, 2026" data-href="projeler/ucgen-ev.html"><img src="images/galeri/6bd410_eba5fa0d329242afba48ff5a74c24c36~mv2.jpg" alt="Triangle House — SDMIM" draggable="false"></a>
-          <a href="projeler/asilsoy-evi.html" class="hero-slide" data-title="ASILSOY HOUSE" data-meta="Earthen Architecture, 2023" data-href="projeler/asilsoy-evi.html"><img src="images/galeri/6bd410_0ae474f314734a8b8df85a29c3540f7b~mv2.jpg" alt="Asilsoy House — SDMIM" draggable="false"></a>
-          <a href="projeler/kursunlar-evi.html" class="hero-slide" data-title="KURSUNLAR HOUSE" data-meta="Completed Earth Structure, 2022" data-href="projeler/kursunlar-evi.html"><img src="images/kursunlar-evi/kursunlar-evi-02-tamamlanan-toprak-yapi.jpg" alt="Kursunlar House — SDMIM" draggable="false"></a>
-          <a href="projeler/kemalpasada-ev.html" class="hero-slide" data-title="HOUSE IN KEMALPASA" data-meta="Adobe &amp; Timber Build, 2023" data-href="projeler/kemalpasada-ev.html"><img src="images/kemalpasada-ev/kemalpasa-ev-05-ahsap-ve-sivali-cephe.jpg" alt="House in Kemalpasa — SDMIM" draggable="false"></a>
+          <a href="projeler/kocalar-evi.html" class="hero-slide active" data-title="KOCALAR HOUSE" data-meta="Earthen Architecture, 2023" data-href="projeler/kocalar-evi.html"><img src="images/web/6bd410_e5ec31d5e0f0494cad0be925260d81ca~mv2.webp" alt="Kocalar House — SDMIM" fetchpriority="high" decoding="async" draggable="false"></a>
+          <a href="projeler/malavi-kerpic-yardim-konutlari.html" class="hero-slide" data-title="MALAWI ADOBE RESIDENCES" data-meta="Field Construction, 2026" data-href="projeler/malavi-kerpic-yardim-konutlari.html"><img src="images/web/malavi-acilis-drone-01.webp" alt="Malawi Adobe Residences — SDMIM" loading="lazy" decoding="async" draggable="false"></a>
+          <a href="projeler/ucgen-ev.html" class="hero-slide" data-title="TRIANGLE HOUSE" data-meta="Hybrid Earthen Residence, 2026" data-href="projeler/ucgen-ev.html"><img src="images/web/6bd410_eba5fa0d329242afba48ff5a74c24c36~mv2.webp" alt="Triangle House — SDMIM" loading="lazy" decoding="async" draggable="false"></a>
+          <a href="projeler/asilsoy-evi.html" class="hero-slide" data-title="ASILSOY HOUSE" data-meta="Earthen Architecture, 2023" data-href="projeler/asilsoy-evi.html"><img src="images/web/6bd410_0ae474f314734a8b8df85a29c3540f7b~mv2.webp" alt="Asilsoy House — SDMIM" loading="lazy" decoding="async" draggable="false"></a>
+          <a href="projeler/kursunlar-evi.html" class="hero-slide" data-title="KURSUNLAR HOUSE" data-meta="Completed Earth Structure, 2022" data-href="projeler/kursunlar-evi.html"><img src="images/web/kursunlar-evi-02-tamamlanan-toprak-yapi.webp" alt="Kursunlar House — SDMIM" loading="lazy" decoding="async" draggable="false"></a>
+          <a href="projeler/kemalpasada-ev.html" class="hero-slide" data-title="HOUSE IN KEMALPASA" data-meta="Adobe &amp; Timber Build, 2023" data-href="projeler/kemalpasada-ev.html"><img src="images/web/kemalpasa-ev-05-ahsap-ve-sivali-cephe.webp" alt="House in Kemalpasa — SDMIM" loading="lazy" decoding="async" draggable="false"></a>
         </div>
         <figcaption class="hero-caption">
           <div class="hero-caption-left">
             <span class="hero-caption-title" id="heroCaptionTitle"><strong>KOCALAR HOUSE</strong> &middot; Earthen Architecture, 2023</span>
-            <div class="hero-dots" id="heroDots" role="tablist"></div>
+            <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured projects"></div>
           </div>
           <a href="projeler/kocalar-evi.html" id="heroCaptionLink">View Project →</a>
         </figcaption>
@@ -489,12 +491,12 @@
       const nextBtn = document.getElementById('heroNext');
       if (!slides.length) return;
       let idx = 0, timer = null, touchStartX = 0;
-      dotsEl.innerHTML = slides.map((_, i) => '<button type="button" class="hero-dot' + (i === 0 ? ' active' : '') + '" aria-label="Slide ' + (i + 1) + '"></button>').join('');
+      dotsEl.innerHTML = slides.map((_, i) => '<button type="button" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" class="hero-dot' + (i === 0 ? ' active' : '') + '" aria-label="Slide ' + (i + 1) + '"></button>').join('');
       const dots = Array.from(dotsEl.querySelectorAll('.hero-dot'));
       function showSlide(n) {
         idx = (n + slides.length) % slides.length;
         slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        dots.forEach((d, i) => { d.classList.toggle('active', i === idx); d.setAttribute('aria-selected', i === idx ? 'true' : 'false'); });
         const active = slides[idx];
         counterEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
         capTitleEl.innerHTML = '<strong>' + active.dataset.title + '</strong> &middot; ' + active.dataset.meta;
