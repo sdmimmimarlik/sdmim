@@ -97,10 +97,16 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sdmim.com/post/afetzedeler-i-çi-n-alternati-f-bi-rmesken-modeli-1.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://sdmim.com/post/deprem-raporu-1.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sdmim.com/post/deprem-raporu-2.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sdmim.com/post/alternatif-bir-yapı-malzemesi-olarak-toprak.html</loc>
@@ -547,8 +553,14 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sdmim.com/post-en/afetzedeler-icin-alternatif-bir-mesken-modeli-1.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://sdmim.com/post-en/deprem-raporu-1.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sdmim.com/post-en/deprem-raporu-2.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -619,8 +631,14 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sdmim.com/post-ar/afetzedeler-icin-alternatif-bir-mesken-modeli-1.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://sdmim.com/post-ar/deprem-raporu-1.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sdmim.com/post-ar/deprem-raporu-2.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
