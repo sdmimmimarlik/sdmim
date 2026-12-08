@@ -1,4 +1,50 @@
-﻿User-agent: *
+# SDMIM (sdmim.com) - Arama Motorlari ve Yapay Zeka (GEO/AIO) Tarayici Politikasi
+# Managed by SEO-GEO Motor v1.1.0
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://sdmim.com/sitemap.xml
+# AI Knowledge Hub: https://sdmim.com/llms.txt
+# AI Full Archive: https://sdmim.com/llms-full.txt
