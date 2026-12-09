@@ -407,14 +407,13 @@
       side: THREE.DoubleSide
     });
 
-    // Kamera geçiş animasyonu & talep üzerine çizim + hareket anında dinamik çözünürlük
+    // Kamera geçiş animasyonu & talep üzerine çizim + hareket anında hafif dinamik çözünürlük (bırakınca 0 ms tam keskin)
     let camAnim = null;
     let needsRender = true;
     let shadowDirty = true;
-    let isInteracting = false;
-    let idleHiResTimer = null;
+    let wheelHiResTimer = null;
     let dprIdle = Math.min(window.devicePixelRatio || 1, 1.5);
-    let dprMove = 0.68;
+    let dprMove = 0.80;
     let currentDpr = dprIdle;
 
     function setActiveDpr(targetDpr) {
@@ -423,15 +422,9 @@
       renderer.setPixelRatio(targetDpr);
     }
 
-    function markMoving() {
-      isInteracting = true;
-      setActiveDpr(dprMove);
-      if (idleHiResTimer) clearTimeout(idleHiResTimer);
-      idleHiResTimer = setTimeout(() => {
-        isInteracting = false;
-        setActiveDpr(dprIdle);
-        needsRender = true;
-      }, 110);
+    function snapHiResNow() {
+      if (wheelHiResTimer) { clearTimeout(wheelHiResTimer); wheelHiResTimer = null; }
+      setActiveDpr(dprIdle);
       needsRender = true;
     }
 
@@ -713,8 +706,8 @@
         const dbg = gl.getExtension('WEBGL_debug_renderer_info');
         const gpuName = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '').toLowerCase() : '';
         if (gpuName.includes('swiftshader') || gpuName.includes('software') || gpuName.includes('basic render')) {
-          dprMove = 0.52;
-          dprIdle = Math.min(window.devicePixelRatio || 1, 1.15);
+          dprMove = 0.60;
+          dprIdle = Math.min(window.devicePixelRatio || 1, 1.2);
         }
       } catch {}
       currentDpr = dprIdle;
@@ -733,12 +726,21 @@
 
       camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.8, 3500);
       controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.12;
+      controls.enableDamping = false;
       controls.maxPolarAngle = Math.PI * 0.485;
       controls.minDistance = 28;
       controls.maxDistance = 850;
-      controls.addEventListener('change', () => markMoving());
+      controls.addEventListener('start', () => {
+        if (wheelHiResTimer) { clearTimeout(wheelHiResTimer); wheelHiResTimer = null; }
+        setActiveDpr(dprMove);
+      });
+      controls.addEventListener('change', () => { needsRender = true; });
+      controls.addEventListener('end', () => snapHiResNow());
+      renderer.domElement.addEventListener('wheel', () => {
+        setActiveDpr(dprMove);
+        if (wheelHiResTimer) clearTimeout(wheelHiResTimer);
+        wheelHiResTimer = setTimeout(() => snapHiResNow(), 70);
+      }, { passive: true });
 
       hemiLight = new THREE.HemisphereLight(0xf3f7fc, 0x8d8578, 0.92);
       scene.add(hemiLight);
