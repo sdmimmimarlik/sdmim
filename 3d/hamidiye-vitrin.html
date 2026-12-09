@@ -307,7 +307,7 @@
           3D mimarî kütle modelini incelemek için aşağıdan yükleyebilirsiniz.
           Renkli ve tek tuşla monokrom görünüm ile Zanzibar gün ışığı açısını serbestçe gezebilirsiniz.
         </p>
-        <button id="btnLaunch" class="btn-launch" type="button">3D Modeli Başlat (5,1 MB)</button>
+        <button id="btnLaunch" class="btn-launch" type="button">3D Modeli Başlat (4,4 MB)</button>
         <div class="cover-meta" id="coverMeta">Dokunmatik destekli · Tıkla-yükle korumalı 3D görünüm</div>
       </div>
     </div>
@@ -349,7 +349,7 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
-    const GLB_URL = './hamidiye-kulliyesi-model.glb?v=20261209d';
+    const GLB_URL = './hamidiye-kulliyesi-model.glb?v=20261209e';
 
     // Önceden hesaplanmış kamera kadrajları — tarayıcıda raycast / ağır hesap yok
     const PRESETS = {
@@ -378,24 +378,44 @@
     let shadowsOn = false;
     const originalMats = new Map();
 
-    // Alçı Maket malzemeleri (düz zemin tek yüzlü, duvarlar çift yüzlü)
-    const plasterSS = new THREE.MeshStandardMaterial({
+    // Monokrom (mat Lambert — sıfır PBR ağırlığı, vakur mimarî gölgeleme)
+    const plasterSS = new THREE.MeshLambertMaterial({
       color: 0xeae6de,
-      roughness: 0.93,
-      metalness: 0.0,
       side: THREE.FrontSide
     });
-    const plasterDS = new THREE.MeshStandardMaterial({
+    const plasterDS = new THREE.MeshLambertMaterial({
       color: 0xf1ede6,
-      roughness: 0.91,
-      metalness: 0.0,
       side: THREE.DoubleSide
     });
 
-    // Kamera geçiş animasyonu & talep üzerine çizim (on-demand render)
+    // Kamera geçiş animasyonu & talep üzerine çizim + hareket anında dinamik çözünürlük
     let camAnim = null;
     let needsRender = true;
     let shadowDirty = true;
+    let isInteracting = false;
+    let idleHiResTimer = null;
+    let dprIdle = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dprMove = 0.68;
+    let currentDpr = dprIdle;
+
+    function setActiveDpr(targetDpr) {
+      if (!renderer || Math.abs(currentDpr - targetDpr) < 0.01) return;
+      currentDpr = targetDpr;
+      renderer.setPixelRatio(targetDpr);
+    }
+
+    function markMoving() {
+      isInteracting = true;
+      setActiveDpr(dprMove);
+      if (idleHiResTimer) clearTimeout(idleHiResTimer);
+      idleHiResTimer = setTimeout(() => {
+        isInteracting = false;
+        setActiveDpr(dprIdle);
+        needsRender = true;
+      }, 110);
+      needsRender = true;
+    }
+
     function requestRender(withShadow = false) {
       needsRender = true;
       if (withShadow) shadowDirty = true;
@@ -492,10 +512,27 @@
       plasterDS.needsUpdate = true;
       requestRender(shadowsOn);
     }
+    // Mat mimarî malzemeleri hafif MeshLambertMaterial'e çevirir (2,5x-3x daha hafif fragment shader)
+    function toFastArchitecturalMaterial(mat, cache) {
+      if (cache.has(mat)) return cache.get(mat);
+      if (mat.transparent || (mat.roughness !== undefined && mat.roughness < 0.45)) {
+        cache.set(mat, mat);
+        return mat;
+      }
+      const fast = new THREE.MeshLambertMaterial({
+        color: mat.color ? mat.color.clone() : new THREE.Color(0xe5dfd5),
+        side: mat.side
+      });
+      cache.set(mat, fast);
+      return fast;
+    }
+
+    // 3x3 kampüs ızgarası + GPU InstancedMesh (yakınlaşmada kadraj dışı binaları otomatik eler, sıfır bozulma)
     function optimizeSceneForGPU(rawRoot) {
       rawRoot.updateMatrixWorld(true);
-      const instGroups = new Map(); // key: geom.uuid|mat.uuid (only det > 0)
-      const mergeBuckets = new Map(); // key: mat -> [{ geom, mat4, detNeg }]
+      const matCache = new Map();
+      const instGroups = new Map();
+      const mergeBuckets = new Map(); // key: tileKey + '|' + mat.uuid -> { mat, items: [] }
       const optimized = new THREE.Group();
       optimized.name = 'Hamidiye_GPU_Optimized';
 
@@ -506,55 +543,65 @@
         }
       });
 
-      // Count (geometry, material) occurrences with positive determinant
       const posCounts = new Map();
       for (const m of allMeshes) {
         const det = m.matrixWorld.determinant();
         if (det > 0) {
-          const k = m.geometry.uuid + '|' + m.material.uuid;
+          const fastMat = toFastArchitecturalMaterial(m.material, matCache);
+          const k = m.geometry.uuid + '|' + fastMat.uuid;
           posCounts.set(k, (posCounts.get(k) || 0) + 1);
         }
       }
 
+      const tmpCenter = new THREE.Vector3();
       for (const m of allMeshes) {
         const det = m.matrixWorld.determinant();
-        const k = m.geometry.uuid + '|' + m.material.uuid;
+        const fastMat = toFastArchitecturalMaterial(m.material, matCache);
+        const k = m.geometry.uuid + '|' + fastMat.uuid;
         if (det > 0 && posCounts.get(k) >= 32) {
           let g = instGroups.get(k);
           if (!g) {
-            g = { geom: m.geometry, mat: m.material, matrices: [] };
+            g = { geom: m.geometry, mat: fastMat, matrices: [] };
             instGroups.set(k, g);
           }
           g.matrices.push(m.matrixWorld.clone());
         } else {
-          let b = mergeBuckets.get(m.material);
+          if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+          tmpCenter.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);
+          // 3x3 spatial grid across core campus (-150..+150m -> 0,1,2)
+          const tx = tmpCenter.x < -55 ? 0 : (tmpCenter.x > 55 ? 2 : 1);
+          const tz = tmpCenter.z < -55 ? 0 : (tmpCenter.z > 55 ? 2 : 1);
+          const bk = `${tx}_${tz}_${fastMat.uuid}`;
+          let b = mergeBuckets.get(bk);
           if (!b) {
-            b = [];
-            mergeBuckets.set(m.material, b);
+            b = { mat: fastMat, items: [] };
+            mergeBuckets.set(bk, b);
           }
-          b.push({ geom: m.geometry, mat4: m.matrixWorld.clone(), detNeg: det < 0 });
+          b.items.push({ geom: m.geometry, mat4: m.matrixWorld.clone(), detNeg: det < 0 });
         }
       }
 
-      // 1) Emit InstancedMeshes for repeated components (>=4 instances)
+      // 1) Emit InstancedMeshes with tight bounding spheres (frustumCulled = true!)
       for (const g of instGroups.values()) {
         const im = new THREE.InstancedMesh(g.geom, g.mat, g.matrices.length);
         for (let i = 0; i < g.matrices.length; i++) {
           im.setMatrixAt(i, g.matrices[i]);
         }
         im.instanceMatrix.needsUpdate = true;
+        im.computeBoundingSphere();
         im.castShadow = true;
         im.receiveShadow = true;
-        im.frustumCulled = false;
+        im.frustumCulled = true;
         optimized.add(im);
       }
 
-      // 2) Merge remaining static meshes by material (handling det < 0 winding cleanly)
+      // 2) Merge remaining static meshes per (3x3 tile, material)
       const tmpPos = new THREE.Vector3();
       const tmpNrm = new THREE.Vector3();
       const nrmMat = new THREE.Matrix3();
 
-      for (const [mat, items] of mergeBuckets.entries()) {
+      for (const bucket of mergeBuckets.values()) {
+        const { mat, items } = bucket;
         let totalVerts = 0;
         let totalIdx = 0;
         for (const it of items) {
@@ -627,6 +674,7 @@
         const mesh = new THREE.Mesh(mergedGeom, mat);
         mesh.castShadow = true;
         mesh.receiveShadow = true;
+        mesh.frustumCulled = true;
         optimized.add(mesh);
       }
 
@@ -640,11 +688,22 @@
       loaderEl.classList.add('active');
 
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+      // Yazılım WebGL (SwiftShader / Microsoft Basic) tespit edilirse hareket anı çözünürlüğünü ekstra hafiflet
+      try {
+        const gl = renderer.getContext();
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        const gpuName = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '').toLowerCase() : '';
+        if (gpuName.includes('swiftshader') || gpuName.includes('software') || gpuName.includes('basic render')) {
+          dprMove = 0.52;
+          dprIdle = Math.min(window.devicePixelRatio || 1, 1.15);
+        }
+      } catch {}
+      currentDpr = dprIdle;
+      renderer.setPixelRatio(currentDpr);
       renderer.setSize(stage.clientWidth, stage.clientHeight);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.04;
+      renderer.toneMappingExposure = 1.02;
       renderer.shadowMap.enabled = shadowsOn;
       renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.shadowMap.autoUpdate = false;
@@ -656,11 +715,11 @@
       camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.8, 3500);
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
-      controls.dampingFactor = 0.09;
+      controls.dampingFactor = 0.12;
       controls.maxPolarAngle = Math.PI * 0.485;
       controls.minDistance = 28;
       controls.maxDistance = 850;
-      controls.addEventListener('change', () => requestRender(false));
+      controls.addEventListener('change', () => markMoving());
 
       hemiLight = new THREE.HemisphereLight(0xf3f7fc, 0x8d8578, 0.92);
       scene.add(hemiLight);
@@ -791,7 +850,7 @@
         full: 'Tam Ekran',
         exitFull: 'Çıkış',
         loading: '3D mimarî model yükleniyor...',
-        launch: '3D Modeli Başlat (5,1 MB)'
+        launch: '3D Modeli Başlat (4,4 MB)'
       },
       en: {
         title: 'Zanzibar Hamidiye Complex',
@@ -805,7 +864,7 @@
         full: 'Fullscreen',
         exitFull: 'Exit',
         loading: 'Loading 3D architectural model...',
-        launch: 'Launch 3D Model (5.1 MB)'
+        launch: 'Launch 3D Model (4.4 MB)'
       },
       ar: {
         title: 'مجمع الحميدية في زنجبار',
@@ -819,7 +878,7 @@
         full: 'ملء الشاشة',
         exitFull: 'إغلاق',
         loading: 'جارٍ تحميل النموذج المعماري...',
-        launch: 'تشغيل النموذج ثلاثي الأبعاد (5.1 MB)'
+        launch: 'تشغيل النموذج ثلاثي الأبعاد (4.4 MB)'
       }
     };
     const T = I18N[LANG] || I18N.tr;
