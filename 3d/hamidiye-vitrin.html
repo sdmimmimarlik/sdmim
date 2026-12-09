@@ -307,7 +307,7 @@
           3D mimarî kütle modelini incelemek için aşağıdan yükleyebilirsiniz.
           Renkli ve tek tuşla monokrom görünüm ile Zanzibar gün ışığı açısını serbestçe gezebilirsiniz.
         </p>
-        <button id="btnLaunch" class="btn-launch" type="button">3D Modeli Başlat (4,0 MB)</button>
+        <button id="btnLaunch" class="btn-launch" type="button">3D Modeli Başlat (3,8 MB)</button>
         <div class="cover-meta" id="coverMeta">Dokunmatik destekli · Tıkla-yükle korumalı 3D görünüm</div>
       </div>
     </div>
@@ -333,6 +333,7 @@
       <button class="btn" data-cam="top" type="button">Kuşbakışı</button>
       <div class="sep"></div>
       <button id="btnPlaster" class="btn" type="button">Monokrom</button>
+      <button id="btnShadow" class="btn" type="button">Gölge</button>
       <div class="sep"></div>
       <div class="sun-box">
         <label for="sunRange" id="sunLabel">Zanzibar Güneşi</label>
@@ -348,7 +349,7 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
-    const GLB_URL = './hamidiye-kulliyesi-model.glb?v=20261209b';
+    const GLB_URL = './hamidiye-kulliyesi-model.glb?v=20261209c';
 
     // Önceden hesaplanmış kamera kadrajları — tarayıcıda raycast / ağır hesap yok
     const PRESETS = {
@@ -364,6 +365,7 @@
     const loadText = document.getElementById('loadText');
     const btnLaunch = document.getElementById('btnLaunch');
     const btnPlaster = document.getElementById('btnPlaster');
+    const btnShadow = document.getElementById('btnShadow');
     const btnFull = document.getElementById('btnFull');
     const sunRange = document.getElementById('sunRange');
     const sunTime = document.getElementById('sunTime');
@@ -373,6 +375,7 @@
     let renderer, scene, camera, controls, sunLight, hemiLight, fillLight;
     let modelRoot = null;
     let plasterOn = false;
+    let shadowsOn = false;
     const originalMats = new Map();
 
     // Alçı Maket malzemeleri (düz zemin tek yüzlü, duvarlar çift yüzlü)
@@ -469,7 +472,26 @@
       requestRender(false);
     }
 
-    // 11.800+ parçayı GPU InstancedMesh + malzeme birleştirme ile ~100 çizim çağrısına indirir (sıfır detay kaybı)
+    function toggleShadows(forceState) {
+      shadowsOn = typeof forceState === 'boolean' ? forceState : !shadowsOn;
+      btnShadow.classList.toggle('active', shadowsOn);
+      if (!renderer || !sunLight) return;
+      renderer.shadowMap.enabled = shadowsOn;
+      sunLight.castShadow = shadowsOn;
+      if (modelRoot) {
+        const seen = new Set();
+        modelRoot.traverse((obj) => {
+          if (!obj.isMesh || !obj.material) return;
+          if (!seen.has(obj.material)) {
+            seen.add(obj.material);
+            obj.material.needsUpdate = true;
+          }
+        });
+      }
+      plasterSS.needsUpdate = true;
+      plasterDS.needsUpdate = true;
+      requestRender(shadowsOn);
+    }
     function optimizeSceneForGPU(rawRoot) {
       rawRoot.updateMatrixWorld(true);
       const instGroups = new Map(); // key: geom.uuid|mat.uuid (only det > 0)
@@ -623,7 +645,7 @@
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.04;
-      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.enabled = shadowsOn;
       renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.shadowMap.autoUpdate = false;
       stage.insertBefore(renderer.domElement, stage.firstChild);
@@ -644,7 +666,7 @@
       scene.add(hemiLight);
 
       sunLight = new THREE.DirectionalLight(0xfff7ea, 1.65);
-      sunLight.castShadow = true;
+      sunLight.castShadow = shadowsOn;
       sunLight.shadow.mapSize.set(1024, 1024);
       sunLight.shadow.camera.near = 20;
       sunLight.shadow.camera.far = 950;
@@ -744,6 +766,7 @@
     btnLaunch.addEventListener('click', initViewer);
     camButtons.forEach((b) => b.addEventListener('click', () => goToPreset(b.dataset.cam)));
     btnPlaster.addEventListener('click', () => togglePlaster());
+    btnShadow.addEventListener('click', () => toggleShadows());
     sunRange.addEventListener('input', () => updateZanzibarSun(parseFloat(sunRange.value)));
 
     btnFull.addEventListener('click', () => {
@@ -763,11 +786,12 @@
         courtyard: 'Avlu / Yakın',
         top: 'Kuşbakışı',
         mono: 'Monokrom',
+        shadow: 'Gölge',
         sun: 'Zanzibar Güneşi',
         full: 'Tam Ekran',
         exitFull: 'Çıkış',
         loading: '3D mimarî model yükleniyor...',
-        launch: '3D Modeli Başlat (4,0 MB)'
+        launch: '3D Modeli Başlat (3,8 MB)'
       },
       en: {
         title: 'Zanzibar Hamidiye Complex',
@@ -776,11 +800,12 @@
         courtyard: 'Courtyard',
         top: 'Top View',
         mono: 'Monochrome',
+        shadow: 'Shadows',
         sun: 'Zanzibar Sun',
         full: 'Fullscreen',
         exitFull: 'Exit',
         loading: 'Loading 3D architectural model...',
-        launch: 'Launch 3D Model (4.0 MB)'
+        launch: 'Launch 3D Model (3.8 MB)'
       },
       ar: {
         title: 'مجمع الحميدية في زنجبار',
@@ -789,11 +814,12 @@
         courtyard: 'الفناء',
         top: 'منظور علوي',
         mono: 'أحادي اللون',
+        shadow: 'الظلال',
         sun: 'شمس زنجبار',
         full: 'ملء الشاشة',
         exitFull: 'إغلاق',
         loading: 'جارٍ تحميل النموذج المعماري...',
-        launch: 'تشغيل النموذج ثلاثي الأبعاد (4.0 MB)'
+        launch: 'تشغيل النموذج ثلاثي الأبعاد (3.8 MB)'
       }
     };
     const T = I18N[LANG] || I18N.tr;
@@ -804,6 +830,7 @@
     document.querySelector('[data-cam="courtyard"]').textContent = T.courtyard;
     document.querySelector('[data-cam="top"]').textContent = T.top;
     btnPlaster.textContent = T.mono;
+    btnShadow.textContent = T.shadow;
     document.getElementById('sunLabel').textContent = T.sun;
     btnFull.textContent = T.full;
     btnLaunch.textContent = T.launch;
