@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zanzibar Hamidiye Külliyesi — 3D Mimarî Model</title>
+  <style>
+    :root {
+      --bg: #e4e9ef;
+      --panel: rgba(24, 28, 33, 0.84);
+      --panel-border: rgba(255, 255, 255, 0.14);
+      --text: #f3f1ec;
+      --muted: #b8c0c8;
+      --accent: #d9cbb3;
+      --accent-ink: #1b1f24;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #d7e1ec 0%, #eae7e0 100%);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Tıkla-Yükle (On-Demand) Kapak Zırhı */
+    #cover {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(180deg, rgba(20, 24, 29, 0.56) 0%, rgba(20, 24, 29, 0.78) 100%),
+        url('./hamidiye-3d-kapak.jpg') center/cover no-repeat;
+      padding: 24px;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .cover-card {
+      max-width: 480px;
+      width: 100%;
+      background: rgba(22, 26, 31, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 28px 26px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .cover-kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .cover-title {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: #fff;
+    }
+    .cover-desc {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .btn-launch {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 12px 26px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-launch:hover {
+      background: #e7dcc7;
+      transform: translateY(-1px);
+    }
+    .cover-meta {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #9ba5b0;
+    }
+
+    /* Yükleme Göstergesi */
+    #loader {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(22, 26, 31, 0.72);
+      backdrop-filter: blur(6px);
+      gap: 12px;
+    }
+    #loader.active { display: flex; }
+    .bar-wrap {
+      width: 240px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    #bar {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.15s ease;
+    }
+    #loadText {
+      font-size: 12.5px;
+      color: var(--text);
+      letter-spacing: 0.03em;
+    }
+
+    /* Üst Başlık Bandı */
+    #topbar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 10px;
+    }
+    .brand-pill {
+      pointer-events: auto;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-pill strong {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+    .brand-pill span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .top-actions {
+      pointer-events: auto;
+      display: flex;
+      gap: 8px;
+    }
+    .top-actions .btn {
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border-color: var(--panel-border);
+      padding: 8px 14px;
+    }
+    .top-actions .btn:hover {
+      background: rgba(36, 42, 50, 0.94);
+    }
+
+    /* Alt Kontrol Çubuğu */
+    #controls {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: calc(100% - 24px);
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .sep {
+      width: 1px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 0 2px;
+    }
+    .sun-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sun-box label {
+      white-space: nowrap;
+      color: var(--text);
+      font-weight: 500;
+    }
+    #sunRange {
+      width: 118px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    #sunTime {
+      min-width: 38px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Mobil Uyum */
+    @media (max-width: 720px) {
+      #topbar { top: 10px; left: 10px; right: 10px; }
+      .brand-pill { padding: 6px 10px; }
+      .brand-pill strong { font-size: 12px; }
+      .brand-pill span { font-size: 10px; }
+      #controls {
+        bottom: 10px;
+        padding: 7px 8px;
+        gap: 6px;
+        width: calc(100% - 16px);
+      }
+      .btn { font-size: 11.5px; padding: 6px 9px; }
+      .sep { display: none; }
+      .sun-box { width: 100%; justify-content: space-between; padding-top: 2px; }
+      #sunRange { flex: 1; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <div id="cover">
+      <div class="cover-card">
+        <div class="cover-kicker">SDMIM · Dr. Mimar Serkan Duman</div>
+        <h1 class="cover-title">Zanzibar Hamidiye Külliyesi</h1>
+        <p class="cover-desc" id="coverDesc">
+          3D mimarî kütle modelini incelemek için aşağıdan yükleyebilirsiniz.
+          Renkli ve tek tuşla monokrom görünüm ile Zanzibar gün ışığı açısını serbestçe gezebilirsiniz.
+        </p>
+        <button id="btnLaunch" class="btn-launch" type="button">3D Modeli Başlat (5,1 MB)</button>
+        <div class="cover-meta" id="coverMeta">Dokunmatik destekli · Tıkla-yükle korumalı 3D görünüm</div>
+      </div>
+    </div>
+
+    <div id="loader">
+      <div class="bar-wrap"><div id="bar"></div></div>
+      <div id="loadText">3D mimarî model hazırlanıyor...</div>
+    </div>
+
+    <div id="topbar">
+      <div class="brand-pill">
+        <strong id="brandTitle">Zanzibar Hamidiye Külliyesi</strong>
+        <span id="brandSub">3D Mimarî Model · SDMIM</span>
+      </div>
+      <div class="top-actions">
+        <button id="btnFull" class="btn" type="button" title="Tam Ekran">Tam Ekran</button>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button class="btn active" data-cam="overview" type="button">Genel Bakış</button>
+      <button class="btn" data-cam="courtyard" type="button">Avlu / Yakın</button>
+      <button class="btn" data-cam="top" type="button">Kuşbakışı</button>
+      <div class="sep"></div>
+      <button id="btnPlaster" class="btn" type="button">Monokrom</button>
+      <div class="sep"></div>
+      <div class="sun-box">
+        <label for="sunRange" id="sunLabel">Zanzibar Güneşi</label>
+        <input id="sunRange" type="range" min="6.5" max="18.0" step="0.25" value="10.5" />
+        <span id="sunTime">10:30</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+    const GLB_URL = './hamidiye-kulliyesi-model.glb';
+
+    // Önceden hesaplanmış kamera kadrajları — tarayıcıda raycast / ağır hesap yok
+    const PRESETS = {
+      overview:  { pos: [215, 148, 215], target: [0, 6, 0] },
+      courtyard: { pos: [74, 40, 82],    target: [-8, 6, -4] },
+      top:       { pos: [0, 395, 24],    target: [0, 0, 0] }
+    };
+
+    const stage = document.getElementById('stage');
+    const cover = document.getElementById('cover');
+    const loaderEl = document.getElementById('loader');
+    const barEl = document.getElementById('bar');
+    const loadText = document.getElementById('loadText');
+    const btnLaunch = document.getElementById('btnLaunch');
+    const btnPlaster = document.getElementById('btnPlaster');
+    const btnFull = document.getElementById('btnFull');
+    const sunRange = document.getElementById('sunRange');
+    const sunTime = document.getElementById('sunTime');
+    const camButtons = [...document.querySelectorAll('[data-cam]')];
+
+    let initialized = false;
+    let renderer, scene, camera, controls, sunLight, hemiLight, fillLight;
+    let modelRoot = null;
+    let plasterOn = false;
+    const originalMats = new Map();
+
+    // Alçı Maket malzemeleri (düz zemin tek yüzlü, duvarlar çift yüzlü)
+    const plasterSS = new THREE.MeshStandardMaterial({
+      color: 0xeae6de,
+      roughness: 0.93,
+      metalness: 0.0,
+      side: THREE.FrontSide
+    });
+    const plasterDS = new THREE.MeshStandardMaterial({
+      color: 0xf1ede6,
+      roughness: 0.91,
+      metalness: 0.0,
+      side: THREE.DoubleSide
+    });
+
+    // Kamera geçiş animasyonu
+    let camAnim = null;
+    function goToPreset(name, instant = false) {
+      const p = PRESETS[name];
+      if (!p || !camera || !controls) return;
+      camButtons.forEach((b) => b.classList.toggle('active', b.dataset.cam === name));
+      if (instant) {
+        camera.position.set(...p.pos);
+        controls.target.set(...p.target);
+        controls.update();
+        camAnim = null;
+        return;
+      }
+      camAnim = {
+        t: 0,
+        fromPos: camera.position.clone(),
+        toPos: new THREE.Vector3(...p.pos),
+        fromTgt: controls.target.clone(),
+        toTgt: new THREE.Vector3(...p.target)
+      };
+    }
+
+    // Zanzibar (-6.16° güney enlemi) güneş konumu ve ışık rengi
+    function updateZanzibarSun(hours) {
+      const hInt = Math.floor(hours);
+      const mins = Math.round((hours - hInt) * 60);
+      sunTime.textContent = `${String(hInt).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+      if (!sunLight || !scene) return;
+
+      // 06:00 doğuş -> 12:00 zenit -> 18:00 batış
+      const frac = THREE.MathUtils.clamp((hours - 6.0) / 12.0, 0.02, 0.98);
+      const elev = Math.sin(frac * Math.PI) * (Math.PI * 0.44); // max ~79°
+      const azim = (frac - 0.5) * Math.PI * 1.15;
+      const dist = 360;
+
+      const y = Math.max(24, Math.sin(elev) * dist);
+      const horiz = Math.cos(elev) * dist;
+      const x = Math.sin(azim) * horiz;
+      const z = Math.cos(azim) * horiz * 0.42 + 45;
+      sunLight.position.set(x, y, z);
+
+      // Sabah/akşam sıcak altın, öğle vakur gün ışığı
+      const warmth = 1 - Math.sin(frac * Math.PI);
+      const sunCol = new THREE.Color().setHSL(0.095 - warmth * 0.035, 0.22 + warmth * 0.45, 0.96 - warmth * 0.08);
+      sunLight.color.copy(sunCol);
+      sunLight.intensity = 1.25 + Math.sin(frac * Math.PI) * 0.55;
+
+      const skyCol = new THREE.Color().setHSL(0.58 - warmth * 0.04, 0.24 - warmth * 0.05, 0.88 - warmth * 0.12);
+      scene.background = skyCol;
+      hemiLight.color.copy(skyCol);
+      hemiLight.intensity = 0.72 + Math.sin(frac * Math.PI) * 0.28;
+    }
+
+    function togglePlaster(forceState) {
+      plasterOn = typeof forceState === 'boolean' ? forceState : !plasterOn;
+      btnPlaster.classList.toggle('active', plasterOn);
+      if (!modelRoot) return;
+      modelRoot.traverse((obj) => {
+        if (!obj.isMesh) return;
+        if (plasterOn) {
+          const orig = originalMats.get(obj);
+          const isDS = orig && orig.side === THREE.DoubleSide;
+          obj.material = isDS ? plasterDS : plasterSS;
+        } else if (originalMats.has(obj)) {
+          obj.material = originalMats.get(obj);
+        }
+      });
+    }
+
+    function initViewer() {
+      if (initialized) return;
+      initialized = true;
+      cover.classList.add('hidden');
+      loaderEl.classList.add('active');
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(stage.clientWidth, stage.clientHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.04;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      stage.insertBefore(renderer.domElement, stage.firstChild);
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xdce4ee);
+
+      camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.8, 3500);
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.maxPolarAngle = Math.PI * 0.485;
+      controls.minDistance = 28;
+      controls.maxDistance = 850;
+
+      hemiLight = new THREE.HemisphereLight(0xf3f7fc, 0x8d8578, 0.92);
+      scene.add(hemiLight);
+
+      sunLight = new THREE.DirectionalLight(0xfff7ea, 1.65);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.camera.near = 20;
+      sunLight.shadow.camera.far = 950;
+      const d = 260;
+      sunLight.shadow.camera.left = -d;
+      sunLight.shadow.camera.right = d;
+      sunLight.shadow.camera.top = d;
+      sunLight.shadow.camera.bottom = -d;
+      sunLight.shadow.bias = -0.0005;
+      sunLight.shadow.normalBias = 0.04;
+      scene.add(sunLight);
+
+      fillLight = new THREE.DirectionalLight(0xd9e6f6, 0.36);
+      fillLight.position.set(-220, 140, -180);
+      scene.add(fillLight);
+
+      goToPreset('overview', true);
+      updateZanzibarSun(parseFloat(sunRange.value));
+
+      const loader = new GLTFLoader();
+      const draco = new DRACOLoader();
+      draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+      loader.setDRACOLoader(draco);
+
+      loader.load(
+        GLB_URL,
+        (gltf) => {
+          modelRoot = gltf.scene;
+          modelRoot.traverse((obj) => {
+            if (!obj.isMesh) return;
+            originalMats.set(obj, obj.material);
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          });
+          scene.add(modelRoot);
+          if (plasterOn) togglePlaster(true);
+          loaderEl.classList.remove('active');
+          window.__VITRIN_READY__ = true;
+        },
+        (xhr) => {
+          if (xhr.total > 0) {
+            const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+            barEl.style.width = pct + '%';
+            loadText.textContent = `${T.loading} %${pct}`;
+          }
+        },
+        (err) => {
+          loadText.textContent = 'Model yüklenemedi: ' + (err?.message || err);
+          window.__VITRIN_ERROR__ = String(err);
+        }
+      );
+
+      window.addEventListener('resize', () => {
+        if (!renderer || !camera) return;
+        camera.aspect = stage.clientWidth / stage.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(stage.clientWidth, stage.clientHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        if (camAnim) {
+          camAnim.t = Math.min(1, camAnim.t + dt * 2.2);
+          const e = 1 - Math.pow(1 - camAnim.t, 3);
+          camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, e);
+          controls.target.lerpVectors(camAnim.fromTgt, camAnim.toTgt, e);
+          if (camAnim.t >= 1) camAnim = null;
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    btnLaunch.addEventListener('click', initViewer);
+    camButtons.forEach((b) => b.addEventListener('click', () => goToPreset(b.dataset.cam)));
+    btnPlaster.addEventListener('click', () => togglePlaster());
+    sunRange.addEventListener('input', () => updateZanzibarSun(parseFloat(sunRange.value)));
+
+    btnFull.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        stage.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+    const q = new URLSearchParams(location.search);
+    const LANG = (q.get('lang') || 'tr').toLowerCase();
+    const I18N = {
+      tr: {
+        title: 'Zanzibar Hamidiye Külliyesi',
+        sub: '3D Mimarî Model · SDMIM',
+        overview: 'Genel Bakış',
+        courtyard: 'Avlu / Yakın',
+        top: 'Kuşbakışı',
+        mono: 'Monokrom',
+        sun: 'Zanzibar Güneşi',
+        full: 'Tam Ekran',
+        exitFull: 'Çıkış',
+        loading: '3D mimarî model yükleniyor...',
+        launch: '3D Modeli Başlat (5,1 MB)'
+      },
+      en: {
+        title: 'Zanzibar Hamidiye Complex',
+        sub: '3D Architectural Model · SDMIM',
+        overview: 'Overview',
+        courtyard: 'Courtyard',
+        top: 'Top View',
+        mono: 'Monochrome',
+        sun: 'Zanzibar Sun',
+        full: 'Fullscreen',
+        exitFull: 'Exit',
+        loading: 'Loading 3D architectural model...',
+        launch: 'Launch 3D Model (5.1 MB)'
+      },
+      ar: {
+        title: 'مجمع الحميدية في زنجبار',
+        sub: 'نموذج معماري ثلاثي الأبعاد · SDMIM',
+        overview: 'نظرة عامة',
+        courtyard: 'الفناء',
+        top: 'منظور علوي',
+        mono: 'أحادي اللون',
+        sun: 'شمس زنجبار',
+        full: 'ملء الشاشة',
+        exitFull: 'إغلاق',
+        loading: 'جارٍ تحميل النموذج المعماري...',
+        launch: 'تشغيل النموذج ثلاثي الأبعاد (5.1 MB)'
+      }
+    };
+    const T = I18N[LANG] || I18N.tr;
+    if (LANG === 'ar') document.documentElement.dir = 'rtl';
+    document.getElementById('brandTitle').textContent = T.title;
+    document.getElementById('brandSub').textContent = T.sub;
+    document.querySelector('[data-cam="overview"]').textContent = T.overview;
+    document.querySelector('[data-cam="courtyard"]').textContent = T.courtyard;
+    document.querySelector('[data-cam="top"]').textContent = T.top;
+    btnPlaster.textContent = T.mono;
+    document.getElementById('sunLabel').textContent = T.sun;
+    btnFull.textContent = T.full;
+    btnLaunch.textContent = T.launch;
+    loadText.textContent = T.loading;
+
+    document.addEventListener('fullscreenchange', () => {
+      btnFull.textContent = document.fullscreenElement ? T.exitFull : T.full;
+    });
+
+    if (q.get('autoload') === '1') {
+      if (q.get('sun')) {
+        sunRange.value = q.get('sun');
+      }
+      initViewer();
+      if (q.get('cam') && PRESETS[q.get('cam')]) {
+        goToPreset(q.get('cam'), true);
+      }
+      if (q.get('plaster') === '1' || q.get('mono') === '1') {
+        togglePlaster(true);
+      }
+    }
+  </script>
+</body>
+</html>

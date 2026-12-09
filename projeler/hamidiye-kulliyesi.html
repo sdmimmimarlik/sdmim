@@ -276,6 +276,188 @@
       <p>Kerpi&ccedil; tuğla, sıkıştırma toprak, taş ve ahşap ile tasarlandı. K&uuml;lliye dahilinde, okullar, at&ouml;lyeler, cami, medrese ve daha bir&ccedil;ok işlev var.&nbsp; Bu k&uuml;lliye sadece kurban kesmek ya da su kuyusu a&ccedil;maktan &ouml;te, sivil bir yardım hikayesi. Zanzibar, &Ccedil;in ve Hint tarafından &quot;işgal&quot; edilirken, Zanzibarlı gen&ccedil;lerin turizm oyuncağı olmasının &ouml;n&uuml;ne ge&ccedil;mek ve onları hem bilgi hem de teknik manada yetkin kılmak hedefleniyor. Uzun vadede ama&ccedil;, bu k&uuml;lliyenin kendi kendini &ccedil;evirmesi ve buradan yetişmiş Zanzibarlılara devredilmesi. K&uuml;lliye dahilinde hem akademik hem de teknik eğitim verilmesi hedefleniyor. &Ouml;rneğin araba tamiri, marangozluk, yazılım at&ouml;lyesi gibi onlarca iş edindirme at&ouml;lyesi olacak. Hamidiye K&uuml;lliyesi kısmetse neden kerpi&ccedil;/toprak ağırlıklı olarak inşa edilecek? &Ccedil;&uuml;nk&uuml; b&ouml;lge halkı heyecanla bu projeyi bekliyor ve bana g&uuml;nde y&uuml;zlerce k&ouml;yl&uuml;n&uuml;n burada g&ouml;n&uuml;ll&uuml; olarak &ccedil;alışacağını s&ouml;ylediler. O insanların da iştirak edebileceği bir model bu. B&ouml;lgede &ccedil;ok fazla hindistan cevizi kabuğu, muz ağacı kabuğu gibi lifler var. Bunları da tuğlada kullanacağız. Yine &ouml;zellikle okullar i&ccedil;in sıkıştırma toprak tekniği ile yine k&ouml;yl&uuml;lerin kolay katılabileceği bir başka model uygulayacağız. Zanzibar&#39;da belli d&ouml;nemlerde yoğun yağış olsa da, kurak d&ouml;nem de olduk&ccedil;a fazla. Bu sebeple k&uuml;lliyede yağmur suyu toplamak hedefleniyor. Caminin &ccedil;atısını şekillendiren bir olgu da buydu. Ayrıca minareler, kolay &ccedil;ıkılabilir şekilde tasarlandı. ​</p>
     </div>
 
+    
+    <!-- SDMIM-3D-MODEL-START -->
+    <section class="sdmim-3d-section" aria-label="3D Mimarî Model" style="margin: 34px 0 42px 0;">
+      <style>
+        .sdmim-3d-wrap {
+          background: #f8f6f2;
+          border: 1px solid #e5dfd5;
+          border-radius: 6px;
+          overflow: hidden;
+        }
+        .sdmim-3d-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 16px 22px;
+          border-bottom: 1px solid #e8e2d8;
+          background: #f8f6f2;
+        }
+        .sdmim-3d-head-left {
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+        }
+        .sdmim-3d-kicker {
+          font-size: 11px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--color-terracotta, #de5021);
+          font-weight: 600;
+        }
+        .sdmim-3d-title {
+          margin: 0;
+          font-size: 18px;
+          font-weight: 600;
+          color: #1f1f1f;
+        }
+        .sdmim-3d-specs {
+          font-size: 12.5px;
+          color: #666;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          align-items: center;
+        }
+        .sdmim-3d-viewport {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          min-height: 460px;
+          max-height: 680px;
+          background: #dfe6ee;
+          overflow: hidden;
+        }
+        .sdmim-3d-poster {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background:
+            linear-gradient(180deg, rgba(20,24,29,0.22) 0%, rgba(20,24,29,0.58) 100%),
+            url('../3d/hamidiye-3d-kapak.jpg') center/cover no-repeat;
+          padding: 20px;
+        }
+        .sdmim-3d-cta {
+          background: rgba(24, 28, 33, 0.86);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255,255,255,0.18);
+          border-radius: 8px;
+          padding: 22px 26px;
+          text-align: center;
+          max-width: 440px;
+          color: #f3f1ec;
+          box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+        }
+        .sdmim-3d-cta p {
+          margin: 0 0 16px 0;
+          font-size: 13.5px;
+          line-height: 1.55;
+          color: #d0d6dc;
+        }
+        .sdmim-3d-btn {
+          appearance: none;
+          border: 1px solid #d9cbb3;
+          background: #d9cbb3;
+          color: #1b1f24;
+          font-size: 14px;
+          font-weight: 600;
+          letter-spacing: 0.02em;
+          padding: 11px 24px;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: background 0.15s ease, transform 0.15s ease;
+        }
+        .sdmim-3d-btn:hover {
+          background: #eae0ce;
+          transform: translateY(-1px);
+        }
+        .sdmim-3d-note {
+          margin-top: 10px;
+          font-size: 11.5px;
+          color: #aeb7c0;
+        }
+        .sdmim-3d-frame {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+          display: block;
+        }
+        .sdmim-3d-foot {
+          padding: 11px 22px;
+          font-size: 12px;
+          color: #666;
+          background: #f8f6f2;
+          border-top: 1px solid #e8e2d8;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        @media (max-width: 720px) {
+          .sdmim-3d-viewport { aspect-ratio: 4 / 3; min-height: 410px; }
+          .sdmim-3d-head { padding: 14px 16px; }
+          .sdmim-3d-foot { padding: 10px 16px; }
+        }
+      </style>
+      <div class="sdmim-3d-wrap">
+        <div class="sdmim-3d-head">
+          <div class="sdmim-3d-head-left">
+            <span class="sdmim-3d-kicker">3D Mimarî Model</span>
+            <h2 class="sdmim-3d-title">Zanzibar Hamidiye Külliyesi — Üç Boyutlu İnceleme</h2>
+          </div>
+          <div class="sdmim-3d-specs">
+            <span>Renkli &amp; Monokrom</span>
+            <span>&middot;</span>
+            <span>Zanzibar Gün Işığı</span>
+            <span>&middot;</span>
+            <span>5,1 MB</span>
+          </div>
+        </div>
+
+        <div class="sdmim-3d-viewport" id="sdmim3dViewport">
+          <div class="sdmim-3d-poster" id="sdmim3dPoster">
+            <div class="sdmim-3d-cta">
+              <p>Külliyenin tüm kütle nizamını üç boyutta serbestçe gezebilir, tek tuşla <strong>Monokrom</strong> görünüme geçip <strong>Zanzibar Güneşi</strong> saatini değiştirebilirsiniz.</p>
+              <button type="button" class="sdmim-3d-btn" id="sdmim3dLaunchBtn">3D Modeli Başlat (5,1 MB)</button>
+              <div class="sdmim-3d-note">Tıkla-yükle korumalı · Fare veya dokunmatik ile döndürün</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sdmim-3d-foot">
+          <span>Sol tuş / tek parmak: Döndür &middot; Tekerlek / iki parmak: Yakınlaştır &middot; Sağ tuş: Kaydır</span>
+          <span>3D Mimarî Model · SDMIM</span>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var btn = document.getElementById('sdmim3dLaunchBtn');
+          var viewport = document.getElementById('sdmim3dViewport');
+          var poster = document.getElementById('sdmim3dPoster');
+          if (!btn || !viewport) return;
+          btn.addEventListener('click', function () {
+            var iframe = document.createElement('iframe');
+            iframe.className = 'sdmim-3d-frame';
+            iframe.src = '../3d/hamidiye-vitrin.html?autoload=1&lang=tr';
+            iframe.title = 'Zanzibar Hamidiye Külliyesi 3D Mimarî Model';
+            iframe.allow = 'fullscreen';
+            iframe.setAttribute('allowfullscreen', '');
+            viewport.appendChild(iframe);
+            if (poster) poster.style.display = 'none';
+          });
+        })();
+      </script>
+    </section>
+    <!-- SDMIM-3D-MODEL-END -->
+
     <div class="project-gallery-grid">
       <div class="gallery-item">
         <img src="../images/galeri/6bd410_e1903562e2564442821d868b2d55d2d0~mv2.jpg" alt="HAMİDİYE KÜLLİYESİ — Mimarî proje fotoğrafı (Kare 2/54) | Dr. Mimar Serkan Duman, SDMIM" loading="lazy">

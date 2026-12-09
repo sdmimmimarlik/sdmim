@@ -169,6 +169,188 @@
       <p>مشروع عمارة ترابية وطبيعية من تصميم مكتب SDMIM للعمارة بقيادة الدكتور المعماري سركان دومان، يجمع بين أصالة الطين المدكوك واللبن والحجر والخشب وبين المعايير الهندسية والبيئية المعاصرة.</p>
     </div>
 
+    
+    <!-- SDMIM-3D-MODEL-START -->
+    <section class="sdmim-3d-section" aria-label="نموذج معماري ثلاثي الأبعاد" dir="rtl" style="margin: 34px 0 42px 0;">
+      <style>
+        .sdmim-3d-wrap {
+          background: #f8f6f2;
+          border: 1px solid #e5dfd5;
+          border-radius: 6px;
+          overflow: hidden;
+        }
+        .sdmim-3d-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 16px 22px;
+          border-bottom: 1px solid #e8e2d8;
+          background: #f8f6f2;
+        }
+        .sdmim-3d-head-left {
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+        }
+        .sdmim-3d-kicker {
+          font-size: 11px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--color-terracotta, #de5021);
+          font-weight: 600;
+        }
+        .sdmim-3d-title {
+          margin: 0;
+          font-size: 18px;
+          font-weight: 600;
+          color: #1f1f1f;
+        }
+        .sdmim-3d-specs {
+          font-size: 12.5px;
+          color: #666;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          align-items: center;
+        }
+        .sdmim-3d-viewport {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          min-height: 460px;
+          max-height: 680px;
+          background: #dfe6ee;
+          overflow: hidden;
+        }
+        .sdmim-3d-poster {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background:
+            linear-gradient(180deg, rgba(20,24,29,0.22) 0%, rgba(20,24,29,0.58) 100%),
+            url('../3d/hamidiye-3d-kapak.jpg') center/cover no-repeat;
+          padding: 20px;
+        }
+        .sdmim-3d-cta {
+          background: rgba(24, 28, 33, 0.86);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255,255,255,0.18);
+          border-radius: 8px;
+          padding: 22px 26px;
+          text-align: center;
+          max-width: 440px;
+          color: #f3f1ec;
+          box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+        }
+        .sdmim-3d-cta p {
+          margin: 0 0 16px 0;
+          font-size: 13.5px;
+          line-height: 1.55;
+          color: #d0d6dc;
+        }
+        .sdmim-3d-btn {
+          appearance: none;
+          border: 1px solid #d9cbb3;
+          background: #d9cbb3;
+          color: #1b1f24;
+          font-size: 14px;
+          font-weight: 600;
+          letter-spacing: 0.02em;
+          padding: 11px 24px;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: background 0.15s ease, transform 0.15s ease;
+        }
+        .sdmim-3d-btn:hover {
+          background: #eae0ce;
+          transform: translateY(-1px);
+        }
+        .sdmim-3d-note {
+          margin-top: 10px;
+          font-size: 11.5px;
+          color: #aeb7c0;
+        }
+        .sdmim-3d-frame {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+          display: block;
+        }
+        .sdmim-3d-foot {
+          padding: 11px 22px;
+          font-size: 12px;
+          color: #666;
+          background: #f8f6f2;
+          border-top: 1px solid #e8e2d8;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        @media (max-width: 720px) {
+          .sdmim-3d-viewport { aspect-ratio: 4 / 3; min-height: 410px; }
+          .sdmim-3d-head { padding: 14px 16px; }
+          .sdmim-3d-foot { padding: 10px 16px; }
+        }
+      </style>
+      <div class="sdmim-3d-wrap">
+        <div class="sdmim-3d-head">
+          <div class="sdmim-3d-head-left">
+            <span class="sdmim-3d-kicker">نموذج معماري ثلاثي الأبعاد</span>
+            <h2 class="sdmim-3d-title">مجمع الحميدية في زنجبار — استعراض ثلاثي الأبعاد</h2>
+          </div>
+          <div class="sdmim-3d-specs">
+            <span>ملون وأحادي اللون</span>
+            <span>&middot;</span>
+            <span>شمس زنجبار</span>
+            <span>&middot;</span>
+            <span>5.1 MB</span>
+          </div>
+        </div>
+
+        <div class="sdmim-3d-viewport" id="sdmim3dViewport">
+          <div class="sdmim-3d-poster" id="sdmim3dPoster">
+            <div class="sdmim-3d-cta">
+              <p>يمكنكم استعراض الكتلة المعمارية للمجمع بثلاثة أبعاد بحرية، والتحويل بلمسة واحدة إلى العرض <strong>الأحادي اللون</strong> وضبط توقيت <strong>شمس زنجبار</strong>.</p>
+              <button type="button" class="sdmim-3d-btn" id="sdmim3dLaunchBtn">تشغيل النموذج ثلاثي الأبعاد (5.1 MB)</button>
+              <div class="sdmim-3d-note">محمي بالتحميل عند الطلب · اسحب بالفأرة أو باللمس للتدوير</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sdmim-3d-foot">
+          <span>السحب / إصبع واحد: تدوير &middot; العجلة / إصبعان: تقريب &middot; الزر الأيمن: تحريك</span>
+          <span>نموذج معماري ثلاثي الأبعاد · SDMIM</span>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var btn = document.getElementById('sdmim3dLaunchBtn');
+          var viewport = document.getElementById('sdmim3dViewport');
+          var poster = document.getElementById('sdmim3dPoster');
+          if (!btn || !viewport) return;
+          btn.addEventListener('click', function () {
+            var iframe = document.createElement('iframe');
+            iframe.className = 'sdmim-3d-frame';
+            iframe.src = '../3d/hamidiye-vitrin.html?autoload=1&lang=ar';
+            iframe.title = 'نموذج معماري ثلاثي الأبعاد لمجمع الحميدية في زنجبار';
+            iframe.allow = 'fullscreen';
+            iframe.setAttribute('allowfullscreen', '');
+            viewport.appendChild(iframe);
+            if (poster) poster.style.display = 'none';
+          });
+        })();
+      </script>
+    </section>
+    <!-- SDMIM-3D-MODEL-END -->
+
     <div class="project-gallery-grid">
       <div class="gallery-item">
         <img src="../images/galeri/6bd410_e1903562e2564442821d868b2d55d2d0~mv2.jpg" alt="مجمع الحميدية (كلية) — مشروع تصميم معماري (لقطة 2/54) | د. معمار سركان دومان، SDMIM" loading="lazy">
