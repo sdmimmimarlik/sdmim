@@ -307,7 +307,7 @@
           3D mimarî kütle modelini incelemek için aşağıdan yükleyebilirsiniz.
           Renkli ve tek tuşla monokrom görünüm ile Zanzibar gün ışığı açısını serbestçe gezebilirsiniz.
         </p>
-        <button id="btnLaunch" class="btn-launch" type="button">3D Modeli Başlat (5,1 MB)</button>
+        <button id="btnLaunch" class="btn-launch" type="button">3D Modeli Başlat (4,0 MB)</button>
         <div class="cover-meta" id="coverMeta">Dokunmatik destekli · Tıkla-yükle korumalı 3D görünüm</div>
       </div>
     </div>
@@ -348,7 +348,7 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
-    const GLB_URL = './hamidiye-kulliyesi-model.glb';
+    const GLB_URL = './hamidiye-kulliyesi-model.glb?v=20261209b';
 
     // Önceden hesaplanmış kamera kadrajları — tarayıcıda raycast / ağır hesap yok
     const PRESETS = {
@@ -618,13 +618,13 @@
       loaderEl.classList.add('active');
 
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
       renderer.setSize(stage.clientWidth, stage.clientHeight);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.04;
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.shadowMap.autoUpdate = false;
       stage.insertBefore(renderer.domElement, stage.firstChild);
 
@@ -645,7 +645,7 @@
 
       sunLight = new THREE.DirectionalLight(0xfff7ea, 1.65);
       sunLight.castShadow = true;
-      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.mapSize.set(1024, 1024);
       sunLight.shadow.camera.near = 20;
       sunLight.shadow.camera.far = 950;
       const d = 260;
@@ -767,7 +767,7 @@
         full: 'Tam Ekran',
         exitFull: 'Çıkış',
         loading: '3D mimarî model yükleniyor...',
-        launch: '3D Modeli Başlat (5,1 MB)'
+        launch: '3D Modeli Başlat (4,0 MB)'
       },
       en: {
         title: 'Zanzibar Hamidiye Complex',
@@ -780,7 +780,7 @@
         full: 'Fullscreen',
         exitFull: 'Exit',
         loading: 'Loading 3D architectural model...',
-        launch: 'Launch 3D Model (5.1 MB)'
+        launch: 'Launch 3D Model (4.0 MB)'
       },
       ar: {
         title: 'مجمع الحميدية في زنجبار',
@@ -793,7 +793,7 @@
         full: 'ملء الشاشة',
         exitFull: 'إغلاق',
         loading: 'جارٍ تحميل النموذج المعماري...',
-        launch: 'تشغيل النموذج ثلاثي الأبعاد (5.1 MB)'
+        launch: 'تشغيل النموذج ثلاثي الأبعاد (4.0 MB)'
       }
     };
     const T = I18N[LANG] || I18N.tr;
