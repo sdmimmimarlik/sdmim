@@ -396,7 +396,7 @@
     let plasterOn = false;
     let shadowsOn = false;
     let minTargetY = 0;
-    let minCamY = 4.5;
+    let minCamY = 2.5;
     const originalMats = new Map();
 
     function clampCameraAboveGround() {
@@ -742,7 +742,7 @@
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = false;
       controls.screenSpacePanning = false;
-      controls.maxPolarAngle = THREE.MathUtils.degToRad(82);
+      controls.maxPolarAngle = THREE.MathUtils.degToRad(85);
       controls.minDistance = 28;
       controls.maxDistance = 850;
       controls.addEventListener('start', () => {
@@ -797,7 +797,7 @@
           if (Number.isFinite(modelBox.min.y)) {
             const baseFloor = Math.max(0, modelBox.min.y);
             minTargetY = baseFloor;
-            minCamY = baseFloor + 4.5;
+            minCamY = baseFloor + 2.5;
           }
           modelRoot.traverse((obj) => {
             if (!obj.isMesh) return;
