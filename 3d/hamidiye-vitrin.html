@@ -741,6 +741,7 @@
       camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.8, 3500);
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = false;
+      controls.zoomToCursor = true;
       controls.screenSpacePanning = false;
       controls.maxPolarAngle = THREE.MathUtils.degToRad(85);
       controls.minDistance = 28;
