@@ -1,6 +1,6 @@
 // SDMIM Main Client Script
 document.addEventListener('DOMContentLoaded', () => {
-  // Image Protection Shield (Sağ tık ve sürükleme engeli)
+  // Image Protection Shield (Sağ tık, sürükleme ve kaydetme engeli)
   document.addEventListener('contextmenu', (e) => {
     if (e.target.tagName === 'IMG' || e.target.closest('.gallery-item') || e.target.closest('.lightbox-modal') || e.target.closest('.home-circles')) {
       e.preventDefault();
@@ -13,6 +13,19 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       return false;
     }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  document.querySelectorAll('img').forEach(img => {
+    img.setAttribute('draggable', 'false');
+    img.style.webkitTouchCallout = 'none';
+    img.style.userSelect = 'none';
   });
 
   // Mobile touch support for hover circles
@@ -30,14 +43,23 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentGallery = [];
     let currentIndex = 0;
 
+    const lbLang = ((document.documentElement.lang || '').toLowerCase().startsWith('ar') || (window.location.pathname || '').includes('/projeler-ar/'))
+      ? 'ar'
+      : (((document.documentElement.lang || '').toLowerCase().startsWith('en') || (window.location.pathname || '').includes('/projeler-en/')) ? 'en' : 'tr');
+    const lbLegalText = {
+      tr: '© Dr. Mimar Serkan Duman · SDMIM — 5846 s. FSEK kapsamında koruma altındadır. İzinsiz indirme, ölçülendirme ve yapay zekâ ile çoğaltma yasaktır.',
+      en: '© Dr. Serkan Duman · SDMIM — Protected by copyright (Law No. 5846). Unauthorized downloading, scaling, or AI reproduction is strictly prohibited.',
+      ar: '© د. سركان دومان · SDMIM — محمي بحقوق التأليف. يُحظر التنزيل أو استخراج القياسات أو النسخ بالذكاء الاصطناعي دون إذن.'
+    }[lbLang];
+
     const modal = document.createElement('div');
     modal.className = 'lightbox-modal';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', 'Görsel Galerisi');
+    modal.setAttribute('aria-label', 'Proje Galerisi');
     modal.innerHTML = `
       <button type="button" class="lightbox-close" aria-label="Kapat">&times;</button>
-      <button type="button" class="lightbox-nav-btn lightbox-prev" aria-label="Önceki Görsel">
+      <button type="button" class="lightbox-nav-btn lightbox-prev" aria-label="Önceki">
         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
       <div class="lightbox-content-wrap">
@@ -46,8 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="lightbox-caption"></div>
           <div class="lightbox-counter">1 / 1</div>
         </div>
+        <div class="lightbox-copyright-bar" ${lbLang === 'ar' ? 'dir="rtl"' : ''} style="margin-top:8px; font-size:11.5px; color:rgba(255,255,255,0.72); text-align:center; line-height:1.45; max-width:760px;">${lbLegalText}</div>
       </div>
-      <button type="button" class="lightbox-nav-btn lightbox-next" aria-label="Sonraki Görsel">
+      <button type="button" class="lightbox-nav-btn lightbox-next" aria-label="Sonraki">
         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
     `;

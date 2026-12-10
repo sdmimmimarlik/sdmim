@@ -1,49 +1,87 @@
-# SDMIM (sdmim.com) - Arama Motorlari ve Yapay Zeka (GEO/AIO) Tarayici Politikasi
-# Managed by SEO-GEO Motor v1.1.0
+# SDMIM (sdmim.com) - Arama Motorlari ve Telif / Yapay Zeka Resim Koruma Politikasi
+# Managed by Copyright & AI Shield Engine v1.0.0
+# Google / Bing SEO tam aciktir. Yapay zeka arama onerileri metin bazinda aciktir.
+# Proje resimleri ve 3B modeller yapay zeka egitimi, kazima ve olculendirme botlarina kapalidir.
+
 User-agent: *
 Allow: /
 
+# Arama Motorlari (Tam SEO ve Google Gorseller Acik)
 User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-User-agent: GPTBot
-Allow: /
-
+# Yapay Zeka Arama / Tavsiye Botlari (Metin acik, proje resimleri ve 3B kapali)
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /images/
+Disallow: /3d/
 
 User-agent: ChatGPT-User
 Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
+Disallow: /images/
+Disallow: /3d/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /images/
+Disallow: /3d/
+
+# Yapay Zeka Egitim ve Toplu Veri/Resim Kazima Botlari (Resimler ve 3B kapali)
+User-agent: GPTBot
+Disallow: /images/
+Disallow: /3d/
+
+User-agent: ClaudeBot
+Disallow: /images/
+Disallow: /3d/
+
+User-agent: Claude-Web
+Disallow: /images/
+Disallow: /3d/
+
+User-agent: anthropic-ai
+Disallow: /images/
+Disallow: /3d/
 
 User-agent: Google-Extended
-Allow: /
-
-User-agent: GoogleOther
-Allow: /
+Disallow: /images/
+Disallow: /3d/
 
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /images/
+Disallow: /3d/
 
 User-agent: Meta-ExternalAgent
-Allow: /
+Disallow: /images/
+Disallow: /3d/
 
 User-agent: CCBot
-Allow: /
+Disallow: /images/
+Disallow: /3d/
+
+User-agent: Bytespider
+Disallow: /images/
+Disallow: /3d/
+
+User-agent: Amazonbot
+Disallow: /images/
+Disallow: /3d/
+
+User-agent: Diffbot
+Disallow: /images/
+Disallow: /3d/
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: img2dataset
+Disallow: /
 
 Sitemap: https://sdmim.com/sitemap.xml
 # AI Knowledge Hub: https://sdmim.com/llms.txt

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Zanzibar Hamidiye Külliyesi — 3D Mimarî Model | SDMIM</title>
   <meta name="description" content="Dr. Mimar Serkan Duman (SDMIM) tarafından tasarlanan Zanzibar Hamidiye Külliyesi'nin üç boyutlu mimarî modeli. Renkli ve Monokrom görünüm, Zanzibar gün ışığı ile tarayıcıda serbestçe gezin." />
+  <meta name="robots" content="noai, noimageai" />
+  <meta name="tdm-reservation" content="1" />
+  <meta name="copyright" content="© Dr. Mimar Serkan Duman / SDMIM. 5846 sayılı FSEK kapsamında telif koruması altındadır. İzinsiz indirme, ölçülendirme, 3B model aktarımı ve yapay zekâ ile çoğaltma yasaktır." />
   <link rel="canonical" href="https://sdmim.com/3d/hamidiye-vitrin.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SDMIM" />
@@ -328,6 +331,7 @@
         </p>
         <button id="btnLaunch" class="btn-launch" type="button">3D Modeli Başlat</button>
         <div class="cover-meta" id="coverMeta">Dokunmatik destekli · Tıkla-yükle korumalı 3D görünüm</div>
+        <div style="margin-top:10px; font-size:11.5px; color:rgba(243,241,236,0.78); line-height:1.45; max-width:540px;">© Dr. Mimar Serkan Duman · SDMIM — 5846 sayılı FSEK kapsamında koruma altındadır. Bu 3B modelin izinsiz indirilmesi, ölçülendirilmesi, yapay zekâ veya başka araçlarla çoğaltılması yasaktır.</div>
       </div>
     </div>
 
@@ -360,9 +364,28 @@
         <span id="sunTime">10:30</span>
       </div>
     </div>
+    <div id="copyrightPill" style="position:fixed; left:14px; bottom:10px; z-index:12; font-size:10.5px; color:rgba(243,241,236,0.82); background:rgba(24,28,33,0.68); border:1px solid rgba(255,255,255,0.12); padding:5px 10px; border-radius:999px; pointer-events:none; backdrop-filter:blur(6px);">© Dr. Mimar Serkan Duman · SDMIM · 5846 s. FSEK — İzinsiz indirme, ölçülendirme ve çoğaltma yasaktır.</div>
   </div>
 
   <script type="module">
+    // Sağ tık ve kaydetme engeli (3B vitrin koruması)
+    document.addEventListener('contextmenu', (e) => { e.preventDefault(); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S' || e.key === 'u' || e.key === 'U')) {
+        e.preventDefault();
+      }
+    });
+    if (window.top !== window.self) {
+      try {
+        const refHost = document.referrer ? new URL(document.referrer).hostname : '';
+        if (refHost && !refHost.endsWith('sdmim.com') && !refHost.endsWith('zisofa.com') && refHost !== 'localhost' && refHost !== '127.0.0.1') {
+          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#222;font-family:sans-serif;text-align:center;padding:24px;">Bu 3B mimarî model yalnızca sdmim.com üzerinden görüntülenebilir (5846 s. FSEK).</div>';
+          throw new Error('Unauthorized embed host');
+        }
+      } catch (err) {
+        if (err && err.message === 'Unauthorized embed host') throw err;
+      }
+    }
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
