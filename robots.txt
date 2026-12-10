@@ -5,6 +5,7 @@
 
 User-agent: *
 Allow: /
+Disallow: /imc_dashboard.html
 
 # Arama Motorlari (Tam SEO ve Google Gorseller Acik)
 User-agent: Googlebot

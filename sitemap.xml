@@ -173,18 +173,6 @@
     <image:image><image:loc>https://sdmim.com/images/imc-ev-kirpilmis.png</image:loc><image:title>İMC — Mimarî proje fotoğrafı (Kare 2/2) | Dr. Mimar Serkan Duman, SDMIM</image:title><image:caption>İMC — Mimarî proje fotoğrafı (Kare 2/2) | Dr. Mimar Serkan Duman, SDMIM</image:caption></image:image>
   </url>
   <url>
-    <loc>https://sdmim.com/imc_dashboard.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sdmim.com/imece.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://sdmim.com/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
@@ -1012,12 +1000,6 @@
     <image:image><image:loc>https://sdmim.com/images/galeri/6bd410_63ed4a1f4e074b6a8fffa22675cf6d9f~mv2.jpg</image:loc><image:title>H.E.A KÜLLİYESİ — Mimarî proje fotoğrafı (Kare 16/18) | Dr. Mimar Serkan Duman, SDMIM</image:title><image:caption>H.E.A KÜLLİYESİ — Mimarî proje fotoğrafı (Kare 16/18) | Dr. Mimar Serkan Duman, SDMIM</image:caption></image:image>
     <image:image><image:loc>https://sdmim.com/images/galeri/6bd410_27ffa46401eb4ef98755660eddb333e8~mv2.jpg</image:loc><image:title>H.E.A KÜLLİYESİ — Mimarî proje fotoğrafı (Kare 17/18) | Dr. Mimar Serkan Duman, SDMIM</image:title><image:caption>H.E.A KÜLLİYESİ — Mimarî proje fotoğrafı (Kare 17/18) | Dr. Mimar Serkan Duman, SDMIM</image:caption></image:image>
     <image:image><image:loc>https://sdmim.com/images/galeri/6bd410_23607562e1b243fba0d7c37bc7e8d45c~mv2.jpg</image:loc><image:title>H.E.A KÜLLİYESİ — Mimarî proje fotoğrafı (Kare 18/18) | Dr. Mimar Serkan Duman, SDMIM</image:title><image:caption>H.E.A KÜLLİYESİ — Mimarî proje fotoğrafı (Kare 18/18) | Dr. Mimar Serkan Duman, SDMIM</image:caption></image:image>
-  </url>
-  <url>
-    <loc>https://sdmim.com/projeler/index.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sdmim.com/projeler/kahvehane.html</loc>
@@ -5080,5 +5062,48 @@
     <image:image><image:loc>https://sdmim.com/images/blog-tweets/x-arsiv/surec-1.jpg</image:loc><image:title>مشروع ترابي جديد من تصميم وإشراف SDMIM</image:title><image:caption>مشروع ترابي جديد من تصميم وإشراف SDMIM</image:caption></image:image>
     <image:image><image:loc>https://sdmim.com/images/blog-tweets/x-arsiv/ankara-koy-1.jpg</image:loc><image:title>قصور قرى أنقرة من تصميم SDMIM</image:title><image:caption>قصور قرى أنقرة من تصميم SDMIM</image:caption></image:image>
     <image:image><image:loc>https://sdmim.com/images/blog-tweets/x-arsiv/tanzanya-1.jpg</image:loc><image:title>مسجد تنزانيا الترابي من تصميم SDMIM</image:title><image:caption>مسجد تنزانيا الترابي من تصميم SDMIM</image:caption></image:image>
+  </url>
+
+  <url>
+    <loc>https://sdmim.com/3d/hamidiye-vitrin.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sdmim.com/post/cumhuriyet-devri-koy-imari-ve-numune-koyleri.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sdmim.com/post/ebenezer-howard-ve-bahce-sehir-teorisi.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sdmim.com/post/poundbury-kadim-sehir-planlama-ve-alternatif-yerlesim-deneyi.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sdmim.com/post-en/cumhuriyet-devri-koy-imari-ve-numune-koyleri.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sdmim.com/post-en/ebenezer-howard-ve-bahce-sehir-teorisi.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sdmim.com/post-en/poundbury-kadim-sehir-planlama-ve-alternatif-yerlesim-deneyi.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
