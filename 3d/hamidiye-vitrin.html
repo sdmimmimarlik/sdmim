@@ -395,7 +395,21 @@
     let modelRoot = null;
     let plasterOn = false;
     let shadowsOn = false;
+    let minTargetY = 0;
+    let minCamY = 4.5;
     const originalMats = new Map();
+
+    function clampCameraAboveGround() {
+      if (!camera || !controls) return;
+      if (controls.target.y < minTargetY) {
+        const dy = minTargetY - controls.target.y;
+        controls.target.y = minTargetY;
+        camera.position.y += dy;
+      }
+      if (camera.position.y < minCamY) {
+        camera.position.y = minCamY;
+      }
+    }
 
     // Monokrom (mat Lambert — sıfır PBR ağırlığı, vakur mimarî gölgeleme)
     const plasterSS = new THREE.MeshLambertMaterial({
@@ -727,14 +741,18 @@
       camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.8, 3500);
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = false;
-      controls.maxPolarAngle = Math.PI * 0.485;
+      controls.screenSpacePanning = false;
+      controls.maxPolarAngle = THREE.MathUtils.degToRad(82);
       controls.minDistance = 28;
       controls.maxDistance = 850;
       controls.addEventListener('start', () => {
         if (wheelHiResTimer) { clearTimeout(wheelHiResTimer); wheelHiResTimer = null; }
         setActiveDpr(dprMove);
       });
-      controls.addEventListener('change', () => { needsRender = true; });
+      controls.addEventListener('change', () => {
+        clampCameraAboveGround();
+        needsRender = true;
+      });
       controls.addEventListener('end', () => snapHiResNow());
       renderer.domElement.addEventListener('wheel', () => {
         setActiveDpr(dprMove);
@@ -775,11 +793,18 @@
         GLB_URL,
         (gltf) => {
           modelRoot = optimizeSceneForGPU(gltf.scene);
+          const modelBox = new THREE.Box3().setFromObject(modelRoot);
+          if (Number.isFinite(modelBox.min.y)) {
+            const baseFloor = Math.max(0, modelBox.min.y);
+            minTargetY = baseFloor;
+            minCamY = baseFloor + 4.5;
+          }
           modelRoot.traverse((obj) => {
             if (!obj.isMesh) return;
             originalMats.set(obj, obj.material);
           });
           scene.add(modelRoot);
+          clampCameraAboveGround();
           if (plasterOn) togglePlaster(true);
           requestRender(true);
           loaderEl.classList.remove('active');
@@ -823,6 +848,7 @@
           needsRender = true;
         }
         controls.update();
+        clampCameraAboveGround();
         if (
           camera.position.distanceToSquared(prevCamPos) > 1e-6 ||
           controls.target.distanceToSquared(prevTgtPos) > 1e-6
