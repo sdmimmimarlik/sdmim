@@ -1,0 +1,262 @@
+{
+  "_meta": {
+    "description": "SDMIM Fitri ve Toprak Yapi Projeleri Teknik Kunye Kutugu (TR/EN/AR). Kesin m2 bilgisi eklendiginde 'area_m2' alani tum dillerde otomatik guncellenir.",
+    "standards_tr": "Pasif ısıl kütle, nefes alan difüzyonlu kabuk; DIN 18940 / NZS 4297–4299 toprak yapı ilkeleri",
+    "standards_en": "Passive thermal mass, vapor-permeable earthen envelope; DIN 18940 / NZS 4297–4299 earthen building principles",
+    "standards_ar": "كتلة حرارية سلبية، غلاف طيني متنفّس؛ مبادئ البناء الطيني وفق معايير DIN 18940 و NZS 4297–4299"
+  },
+  "projects": [
+    {
+      "slug": "gul-evi", "year": "2021",
+      "loc": { "tr": "İstanbul, Silivri (Marmara İklimi)", "en": "Silivri, Istanbul, Türkiye (Marmara Climate)", "ar": "سيليفري، إسطنبول، تركيا (مناخ مرمرة)" },
+      "typology": { "tr": "Müstakil Fıtrî Mesken", "en": "Detached Earthen Residence", "ar": "مسكن طيني مستقل" },
+      "system": { "tr": "Ahşap Konstrüksiyonlu Kerpiç Dolgu + Taş Subasman", "en": "Timber-Framed Adobe Infill + Stone Plinth", "ar": "هيكل خشبي بحشوة الطوب اللبن + قاعدة حجرية" },
+      "materials": { "tr": "Kerpiç, Masif Ahşap, Tabiî Taş, Kireç Sıva", "en": "Adobe, Solid Timber, Natural Stone, Lime Plaster", "ar": "طوب لبن، خشب مصمت، حجر طبيعي، لياسة جيرية" }
+    },
+    {
+      "slug": "ah-evi", "year": "2021",
+      "loc": { "tr": "Muğla, Bodrum (Ege / Akdeniz İklimi)", "en": "Bodrum, Muğla, Türkiye (Aegean / Mediterranean)", "ar": "بودروم، موغلا، تركيا (مناخ إيجة والمتوسط)" },
+      "typology": { "tr": "Müstakil Mesken (İç Sokak & Yarı Açık Avlu Kurgusu)", "en": "Detached Residence (Internal Street & Semi-Open Courtyard)", "ar": "مسكن مستقل (تخطيط زقاق داخلي وفناء نصف مفتوح)" },
+      "system": { "tr": "Yığma Kerpiç Duvar + Masif Ahşap Çatı Konstrüksiyonu", "en": "Load-Bearing Adobe Walls + Solid Timber Roof Structure", "ar": "جدران طوب لبن حاملة + سقف خشبي مصمت" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap, Kireç Sıva", "en": "Adobe, Natural Stone, Solid Timber, Lime Plaster", "ar": "طوب لبن، حجر طبيعي، خشب مصمت، لياسة جيرية" }
+    },
+    {
+      "slug": "agvada-ev", "year": "2016",
+      "loc": { "tr": "İstanbul, Şile — Ağva (Karadeniz Geçiş İklimi)", "en": "Ağva, Şile, Istanbul, Türkiye (Black Sea Transition)", "ar": "أغفا، شيله، إسطنبول، تركيا (مناخ البحر الأسود الانتقالي)" },
+      "typology": { "tr": "Müstakil Kır Meskeni", "en": "Detached Rural Residence", "ar": "مسكن ريفي مستقل" },
+      "system": { "tr": "Taş Subasman Üzeri Kerpiç ve Ahşap Karma Sistem", "en": "Hybrid Adobe & Timber System on Stone Plinth", "ar": "نظام هجين من الطوب اللبن والخشب فوق قاعدة حجرية" },
+      "materials": { "tr": "Kerpiç, Masif Ahşap, Tabiî Taş", "en": "Adobe, Solid Timber, Natural Stone", "ar": "طوب لبن، خشب مصمت، حجر طبيعي" }
+    },
+    {
+      "slug": "asilsoy-evi", "year": "2023",
+      "loc": { "tr": "Kırklareli (Trakya Karasal–Geçiş İklimi)", "en": "Kırklareli, Türkiye (Thrace Continental-Transition)", "ar": "كيركلاريلي، تراقيا، تركيا" },
+      "typology": { "tr": "Müstakil Fıtrî Mesken", "en": "Detached Earthen Residence", "ar": "مسكن طيني مستقل" },
+      "system": { "tr": "Kerpiç / Toprak Duvar + Ahşap Kırma Çatı Tektoniği", "en": "Adobe / Earthen Walls + Timber Hipped Roof Tectonics", "ar": "جدران طينية ولبن + سقف خشبي مائل" },
+      "materials": { "tr": "Toprak, Kerpiç, Masif Ahşap, Tabiî Taş", "en": "Earth, Adobe, Solid Timber, Natural Stone", "ar": "تراب، طوب لبن، خشب مصمت، حجر طبيعي" }
+    },
+    {
+      "slug": "avlu-evi", "year": "2018",
+      "loc": { "tr": "Çanakkale (Kuzey Ege / Marmara İklimi)", "en": "Çanakkale, Türkiye (North Aegean / Marmara)", "ar": "جناق قلعة، تركيا (شمال إيجة ومرمرة)" },
+      "typology": { "tr": "Avlulu Müstakil Mesken", "en": "Courtyard Detached Residence", "ar": "مسكن مستقل ذو فناء داخلي" },
+      "system": { "tr": "Avlu Etrafında Kerpiç Duvar + Ara Mekân (Hayat) Geçişi", "en": "Courtyard-Centered Adobe Walls + Transitional Arcade", "ar": "جدران طوب لبن حول الفناء مع رواق انتقالي" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap, Kireç Sıva", "en": "Adobe, Natural Stone, Solid Timber, Lime Plaster", "ar": "طوب لبن، حجر طبيعي، خشب مصمت، لياسة جيرية" }
+    },
+    {
+      "slug": "ankara-koy-konaklari", "year": "2021",
+      "loc": { "tr": "Ankara Kırsal Yerleşimleri (İç Anadolu Karasal İklim)", "en": "Rural Ankara, Türkiye (Central Anatolian Continental)", "ar": "ريف أنقرة، تركيا (مناخ وسط الأناضول القاري)" },
+      "typology": { "tr": "Kamu / Köy Konağı ve İçtimaî Merkez (Tip Serisi)", "en": "Civic / Village Hall & Community Center Series", "ar": "دار القرية والمركز الاجتماعي (سلسلة نماذج)" },
+      "system": { "tr": "Modüler Kerpiç + Ahşap Konstrüksiyon (3 Ölçekli Tipoloji)", "en": "Modular Adobe & Timber Construction (3-Scale Typology)", "ar": "بناء معياري من الطوب اللبن والخشب (3 نماذج)" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Adobe, Natural Stone, Solid Timber", "ar": "طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "ankara-koy-konaklari-tip-1", "year": "2021",
+      "loc": { "tr": "Ankara Kırsal Yerleşimleri (İç Anadolu)", "en": "Rural Ankara, Türkiye (Central Anatolia)", "ar": "ريف أنقرة، تركيا (وسط الأناضول)" },
+      "typology": { "tr": "Köy Konağı — Tip 1 (Kompakt Ölçek)", "en": "Village Community Hall — Type 1 (Compact Scale)", "ar": "دار القرية — النموذج 1" },
+      "system": { "tr": "Kerpiç Dolgulu Ahşap Konstrüksiyon + Taş Subasman", "en": "Timber Frame with Adobe Infill + Stone Plinth", "ar": "هيكل خشبي مع حشوة طوب لبن وقاعدة حجرية" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Adobe, Natural Stone, Solid Timber", "ar": "طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "ankara-koy-konaklari-tip-2", "year": "2021",
+      "loc": { "tr": "Ankara Kırsal Yerleşimleri (İç Anadolu)", "en": "Rural Ankara, Türkiye (Central Anatolia)", "ar": "ريف أنقرة، تركيا (وسط الأناضول)" },
+      "typology": { "tr": "Köy Konağı — Tip 2 (Orta Ölçek)", "en": "Village Community Hall — Type 2 (Medium Scale)", "ar": "دار القرية — النموذج 2" },
+      "system": { "tr": "Kerpiç Dolgulu Ahşap Konstrüksiyon + Geniş Saçak Nizamı", "en": "Timber Frame with Adobe Infill + Deep Eaves", "ar": "هيكل خشبي بحشوة طوب لبن مع أفاريز عميقة" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Adobe, Natural Stone, Solid Timber", "ar": "طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "ankara-koy-konaklari-tip-3", "year": "2021",
+      "loc": { "tr": "Ankara Kırsal Yerleşimleri (İç Anadolu)", "en": "Rural Ankara, Türkiye (Central Anatolia)", "ar": "ريف أنقرة، تركيا (وسط الأناضول)" },
+      "typology": { "tr": "Köy Konağı — Tip 3 (Geniş İçtimaî Ölçek)", "en": "Village Community Hall — Type 3 (Large Civic Scale)", "ar": "دار القرية — النموذج 3" },
+      "system": { "tr": "Kerpiç + Taş + Ahşap Karma Taşıyıcı Sistem", "en": "Hybrid Adobe, Stone & Timber Structural System", "ar": "نظام إنشائي هجين من الطوب اللبن والحجر والخشب" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Adobe, Natural Stone, Solid Timber", "ar": "طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "corlu-festival-alani", "year": "2017",
+      "loc": { "tr": "Tekirdağ, Çorlu (Trakya)", "en": "Çorlu, Tekirdağ, Türkiye (Thrace)", "ar": "تشورلو، تكيرداغ، تركيا (تراقيا)" },
+      "typology": { "tr": "Kamusal Festival Alanı & Yarı Açık Buluşma Yapıları", "en": "Public Festival Grounds & Semi-Open Pavilions", "ar": "ساحة مهرجانات عامة وأجنحة لقاء نصف مفتوحة" },
+      "system": { "tr": "Kerpiç Duvar + Geniş Açıklıklı Masif Ahşap Örtü", "en": "Adobe Walls + Wide-Span Solid Timber Canopy", "ar": "جدران طوب لبن + مظلات خشبية مصمتة واسعة البحور" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Adobe, Natural Stone, Solid Timber", "ar": "طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "corlu-tarim-muzesi", "year": "2017",
+      "loc": { "tr": "Tekirdağ, Çorlu (Trakya)", "en": "Çorlu, Tekirdağ, Türkiye (Thrace)", "ar": "تشورلو، تكيرداغ، تركيا (تراقيا)" },
+      "typology": { "tr": "Belediye Kültür & Tarım Müzesi", "en": "Municipal Culture & Agriculture Museum", "ar": "متحف الزراعة والثقافة البلدي" },
+      "system": { "tr": "Gelenekli Taş–Kerpiç Kabuk + Muasır Sergi Kurgusu", "en": "Traditional Stone–Adobe Envelope + Contemporary Exhibition Layout", "ar": "غلاف تقليدي من الحجر والطوب اللبن مع تخطيط عرض معاصر" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Adobe, Natural Stone, Solid Timber", "ar": "طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "doga-oteli-junior-suit-oda", "year": "2017",
+      "loc": { "tr": "Türkiye (Kırsal / Eko-Turizm Alanı)", "en": "Türkiye (Rural / Eco-Hospitality Site)", "ar": "تركيا (موقع ضيافة بيئية وريفية)" },
+      "typology": { "tr": "Butik Eko-Otel Junior Süit Birimi", "en": "Boutique Eco-Hotel Junior Suite Unit", "ar": "جناح جونيور سويت لفندق بيئي بوتيكي" },
+      "system": { "tr": "Yüksek Isıl Kütleli Kerpiç Kabuk + Ahşap Çatı", "en": "High Thermal-Mass Adobe Envelope + Timber Roof", "ar": "غلاف طوب لبن عالي الكتلة الحرارية + سقف خشبي" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap, Kireç Sıva", "en": "Adobe, Natural Stone, Solid Timber, Lime Plaster", "ar": "طوب لبن، حجر طبيعي، خشب مصمت، لياسة جيرية" }
+    },
+    {
+      "slug": "doga-oteli-restorani", "year": "2017",
+      "loc": { "tr": "Türkiye (Kırsal / Eko-Turizm Alanı)", "en": "Türkiye (Rural / Eco-Hospitality Site)", "ar": "تركيا (موقع ضيافة بيئية وريفية)" },
+      "typology": { "tr": "Eko-Otel Restoran & Yarı Açık Teras", "en": "Eco-Hotel Restaurant & Semi-Open Terrace", "ar": "مطعم فندق بيئي وتراس نصف مفتوح" },
+      "system": { "tr": "Kerpiç Duvar + Masif Ahşap Çatı Taşıyıcı Sistemi", "en": "Adobe Walls + Solid Timber Roof Structural System", "ar": "جدران طوب لبن + نظام سقف خشبي مصمت" },
+      "materials": { "tr": "Kerpiç, Masif Ahşap, Tabiî Taş", "en": "Adobe, Solid Timber, Natural Stone", "ar": "طوب لبن، خشب مصمت، حجر طبيعي" }
+    },
+    {
+      "slug": "ergani-tarim-mudurlugu", "year": "2018",
+      "loc": { "tr": "Diyarbakır, Ergani (Güneydoğu Anadolu Kurak-Karasal)", "en": "Ergani, Diyarbakır, Türkiye (Southeastern Anatolia)", "ar": "إرغاني، ديار بكر، تركيا (جنوب شرق الأناضول)" },
+      "typology": { "tr": "Kamu Hizmet Binası & İçtimaî Merkez (Yarışma)", "en": "Public Service Building & Civic Center (Competition)", "ar": "مبنى خدمات عامة ومركز اجتماعي (مسابقة)" },
+      "system": { "tr": "Pasif Soğutmalı Kalın Kerpiç / Taş Kabuk + Avlu", "en": "Passively Cooled Thick Adobe / Stone Envelope + Courtyard", "ar": "غلاف سميك من الطوب اللبن والحجر للتبريد السلبي مع فناء" },
+      "materials": { "tr": "Kerpiç, Mahallî Taş, Ahşap", "en": "Adobe, Local Stone, Timber", "ar": "طوب لبن، حجر محلي، خشب" }
+    },
+    {
+      "slug": "fas-restorasyon", "year": "2015",
+      "loc": { "tr": "M'Hamid, Güney Fas (Sahra Çöl İklimi)", "en": "M'Hamid, Southern Morocco (Sahara Desert Climate)", "ar": "محاميد الغزلان، جنوب المغرب (مناخ صحراوي)" },
+      "typology": { "tr": "Tarihî Toprak Yapı Restorasyonu & Saha Tatbikatı", "en": "Historic Earthen Architecture Restoration & Fieldwork", "ar": "ترميم العمارة الطينية التاريخية وتطبيق ميداني" },
+      "system": { "tr": "Gelenekli Pisé (Sıkıştırılmış Toprak) ve Kerpiç Onarımı", "en": "Traditional Pisé (Rammed Earth) & Adobe Conservation", "ar": "ترميم تقليدي بالتربة المدكوكة (اللوح) والطوب اللبن" },
+      "materials": { "tr": "Mahallî Toprak, Kerpiç, Kireç & Toprak Sıva, Palmiye Ahşabı", "en": "Local Earth, Adobe, Earth-Lime Plaster, Palm Timber", "ar": "تراب محلي، طوب لبن، طلاء طيني جيري، خشب النخيل" }
+    },
+    {
+      "slug": "ganada-klinik", "year": "2017",
+      "loc": { "tr": "Gana, Batı Afrika (Tropikal Savan İklimi)", "en": "Ghana, West Africa (Tropical Savanna Climate)", "ar": "غانا، غرب إفريقيا (مناخ السافانا الاستوائي)" },
+      "typology": { "tr": "Mahallî Sağlık Kliniği (Saha İnşası)", "en": "Community Health Clinic (Built Field Project)", "ar": "عيادة صحية مجتمعية (مشروع ميداني منفّذ)" },
+      "system": { "tr": "Mahallî Toprak Duvar + Çapraz Doğal Havalandırma Çatısı", "en": "Local Earthen Walls + Cross-Ventilated Shading Roof", "ar": "جدران ترابية محلية + سقف مظلّل للتهوية المتقاطعة" },
+      "materials": { "tr": "Mahallî Toprak, Kerpiç, Ahşap", "en": "Local Earth, Adobe, Timber", "ar": "تراب محلي، طوب لبن، خشب" }
+    },
+    {
+      "slug": "ganada-okul", "year": "2021",
+      "loc": { "tr": "Gana, Batı Afrika (Tropikal İklim)", "en": "Ghana, West Africa (Tropical Climate)", "ar": "غانا، غرب إفريقيا (مناخ استوائي)" },
+      "typology": { "tr": "İlkokul Yapısı (3 Kapalı + 2 Yarı Açık Derslik)", "en": "Primary School (3 Enclosed + 2 Semi-Open Classrooms)", "ar": "مدرسة ابتدائية (3 فصول مغلقة + فصلان نصف مفتوحين)" },
+      "system": { "tr": "Kerpiç Yığma Duvar + Geniş Gölgelikli Havalandırmalı Çatı", "en": "Load-Bearing Adobe Walls + Wide Shaded Ventilated Roof", "ar": "جدران طوب لبن حاملة + سقف مظلّل واسع التهوية" },
+      "materials": { "tr": "Kerpiç, Mahallî Ahşap, Taş Subasman", "en": "Adobe, Local Timber, Stone Plinth", "ar": "طوب لبن، خشب محلي، قاعدة حجرية" }
+    },
+    {
+      "slug": "hamidiye-kulliyesi", "year": "2025",
+      "loc": { "tr": "Zanzibar, Tanzanya (Ekvatoral Kıyı İklimi)", "en": "Zanzibar, Tanzania (Equatorial Coastal Climate)", "ar": "زنجبار، تنزانيا (مناخ ساحلي استوائي)" },
+      "typology": { "tr": "Çok İşlevli Külliye (Cami, Medrese, Okul, Atölyeler)", "en": "Multi-Functional Complex (Mosque, Madrasa, School, Workshops)", "ar": "مجمع متعدد الوظائف (مسجد، مدرسة، ورش عمل)" },
+      "system": { "tr": "Sıkıştırılmış Toprak (Rammed Earth) + Kerpiç Tuğla + Taş & Ahşap", "en": "Rammed Earth + Adobe Brick + Stone & Timber Hybrid", "ar": "تراب مدكوك + طوب لبن + حجر وخشب" },
+      "materials": { "tr": "Sıkıştırılmış Toprak, Kerpiç Tuğla, Mercan/Tabiî Taş, Ahşap", "en": "Rammed Earth, Adobe Brick, Natural Stone, Timber", "ar": "تراب مدكوك، طوب لبن، حجر طبيعي، خشب" }
+    },
+    {
+      "slug": "kahvehane", "year": "2015",
+      "loc": { "tr": "Türkiye", "en": "Türkiye", "ar": "تركيا" },
+      "typology": { "tr": "Gelenekli Kahvehane & İçtimaî Buluşma Mekânı", "en": "Traditional Coffeehouse & Social Gathering Space", "ar": "مقهى تقليدي ومساحة لقاء اجتماعي" },
+      "system": { "tr": "Kerpiç Duvar + Taş & Masif Ahşap İç Mekân Tektoniği", "en": "Adobe Walls + Stone & Solid Timber Interior Tectonics", "ar": "جدران طوب لبن + تفاصيل داخلية من الحجر والخشب المصمت" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Adobe, Natural Stone, Solid Timber", "ar": "طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "kemalpasada-ev", "year": "2023",
+      "loc": { "tr": "Bursa, Mustafakemalpaşa (Güney Marmara)", "en": "Mustafakemalpaşa, Bursa, Türkiye (South Marmara)", "ar": "مصطفى كمال باشا، بورصة، تركيا" },
+      "typology": { "tr": "Müstakil Fıtrî Mesken", "en": "Detached Earthen Residence", "ar": "مسكن طيني مستقل" },
+      "system": { "tr": "Taş Subasman Üzeri Kerpiç ve Masif Ahşap Sistem", "en": "Adobe & Solid Timber System on Stone Plinth", "ar": "نظام طوب لبن وخشب مصمت فوق قاعدة حجرية" },
+      "materials": { "tr": "Kerpiç, Masif Ahşap, Tabiî Taş", "en": "Adobe, Solid Timber, Natural Stone", "ar": "طوب لبن، خشب مصمت، حجر طبيعي" }
+    },
+    {
+      "slug": "kerpic-bungalov", "year": "2016",
+      "loc": { "tr": "Türkiye (Eko-Turizm Modülü)", "en": "Türkiye (Eco-Hospitality Module)", "ar": "تركيا (وحدة ضيافة بيئية)" },
+      "typology": { "tr": "Müstakil Kerpiç Bungalov Konaklama Birimi", "en": "Detached Adobe Bungalow Guest Unit", "ar": "وحدة بنغالو طينية مستقلة للضيافة" },
+      "system": { "tr": "Yığma Kerpiç Kabuk + Taş Subasman + Ahşap Çatı", "en": "Load-Bearing Adobe Shell + Stone Plinth + Timber Roof", "ar": "غلاف طوب لبن حامل + قاعدة حجرية + سقف خشبي" },
+      "materials": { "tr": "Toprak, Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Earth, Adobe, Natural Stone, Solid Timber", "ar": "تراب، طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "kerpic-ev", "year": "2015",
+      "loc": { "tr": "Kahramanmaraş (Akdeniz–Doğu Anadolu Geçiş)", "en": "Kahramanmaraş, Türkiye (Mediterranean–Eastern Anatolia)", "ar": "قهرمان مرعش، تركيا" },
+      "typology": { "tr": "Müstakil Kerpiç Mesken", "en": "Detached Adobe Residence", "ar": "مسكن طوب لبن مستقل" },
+      "system": { "tr": "Sismik Hatıllı Yığma Kerpiç Duvar + Ahşap Çatı", "en": "Seismically Braced Load-Bearing Adobe + Timber Roof", "ar": "طوب لبن حامل بأحزمة مقاومة للزلازل + سقف خشبي" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Adobe, Natural Stone, Solid Timber", "ar": "طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "kerpic-kulliye", "year": "2016",
+      "loc": { "tr": "Türkiye", "en": "Türkiye", "ar": "تركيا" },
+      "typology": { "tr": "Zanaatkâr & Sanatçı Atölyeleri ve Eğitim Külliyesi", "en": "Artisan & Craftsmen Workshops and Education Complex", "ar": "مجمع ورش الحرفيين والفنانين والتعليم" },
+      "system": { "tr": "Avlulu Kerpiç Yığma + Taş Kemer & Ahşap Örtü", "en": "Courtyard Adobe Masonry + Stone & Timber Spanning", "ar": "بناء طوب لبن حول الفناء مع حجر وخشب" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Adobe, Natural Stone, Solid Timber", "ar": "طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "kocalar-evi", "year": "2023",
+      "loc": { "tr": "Tokat (Orta Karadeniz–İç Anadolu Geçiş)", "en": "Tokat, Türkiye (Central Black Sea–Anatolia Transition)", "ar": "توكات، تركيا" },
+      "typology": { "tr": "Müstakil Fıtrî Mesken", "en": "Detached Earthen Residence", "ar": "مسكن طيني مستقل" },
+      "system": { "tr": "Ahşap Konstrüksiyonlu Kerpiç Dolgu + Taş Subasman", "en": "Timber-Framed Adobe Infill + Stone Plinth", "ar": "هيكل خشبي بحشوة طوب لبن + قاعدة حجرية" },
+      "materials": { "tr": "Kerpiç, Masif Ahşap, Tabiî Taş", "en": "Adobe, Solid Timber, Natural Stone", "ar": "طوب لبن، خشب مصمت، حجر طبيعي" }
+    },
+    {
+      "slug": "kursunlar-evi", "year": "2022",
+      "loc": { "tr": "Bursa, İznik (Marmara Göl Havzası)", "en": "İznik, Bursa, Türkiye (Marmara Lake Basin)", "ar": "إزنيق، بورصة، تركيا" },
+      "typology": { "tr": "Müstakil Fıtrî Mesken", "en": "Detached Earthen Residence", "ar": "مسكن طيني مستقل" },
+      "system": { "tr": "Kerpiç, Ahşap ve Taş Karma Konstrüksiyon", "en": "Hybrid Adobe, Timber & Stone Construction", "ar": "نظام هجين من الطوب اللبن والخشب والحجر" },
+      "materials": { "tr": "Kerpiç, Masif Ahşap, Tabiî Taş", "en": "Adobe, Solid Timber, Natural Stone", "ar": "طوب لبن، خشب مصمت، حجر طبيعي" }
+    },
+    {
+      "slug": "malavi-dogal-konutlari", "year": "2026",
+      "loc": { "tr": "Malavi, Güneydoğu Afrika (Subtropikal İklim)", "en": "Malawi, Southeastern Africa (Subtropical Climate)", "ar": "ملاوي، جنوب شرق إفريقيا (مناخ شبه استوائي)" },
+      "typology": { "tr": "İnsani Yardım & Fıtrî Mesken Yerleşimi (Saha Tatbikatı)", "en": "Humanitarian Earthen Housing Settlement (Built Fieldwork)", "ar": "مشروع مساكن إنسانية بالطوب اللبن (تطبيق ميداني)" },
+      "system": { "tr": "Mahallî Toprak Kerpiç Yığma + İmece Saha Üretimi", "en": "Local Earth Adobe Masonry + Community Field Build", "ar": "بناء حامل من الطوب اللبن المحلي بالتعاون المجتمعي" },
+      "materials": { "tr": "Mahallî Toprak Kerpiç, Ahşap Hatıl, Tabiî Sıva", "en": "Local Earth Adobe, Timber Lacing, Natural Plaster", "ar": "طوب لبن محلي، أربطة خشبية، طلاء طبيعي" }
+    },
+    {
+      "slug": "malavi-kerpic-yardim-konutlari", "year": "2026",
+      "loc": { "tr": "Malavi, Güneydoğu Afrika (Subtropikal İklim)", "en": "Malawi, Southeastern Africa (Subtropical Climate)", "ar": "ملاوي، جنوب شرق إفريقيا (مناخ شبه استوائي)" },
+      "typology": { "tr": "İnsani Yardım & Fıtrî Mesken Yerleşimi (Saha Tatbikatı)", "en": "Humanitarian Earthen Housing Settlement (Built Fieldwork)", "ar": "مشروع مساكن إنسانية بالطوب اللبن (تطبيق ميداني)" },
+      "system": { "tr": "Mahallî Toprak Kerpiç Yığma + İmece Saha Üretimi", "en": "Local Earth Adobe Masonry + Community Field Build", "ar": "بناء حامل من الطوب اللبن المحلي بالتعاون المجتمعي" },
+      "materials": { "tr": "Mahallî Toprak Kerpiç, Ahşap Hatıl, Tabiî Sıva", "en": "Local Earth Adobe, Timber Lacing, Natural Plaster", "ar": "طوب لبن محلي، أربطة خشبية، طلاء طبيعي" }
+    },
+    {
+      "slug": "mantikut-tayr-bahcesi", "year": "2022",
+      "loc": { "tr": "Şanlıurfa (Güneydoğu Anadolu Yarı Kurak)", "en": "Şanlıurfa, Türkiye (Southeastern Anatolia Semi-Arid)", "ar": "شانلي أورفا، تركيا (مناخ شبه جاف)" },
+      "typology": { "tr": "Bahçe Külliyesi (Boranhane & Misafir Odası)", "en": "Garden Sanctuary (Dovecote Pavilion & Guest Room)", "ar": "بستان ومضافة (برج حمام وغرفة ضيافة)" },
+      "system": { "tr": "Sıkıştırılmış Toprak (Rammed Earth) + Kerpiç + Ahşap", "en": "Monolithic Rammed Earth + Adobe + Timber", "ar": "تراب مدكوك مونوليثي + طوب لبن + خشب" },
+      "materials": { "tr": "Sıkıştırılmış Toprak, Kerpiç, Masif Ahşap", "en": "Rammed Earth, Adobe, Solid Timber", "ar": "تراب مدكوك، طوب لبن، خشب مصمت" }
+    },
+    {
+      "slug": "samanlik-ev", "year": "2021",
+      "loc": { "tr": "Bursa, İznik (Marmara)", "en": "İznik, Bursa, Türkiye (Marmara)", "ar": "إزنيق، بورصة، تركيا" },
+      "typology": { "tr": "Gelenekli Kerpiç İz Üzerinde Yeniden İnşa Mesken", "en": "Earthen Residence Rebuilt on Historic Adobe Footprint", "ar": "مسكن معاد بناؤه بالطوب اللبن على أثر تاريخي" },
+      "system": { "tr": "Tarihî Hatları Koruyan Kerpiç Yığma + Ahşap Çatı", "en": "Footprint-Preserving Adobe Masonry + Timber Roof", "ar": "بناء طوب لبن يحافظ على الحدود التاريخية + سقف خشبي" },
+      "materials": { "tr": "Kerpiç, Tabiî Taş, Masif Ahşap", "en": "Adobe, Natural Stone, Solid Timber", "ar": "طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "senkoy-evi", "year": "2023",
+      "loc": { "tr": "Aydın (Ege İklimi)", "en": "Aydın, Türkiye (Aegean Climate)", "ar": "أيدن، تركيا (مناخ إيجة)" },
+      "typology": { "tr": "Dar Parselde Güçlendirilmiş Temelli Müstakil Mesken", "en": "Detached House on Narrow Plot with Strengthened Foundation", "ar": "مسكن مستقل على قطعة ضيقة بأساس مدعّم" },
+      "system": { "tr": "Güçlendirilmiş Mevcut Temel Üzeri Ahşap Konstrüksiyonlu Kerpiç", "en": "Timber-Framed Adobe on Strengthened Existing Foundation", "ar": "هيكل خشبي وطوب لبن فوق أساس قائم مدعّم" },
+      "materials": { "tr": "Kerpiç, Masif Ahşap, Taş Temel", "en": "Adobe, Solid Timber, Stone Foundation", "ar": "طوب لبن، خشب مصمت، أساس حجري" }
+    },
+    {
+      "slug": "tanzanyada-cami", "year": "2021",
+      "loc": { "tr": "Tanzanya, Doğu Afrika (Tropikal İklim)", "en": "Tanzania, East Africa (Tropical Climate)", "ar": "تنزانيا، شرق إفريقيا (مناخ استوائي)" },
+      "typology": { "tr": "İbadet Yapısı — Mahallî İmkânlı Cami", "en": "Mosque — Low-Cost Local-Craft Sacred Architecture", "ar": "مسجد مبني بمواد محلية وتكلفة اقتصادية" },
+      "system": { "tr": "Yüksek Havalandırmalı Toprak Duvar + Mahallî Ahşap Örtü", "en": "Naturally Ventilated Earthen Walls + Local Timber Roof", "ar": "جدران ترابية مهوّاة طبيعياً + سقف خشبي محلي" },
+      "materials": { "tr": "Toprak, Kerpiç, Mahallî Ahşap", "en": "Earth, Adobe, Local Timber", "ar": "تراب، طوب لبن، خشب محلي" }
+    },
+    {
+      "slug": "toprak-ev", "year": "2017",
+      "loc": { "tr": "Türkiye", "en": "Türkiye", "ar": "تركيا" },
+      "typology": { "tr": "Müstakil Monolitik Toprak Mesken", "en": "Detached Monolithic Earthen Residence", "ar": "مسكن ترابي مونوليثي مستقل" },
+      "system": { "tr": "Dış Duvarlar Sıkıştırılmış Toprak (Rammed Earth) + İç Duvarlar Kerpiç Tuğla + Taş Temel", "en": "Rammed Earth Exterior Walls + Adobe Brick Interior Partitions + Stone Foundation", "ar": "جدران خارجية من التراب المدكوك + قواطع داخلية من الطوب اللبن + أساس حجري" },
+      "materials": { "tr": "Sıkıştırılmış Toprak, Kerpiç Tuğla, Tabiî Taş, Masif Ahşap", "en": "Rammed Earth, Adobe Brick, Natural Stone, Solid Timber", "ar": "تراب مدكوك، طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "toprak-ev-2", "year": "2017",
+      "loc": { "tr": "Türkiye", "en": "Türkiye", "ar": "تركيا" },
+      "typology": { "tr": "Müstakil Monolitik Toprak Mesken (Tip 2)", "en": "Detached Monolithic Earthen Residence (Type 2)", "ar": "مسكن ترابي مونوليثي مستقل (النموذج 2)" },
+      "system": { "tr": "Dış Duvarlar Sıkıştırılmış Toprak (Rammed Earth) + İç Duvarlar Kerpiç Tuğla + Taş Temel", "en": "Rammed Earth Exterior Walls + Adobe Brick Interior Partitions + Stone Foundation", "ar": "جدران خارجية من التراب المدكوك + قواطع داخلية من الطوب اللبن + أساس حجري" },
+      "materials": { "tr": "Sıkıştırılmış Toprak, Kerpiç Tuğla, Tabiî Taş, Masif Ahşap", "en": "Rammed Earth, Adobe Brick, Natural Stone, Solid Timber", "ar": "تراب مدكوك، طوب لبن، حجر طبيعي، خشب مصمت" }
+    },
+    {
+      "slug": "toprak-ofis", "year": "2016",
+      "loc": { "tr": "Türkiye", "en": "Türkiye", "ar": "تركيا" },
+      "typology": { "tr": "Monolitik Sıkıştırılmış Toprak Ofis Yapısı", "en": "Monolithic Rammed Earth Office Building", "ar": "مبنى مكتبي من التراب المدكوك المونوليثي" },
+      "system": { "tr": "Sıkıştırılmış Toprak (Rammed Earth) Taşıyıcı Kabuk + Düşük Karbon Strüktür", "en": "Monolithic Rammed Earth Structural Envelope + Low-Carbon Frame", "ar": "غلاف إنشائي من التراب المدكوك المونوليثي منخفض الكربون" },
+      "materials": { "tr": "Sıkıştırılmış Toprak, Masif Ahşap, Tabiî Taş", "en": "Rammed Earth, Solid Timber, Natural Stone", "ar": "تراب مدكوك، خشب مصمت، حجر طبيعي" }
+    },
+    {
+      "slug": "yildiz-evi", "year": "2022",
+      "loc": { "tr": "Burdur (Göller Yöresi — Akdeniz/İç Anadolu Geçiş)", "en": "Burdur, Türkiye (Lakes Region Transition Climate)", "ar": "بوردور، تركيا (منطقة البحيرات)" },
+      "typology": { "tr": "Müstakil Fıtrî Mesken", "en": "Detached Earthen Residence", "ar": "مسكن طيني مستقل" },
+      "system": { "tr": "Taş Subasman Üzeri Kerpiç ve Masif Ahşap Sistem", "en": "Adobe & Solid Timber System on Stone Plinth", "ar": "نظام طوب لبن وخشب مصمت فوق قاعدة حجرية" },
+      "materials": { "tr": "Kerpiç, Masif Ahşap, Tabiî Taş", "en": "Adobe, Solid Timber, Natural Stone", "ar": "طوب لبن، خشب مصمت، حجر طبيعي" }
+    },
+    {
+      "slug": "yurtalan-evi", "year": "2022",
+      "loc": { "tr": "Tokat (Orta Karadeniz–İç Anadolu Geçiş)", "en": "Tokat, Türkiye (Central Black Sea–Anatolia Transition)", "ar": "توكات، تركيا" },
+      "typology": { "tr": "Müstakil Fıtrî Mesken", "en": "Detached Earthen Residence", "ar": "مسكن طيني مستقل" },
+      "system": { "tr": "Kerpiç Duvar + Masif Ahşap Konstrüksiyon & Taş Subasman", "en": "Adobe Walls + Solid Timber Frame & Stone Plinth", "ar": "جدران طوب لبن + هيكل خشبي مصمت وقاعدة حجرية" },
+      "materials": { "tr": "Kerpiç, Masif Ahşap, Tabiî Taş", "en": "Adobe, Solid Timber, Natural Stone", "ar": "طوب لبن، خشب مصمت، حجر طبيعي" }
+    }
+  ]
+}

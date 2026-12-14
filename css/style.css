@@ -1,4 +1,4 @@
-﻿/* SDMIM Exact 1:1 Stylesheet */
+/* SDMIM Exact 1:1 Stylesheet */
 
 :root {
   --color-terracotta: #B84A27;
@@ -1828,3 +1828,83 @@ img,
 
 
 
+
+/* === SDMIM-TECH-SPEC-CSS === */
+.sdmim-tech-spec {
+  margin: 28px 0 36px;
+  padding: 22px 24px;
+  border: 1px solid #e2e5ea;
+  border-top: 2px solid #1e293b;
+  background: #f8fafc;
+}
+.sdmim-tech-spec .spec-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e5ea;
+}
+.sdmim-tech-spec .spec-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.sdmim-tech-spec .spec-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+}
+.sdmim-tech-spec .spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin: 0;
+}
+.sdmim-tech-spec .spec-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #e2e5ea;
+}
+.sdmim-tech-spec .spec-row-wide {
+  grid-column: 1 / -1;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.sdmim-tech-spec dt {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+.sdmim-tech-spec dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1e293b;
+  font-weight: 500;
+}
+.sdmim-tech-spec .spec-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e5ea;
+}
+.sdmim-tech-spec .spec-cost-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e3a5f;
+  text-decoration: none;
+}
+.sdmim-tech-spec .spec-cost-link:hover {
+  text-decoration: underline;
+}
+@media (max-width: 680px) {
+  .sdmim-tech-spec { padding: 18px 16px; }
+  .sdmim-tech-spec .spec-grid { grid-template-columns: 1fr; gap: 12px; }
+}
