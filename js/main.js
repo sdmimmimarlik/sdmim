@@ -424,4 +424,54 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   })();
+
+  // Dokunmatik (Tablet & Telefon) Açılır Menü (Doğal Yapı Rehberi ▾) Kontrolü
+  (() => {
+    const dropdowns = Array.from(document.querySelectorAll('.nav-links li.nav-dropdown'));
+    if (!dropdowns.length) return;
+
+    const isTouchLike = () => window.matchMedia('(hover: none), (pointer: coarse)').matches || window.innerWidth <= 1024;
+    const closeAll = (except) => {
+      dropdowns.forEach((dd) => {
+        if (dd !== except) {
+          dd.classList.remove('is-open');
+          const trig = dd.querySelector(':scope > a');
+          if (trig) trig.setAttribute('aria-expanded', 'false');
+        }
+      });
+    };
+
+    dropdowns.forEach((dd) => {
+      const trigger = dd.querySelector(':scope > a');
+      const menu = dd.querySelector(':scope > .nav-dropdown-menu');
+      if (!trigger || !menu) return;
+      trigger.setAttribute('aria-haspopup', 'true');
+      trigger.setAttribute('aria-expanded', 'false');
+
+      trigger.addEventListener('click', (e) => {
+        if (!isTouchLike()) return;
+        e.preventDefault();
+        const willOpen = !dd.classList.contains('is-open');
+        closeAll(dd);
+        dd.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (willOpen) {
+          menu.style.left = '0';
+          menu.style.right = 'auto';
+          const rect = menu.getBoundingClientRect();
+          if (rect.right > window.innerWidth - 12) {
+            menu.style.left = 'auto';
+            menu.style.right = '0';
+          }
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-links li.nav-dropdown')) closeAll(null);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAll(null);
+    });
+  })();
 });
