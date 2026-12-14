@@ -368,4 +368,60 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
+
+  // Web -> SDMIM WhatsApp Asistani Baglam Koprusu (TR / EN / AR)
+  (function initWhatsappAssistantBridge() {
+    const pathname = window.location.pathname || '';
+    const htmlLang = (document.documentElement.lang || '').toLowerCase();
+    const lang = (htmlLang.startsWith('ar') || pathname.includes('/projeler-ar/') || pathname.includes('/ar-'))
+      ? 'ar'
+      : ((htmlLang.startsWith('en') || pathname.includes('/projeler-en/')) ? 'en' : 'tr');
+
+    const isProjectPage = /\/projeler(-en|-ar)?\/[^/]+\.html$/i.test(pathname);
+    const h1El = document.querySelector('h1');
+    const cleanTitle = (h1El ? h1El.textContent : document.title || '').replace(/\s+/g, ' ').trim();
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    const pageUrl = (canonicalEl && canonicalEl.href) ? canonicalEl.href : window.location.href;
+
+    const buildMsg = () => {
+      if (isProjectPage && cleanTitle) {
+        if (lang === 'en') return `Hello SDMIM, I would like to inquire about the "${cleanTitle}" project.\n${pageUrl}`;
+        if (lang === 'ar') return `السلام عليكم SDMIM، أود الاستفسار عن مشروع "${cleanTitle}".\n${pageUrl}`;
+        return `Merhaba SDMIM, "${cleanTitle}" projesi hakkında bilgi ve ön istişare almak istiyorum.\n${pageUrl}`;
+      }
+      if (lang === 'en') return `Hello SDMIM, I am reaching out from sdmim.com regarding an architectural inquiry.\n${pageUrl}`;
+      if (lang === 'ar') return `السلام عليكم SDMIM، أتواصل معكم من موقع sdmim.com بخصوص استشارة معمارية.\n${pageUrl}`;
+      return `Merhaba SDMIM, sdmim.com üzerinden mimarî proje istişaresi için ulaşıyorum.\n${pageUrl}`;
+    };
+
+    const encodedMsg = encodeURIComponent(buildMsg());
+    const waHref = `https://wa.me/905530648444?text=${encodedMsg}`;
+
+    // 1) Mevcut bos WhatsApp baglarini sayfa baglamiyla zenginlestir
+    document.querySelectorAll('a[href*="wa.me/905530648444"], a[href*="whatsapp.com/send"]').forEach((a) => {
+      const href = a.getAttribute('href') || '';
+      if (!/[?&]text=/i.test(href) && href.includes('905530648444')) {
+        a.setAttribute('href', waHref);
+      }
+    });
+
+    // 2) Proje sayfalarindaki CTA bandina baglamli WhatsApp Asistani butonu ekle (yoksa)
+    if (isProjectPage) {
+      const ctaBand = document.querySelector('.project-cta-band');
+      if (ctaBand && !ctaBand.querySelector('a[href*="wa.me"], a[href*="whatsapp.com"]')) {
+        const btnWrap = ctaBand.querySelector('div:last-child');
+        if (btnWrap) {
+          const waLabel = lang === 'en' ? 'Ask via WhatsApp' : (lang === 'ar' ? 'استشارة عبر واتساب' : 'WhatsApp ile Sor');
+          const waBtn = document.createElement('a');
+          waBtn.href = waHref;
+          waBtn.target = '_blank';
+          waBtn.rel = 'noopener noreferrer';
+          waBtn.className = 'sdmim-wa-context-btn';
+          waBtn.textContent = waLabel;
+          waBtn.style.cssText = 'display:inline-block;padding:11px 18px;background:#1f3d2b;color:#fff;border:1px solid #1f3d2b;text-decoration:none;font-size:13.5px;font-weight:600;border-radius:4px;';
+          btnWrap.appendChild(waBtn);
+        }
+      }
+    }
+  })();
 });
