@@ -1133,19 +1133,33 @@
         var emailVal = inqEmail ? inqEmail.value.trim() : "";
         var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
 
+        var errMsgs = lang === "en" ? {
+          name: "Please enter your full name.",
+          phone: "Please enter a valid phone number (at least 10 digits).",
+          email: "Please enter a valid email address."
+        } : (lang === "ar" ? {
+          name: "يرجى إدخال الاسم الكامل.",
+          phone: "يرجى إدخال رقم هاتف صحيح (10 أرقام على الأقل).",
+          email: "يرجى إدخال بريد إلكتروني صحيح."
+        } : {
+          name: "Lütfen adınızı ve soyadınızı eksiksiz giriniz.",
+          phone: "Lütfen en az 10 haneli geçerli bir telefon numarası giriniz (Örn: +90 5XX XXX XX XX).",
+          email: "Lütfen geçerli bir e-posta adresi giriniz (Örn: adiniz@alanadi.com)."
+        });
+
         if (nameVal.length < 2) {
           e.preventDefault();
-          showFormErr("Lütfen adınızı ve soyadınızı eksiksiz giriniz.", inqName);
+          showFormErr(errMsgs.name, inqName);
           return;
         }
         if (!phoneRaw || /[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(phoneRaw) || phoneDigits.length < 10) {
           e.preventDefault();
-          showFormErr("Lütfen en az 10 haneli geçerli bir telefon numarası giriniz (Örn: +90 5XX XXX XX XX).", inqPhone);
+          showFormErr(errMsgs.phone, inqPhone);
           return;
         }
         if (!emailVal || !emailOk) {
           e.preventDefault();
-          showFormErr("Lütfen geçerli bir e-posta adresi giriniz (Örn: adiniz@alanadi.com).", inqEmail);
+          showFormErr(errMsgs.email, inqEmail);
           return;
         }
       });
@@ -1204,10 +1218,94 @@
         });
     }
 
+    // WebMCP (W3C Agentic Web) araç kaydı — yalnızca dışa açık USD (±%10) özet bandını döndürür; iç kalem cetveli gizlidir
+    function registerWebMcpTools() {
+      try {
+        var mc = (typeof navigator !== "undefined" && navigator.modelContext) || (typeof document !== "undefined" && document.modelContext);
+        if (!mc || typeof mc.registerTool !== "function") return;
+        mc.registerTool({
+          name: "estimate_earthen_home_cost",
+          description: "Calculate an approximate USD (±10%) preliminary construction cost range for a monolithic rammed earth, adobe, stone, or natural home by SDMIM / ZISOFA (Dr. Architect Serkan Duman).",
+          inputSchema: {
+            type: "object",
+            properties: {
+              net_area_m2: { type: "number", minimum: 30, maximum: 2000, description: "Net usable interior area in square meters (default 100)." },
+              floors: { type: "integer", enum: [1, 2], description: "Number of floors: 1 (single-story) or 2 (two-story)." },
+              level: { type: "string", enum: ["sade", "sdmim", "zisofa"], description: "Finishing tier: 'sade' (essential natural), 'sdmim' (architectural standard), or 'zisofa' (quiet luxury)." },
+              site: { type: "string", enum: ["duz", "egimli", "zorlu"], description: "Site terrain: 'duz' (flat/easy access), 'egimli' (sloped), or 'zorlu' (steep/remote)." },
+              scope: { type: "string", enum: ["kaba", "anahtar"], description: "Scope: 'kaba' (structural shell only) or 'anahtar' (full turnkey)." },
+              work_model: { type: "string", enum: ["anahtar", "yonetim", "danismanlik"], description: "Execution model: 'anahtar' (turnkey contracting), 'yonetim' (site management), or 'danismanlik' (design & consultancy)." }
+            }
+          },
+          execute: function (args) {
+            var a = args || {};
+            if (typeof a.net_area_m2 === "number" && !isNaN(a.net_area_m2)) {
+              state.area = Math.max(30, Math.min(2000, Math.round(a.net_area_m2)));
+              if (areaRange) areaRange.value = Math.min(600, Math.max(40, state.area));
+              if (areaNum) areaNum.value = state.area;
+            }
+            if (a.floors === 1 || a.floors === 2) {
+              state.floors = a.floors;
+              root.querySelectorAll('[data-opt-group="floors"]').forEach(function (b) {
+                b.classList.toggle("active", Number(b.getAttribute("data-opt-val")) === state.floors);
+              });
+            }
+            if (LEVEL_MULT[a.level]) {
+              state.level = a.level;
+              root.querySelectorAll('[data-opt-group="level"]').forEach(function (b) {
+                b.classList.toggle("active", b.getAttribute("data-opt-val") === state.level);
+              });
+            }
+            if (SITE_MULT[a.site]) {
+              state.site = a.site;
+              root.querySelectorAll('[data-opt-group="site"]').forEach(function (b) {
+                b.classList.toggle("active", b.getAttribute("data-opt-val") === state.site);
+              });
+            }
+            if (a.scope === "kaba" || a.scope === "anahtar") {
+              state.scope = a.scope;
+              root.querySelectorAll('[data-opt-group="scope"]').forEach(function (b) {
+                b.classList.toggle("active", b.getAttribute("data-opt-val") === state.scope);
+              });
+            }
+            if (WORK_MODEL_PCT[a.work_model]) {
+              state.workModel = a.work_model;
+              root.querySelectorAll('[data-opt-group="workModel"]').forEach(function (b) {
+                b.classList.toggle("active", b.getAttribute("data-opt-val") === state.workModel);
+              });
+            }
+            updateAll(false);
+            var res = evaluateAll();
+            var lowUsd = Math.round((res.grandUsd * 0.90) / 100) * 100;
+            var highUsd = Math.round((res.grandUsd * 1.10) / 100) * 100;
+            var perMinUsd = Math.round((res.grandUsd * 0.90) / res.geom.grossArea);
+            var perMaxUsd = Math.round((res.grandUsd * 1.10) / res.geom.grossArea);
+            return {
+              currency: "USD",
+              net_area_m2: res.geom.area,
+              gross_area_m2: Math.round(res.geom.grossArea),
+              floors: res.geom.floors,
+              level: state.level,
+              site: state.site,
+              scope: state.scope,
+              work_model: state.workModel,
+              total_min_usd: lowUsd,
+              total_max_usd: highUsd,
+              per_gross_m2_min_usd: perMinUsd,
+              per_gross_m2_max_usd: perMaxUsd,
+              disclaimer: "Preliminary ±10% USD estimate excluding land cost, permits, geotechnical survey, and site-specific infrastructure. Official pricing is issued by SDMIM / ZISOFA after project and site review.",
+              contact_url: lang === "en" ? "https://sdmim.com/contact.html" : (lang === "ar" ? "https://sdmim.com/ar-contact.html" : "https://sdmim.com/iletisim-contact.html")
+            };
+          }
+        });
+      } catch (e) {}
+    }
+
     // Initial render
     detailToggleBtn.textContent = T.detailClosed;
     updateAll(false);
     fetchLiveUsdTry();
+    registerWebMcpTools();
   }
 
   if (document.readyState === "loading") {
