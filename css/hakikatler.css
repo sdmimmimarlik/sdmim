@@ -1,0 +1,709 @@
+/* SDMIM — Tereddütler ve Hakikatler (İspat Merkezi) */
+
+.hk-hero {
+  background: linear-gradient(135deg, #24211e 0%, #3a322c 60%, #524034 100%);
+  color: #fff;
+  padding: 54px 32px 46px;
+  border-radius: 10px;
+  margin-bottom: 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hk-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 82% 18%, rgba(222, 80, 33, 0.24), transparent 60%);
+  pointer-events: none;
+}
+
+.hk-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.hk-eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #f3a688;
+  margin-bottom: 10px;
+}
+
+.hk-hero h1 {
+  font-family: var(--font-heading);
+  font-size: 33px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  margin: 0 0 14px;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.hk-hero p {
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.7;
+  margin: 0 auto 24px;
+  max-width: 720px;
+}
+
+.hk-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hk-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hk-jump-pill:hover {
+  background: rgba(222, 80, 33, 0.88);
+  border-color: rgba(222, 80, 33, 0.95);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Bölüm Başlıkları */
+.hk-section {
+  margin-bottom: 48px;
+  scroll-margin-top: 24px;
+}
+
+.hk-section-head {
+  margin-bottom: 22px;
+  border-bottom: 1px solid #e7e3dd;
+  padding-bottom: 14px;
+}
+
+.hk-section-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--color-terracotta, #de5021);
+  margin-bottom: 6px;
+}
+
+.hk-section-head h2 {
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 400;
+  color: #24211e;
+  margin: 0 0 6px;
+}
+
+.hk-section-head p {
+  font-size: 14.5px;
+  color: #5c554e;
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* 1. ZAN VE HAKİKAT — SEKMELİ İSPAT MERKEZİ */
+.hk-myth-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.hk-myth-tab {
+  appearance: none;
+  background: #faf7f2;
+  border: 1px solid #e4ddd3;
+  border-radius: 8px;
+  padding: 12px 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hk-myth-tab:hover {
+  border-color: #c9b9a6;
+  background: #fff;
+}
+
+.hk-myth-tab.is-active {
+  background: #24211e;
+  border-color: #24211e;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(36, 33, 30, 0.14);
+}
+
+.hk-tab-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--color-terracotta, #de5021);
+}
+
+.hk-myth-tab.is-active .hk-tab-num {
+  color: #f3a688;
+}
+
+.hk-tab-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #24211e;
+  line-height: 1.3;
+}
+
+.hk-myth-tab.is-active .hk-tab-title {
+  color: #fff;
+}
+
+.hk-myth-panel {
+  background: #fff;
+  border: 1px solid #e7e3dd;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(20, 16, 12, 0.05);
+}
+
+.hk-myth-banner {
+  background: #faf7f2;
+  border-bottom: 1px solid #e7e3dd;
+  padding: 18px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.hk-badge-zan {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #e9dfd5;
+  color: #5a4638;
+}
+
+.hk-myth-quote {
+  font-size: 18px;
+  font-weight: 500;
+  color: #24211e;
+  margin: 0;
+  font-style: italic;
+}
+
+.hk-myth-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.85fr);
+  gap: 28px;
+  padding: 26px;
+  align-items: start;
+}
+
+.hk-badge-hakikat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(222, 80, 33, 0.12);
+  color: #c24016;
+  margin-bottom: 10px;
+}
+
+.hk-fact-lead {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #2c2824;
+  margin: 0 0 16px;
+  font-weight: 500;
+}
+
+.hk-fact-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hk-fact-points li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #4a443e;
+}
+
+.hk-fact-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 2px;
+  background: var(--color-terracotta, #de5021);
+}
+
+.hk-fact-ref {
+  font-size: 12.5px;
+  color: #6c645c;
+  background: #faf7f2;
+  border-left: 3px solid #8a7a6a;
+  padding: 10px 14px;
+  border-radius: 0 6px 6px 0;
+  line-height: 1.55;
+}
+
+.hk-proof-card {
+  background: #f9f7f4;
+  border: 1px solid #e7e3dd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hk-proof-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #24211e;
+}
+
+.hk-proof-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hk-proof-cap {
+  padding: 14px 16px;
+}
+
+.hk-proof-cap-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #7c6f63;
+  margin-bottom: 4px;
+}
+
+.hk-proof-cap p {
+  font-size: 13.5px;
+  color: #3a342e;
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+.hk-proof-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-terracotta, #de5021);
+  text-decoration: none;
+}
+
+.hk-proof-link:hover {
+  text-decoration: underline;
+}
+
+/* 2. BETONARME VS. TOPRAK İNTERAKTİF KIYAS MOTORU */
+.hk-compare-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.hk-cmp-btn {
+  appearance: none;
+  background: #fff;
+  border: 1px solid #dcd5cc;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #3a342e;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hk-cmp-btn:hover {
+  border-color: #24211e;
+}
+
+.hk-cmp-btn.is-active {
+  background: var(--color-terracotta, #de5021);
+  border-color: var(--color-terracotta, #de5021);
+  color: #fff;
+}
+
+.hk-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.hk-wall-card {
+  background: #fff;
+  border: 1px solid #e7e3dd;
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hk-wall-card.is-earth {
+  border-top: 4px solid var(--color-terracotta, #de5021);
+  background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+}
+
+.hk-wall-card.is-concrete {
+  border-top: 4px solid #7d8388;
+}
+
+.hk-wall-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.hk-wall-head h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #24211e;
+  margin: 0;
+}
+
+.hk-wall-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1ece5;
+  color: #4f463e;
+}
+
+.hk-wall-card.is-earth .hk-wall-tag {
+  background: rgba(222, 80, 33, 0.12);
+  color: #b93d15;
+}
+
+.hk-diagram-box {
+  background: #f7f5f2;
+  border: 1px solid #e9e4dc;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.hk-diagram-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hk-wall-verdict {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #332e29;
+  margin: 0;
+}
+
+.hk-metric-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hk-metric-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #4d4741;
+}
+
+.hk-metric-bar {
+  height: 8px;
+  background: #ece7e0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hk-metric-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.hk-wall-card.is-earth .hk-metric-fill {
+  background: linear-gradient(90deg, #b8421b, #de5021);
+}
+
+.hk-wall-card.is-concrete .hk-metric-fill {
+  background: #8a9096;
+}
+
+/* 3. ARSADAN İSKÂNA 5 MERHALE YOL HARİTASI */
+.hk-roadmap {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.hk-step-card {
+  background: #fff;
+  border: 1px solid #e7e3dd;
+  border-radius: 10px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.hk-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #24211e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hk-step-card h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #24211e;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.hk-step-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #524c45;
+  margin: 0;
+}
+
+.hk-step-meta {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed #e4ddd3;
+  font-size: 12px;
+  color: #7c6f63;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hk-step-meta strong {
+  color: #2c2824;
+}
+
+/* 4. 30 SANİYELİK ÖN TEŞHİS ARACI */
+.hk-diag-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.hk-diag-form {
+  background: #fff;
+  border: 1px solid #e7e3dd;
+  border-radius: 10px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.hk-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c2824;
+  margin-bottom: 7px;
+}
+
+.hk-field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d7cfc5;
+  border-radius: 6px;
+  background: #faf7f2;
+  font-size: 14px;
+  color: #24211e;
+  font-family: inherit;
+}
+
+.hk-field select:focus {
+  outline: none;
+  border-color: var(--color-terracotta, #de5021);
+  background: #fff;
+}
+
+.hk-diag-result {
+  background: #24211e;
+  color: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hk-diag-result-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #f3a688;
+}
+
+.hk-diag-result h3 {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0;
+  color: #fff;
+  line-height: 1.35;
+}
+
+.hk-diag-result p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+}
+
+.hk-diag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hk-diag-list li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.hk-diag-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #f3a688;
+}
+
+.hk-diag-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.hk-btn-outline-light {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.hk-btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* HUKUKÎ VE TEKNİK AYDINLATMA */
+.hk-legal-note {
+  background: #faf7f2;
+  border: 1px solid #e7dfd4;
+  border-left: 4px solid #8a7a6a;
+  border-radius: 6px;
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #5c554e;
+  margin-bottom: 36px;
+}
+
+.hk-legal-note strong {
+  color: #24211e;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hk-myth-tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hk-roadmap {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .hk-myth-body,
+  .hk-compare-grid,
+  .hk-diag-wrap,
+  .hk-diag-form {
+    grid-template-columns: 1fr;
+  }
+  .hk-hero h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hk-myth-tabs,
+  .hk-roadmap {
+    grid-template-columns: 1fr;
+  }
+  .hk-hero {
+    padding: 36px 20px;
+  }
+  .hk-myth-body {
+    padding: 18px;
+  }
+}
