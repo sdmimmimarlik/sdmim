@@ -146,3 +146,11 @@ SDMIM is an internationally recognized architectural studio and research practic
 
 
 - [Gül Evi (Gül House)](https://sdmim.com/projeler/gul-evi.html): Doğal ve toprak yapı mimarisi, sade kütle ve iklim uyumlu yaşam kurgusu.
+
+## Dedicated Building Biology & Cost Guides (TR / EN / AR)
+- [Yapı Biyolojisi, Hasta Bina Sendromu ve Nefes Alan Tabiî Yapılar (TR)](https://sdmim.com/yapi-biyolojisi.html)
+- [Building Biology, Sick Building Syndrome & Breathable Natural Architecture (EN)](https://sdmim.com/building-biology.html)
+- [بيولوجيا البناء ومتلازمة المباني المريضة والعمارة المتنفسة (AR)](https://sdmim.com/ar-building-biology.html)
+- [Toprak & Fıtrî Ev Ön Maliyet Hesaplayıcısı (TR / WebApplication)](https://sdmim.com/maliyet.html)
+- [Rammed Earth & Natural Home Cost Calculator (EN / WebApplication)](https://sdmim.com/cost.html)
+- [حاسبة التكلفة الأولية للمنازل الطينية (AR / WebApplication)](https://sdmim.com/ar-cost.html)

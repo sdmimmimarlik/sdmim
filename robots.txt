@@ -10,26 +10,31 @@ Disallow: /imc_dashboard.html
 # Arama Motorlari (Tam SEO ve Google Gorseller Acik)
 User-agent: Googlebot
 Allow: /
+Disallow: /imc_dashboard.html
 
 User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Bingbot
 Allow: /
+Disallow: /imc_dashboard.html
 
 # Yapay Zeka Arama / Tavsiye Botlari (Metin acik, proje resimleri ve 3B kapali)
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /imc_dashboard.html
 Disallow: /images/
 Disallow: /3d/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /imc_dashboard.html
 Disallow: /images/
 Disallow: /3d/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /imc_dashboard.html
 Disallow: /images/
 Disallow: /3d/
 
