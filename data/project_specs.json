@@ -185,15 +185,15 @@
       "slug": "malavi-dogal-konutlari", "year": "2026",
       "loc": { "tr": "Malavi, Güneydoğu Afrika (Subtropikal İklim)", "en": "Malawi, Southeastern Africa (Subtropical Climate)", "ar": "ملاوي، جنوب شرق إفريقيا (مناخ شبه استوائي)" },
       "typology": { "tr": "İnsani Yardım & Fıtrî Mesken Yerleşimi (Saha Tatbikatı)", "en": "Humanitarian Earthen Housing Settlement (Built Fieldwork)", "ar": "مشروع مساكن إنسانية بالطوب اللبن (تطبيق ميداني)" },
-      "system": { "tr": "Mahallî Toprak Kerpiç Yığma + İmece Saha Üretimi", "en": "Local Earth Adobe Masonry + Community Field Build", "ar": "بناء حامل من الطوب اللبن المحلي بالتعاون المجتمعي" },
-      "materials": { "tr": "Mahallî Toprak Kerpiç, Ahşap Hatıl, Tabiî Sıva", "en": "Local Earth Adobe, Timber Lacing, Natural Plaster", "ar": "طوب لبن محلي، أربطة خشبية، طلاء طبيعي" }
+      "system": { "tr": "Sıkıştırılmış Toprak & Kerpiç Tuğla Yığma + İmece Saha Üretimi", "en": "Rammed Earth & Adobe Brick Masonry + Community Field Build", "ar": "بناء حامل من التراب المدكوك والطوب اللبن بالتعاون المجتمعي" },
+      "materials": { "tr": "Sıkıştırılmış Toprak, Kerpiç Tuğla, Tabiî Sıva", "en": "Rammed Earth, Adobe Brick, Natural Plaster", "ar": "تراب مدكوك، طوب لبن، طلاء طبيعي" }
     },
     {
       "slug": "malavi-kerpic-yardim-konutlari", "year": "2026",
       "loc": { "tr": "Malavi, Güneydoğu Afrika (Subtropikal İklim)", "en": "Malawi, Southeastern Africa (Subtropical Climate)", "ar": "ملاوي، جنوب شرق إفريقيا (مناخ شبه استوائي)" },
       "typology": { "tr": "İnsani Yardım & Fıtrî Mesken Yerleşimi (Saha Tatbikatı)", "en": "Humanitarian Earthen Housing Settlement (Built Fieldwork)", "ar": "مشروع مساكن إنسانية بالطوب اللبن (تطبيق ميداني)" },
-      "system": { "tr": "Mahallî Toprak Kerpiç Yığma + İmece Saha Üretimi", "en": "Local Earth Adobe Masonry + Community Field Build", "ar": "بناء حامل من الطوب اللبن المحلي بالتعاون المجتمعي" },
-      "materials": { "tr": "Mahallî Toprak Kerpiç, Ahşap Hatıl, Tabiî Sıva", "en": "Local Earth Adobe, Timber Lacing, Natural Plaster", "ar": "طوب لبن محلي، أربطة خشبية، طلاء طبيعي" }
+      "system": { "tr": "Sıkıştırılmış Toprak & Kerpiç Tuğla Yığma + İmece Saha Üretimi", "en": "Rammed Earth & Adobe Brick Masonry + Community Field Build", "ar": "بناء حامل من التراب المدكوك والطوب اللبن بالتعاون المجتمعي" },
+      "materials": { "tr": "Sıkıştırılmış Toprak, Kerpiç Tuğla, Tabiî Sıva", "en": "Rammed Earth, Adobe Brick, Natural Plaster", "ar": "تراب مدكوك، طوب لبن، طلاء طبيعي" }
     },
     {
       "slug": "mantikut-tayr-bahcesi", "year": "2022",
