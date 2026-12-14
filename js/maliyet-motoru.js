@@ -1093,6 +1093,25 @@
       });
     }
 
+    // Hakikatler / Ön Teşhis sayfasından ?kat=1|2 ve ?arsa=duz|egimli|zorlu ile gelindiyse otomatik seçilsin
+    try {
+      var urlParams = new URLSearchParams(window.location.search);
+      var katParam = urlParams.get("kat");
+      if (katParam === "1" || katParam === "2") {
+        state.floors = Number(katParam);
+        root.querySelectorAll('[data-opt-group="floors"]').forEach(function (b) {
+          b.classList.toggle("active", Number(b.getAttribute("data-opt-val")) === state.floors);
+        });
+      }
+      var arsaParam = urlParams.get("arsa");
+      if (arsaParam && SITE_MULT[arsaParam]) {
+        state.site = arsaParam;
+        root.querySelectorAll('[data-opt-group="site"]').forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-opt-val") === state.site);
+        });
+      }
+    } catch (e) {}
+
     // Form gönderildikten sonra dönen teyit bandını göster
     var successBanner = document.getElementById("formSuccessBanner");
     if (successBanner && window.location.search.indexOf("gonderildi=1") !== -1) {

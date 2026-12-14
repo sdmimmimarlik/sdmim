@@ -271,6 +271,12 @@
   var diagTitle = document.getElementById("hkDiagTitle");
   var diagSummary = document.getElementById("hkDiagSummary");
   var diagList = document.getElementById("hkDiagList");
+  var diagCostBtn = document.getElementById("hkDiagCostBtn");
+  var diagWaBtn = document.getElementById("hkDiagWaBtn");
+
+  function getSelectedText(sel) {
+    return sel && sel.options && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "";
+  }
 
   function updateDiagnosis() {
     if (!selClimate) return;
@@ -312,6 +318,20 @@
     diagTitle.textContent = sistem;
     diagSummary.textContent = iklimNot;
     diagList.innerHTML = "<li>" + katNot + "</li><li>" + arsaNot + "</li><li>" + endiseMap[endise] + "</li>";
+
+    if (diagCostBtn) {
+      var siteParam = (iklim === "rainy" || iklim === "cold") ? "&arsa=zorlu" : "";
+      diagCostBtn.href = "ar-cost.html?kat=" + encodeURIComponent(kat) + siteParam;
+    }
+    if (diagWaBtn) {
+      var waMsg =
+        "السلام عليكم SDMIM، أجريت التقييم الأولي عبر صفحة ar-facts.html:\n" +
+        "• المناخ: " + getSelectedText(selClimate) + "\n" +
+        "• الطوابق: " + getSelectedText(selStories) + "\n" +
+        "• حالة الأرض: " + getSelectedText(selPlot) + "\n" +
+        "• الأولوية: " + getSelectedText(selConcern);
+      diagWaBtn.href = "https://wa.me/905530648444?text=" + encodeURIComponent(waMsg);
+    }
   }
 
   [selClimate, selStories, selPlot, selConcern].forEach(function (el) {

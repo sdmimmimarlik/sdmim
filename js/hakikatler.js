@@ -300,6 +300,12 @@
   var diagTitle = document.getElementById("hkDiagTitle");
   var diagSummary = document.getElementById("hkDiagSummary");
   var diagList = document.getElementById("hkDiagList");
+  var diagCostBtn = document.getElementById("hkDiagCostBtn");
+  var diagWaBtn = document.getElementById("hkDiagWaBtn");
+
+  function getSelectedText(sel) {
+    return sel && sel.options && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "";
+  }
 
   function updateDiagnosis() {
     if (!selIklim) return;
@@ -346,6 +352,20 @@
       "<li>" + katNot + "</li>" +
       "<li>" + arsaNot + "</li>" +
       "<li>" + endiseMap[endise] + "</li>";
+
+    if (diagCostBtn) {
+      var siteParam = (iklim === "karadeniz" || iklim === "dogu") ? "&arsa=zorlu" : "";
+      diagCostBtn.href = "maliyet.html?kat=" + encodeURIComponent(kat) + siteParam;
+    }
+    if (diagWaBtn) {
+      var waMsg =
+        "Merhaba SDMIM, hakikatler.html üzerinden ön değerlendirme yaptım:\n" +
+        "• İklim: " + getSelectedText(selIklim) + "\n" +
+        "• Kat: " + getSelectedText(selKat) + "\n" +
+        "• Arsa: " + getSelectedText(selArsa) + "\n" +
+        "• Öncelik: " + getSelectedText(selEndise);
+      diagWaBtn.href = "https://wa.me/905530648444?text=" + encodeURIComponent(waMsg);
+    }
   }
 
   [selIklim, selKat, selArsa, selEndise].forEach(function (el) {
