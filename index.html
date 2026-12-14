@@ -408,9 +408,9 @@
       list-style: none;
       display: flex;
       align-items: center;
-      gap: 28px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      flex-wrap: wrap;
+      gap: 6px 28px;
+      overflow: visible;
     }
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a {
@@ -1857,13 +1857,8 @@
         <div class="footer-heading">Sayfalar</div>
         <ul class="footer-nav">
           <li><a href="#projeler">Projeler</a></li>
-          <li class="nav-dropdown">
-          <a href="dogal-yapilar.html">Doğal Yapı Rehberi</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="dogal-yapilar.html">Doğal Yapı Rehberi<span class="nav-dropdown-sub">Malzemeler ve çalışma usulü</span></a></li>
-            <li><a href="hakikatler.html">Tereddütler ve Hakikatler<span class="nav-dropdown-sub">Deprem, maliyet, ruhsat, bakım</span></a></li>
-          </ul>
-        </li>
+          <li><a href="dogal-yapilar.html">Doğal Yapı Rehberi</a></li>
+          <li><a href="hakikatler.html">Tereddütler ve Hakikatler</a></li>
           <li><a href="hakkimizda.html">Hakkımızda</a></li>
           <li><a href="haberler.html">Haberler</a></li>
           <li><a href="blog.html">Blog</a></li>
