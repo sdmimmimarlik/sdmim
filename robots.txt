@@ -1,92 +1,143 @@
-# SDMIM (sdmim.com) - Arama Motorlari ve Telif / Yapay Zeka Resim Koruma Politikasi
-# Managed by Copyright & AI Shield Engine v1.0.0
-# Google / Bing SEO tam aciktir. Yapay zeka arama onerileri metin bazinda aciktir.
-# Proje resimleri ve 3B modeller yapay zeka egitimi, kazima ve olculendirme botlarina kapalidir.
-
+# SDMIM (sdmim.com) - Arama Motorlari, Yapay Zeka (GEO/AIO) ve Resim Koruma Politikasi
+# Managed by Trilogy SEO-GEO Motor v2.0.0
+# Metin ve bilgi sayfaları yapay zekâ aramalarına açıktır; şahsî ve proje fotoğrafları (/images/) yapay zekâ kazımasına kapalıdır.
 User-agent: *
 Allow: /
 Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
-# Arama Motorlari (Tam SEO ve Google Gorseller Acik)
 User-agent: Googlebot
 Allow: /
 Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
 User-agent: Googlebot-Image
 Allow: /
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
 User-agent: Bingbot
 Allow: /
 Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
-# Yapay Zeka Arama / Tavsiye Botlari (Metin acik, proje resimleri ve 3B kapali)
+User-agent: GPTBot
+Allow: /
+Disallow: /images/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
+
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /imc_dashboard.html
 Disallow: /images/
-Disallow: /3d/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /imc_dashboard.html
 Disallow: /images/
-Disallow: /3d/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /images/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /images/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /images/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /images/
 Disallow: /imc_dashboard.html
-Disallow: /images/
-Disallow: /3d/
-
-# Yapay Zeka Egitim ve Toplu Veri/Resim Kazima Botlari (Resimler ve 3B kapali)
-User-agent: GPTBot
-Disallow: /images/
-Disallow: /3d/
-
-User-agent: ClaudeBot
-Disallow: /images/
-Disallow: /3d/
-
-User-agent: Claude-Web
-Disallow: /images/
-Disallow: /3d/
-
-User-agent: anthropic-ai
-Disallow: /images/
-Disallow: /3d/
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
 User-agent: Google-Extended
+Allow: /
 Disallow: /images/
-Disallow: /3d/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /images/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
 User-agent: Applebot-Extended
+Allow: /
 Disallow: /images/
-Disallow: /3d/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
 User-agent: Meta-ExternalAgent
+Allow: /
 Disallow: /images/
-Disallow: /3d/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
 User-agent: CCBot
+Allow: /
 Disallow: /images/
-Disallow: /3d/
-
-User-agent: Bytespider
-Disallow: /images/
-Disallow: /3d/
-
-User-agent: Amazonbot
-Disallow: /images/
-Disallow: /3d/
-
-User-agent: Diffbot
-Disallow: /images/
-Disallow: /3d/
+Disallow: /imc_dashboard.html
+Disallow: /backups/
+Disallow: /*.ps1$
+Disallow: /*.py$
 
 User-agent: ImagesiftBot
 Disallow: /
 
 User-agent: img2dataset
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Diffbot
 Disallow: /
 
 Sitemap: https://sdmim.com/sitemap.xml
