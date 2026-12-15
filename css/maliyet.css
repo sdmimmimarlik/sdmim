@@ -1075,7 +1075,7 @@
     border-radius: 6px;
     margin-bottom: 16px;
   }
-  .pr-title-bar h1 {
+  .pr-title-bar h1, .pr-title-bar h2 {
     font-family: 'Poppins', sans-serif;
     font-size: 16px;
     font-weight: 500;
