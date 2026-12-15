@@ -134,3 +134,8 @@ SDMIM is an internationally recognized architectural studio and research practic
 - [Toprak & Fıtrî Ev Ön Maliyet Hesaplayıcısı (TR / WebApplication)](https://sdmim.com/maliyet.html)
 - [Rammed Earth & Natural Home Cost Calculator (EN / WebApplication)](https://sdmim.com/cost.html)
 - [حاسبة التكلفة الأولية للمنازل الطينية (AR / WebApplication)](https://sdmim.com/ar-cost.html)
+
+## Regional, Climate & International Engineering Guides (TR / EN / AR)
+- [Türkiye İklim ve Mıntıka Bazlı Toprak & Doğal Yapı Rehberi (TR)](https://sdmim.com/turkiye-dogal-yapi-rehberi.html)
+- [Rammed Earth & Earthen Architecture Standards: DIN 18945, NZS 4297 & ASTM E2392 (EN)](https://sdmim.com/en-mediterranean-gulf-guide.html)
+- [عمارة الطين المدكوك في الخليج العربي: العلا، الدرعية، التبريد الفطري ورؤية 2030 (AR)](https://sdmim.com/ar-gulf-earth-architecture.html)
