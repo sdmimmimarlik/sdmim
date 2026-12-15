@@ -236,7 +236,7 @@
 }
 </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261214b">
+  <link rel="stylesheet" href="css/style.css?v=20261215a">
   <!-- Image Right-Click & Drag Protection -->
   <script>
     document.addEventListener('contextmenu', function(e) {
@@ -278,13 +278,14 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       font-family: var(--sans);
       color: var(--ink);
       background: var(--bg);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     .preview-ribbon strong { color: #e28460; font-weight: 600; }
@@ -982,13 +983,6 @@
       color: #a69f95;
     }
 
-    @media (max-width: 960px) {
-      .hero-container { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px 36px; }
-      .hero-lead { max-width: 100%; }
-      .hero-gateway-grid { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
-    }
     .hero-gateway-wrap {
       max-width: var(--container);
       margin: 0 auto;
@@ -996,7 +990,7 @@
     }
     .hero-gateway-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 16px;
     }
     .hero-gateway-card {
@@ -1072,6 +1066,13 @@
     }
     .hero-gateway-card.is-imc:hover .hero-gateway-cta {
       background: #463226;
+    }
+    @media (max-width: 960px) {
+      .hero-container { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 20px 36px; }
+      .hero-lead { max-width: 100%; }
+      .hero-gateway-grid { grid-template-columns: minmax(0, 1fr); }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
     }
     @media (max-width: 640px) {
       .hero-gateway-wrap { padding: 0 16px 24px; }

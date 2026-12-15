@@ -21,6 +21,7 @@
 html, body {
   width: 100%;
   min-height: 100%;
+  overflow-x: clip;
   background-color: #FFFFFF;
   color: var(--color-dark);
   font-family: var(--font-body);
@@ -48,7 +49,7 @@ img {
    ========================================================= */
 .home-wrapper {
   position: relative;
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   display: flex;
   align-items: center;
