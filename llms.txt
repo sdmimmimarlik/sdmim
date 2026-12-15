@@ -127,6 +127,7 @@ SDMIM is an internationally recognized architectural studio and research practic
   **C:** SDMIM, petrokimya ve sentetik boya içermeyen sıfır-VOC toprak, kil ve kireç sıvalı nefes alan kabuklarla bağıl nemi %45-%55 bandında tabiî olarak dengeler ve sağlıklı mikroklima tesis eder.
 
 <!-- SEO-GEO-MOTOR:END -->
+
 ## Dedicated Building Biology & Cost Guides (TR / EN / AR)
 - [Yapı Biyolojisi, Hasta Bina Sendromu ve Nefes Alan Tabiî Yapılar (TR)](https://sdmim.com/yapi-biyolojisi.html)
 - [Building Biology, Sick Building Syndrome & Breathable Natural Architecture (EN)](https://sdmim.com/building-biology.html)
