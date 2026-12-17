@@ -407,6 +407,7 @@
       if (!raw && qs.indexOf("seviye=zisofa") !== -1) raw = "zisofa";
       var map = {
         "zisofa": "zisofa.com (İletişim / Ön Yatırım)",
+        "zisofa-cost-ar": "zisofa.com/ar (حاسبة التكلفة)",
         "zisofa-blog": "zisofa.com (Perspektif Yazısı)",
         "zisofa-5adim": "zisofa.com (5 Adımda Doğal Yaşam)",
         "zisofa-sifa": "zisofa.com (Şifa Veren Yapılar)",
@@ -416,7 +417,8 @@
         "serkanduman-atlas": "serkanduman.com (Düşünce Atlası)",
         "serkanduman-basin": "serkanduman.com (Basın Arşivi)",
         "serkanduman-arsiv": "serkanduman.com (SDMIM Müze Arşivi)",
-        "sdmim-post": "sdmim.com (Makale / Blog)"
+        "sdmim-post": "sdmim.com (Makale / Blog)",
+        "sdmim-studyo": "sdmim.com (Ev Kurgulama Stüdyosu)"
       };
       if (raw) {
         state.referralSource = map[raw] || raw;
@@ -794,9 +796,11 @@
       var totalSummaryStr = totalMainStr + (totalAltStr ? (" (" + totalAltStr + ")") : "");
 
       // Update WhatsApp link
+      var grossWord = lang === "ar" ? "إجمالي" : (lang === "en" ? "gross" : "brüt");
+      var netWord = lang === "ar" ? "صافي" : "net";
       var msgLines = [
         T.waPrefix,
-        "• " + T.waArea + ": " + res.geom.area + " m² net (~" + Math.round(res.geom.grossArea) + " m² brüt, " + T.floorsLabel[state.floors] + ")",
+        "• " + T.waArea + ": " + res.geom.area + " m² " + netWord + " (~" + Math.round(res.geom.grossArea) + " m² " + grossWord + ", " + T.floorsLabel[state.floors] + ")",
         "• " + T.waSite + ": " + T.sites[state.site],
         "• " + L.waWorkModel + ": " + wmLabel,
         "• " + L.waShellBand + ": " + shellSummaryStr,
@@ -1099,6 +1103,7 @@
       var katParam = urlParams.get("kat");
       if (katParam === "1" || katParam === "2") {
         state.floors = Number(katParam);
+        if (floorsSelect) floorsSelect.value = String(state.floors);
         root.querySelectorAll('[data-opt-group="floors"]').forEach(function (b) {
           b.classList.toggle("active", Number(b.getAttribute("data-opt-val")) === state.floors);
         });
@@ -1144,10 +1149,17 @@
         if (el) el.addEventListener("input", clearFormErr);
       });
 
+      var normalizeDigits = function (str) {
+        return String(str || "")
+          .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+          .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+      };
+
       inquiryForm.addEventListener("submit", function (e) {
         clearFormErr();
         var nameVal = inqName ? inqName.value.trim() : "";
-        var phoneRaw = inqPhone ? inqPhone.value.trim() : "";
+        var phoneRaw = inqPhone ? normalizeDigits(inqPhone.value.trim()) : "";
+        if (inqPhone && phoneRaw) inqPhone.value = phoneRaw;
         var phoneDigits = phoneRaw.replace(/\D/g, "");
         var emailVal = inqEmail ? inqEmail.value.trim() : "";
         var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
@@ -1253,18 +1265,19 @@
               level: { type: "string", enum: ["sade", "sdmim", "zisofa"], description: "Finishing tier: 'sade' (essential natural), 'sdmim' (architectural standard), or 'zisofa' (quiet luxury)." },
               site: { type: "string", enum: ["duz", "egimli", "zorlu"], description: "Site terrain: 'duz' (flat/easy access), 'egimli' (sloped), or 'zorlu' (steep/remote)." },
               scope: { type: "string", enum: ["kaba", "anahtar"], description: "Scope: 'kaba' (structural shell only) or 'anahtar' (full turnkey)." },
-              work_model: { type: "string", enum: ["anahtar", "yonetim", "danismanlik"], description: "Execution model: 'anahtar' (turnkey contracting), 'yonetim' (site management), or 'danismanlik' (design & consultancy)." }
+              work_model: { type: "string", enum: ["anahtar", "organizasyon", "danismanlik"], description: "Execution model: 'anahtar' (turnkey contracting), 'organizasyon' (site management), or 'danismanlik' (design & consultancy)." }
             }
           },
           execute: function (args) {
             var a = args || {};
             if (typeof a.net_area_m2 === "number" && !isNaN(a.net_area_m2)) {
               state.area = Math.max(30, Math.min(2000, Math.round(a.net_area_m2)));
-              if (areaRange) areaRange.value = Math.min(600, Math.max(40, state.area));
-              if (areaNum) areaNum.value = state.area;
+              if (areaRange) areaRange.value = Math.min(500, Math.max(40, state.area));
+              if (areaInput) areaInput.value = state.area;
             }
             if (a.floors === 1 || a.floors === 2) {
               state.floors = a.floors;
+              if (floorsSelect) floorsSelect.value = String(state.floors);
               root.querySelectorAll('[data-opt-group="floors"]').forEach(function (b) {
                 b.classList.toggle("active", Number(b.getAttribute("data-opt-val")) === state.floors);
               });
@@ -1319,6 +1332,46 @@
         });
       } catch (e) {}
     }
+
+    // Ev Kurgulama Stüdyosu'ndan gelen URL parametrelerini (?alan=&kat=&arsa=&seviye=&not=) otomatik uygula
+    (function applyStudioParams() {
+      try {
+        var sp = new URLSearchParams(window.location.search || "");
+        var qAlan = Number(sp.get("alan"));
+        if (qAlan >= 40 && qAlan <= 1000) {
+          state.area = Math.round(qAlan);
+          if (areaRange) areaRange.value = Math.min(500, Math.max(50, state.area));
+          if (areaInput) areaInput.value = state.area;
+        }
+        var qKat = Number(sp.get("kat"));
+        if (qKat === 1 || qKat === 2) {
+          state.floors = qKat;
+          if (floorsSelect) floorsSelect.value = String(qKat);
+          root.querySelectorAll('[data-opt-group="floors"]').forEach(function (b) {
+            b.classList.toggle("active", Number(b.getAttribute("data-opt-val")) === qKat);
+          });
+        }
+        var qArsa = sp.get("arsa");
+        if (qArsa && SITE_MULT[qArsa]) {
+          state.site = qArsa;
+          root.querySelectorAll('[data-opt-group="site"]').forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-opt-val") === qArsa);
+          });
+        }
+        var qSeviye = sp.get("seviye");
+        if (qSeviye && LEVEL_MULT[qSeviye]) {
+          state.level = qSeviye;
+          root.querySelectorAll('[data-opt-group="level"]').forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-opt-val") === qSeviye);
+          });
+        }
+        var qNot = sp.get("not");
+        if (qNot && prefNoteInput) {
+          state.prefNote = qNot;
+          prefNoteInput.value = qNot;
+        }
+      } catch (e) {}
+    })();
 
     // Initial render
     detailToggleBtn.textContent = T.detailClosed;
