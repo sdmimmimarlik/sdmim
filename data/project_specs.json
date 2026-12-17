@@ -1,9 +1,9 @@
 {
   "_meta": {
     "description": "SDMIM Fitri ve Toprak Yapi Projeleri Teknik Kunye Kutugu (TR/EN/AR). Kesin m2 bilgisi eklendiginde 'area_m2' alani tum dillerde otomatik guncellenir.",
-    "standards_tr": "Pasif ısıl kütle, nefes alan difüzyonlu kabuk; DIN 18940 / NZS 4297–4299 toprak yapı ilkeleri",
-    "standards_en": "Passive thermal mass, vapor-permeable earthen envelope; DIN 18940 / NZS 4297–4299 earthen building principles",
-    "standards_ar": "كتلة حرارية سلبية، غلاف طيني متنفّس؛ مبادئ البناء الطيني وفق معايير DIN 18940 و NZS 4297–4299"
+    "standards_tr": "Türkiye Deprem Yönetmeliği (TBDY) esaslı taşıyıcı kurgu; pasif ısıl kütle ve nefes alan tabiî kabuk",
+    "standards_en": "Seismic structural engineering compliant with local building codes (TBDY); passive thermal mass and vapor-permeable natural envelope",
+    "standards_ar": "تصميم إنشائي مقاوم للزلازل وفق أنظمة البناء المحلية (TBDY)؛ كتلة حرارية سلبية وغلاف طبيعي متنفّس"
   },
   "projects": [
     {
