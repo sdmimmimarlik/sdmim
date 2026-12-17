@@ -7,7 +7,7 @@
       id: "seismic",
       num: "01",
       shortTitle: "Seismic Safety",
-      zan: "Low-rise solid mass, soil-studied engineered foundations, and continuous ring beams designed to dissipate seismic energy.",
+      zan: "Low-rise, earthquake-resistant earthen homes built with proper engineering and ring-beam unity.",
       lead: "Engineered earthen and adobe structures built in low-rise configurations with continuous ring beams and proper foundations deliver cohesive, high seismic safety.",
       points: [
         "SDMIM structures are designed in low-rise configurations (1 or 2 stories) on an engineered foundation suited to the soil study, tied with horizontal and vertical ring beams for homogeneous mass behavior.",
@@ -26,7 +26,7 @@
       id: "cost",
       num: "02",
       shortTitle: "Cost & Value",
-      zan: "Initial investment comparable to quality reinforced concrete, paired with low 30-year operating costs and enduring real estate value.",
+      zan: "Comparable initial cost to quality concrete, lower 30-year operating expenses, and lasting value.",
       lead: "The initial construction cost of an engineered earthen house sits in a comparable band to a well-built reinforced concrete home of equal comfort; the decisive advantage unfolds over 30 years of operation and value retention.",
       points: [
         "Initial budgets remain transparently under the owner's control across our three delivery models (Turnkey, Site Organization, or Consultancy).",
@@ -45,7 +45,7 @@
       id: "climate",
       num: "03",
       shortTitle: "Rain & Climate Protection",
-      zan: "Elevated stone plinths, generous roof overhangs, and breathable plaster layers that keep wall envelopes dry and healthy for centuries.",
+      zan: "Walls kept dry for centuries by a high stone plinth, wide eaves, and breathable plaster.",
       lead: "Earthen architecture relies on two timeless shields: a raised stone plinth ('good boots') and generous roof overhangs ('a good hat'). Structures respecting this rule remain dry, clean, and sound for centuries.",
       points: [
         "The stone plinth lifts the earthen wall clear of ground moisture; breathable lime or earthen plaster layers on adobe brick walls and stabilized surfaces on rammed earth/alker form a durable protective skin.",
@@ -64,7 +64,7 @@
       id: "permits",
       num: "04",
       shortTitle: "Permits & Codes",
-      zan: "Fully permitted, code-compliant, and title-registered residences executed in accordance with zoning and structural regulations.",
+      zan: "Fully permitted, occupancy-approved, and title-registered earthen homes under building codes.",
       lead: "Building fully permitted earthen, adobe, stone, and timber residences is completely lawful when designed in accordance with zoning and structural codes.",
       points: [
         "Permitting depends on the plot's legal zoning status for construction; building with adobe brick, earth, or timber is not a legal obstacle.",
@@ -83,7 +83,7 @@
       id: "longevity",
       num: "05",
       shortTitle: "Craft, Care & Lifespan",
-      zan: "Corrosion-free multi-century structural lifespan, simple local maintenance with matching earth or lime, and on-site craftsmanship.",
+      zan: "Corrosion-free centuries-long lifespan with simple local maintenance using matching earth and lime.",
       lead: "Thousands of inhabited earthen buildings around the world exceed 300 to 500 years in age. Maintaining an earthen wall is remarkably simple, economical, and local.",
       points: [
         "Reinforced concrete buildings face steel rebar corrosion that limits service life to 50–70 years; properly detailed earthen and stone walls suffer no rebar corrosion.",
@@ -102,7 +102,7 @@
       id: "pace",
       num: "06",
       shortTitle: "Construction Pace",
-      zan: "Pre-resolved 2D/3D execution drawings and seasonal scheduling for a fluid, disciplined, and predictable site timeline.",
+      zan: "A smooth, predictable site schedule driven by pre-resolved plans and seasonal timing.",
       lead: "Once architectural design and permits are finalized, on-site construction of an earthen home progresses swiftly and smoothly under proper seasonal and site conditions.",
       points: [
         "Well-scheduled adobe brick masonry as well as rammed earth and alker construction rise at a steady, fluid pace under disciplined site organization.",

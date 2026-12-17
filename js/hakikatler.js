@@ -8,7 +8,7 @@
       id: "deprem",
       num: "01",
       shortTitle: "Deprem Emniyeti",
-      zan: "Düşük katlı masif kütle, zemin etüdüne uygun temel ve hatıl bütünlüğüyle sarsıntı enerjisini sönümleyen mühendislik nizamı.",
+      zan: "Doğru mühendislik ve hatıl bütünlüğüyle depreme mukavim, az katlı toprak yapılar.",
       lead: "Mühendislik hesabı, yatay-düşey hatıl bağı ve zemin etüdüne uygun temel bütünlüğüyle inşa edilen toprak ve kerpiç yapılar, düşük kat nizamında yüksek deprem emniyeti sunar.",
       points: [
         "SDMIM yapıları düşük kat nizamında (1 veya 2 kat), zemin etüdüne uygun mühendislik temeli üzerinde, yatay ve düşey hatıllarla bağlanmış homojen kütle esaslarına göre projelendirilir.",
@@ -27,7 +27,7 @@
       id: "maliyet",
       num: "02",
       shortTitle: "Maliyet ve Kıymet",
-      zan: "Nitelikli betonarme ile yakın ilk yatırım bandı, 30 yıllık pencerede düşük işletme gideri ve kalıcı emlak kıymeti.",
+      zan: "Nitelikli betonarme ile yakın ilk maliyet, 30 yılda düşük işletme gideri ve kalıcı kıymet.",
       lead: "Mühendislik hesabıyla inşa edilen bir toprak yapının ilk inşa bedeli, aynı konfor seviyesindeki nitelikli bir betonarme ev ile benzer banttadır; asıl kazanç 30 yıllık işletme ve kıymet ömründedir.",
       points: [
         "İlk inşa bütçesi; seçilen çalışma modeline (Anahtar Teslim, Şantiye Organizasyonu veya Danışmanlık) göre şeffaf biçimde mal sahibinin kontrolündedir.",
@@ -46,7 +46,7 @@
       id: "iklim",
       num: "03",
       shortTitle: "Yağmur ve İklim Koruması",
-      zan: "Yüksek taş su basman, geniş çatı saçağı ve nefes alan sıva katmanlarıyla asırlarca kuru ve sıhhatli kalan duvar kabuğu.",
+      zan: "Yüksek taş su basman, geniş saçak ve nefes alan sıvayla asırlarca kuru kalan duvarlar.",
       lead: "Toprak yapının iki kadim kalkanı vardır: Yüksek taş su basman ('iyi çizme') ve geniş çatı saçağı ('iyi şapka'). Bu mimarî kaideyle inşa edilen yapılar asırlarca kuru, temiz ve sağlam kalır.",
       points: [
         "Su basman kotu zemin neminden tamamen koparılır; kerpiç tuğla duvarlarda nefes alan doğru kireç veya toprak sıva katmanları, sıkıştırılmış toprak ve alkerde ise stabilize yüzey dokusu koruyucu kalkan vazifesi görür.",
@@ -65,7 +65,7 @@
       id: "ruhsat",
       num: "04",
       shortTitle: "Ruhsat ve Mevzuat",
-      zan: "3194 sayılı İmar Kanunu ve yürürlükteki yönetmelikler çerçevesinde tam ruhsatlı, iskânlı ve tapulu mesken inşası.",
+      zan: "3194 sayılı İmar Kanunu çerçevesinde tam ruhsatlı, iskânlı ve tapulu toprak meskenler.",
       lead: "Türkiye'de 3194 sayılı İmar Kanunu ve ilgili yönetmelikler çerçevesinde toprak, kerpiç, taş ve ahşap yapılar için resmî yapı ruhsatı ve iskân alınması tamamen kanunîdir.",
       points: [
         "Ruhsat alınabilmesi için arsanın imar durumunun konut/yapılaşmaya müsait olması şarttır; malzemenin toprak veya ahşap olması kanunî bir engel teşkil etmez.",
@@ -84,7 +84,7 @@
       id: "bakim",
       num: "05",
       shortTitle: "Ustalık, Bakım ve Ömür",
-      zan: "Korozyonsuz asırlık yapı ömrü, kendi malzemesiyle kolay yerel onarım ve sahada yetişen ustalık geleneği.",
+      zan: "Korozyonsuz asırlık yapı ömrü ve kendi toprağıyla kolay, yerel bakım.",
       lead: "Dünyada 300–500 yılı aşan ve hâlâ içinde yaşanılan binlerce toprak yapı vardır. Toprak duvarın bakımı son derece sade, iktisadî ve yerel imkânlarla yürütülebilir.",
       points: [
         "Betonarme yapılarda donatı korozyonu (paslanma) yapının ömrünü 50–70 yıl ile sınırlar; doğru detaylandırılmış masif toprak ve taş duvarda korozyon riski yoktur.",
@@ -103,7 +103,7 @@
       id: "sure",
       num: "06",
       shortTitle: "İnşa Müddeti",
-      zan: "Önceden netleştirilmiş 2B/3B uygulama projeleri ve mevsim planlamasıyla akıcı, disiplinli ve öngörülebilir şantiye takvimi.",
+      zan: "Netleştirilmiş projeler ve doğru mevsim planlamasıyla akıcı ve öngörülebilir şantiye takvimi.",
       lead: "Proje ve ruhsat safhası tamamlandıktan sonra, uygun iklim ve şantiye şartlarında bir toprak yapının saha imalatı gayet süratli ve düzenli biçimde ilerler.",
       points: [
         "Planlı biçimde hazırlanan kerpiç tuğla duvar örgüsü ile sıkıştırılmış toprak ve alker uygulamaları, doğru şantiye organizasyonuyla akıcı ve düzenli bir tempoda yükselir.",
