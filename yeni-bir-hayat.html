@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeni Bir Hayat Mümkün — Fıtrat Karnesi ve Mimarî Simülatör | SDMIM</title>
+  <meta name="description" content="2 dakikada evinizin Fıtrat ve Mekân Karnesini çıkarın; 60 m² Sonsuz Mekân, Bölünerek Çoğalan İhtisas Köyleri ve Fraktal Hendese tezlerini canlı mimarî simülatörle tecrübe edin — Dr. Mimar Serkan Duman | SDMIM.">
+  <link rel="canonical" href="https://sdmim.com/yeni-bir-hayat.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sdmim.com/yeni-bir-hayat.html">
+  <meta property="og:site_name" content="SDMIM">
+  <meta property="og:title" content="Yeni Bir Hayat Mümkün — Fıtrat Karnesi ve Mimarî Simülatör | SDMIM">
+  <meta property="og:description" content="2 dakikada evinizin Fıtrat Karnesini çıkarın; 60 m² Sonsuz Mekân, İhtisas Köyleri ve Fraktal Hendese deneylerini canlı sürgülerle inceleyin.">
+  <meta property="og:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
+
+  <link rel="stylesheet" href="css/style.css?v=20261214">
+  <script>
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
+    });
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
+    });
+  </script>
+  <script defer src="/js/sd-analytics.js" data-ga="G-N5JCQJNPX9"></script>
+  <style>
+    .ybh-app {
+      --paper: #f7f4ee;
+      --paper-card: #fcfaf6;
+      --paper-soft: #efe9df;
+      --ink: #1e1a17;
+      --ink-soft: #5a5149;
+      --earth: #a6592e;
+      --earth-dark: #7d401e;
+      --earth-tint: #f2e4d8;
+      --sage: #4d644a;
+      --border: #d8cfc2;
+      --shadow: 0 10px 30px rgba(30, 26, 23, 0.06);
+      background: var(--paper);
+      color: var(--ink);
+      padding-bottom: 56px;
+    }
+    .ybh-app * { box-sizing: border-box; }
+
+    .ybh-subnav {
+      background: rgba(247, 244, 238, 0.96);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .ybh-subnav a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: var(--paper-card);
+      transition: all 0.15s ease;
+    }
+    .ybh-subnav a:hover {
+      border-color: var(--earth);
+      color: var(--earth);
+    }
+
+    .ybh-hero {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 20px 24px 20px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .ybh-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--earth);
+      margin-bottom: 8px;
+    }
+    .ybh-hero h1 {
+      margin: 0 0 12px 0;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .ybh-hero p {
+      margin: 0;
+      max-width: 780px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .ybh-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 30px 20px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .ybh-sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ybh-sec-head h2 {
+      margin: 4px 0 0 0;
+      font-size: 1.38rem;
+      color: var(--ink);
+    }
+    .ybh-sec-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--earth);
+    }
+    .ybh-sec-ref {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      font-family: Consolas, monospace;
+    }
+
+    .ybh-card {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .ybh-karne-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .ybh-q-list { display: flex; flex-direction: column; gap: 12px; }
+    .ybh-q-item {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 13px 15px;
+    }
+    .ybh-q-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ybh-q-time {
+      font-size: 0.72rem;
+      font-family: Consolas, monospace;
+      color: var(--earth);
+      white-space: nowrap;
+    }
+    .ybh-q-opts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .ybh-q-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      font-size: 0.77rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.35;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .ybh-q-btn:hover { border-color: var(--earth); color: var(--ink); }
+    .ybh-q-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .ybh-karne-res {
+      position: sticky;
+      top: 24px;
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      padding: 20px;
+    }
+    .ybh-gauge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ybh-karne-status {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--earth-dark);
+      margin: 2px 0 4px 0;
+    }
+    .ybh-karne-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    .ybh-rx {
+      background: var(--paper);
+      border-left: 3px solid var(--earth);
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    .ybh-rx strong { display: block; margin-bottom: 3px; color: var(--ink); }
+    .ybh-links { display: flex; flex-direction: column; gap: 8px; }
+    .ybh-action {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: #ffffff;
+      transition: all 0.15s ease;
+    }
+    .ybh-action:hover { background: var(--earth); border-color: var(--earth); color: #ffffff; }
+    .ybh-action.primary { background: var(--ink); color: #ffffff; }
+    .ybh-action.primary:hover { background: var(--earth); border-color: var(--earth); }
+
+    .ybh-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper-soft);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .ybh-ctrl-group { display: flex; flex-direction: column; gap: 6px; min-width: 230px; flex: 1; }
+    .ybh-ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ybh-pill {
+      background: var(--ink);
+      color: #ffffff;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-family: Consolas, monospace;
+    }
+    .ybh-app input[type="range"] { width: 100%; accent-color: var(--earth); cursor: pointer; }
+    .ybh-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ybh-mode-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ybh-mode-btn.active { background: var(--earth); border-color: var(--earth); color: #ffffff; }
+    .ybh-toggle {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ybh-toggle.on { background: var(--sage); border-color: var(--sage); color: #ffffff; }
+
+    .ybh-stage { width: 100%; border: 1px solid var(--border); background: #fcfaf6; }
+    .ybh-stage svg { width: 100%; height: auto; display: block; }
+
+    .ybh-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .ybh-metric {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+    }
+    .ybh-metric span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+    .ybh-metric strong {
+      display: block;
+      font-size: 1.12rem;
+      margin-top: 3px;
+      color: var(--ink);
+      font-family: Consolas, monospace;
+    }
+    .ybh-metric.accent { background: var(--earth-tint); border-color: #cda286; }
+    .ybh-metric.accent strong { color: var(--earth-dark); }
+
+    .ybh-legal {
+      font-size: 0.79rem;
+      color: var(--ink-soft);
+      border-top: 1px dashed var(--border);
+      padding-top: 16px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .ybh-karne-grid { grid-template-columns: 1fr; }
+      .ybh-karne-res { position: static; }
+      .ybh-q-opts { grid-template-columns: 1fr; }
+      .ybh-metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="logo-brand">SDMIM</a>
+      <div class="header-meta">
+        <div class="social-strip">
+          <a href="https://www.youtube.com/channel/UCq0sD9wfjEwj5tyVA1RdqRA" target="_blank" rel="noopener" aria-label="YouTube">
+            <img src="images/youtube.png" alt="YouTube" loading="lazy" draggable="false">
+          </a>
+          <a href="https://www.instagram.com/sdmim_/" target="_blank" rel="noopener" aria-label="Instagram">
+            <img src="images/instagram.png" alt="Instagram" loading="lazy" draggable="false">
+          </a>
+          <a href="https://www.linkedin.com/company/serkan-duman-mimarl-k-architecture" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <img src="images/linkedin.png" alt="LinkedIn" loading="lazy" draggable="false">
+          </a>
+          <a href="https://twitter.com/sdmim" target="_blank" rel="noopener" aria-label="Twitter">
+            <img src="images/twitter.png" alt="Twitter" loading="lazy" draggable="false">
+          </a>
+          <a href="https://www.facebook.com/sdmimarchitecture" target="_blank" rel="noopener" aria-label="Facebook">
+            <img src="images/facebook.png" alt="Facebook" loading="lazy" draggable="false">
+          </a>
+        </div>
+        <a href="https://www.zisofa.com/" target="_blank" rel="noopener" class="header-zisofa" title="ZISOFA">
+          <img src="images/zisofa.png" alt="ZISOFA" loading="lazy" draggable="false">
+        </a>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Ana Menü">
+      <ul class="nav-links">
+        <li><a href="index.html">SDMIM</a></li>
+        <li class="nav-dropdown">
+          <a href="dogal-yapilar.html" class="active">Doğal Yapı Rehberi</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="dogal-yapilar.html">Doğal Yapı Rehberi<span class="nav-dropdown-sub">Malzemeler ve çalışma usulü</span></a></li>
+            <li><a href="hakikatler.html">Teknik Esaslar ve Hakikatler<span class="nav-dropdown-sub">Deprem, maliyet, ruhsat, bakım</span></a></li>
+            <li><a href="yeni-bir-hayat.html">Yeni Bir Hayat: Fıtrat Karnesi<span class="nav-dropdown-sub">2 dakikalık teşhis ve 3 canlı deney</span></a></li>
+          </ul>
+        </li>
+        <li><a href="projeler.html">Projeler</a></li>
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="haberler.html">Haberler</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="iletisim-contact.html">İletişim</a></li>
+        <li><a href="maliyet.html">Ön Maliyet</a></li>
+        <li><a href="imc.html">İMC</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="ybh-app">
+    <div class="ybh-subnav">
+      <a href="#karne">1. Fıtrat Karnesi</a>
+      <a href="#sim-sofa">2. 60 m² Sonsuz Mekân</a>
+      <a href="#sim-koy">3. İhtisas Köyleri</a>
+      <a href="#sim-hendese">4. Fraktal Hendese</a>
+      <a href="https://serkanduman.com/makaleler/yeni-bir-hayat-mumkun.html" target="_blank" rel="noopener">Telif Makale &#8599;</a>
+    </div>
+
+    <section class="ybh-hero">
+      <span class="ybh-eyebrow">DR. MİMAR SERKAN DUMAN &bull; FİKİRDEN FİİLİYATA CANLI MİMARÎ LABORATUVAR</span>
+      <h1>Eviniz Sizin İçin Bir Kozmos mu, Yoksa Beton Bir Esaret mi?</h1>
+      <p>
+        Pasif seyir kültürünü aşmak için tasarlanan bu interaktif zeminde; 2 dakikada kendi meskeninizin <strong>Fıtrat Karnesini</strong> çıkarabilir, ardından <strong>60 m² Sonsuz Mekân</strong>, <strong>Bölünerek Çoğalan İhtisas Köyleri</strong> ve <strong>Fraktal Hendese</strong> tezlerini canlı sürgülerle bizzat tecrübe edebilirsiniz.
+      </p>
+    </section>
+
+    <main class="ybh-wrap">
+      <!-- BÖLÜM 1: FITRAT KARNESİ -->
+      <section id="karne">
+        <div class="ybh-sec-head">
+          <div>
+            <span class="ybh-sec-tag">Bölüm 01 &bull; 2 Dakikalık Şahsî Teşhis</span>
+            <h2>Fıtrat ve Mekân Karnesi</h2>
+          </div>
+          <span class="ybh-sec-ref">xEdWFMrj9f8 &middot; 8 Temel Kriter</span>
+        </div>
+
+        <div class="ybh-karne-grid">
+          <div class="ybh-q-list" id="questionList"></div>
+          <aside class="ybh-karne-res">
+            <div class="ybh-gauge-wrap">
+              <svg width="92" height="92" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#e5dfd5" stroke-width="9" />
+                <circle id="gaugeArc" cx="50" cy="50" r="42" fill="none" stroke="#a6592e" stroke-width="9"
+                  stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)" />
+                <text id="gaugeText" x="50" y="55" text-anchor="middle" font-size="22" font-weight="700" fill="#1e1a17">0</text>
+              </svg>
+              <div>
+                <span style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:700;">Fıtrat ve Hürriyet Puanı</span>
+                <h3 class="ybh-karne-status" id="karneTitle">Değerlendiriliyor...</h3>
+                <p class="ybh-karne-desc" id="karneDesc"></p>
+              </div>
+            </div>
+            <div class="ybh-rx" id="karneRx"></div>
+            <div class="ybh-links">
+              <a id="videoJumpBtn" href="https://www.youtube.com/watch?v=xEdWFMrj9f8&t=1295s" target="_blank" rel="noopener" class="ybh-action">
+                <span>En Zayıf Noktanızı Videoda İzleyin</span><span>&#8599;</span>
+              </a>
+              <a href="maliyet.html" class="ybh-action primary">
+                <span>Kendi Fıtrî Evinizin Ön Maliyetini Hesaplayın</span><span>&rarr;</span>
+              </a>
+              <a href="imc.html" class="ybh-action">
+                <span>Aynı Havzada Komşularınızı Bulun (İMC)</span><span>&rarr;</span>
+              </a>
+              <a href="https://www.zisofa.com" target="_blank" rel="noopener" class="ybh-action">
+                <span>ZISOFA Sofa ve Toprak Mimarîsini İnceleyin</span><span>&#8599;</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 2: 60 m² SONSUZ MEKÂN -->
+      <section id="sim-sofa">
+        <div class="ybh-sec-head">
+          <div>
+            <span class="ybh-sec-tag">Bölüm 02 &bull; Canlı İç Mekân Deneyi</span>
+            <h2>60 m² Sonsuz Mekân vs. Sabit Mobilya Deposu</h2>
+          </div>
+          <span class="ybh-sec-ref">xEdWFMrj9f8 &middot; 25:48 &amp; 45:33</span>
+        </div>
+
+        <div class="ybh-card">
+          <div class="ybh-controls">
+            <div class="ybh-ctrl-group">
+              <div class="ybh-ctrl-label">
+                <span>Günün Vakti (Sofanın Canlı Dönüşümü)</span>
+                <span class="ybh-pill" id="sofaModePill">08:00 &middot; SABAH ÇALIŞMA</span>
+              </div>
+              <div class="ybh-pills" id="sofaButtons">
+                <button type="button" class="ybh-mode-btn active" data-mode="0">08:00 Sabah Çalışma</button>
+                <button type="button" class="ybh-mode-btn" data-mode="1">13:00 Yer Sofrası</button>
+                <button type="button" class="ybh-mode-btn" data-mode="2">20:00 30 Kişilik Meşk</button>
+                <button type="button" class="ybh-mode-btn" data-mode="3">23:00 Gece Döşek</button>
+              </div>
+            </div>
+            <div class="ybh-ctrl-group">
+              <div class="ybh-ctrl-label">
+                <span>Mukayese Edilen Konvansiyonel Daire</span>
+                <span class="ybh-pill" id="aptSqmPill">140 m²</span>
+              </div>
+              <input type="range" id="aptSqmRange" min="100" max="220" step="10" value="140">
+            </div>
+          </div>
+
+          <div class="ybh-stage">
+            <svg viewBox="0 0 1120 430" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1120" height="430" fill="#fcfaf6" />
+              <line x1="560" y1="16" x2="560" y2="414" stroke="#1e1a17" stroke-width="1.2" stroke-dasharray="5,5" />
+              <text x="30" y="34" font-size="13" font-weight="700" fill="#464d55" id="aptHeaderText">A. 140 m² APARTMAN DAİRESİ (SABİT MOBİLYA KİLİDİ)</text>
+              <rect x="30" y="50" width="500" height="330" fill="#f1f3f5" stroke="#343a40" stroke-width="3.5" />
+              <rect id="aptSalon" x="32" y="52" width="238" height="198" fill="#e9ecef" />
+              <rect id="aptYatak1" x="270" y="52" width="258" height="118" fill="#d3d8de" />
+              <rect id="aptYatak2" x="270" y="170" width="258" height="110" fill="#d3d8de" />
+              <rect x="32" y="250" width="238" height="128" fill="#e2e6ea" />
+              <rect x="270" y="280" width="258" height="98" fill="#e2e6ea" />
+              <line x1="270" y1="50" x2="270" y2="380" stroke="#343a40" stroke-width="2.5" />
+              <line x1="30" y1="250" x2="270" y2="250" stroke="#343a40" stroke-width="2.5" />
+              <line x1="270" y1="170" x2="530" y2="170" stroke="#343a40" stroke-width="2.5" />
+              <line x1="270" y1="280" x2="530" y2="280" stroke="#343a40" stroke-width="2.5" />
+              <g fill="#9aa2ab" stroke="#495057" stroke-width="1.2">
+                <path d="M 48 68 H 178 V 102 H 84 V 192 H 48 Z" />
+                <rect x="155" y="128" width="95" height="64" />
+                <rect x="305" y="70" width="108" height="78" />
+                <rect x="305" y="186" width="92" height="76" />
+                <rect x="46" y="268" width="160" height="36" />
+              </g>
+              <g font-size="10.5" font-weight="700" fill="#2d3238" text-anchor="middle">
+                <text x="112" y="90">L-KOLTUK</text>
+                <text x="202" y="164">SABİT MASA</text>
+                <text x="359" y="114">YATAK ODASI 1</text>
+                <text x="351" y="228">YATAK ODASI 2</text>
+                <text x="148" y="340">MUTFAK &amp; KORİDOR</text>
+                <text x="400" y="334">BANYO &amp; ÖLÜ HOL</text>
+              </g>
+              <text id="aptDeadNote" x="280" y="406" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a6592e"></text>
+
+              <text x="590" y="34" font-size="13" font-weight="700" fill="#7c3e1c">B. 60 m² SONSUZ MEKÂN (SOFA + GÖMME YÜKLÜK)</text>
+              <rect x="645" y="68" width="420" height="278" fill="#fcfaf6" stroke="#a6592e" stroke-width="5" />
+              <rect x="650" y="73" width="410" height="38" fill="#e7cfc0" stroke="#a6592e" stroke-width="1.2" />
+              <text x="855" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3e1c">GÖMME YÜKLÜK (Döşek &middot; Yorgan &middot; Sini &middot; Kitap)</text>
+              <rect x="650" y="111" width="88" height="230" fill="#f2ece2" stroke="#cfc6b9" stroke-width="1.2" />
+              <text x="694" y="218" text-anchor="middle" font-size="10" font-weight="700" fill="#595048">OCAK &amp;</text>
+              <text x="694" y="233" text-anchor="middle" font-size="10" font-weight="700" fill="#595048">HAMAMLIK</text>
+              <text x="694" y="250" text-anchor="middle" font-size="9.5" fill="#595048">12 m²</text>
+              <g id="sofaDynamicLayer"></g>
+              <text id="sofaLiveNote" x="855" y="406" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4d644a"></text>
+            </svg>
+          </div>
+
+          <div class="ybh-metrics">
+            <div class="ybh-metric"><span>Kurtarılan Gereksiz İnşaat</span><strong id="mSavedSqm">80 m²</strong></div>
+            <div class="ybh-metric accent"><span>Yaklaşık Yapım Tasarrufu</span><strong id="mSavedUsd">$84.000</strong></div>
+            <div class="ybh-metric"><span>60 m² Serbest Hareket Alanı</span><strong>48 m² (%80)</strong></div>
+            <div class="ybh-metric"><span>Aynı Anda Misafir Kapasitesi</span><strong id="mGuestCap">30 Kişi</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 3: İHTİSAS KÖYLERİ -->
+      <section id="sim-koy">
+        <div class="ybh-sec-head">
+          <div>
+            <span class="ybh-sec-tag">Bölüm 03 &bull; Canlı Bölge ve İskân Deneyi</span>
+            <h2>Şişen Metropol vs. Bölünerek Çoğalan İhtisas Köyleri</h2>
+          </div>
+          <span class="ybh-sec-ref">xEdWFMrj9f8 &middot; 15:48–18:53</span>
+        </div>
+
+        <div class="ybh-card">
+          <div class="ybh-controls">
+            <div class="ybh-ctrl-group">
+              <div class="ybh-ctrl-label">
+                <span>Yerleşim Nüfusunu Artırın</span>
+                <span class="ybh-pill" id="popPill">1.200 Kişi</span>
+              </div>
+              <input type="range" id="popRange" min="150" max="2400" step="50" value="1200">
+            </div>
+            <div style="font-size:0.8rem; color:var(--ink-soft); max-width:440px;">
+              Sürgüyü sağa çektikçe sol tarafta metropolün kat çıkıp tıkanışını; sağ tarafta ise sınırına ulaşan köyün şişmeden yeni ihtisas çekirdekleri doğuruşunu izleyin.
+            </div>
+          </div>
+
+          <div class="ybh-stage">
+            <svg viewBox="0 0 1120 420" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1120" height="420" fill="#fcfaf6" />
+              <line x1="560" y1="16" x2="560" y2="404" stroke="#1e1a17" stroke-width="1.2" stroke-dasharray="5,5" />
+              <text x="28" y="34" font-size="13" font-weight="700" fill="#464d55">A. TEK MERKEZLİ METROPOL (ŞİŞME VE TIKANMA)</text>
+              <text x="588" y="34" font-size="13" font-weight="700" fill="#7c3e1c">B. MİTOTİK KÖY MODELİ (BÖLÜNEREK ÇOĞALMA)</text>
+              <g id="metroDynamic"></g>
+              <rect x="585" y="48" width="510" height="346" rx="6" fill="#edf2ec" stroke="#9ab097" stroke-width="1" />
+              <g id="villageDynamic"></g>
+            </svg>
+          </div>
+
+          <div class="ybh-metrics">
+            <div class="ybh-metric"><span>Metropol Ortalama Kat</span><strong id="mMetroFloors">10 Kat</strong></div>
+            <div class="ybh-metric"><span>Metropol Günlük Trafik</span><strong id="mMetroTraffic">95 dk</strong></div>
+            <div class="ybh-metric accent"><span>Aktif İhtisas Köyü Adedi</span><strong id="mVillageCount">3 Köy</strong></div>
+            <div class="ybh-metric accent"><span>Çocuk Yürüme Mesafesi</span><strong>&le; 500 m (Sabit)</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 4: FRAKTAL HENDESE -->
+      <section id="sim-hendese">
+        <div class="ybh-sec-head">
+          <div>
+            <span class="ybh-sec-tag">Bölüm 04 &bull; Canlı Topografya ve İklim Deneyi</span>
+            <h2>Cetvel (Dama Tahtası) vs. Tabiatın Fraktal Hendesesi</h2>
+          </div>
+          <span class="ybh-sec-ref">xEdWFMrj9f8 &middot; 39:47–45:23</span>
+        </div>
+
+        <div class="ybh-card">
+          <div class="ybh-controls">
+            <div class="ybh-pills">
+              <button type="button" class="ybh-toggle on" id="togContour" onclick="toggleLayer('contour')">Eşyükselti (Topografya)</button>
+              <button type="button" class="ybh-toggle on" id="togWind" onclick="toggleLayer('wind')">Hâkim Rüzgâr</button>
+              <button type="button" class="ybh-toggle on" id="togSun" onclick="toggleLayer('sun')">Güneş ve Gölge</button>
+              <button type="button" class="ybh-toggle on" id="togTrees" onclick="toggleLayer('trees')">Asırlık Ağaç &amp; Kaya</button>
+            </div>
+            <div class="ybh-ctrl-group" style="max-width:260px;">
+              <div class="ybh-ctrl-label">
+                <span>Güneş Mevsim Açısı</span>
+                <span class="ybh-pill" id="sunSeasonPill">KIŞ (28°)</span>
+              </div>
+              <input type="range" id="sunAngleRange" min="0" max="100" step="1" value="25">
+            </div>
+          </div>
+
+          <div class="ybh-stage">
+            <svg viewBox="0 0 1120 400" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1120" height="400" fill="#fcfaf6" />
+              <line x1="560" y1="16" x2="560" y2="384" stroke="#1e1a17" stroke-width="1.2" stroke-dasharray="5,5" />
+              <text x="28" y="34" font-size="13" font-weight="700" fill="#464d55">A. CETVEL PARSEL (DOZERLE TIRAŞLANMIŞ ARAZİ)</text>
+              <text x="588" y="34" font-size="13" font-weight="700" fill="#7c3e1c">B. FRAKTAL HENDESE (TABİATLA HEMHÂL YERLEŞİM)</text>
+
+              <rect x="28" y="48" width="505" height="325" fill="#f1f3f5" stroke="#adb5bd" />
+              <g stroke="#ced4da" stroke-width="12">
+                <line x1="28" y1="158" x2="533" y2="158" /><line x1="28" y1="268" x2="533" y2="268" />
+                <line x1="198" y1="48" x2="198" y2="373" /><line x1="366" y1="48" x2="366" y2="373" />
+              </g>
+              <g id="leftShadows" fill="#495057" fill-opacity="0.28"></g>
+              <g fill="#788089" stroke="#343a40" stroke-width="1.5">
+                <rect x="65" y="75" width="96" height="58" /><rect x="235" y="75" width="96" height="58" /><rect x="405" y="75" width="96" height="58" />
+                <rect x="65" y="185" width="96" height="58" /><rect x="235" y="185" width="96" height="58" /><rect x="405" y="185" width="96" height="58" />
+                <rect x="65" y="295" width="96" height="58" /><rect x="235" y="295" width="96" height="58" /><rect x="405" y="295" width="96" height="58" />
+              </g>
+              <g id="leftWind">
+                <text x="280" y="153" text-anchor="middle" font-size="10" font-weight="700" fill="#a6592e">RÜZGÂR BLOKLARA ÇARPIP TIKANIR</text>
+              </g>
+              <g id="leftTrees" stroke="#a6592e" stroke-width="2.5">
+                <line x1="190" y1="150" x2="206" y2="166" /><line x1="206" y1="150" x2="190" y2="166" />
+                <line x1="358" y1="260" x2="374" y2="276" /><line x1="374" y1="260" x2="358" y2="276" />
+              </g>
+
+              <rect x="588" y="48" width="505" height="325" fill="#f9f5ee" stroke="#c89e82" />
+              <g id="rightContours" fill="none" stroke="#d5c8b7" stroke-width="1.4">
+                <path d="M 588 108 Q 740 65 890 118 T 1093 90" />
+                <path d="M 588 178 Q 750 135 900 188 T 1093 160" />
+                <path d="M 588 250 Q 760 205 910 258 T 1093 230" />
+                <path d="M 588 320 Q 770 280 920 328 T 1093 300" />
+              </g>
+              <path d="M 600 345 Q 755 290 855 220 T 1075 115" fill="none" stroke="#e7cfc0" stroke-width="18" stroke-linecap="round" />
+              <g id="rightShadows" fill="#7c3e1c" fill-opacity="0.16"></g>
+              <g fill="#f3e6d8" stroke="#1e1a17" stroke-width="1.8">
+                <rect x="640" y="96" width="66" height="44" transform="rotate(-10 673 118)" />
+                <rect x="910" y="80" width="68" height="44" transform="rotate(8 944 102)" />
+                <rect x="635" y="218" width="68" height="44" transform="rotate(-12 669 240)" />
+                <rect x="838" y="182" width="66" height="44" transform="rotate(-7 871 204)" />
+                <rect x="985" y="198" width="66" height="44" transform="rotate(11 1018 220)" />
+                <rect x="755" y="295" width="70" height="44" transform="rotate(-5 790 317)" />
+                <rect x="970" y="302" width="68" height="44" transform="rotate(6 1004 324)" />
+              </g>
+              <g id="rightWind">
+                <path d="M 1085 68 Q 950 155 815 245 T 602 358" fill="none" stroke="#3b6e8c" stroke-width="2.2" stroke-dasharray="7,4" />
+                <text x="985" y="75" font-size="10" font-weight="700" fill="#2c536a">SERBEST RÜZGÂR AKIŞI</text>
+              </g>
+              <g id="rightTrees">
+                <circle cx="765" cy="182" r="22" fill="#dce5da" stroke="#4d644a" stroke-width="1.8" />
+                <text x="765" y="186" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4d644a">ÇINAR</text>
+                <circle cx="918" cy="285" r="20" fill="#dce5da" stroke="#4d644a" stroke-width="1.8" />
+                <text x="918" y="289" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4d644a">AĞAÇ</text>
+                <polygon points="845,130 875,118 886,142 858,152" fill="#d9d0c3" stroke="#7a6f64" stroke-width="1.4" />
+                <text x="865" y="140" text-anchor="middle" font-size="8" font-weight="700" fill="#595048">KAYA</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <div class="ybh-legal">
+        <strong>Bilgilendirme:</strong> Bu sayfadaki Fıtrat Karnesi ve mimarî simülatör fikir ve şuur kazandırma maksatlıdır; gösterilen yaklaşık tasarruf rakamları istatistikî ön fikir çerçevesidir ve ticarî taahhüt hükmü taşımaz. Kesin proje ve bütçe için SDMIM ofisiyle irtibat kurulur.
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy;2026 by SDMIM</p>
+    </div>
+    <div class="footer-ecosystem-bar" style="margin-top:12px;font-size:0.85rem;opacity:0.85;text-align:center;"><a href="https://serkanduman.com/" target="_blank" rel="noopener">Dr. Mimar Serkan Duman</a> · <a href="https://www.zisofa.com/" target="_blank" rel="noopener">ZISOFA Sessiz Lüks</a> · <a href="https://sdmim.com/">SDMIM Mimarlık</a></div>
+  </footer>
+
+  <script src="js/main.js?v=20261130"></script>
+  <script>
+    (function () {
+      "use strict";
+      var questions = [
+        { id: "cocuk", title: "1. Çocuk ve Sokak Hürriyeti", timeLabel: "09:21", sec: 561,
+          weakTip: "Çocuğunuzun kapıdan çıkıp tek başına yürüyememesi, şehir ölçeğinin insan fıtratından koptuğunun en açık delilidir.",
+          opts: [
+            { label: "Asla tek başına çıkamaz; site duvarı ve trafik esareti var", score: 0 },
+            { label: "Yalnızca kapalı site bahçesinde gözetimle oynayabiliyor", score: 1 },
+            { label: "Kapıdan çıkıp emniyetle arkadaşına ve mektebine yürüyebiliyor", score: 2 }
+          ]
+        },
+        { id: "mobilya", title: "2. Sabit Mobilya İşgali", timeLabel: "25:48", sec: 1548,
+          weakTip: "Evinizin büyük kısmı sabit koltuk ve masalarla dondurulmuş; 60 m² sonsuz sofa disipliniyle mekânı hürleştirebilirsiniz.",
+          opts: [
+            { label: "Odaların %60'tan fazlası sabit koltuk, yatak ve masalarla kilitli", score: 0 },
+            { label: "Kısmen ferah ama odalar yine tek bir işleve hapsedilmiş", score: 1 },
+            { label: "Yer kültürü ve esnek sofa düzeniyle odalar gün içinde dönüşebiliyor", score: 2 }
+          ]
+        },
+        { id: "sebeke", title: "3. Şebeke Kesintisine Dayanıklılık (3 Gün)", timeLabel: "34:10", sec: 2050,
+          weakTip: "Elektrik, doğalgaz ve markete %100 bağımlı beton kabuk afet ve kriz anında en kırılgan barınaktır.",
+          opts: [
+            { label: "Elektrik ve gaz kesilse 24 saatte ev yaşanmaz hâle gelir", score: 0 },
+            { label: "Kısa müddet idare eder ama su ve ısınmada tamamen şebekeye bağlıyız", score: 1 },
+            { label: "Soba/pasif ısı, su deposu ve kiler ile kendi kendimize yetebiliriz", score: 2 }
+          ]
+        },
+        { id: "trafik", title: "4. Günlük Yol ve Trafik Esareti", timeLabel: "15:48", sec: 948,
+          weakTip: "Günde saatlerinizi yolda tüketmek tek merkezli metropol obezliğinin bedelidir; ihtisas köyleri ev ile işi yürüme mesafesine indirir.",
+          opts: [
+            { label: "Günde 2 saatten fazla vakit yolda ve trafikte heba oluyor", score: 0 },
+            { label: "Günde 45–90 dakika arası araçla ulaşım gerekiyor", score: 1 },
+            { label: "İş, mektep ve çarşı 10–15 dakikalık yürüme mesafesinde", score: 2 }
+          ]
+        },
+        { id: "misafir", title: "5. Misafir ve Komşu İkramı", timeLabel: "25:48", sec: 1548,
+          weakTip: "15–20 misafiri ağırlamanın külfete dönüşmesi, sabit masa-koltuk düzeninin komşuluk hukukunu daraltmasındandır.",
+          opts: [
+            { label: "15 kişi gelse ev kilitlenir; misafir ağırlamak ciddi külfet", score: 0 },
+            { label: "Ancak birkaç gün önceden büyük hazırlıkla ağırlayabiliyoruz", score: 1 },
+            { label: "Yer sofrası ve ferah sofa sayesinde 20–30 kişiyi kolayca ağırlarız", score: 2 }
+          ]
+        },
+        { id: "toprak", title: "6. Toprak ve Gökyüzü Teması", timeLabel: "36:00", sec: 2160,
+          weakTip: "Toprağa 30 saniyede basamayan yüksek katlı hayat, insanı fıtratından ve mevsimlerin ritminden koparır.",
+          opts: [
+            { label: "Yüksek katlı beton bloktayız; toprağa basmak için arabaya biniyoruz", score: 0 },
+            { label: "Balkon veya ortak bahçe var ama müstakil toprak temasımız yok", score: 1 },
+            { label: "Kapıdan çıkınca doğrudan kendi avlumuza, toprağa ve ağaca ulaşıyoruz", score: 2 }
+          ]
+        },
+        { id: "komsu", title: "7. Komşuluk Hukuku ve İmece", timeLabel: "10:30", sec: 630,
+          weakTip: "Anonim apartmanlarda kapı komşusunu tanımamak yalnızlığı büyütür; İMC haritası aynı dertteki komşuları buluşturur.",
+          opts: [
+            { label: "Yan dairedeki komşumu bile zar zor tanıyorum", score: 0 },
+            { label: "Selamlaşma var ama derin bir yardımlaşma ve muhabbet yok", score: 1 },
+            { label: "İhtiyaç anında çekinmeden kapısını çalacağım yakın komşularım var", score: 2 }
+          ]
+        },
+        { id: "iklim", title: "8. Duvarların Tabiî Isı ve Nem Dengesi", timeLabel: "35:20", sec: 2120,
+          weakTip: "İnce beton duvar yazın fırın, kışın buzdolabıdır; 50 cm monolitik toprak/kerpiç duvar klima ihtiyacını ortadan kaldırır.",
+          opts: [
+            { label: "Yazın klimasız, kışın tam gaz kombisiz durulmuyor", score: 0 },
+            { label: "Orta seviye yalıtım var ama duvarlar nefes almıyor", score: 1 },
+            { label: "Kalın tabiî duvar (toprak/taş/ahşap) kendi serinliğini ve ısısını koruyor", score: 2 }
+          ]
+        }
+      ];
+      var answers = [0, 0, 0, 1, 0, 0, 1, 0];
+      function renderQuestions() {
+        var list = document.getElementById("questionList");
+        list.innerHTML = "";
+        questions.forEach(function (q, qi) {
+          var item = document.createElement("div");
+          item.className = "ybh-q-item";
+          var optsHtml = q.opts.map(function (o, oi) {
+            var cls = answers[qi] === oi ? "ybh-q-btn active" : "ybh-q-btn";
+            return '<button type="button" class="' + cls + '" data-q="' + qi + '" data-o="' + oi + '">' + o.label + '</button>';
+          }).join("");
+          item.innerHTML = '<div class="ybh-q-title"><span>' + q.title + '</span><span class="ybh-q-time">Video ' + q.timeLabel + '</span></div><div class="ybh-q-opts">' + optsHtml + '</div>';
+          list.appendChild(item);
+        });
+        list.querySelectorAll(".ybh-q-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            answers[parseInt(btn.getAttribute("data-q"), 10)] = parseInt(btn.getAttribute("data-o"), 10);
+            renderQuestions();
+            updateKarne();
+          });
+        });
+      }
+      function updateKarne() {
+        var total = 0, weakestIdx = 0, minScore = 99;
+        answers.forEach(function (ans, idx) {
+          var s = questions[idx].opts[ans].score;
+          total += s;
+          if (s < minScore) { minScore = s; weakestIdx = idx; }
+        });
+        var pct = Math.round((total / 16) * 100);
+        var arc = document.getElementById("gaugeArc");
+        arc.setAttribute("stroke-dashoffset", (264 - (264 * pct / 100)).toFixed(1));
+        arc.setAttribute("stroke", pct < 40 ? "#a6592e" : (pct < 75 ? "#b58438" : "#4d644a"));
+        document.getElementById("gaugeText").textContent = pct;
+        var titleEl = document.getElementById("karneTitle"), descEl = document.getElementById("karneDesc");
+        if (pct <= 30) {
+          titleEl.textContent = "Yüksek Mekân Esareti";
+          descEl.textContent = "Mevcut meskeniniz fıtrattan, topraktan ve komşuluk hukukundan ciddi ölçüde kopuk. Videodaki 'planı olmayan cemiyet kendine hapishane inşa eder' teşhisi tam burada karşılık buluyor.";
+        } else if (pct <= 60) {
+          titleEl.textContent = "Beton Kabukta Sıkışma";
+          descEl.textContent = "Bazı imkânları korusanız da sabit mobilya, şebeke bağımlılığı ve metropol ölçeği hayat enerjinizi tüketiyor. Yeni bir mesken ve komşuluk zemini vaktidir.";
+        } else if (pct <= 82) {
+          titleEl.textContent = "Eşikte Fıtrî Arayış";
+          descEl.textContent = "Fıtrî hayata epey yaklaşmışsınız; eksik kalan birkaç tektonik ve komşuluk halkasını tamamladığınızda gerçek bir kozmos-eve kavuşabilirsiniz.";
+        } else {
+          titleEl.textContent = "Fıtrî Hürriyete Yakın";
+          descEl.textContent = "Tebrikler; mekân, komşuluk ve tabiat münasebetinde nadir bir muvazene kurmuşsunuz. Tecrübenizle İMC ağında diğer ailelere öncülük edebilirsiniz.";
+        }
+        var wq = questions[weakestIdx];
+        document.getElementById("karneRx").innerHTML = '<strong>En Kritik Kırılma Noktanız: ' + wq.title + '</strong>' + wq.weakTip;
+        var jump = document.getElementById("videoJumpBtn");
+        jump.href = "https://www.youtube.com/watch?v=xEdWFMrj9f8&t=" + wq.sec + "s";
+        jump.querySelector("span").textContent = "Bu Teşhisi Videoda İzleyin (" + wq.timeLabel + ")";
+      }
+      renderQuestions();
+      updateKarne();
+
+      var sofaMode = 0;
+      var sofaConfigs = [
+        { pill: "08:00 · SABAH ÇALIŞMA", dead: "Saat 08:00: İki yatak odası ve yemek masası ölü (%72 alan atıl).", live: "Saat 08:00: Döşekler yüklükte; 48 m² sofa ferah çalışma ve tefekkür mekânı.", salonFill: "#f5efe6", y1Fill: "#cfd5dc", y2Fill: "#cfd5dc", guests: "30 Kişi",
+          draw: function () { return '<rect x="752" y="124" width="296" height="204" fill="none" stroke="#a6592e" stroke-width="1.2" stroke-dasharray="5,4" /><rect x="858" y="198" width="84" height="44" rx="4" fill="#e7cfc0" stroke="#a6592e" stroke-width="1.6" /><text x="900" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3e1c">RAHLE / ÇALIŞMA</text><circle cx="900" cy="264" r="14" fill="#dce5da" stroke="#4d644a" stroke-width="1.5" /><text x="900" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1a17">48 m² ENGELSİZ FERAH SOFA</text>'; }
+        },
+        { pill: "13:00 · YER SOFRASI", dead: "Saat 13:00: 8 kişilik sabit yemek masası günün 22 saati boş yer tutuyor.", live: "Saat 13:00: Sini kurulur, aile toplanır; yemek bitince 1 dakikada kalkar.", salonFill: "#f5efe6", y1Fill: "#cfd5dc", y2Fill: "#cfd5dc", guests: "30 Kişi",
+          draw: function () {
+            var dots = "";
+            for (var i = 0; i < 8; i++) { var a = (i * Math.PI * 2) / 8; dots += '<circle cx="' + (900 + Math.cos(a) * 66).toFixed(1) + '" cy="' + (226 + Math.sin(a) * 66).toFixed(1) + '" r="12" fill="#dce5da" stroke="#4d644a" stroke-width="1.4" />'; }
+            return '<circle cx="900" cy="226" r="42" fill="#e7cfc0" stroke="#a6592e" stroke-width="2" /><text x="900" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3e1c">YER SOFRASI</text>' + dots;
+          }
+        },
+        { pill: "20:00 · 30 KİŞİLİK MEŞK", dead: "Saat 20:00: 15 misafir gelince L-koltuk ve masa yüzünden salon kilitlenir!", live: "Saat 20:00: Duvar boyu minder halkasıyla 30 komşu aynı sofada rahatça buluşur.", salonFill: "#f5d7c4", y1Fill: "#cfd5dc", y2Fill: "#cfd5dc", guests: "30 Kişi",
+          draw: function () {
+            var seats = "";
+            for (var x = 768; x <= 1032; x += 26) { seats += '<circle cx="' + x + '" cy="138" r="9" fill="#dce5da" stroke="#4d644a" stroke-width="1.2" /><circle cx="' + x + '" cy="316" r="9" fill="#dce5da" stroke="#4d644a" stroke-width="1.2" />'; }
+            for (var y = 166; y <= 288; y += 28) { seats += '<circle cx="768" cy="' + y + '" r="9" fill="#dce5da" stroke="#4d644a" stroke-width="1.2" /><circle cx="1032" cy="' + y + '" r="9" fill="#dce5da" stroke="#4d644a" stroke-width="1.2" />'; }
+            return seats + '<text x="900" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3e1c">30 KİŞİLİK MEŞK &amp; SOHBET</text><text x="900" y="240" text-anchor="middle" font-size="10.5" fill="#595048">140 m² apartmanda imkânsız, 60 m² sofada zahmetsiz</text>';
+          }
+        },
+        { pill: "23:00 · GECE DÖŞEK", dead: "Saat 23:00: Salon, yemek bölümü ve koridor tamamen boş (%65 ölü alan).", live: "Saat 23:00: Yüklükten 4 temiz döşek serilir; sabah tekrar ferah sofaya döner.", salonFill: "#cfd5dc", y1Fill: "#f5efe6", y2Fill: "#f5efe6", guests: "30 Kişi",
+          draw: function () { return '<g fill="#e7cfc0" stroke="#a6592e" stroke-width="1.6"><rect x="762" y="136" width="60" height="118" rx="4" /><rect x="836" y="136" width="60" height="118" rx="4" /><rect x="910" y="136" width="60" height="118" rx="4" /><rect x="984" y="136" width="60" height="118" rx="4" /></g><g font-size="9.5" font-weight="700" fill="#7c3e1c" text-anchor="middle"><text x="792" y="198">DÖŞEK 1</text><text x="866" y="198">DÖŞEK 2</text><text x="940" y="198">DÖŞEK 3</text><text x="1014" y="198">DÖŞEK 4</text></g><text x="900" y="294" text-anchor="middle" font-size="10.5" fill="#595048">Sabah yüklüğe kalktığında sıfır yatak odası işgali</text>'; }
+        }
+      ];
+      function updateSofa() {
+        var cfg = sofaConfigs[sofaMode];
+        var aptSqm = parseInt(document.getElementById("aptSqmRange").value, 10);
+        document.getElementById("aptSqmPill").textContent = aptSqm + " m²";
+        document.getElementById("aptHeaderText").textContent = "A. " + aptSqm + " m² APARTMAN DAİRESİ (SABİT MOBİLYA KİLİDİ)";
+        document.getElementById("sofaModePill").textContent = cfg.pill;
+        document.getElementById("aptDeadNote").textContent = cfg.dead;
+        document.getElementById("sofaLiveNote").textContent = cfg.live;
+        document.getElementById("aptSalon").setAttribute("fill", cfg.salonFill);
+        document.getElementById("aptYatak1").setAttribute("fill", cfg.y1Fill);
+        document.getElementById("aptYatak2").setAttribute("fill", cfg.y2Fill);
+        document.getElementById("sofaDynamicLayer").innerHTML = cfg.draw();
+        var savedSqm = Math.max(0, aptSqm - 60);
+        document.getElementById("mSavedSqm").textContent = savedSqm + " m²";
+        document.getElementById("mSavedUsd").textContent = "$" + Math.round(savedSqm * 1050).toLocaleString("tr-TR");
+        document.getElementById("mGuestCap").textContent = cfg.guests;
+      }
+      document.querySelectorAll("#sofaButtons .ybh-mode-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#sofaButtons .ybh-mode-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          sofaMode = parseInt(btn.getAttribute("data-mode"), 10);
+          updateSofa();
+        });
+      });
+      document.getElementById("aptSqmRange").addEventListener("input", updateSofa);
+      updateSofa();
+
+      var villageDefs = [
+        { x: 840, y: 222, name: "ÇARŞILI KÖY", sub: "Merkez & Cami", col: "#a6592e" },
+        { x: 695, y: 126, name: "TEKNOLOJİ", sub: "Ar-Ge & Mühendis", col: "#1e1a17" },
+        { x: 985, y: 126, name: "ZİRAAT", sub: "Mandıra & Tohum", col: "#4d644a" },
+        { x: 695, y: 318, name: "ZANAAT", sub: "Dokuma & Ahşap", col: "#1e1a17" },
+        { x: 985, y: 318, name: "İLİM & MEKTEP", sub: "Tefekkür & Ders", col: "#a6592e" },
+        { x: 840, y: 98, name: "YENİ ÇEKİRDEK", sub: "Mitotik Bölünme", col: "#4d644a" }
+      ];
+      function updateVillages() {
+        var pop = parseInt(document.getElementById("popRange").value, 10);
+        document.getElementById("popPill").textContent = pop.toLocaleString("tr-TR") + " Kişi";
+        var ratio = (pop - 150) / (2400 - 150);
+        var rOuter = 44 + ratio * 118, rCore = 24 + ratio * 56;
+        var floors = Math.round(2 + ratio * 16), traffic = Math.round(15 + ratio * 130);
+        document.getElementById("metroDynamic").innerHTML =
+          '<circle cx="280" cy="222" r="' + (rOuter + 24).toFixed(1) + '" fill="#eceff2" stroke="#b8c0c8" stroke-dasharray="4,4" />' +
+          '<circle cx="280" cy="222" r="' + rOuter.toFixed(1) + '" fill="#ced4da" stroke="#6c757d" stroke-width="1.5" />' +
+          '<circle cx="280" cy="222" r="' + rCore.toFixed(1) + '" fill="#5c646d" stroke="#1e1a17" stroke-width="2" />' +
+          '<text x="280" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">' + floors + ' KATLI YIĞIN</text>' +
+          '<text x="280" y="236" text-anchor="middle" font-size="10.5" fill="#f1f3f5">Yeşil Alan: %' + Math.max(8, Math.round(68 - ratio * 60)) + '</text>';
+        var count = Math.min(villageDefs.length, Math.max(1, Math.ceil(pop / 400)));
+        var vHtml = '<text x="602" y="68" font-size="10" font-weight="700" fill="#4d644a">YEŞİL KUŞAK &amp; ZİRAAT HAVZASI (KORUNMUŞ: %74+)</text>';
+        for (var i = 1; i < count; i++) { vHtml += '<line x1="840" y1="222" x2="' + villageDefs[i].x + '" y2="' + villageDefs[i].y + '" stroke="#a6592e" stroke-width="1.8" stroke-dasharray="4,4" />'; }
+        for (var j = 0; j < count; j++) {
+          var v = villageDefs[j], rad = j === 0 ? 52 : 44;
+          vHtml += '<circle cx="' + v.x + '" cy="' + v.y + '" r="' + rad + '" fill="#fcfaf6" stroke="' + v.col + '" stroke-width="2.2" /><text x="' + v.x + '" y="' + (v.y - 4) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + v.col + '">' + v.name + '</text><text x="' + v.x + '" y="' + (v.y + 12) + '" text-anchor="middle" font-size="9.5" fill="#595048">' + v.sub + '</text>';
+        }
+        document.getElementById("villageDynamic").innerHTML = vHtml;
+        document.getElementById("mMetroFloors").textContent = floors + " Kat";
+        document.getElementById("mMetroTraffic").textContent = traffic + " dk";
+        document.getElementById("mVillageCount").textContent = count + " İhtisas Köyü";
+      }
+      document.getElementById("popRange").addEventListener("input", updateVillages);
+      updateVillages();
+
+      var layers = { contour: true, wind: true, sun: true, trees: true };
+      window.toggleLayer = function (name) {
+        layers[name] = !layers[name];
+        var mapBtn = { contour: "togContour", wind: "togWind", sun: "togSun", trees: "togTrees" };
+        document.getElementById(mapBtn[name]).classList.toggle("on", layers[name]);
+        updateHendese();
+      };
+      function updateHendese() {
+        var val = parseInt(document.getElementById("sunAngleRange").value, 10);
+        var deg = Math.round(28 + (val / 100) * 44);
+        var season = deg < 42 ? "KIŞ" : (deg < 58 ? "BAHAR" : "YAZ");
+        document.getElementById("sunSeasonPill").textContent = season + " (" + deg + "°)";
+        document.getElementById("rightContours").style.display = layers.contour ? "inline" : "none";
+        document.getElementById("leftWind").style.display = layers.wind ? "inline" : "none";
+        document.getElementById("rightWind").style.display = layers.wind ? "inline" : "none";
+        document.getElementById("leftTrees").style.display = layers.trees ? "inline" : "none";
+        document.getElementById("rightTrees").style.display = layers.trees ? "inline" : "none";
+        var lSh = document.getElementById("leftShadows"), rSh = document.getElementById("rightShadows");
+        if (!layers.sun) { lSh.innerHTML = ""; rSh.innerHTML = ""; return; }
+        var shLen = Math.round(52 - (val / 100) * 34);
+        var leftBlocks = [[65,75],[235,75],[405,75],[65,185],[235,185],[405,185],[65,295],[235,295],[405,295]];
+        lSh.innerHTML = leftBlocks.map(function (b) { return '<rect x="' + (b[0] - 8) + '" y="' + (b[1] - shLen) + '" width="96" height="' + shLen + '" />'; }).join("");
+        var rightBlocks = [[640,96],[910,80],[635,218],[838,182],[985,198],[755,295],[970,302]];
+        var rLen = Math.round(shLen * 0.45);
+        rSh.innerHTML = rightBlocks.map(function (b) { return '<rect x="' + (b[0] - 4) + '" y="' + (b[1] - rLen) + '" width="66" height="' + rLen + '" />'; }).join("");
+      }
+      document.getElementById("sunAngleRange").addEventListener("input", updateHendese);
+      updateHendese();
+    })();
+  </script>
+</body>
+</html>
