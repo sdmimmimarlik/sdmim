@@ -1,4 +1,4 @@
-/* SDMIM — Tereddütler ve Hakikatler (İspat Merkezi) */
+/* SDMIM — Teknik Esaslar ve Hakikatler (İspat Merkezi) */
 
 .hk-hero {
   background: linear-gradient(135deg, #24211e 0%, #3a322c 60%, #524034 100%);
@@ -207,11 +207,12 @@
 }
 
 .hk-myth-quote {
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 17.5px;
+  font-weight: 600;
   color: #24211e;
   margin: 0;
-  font-style: italic;
+  font-style: normal;
+  line-height: 1.45;
 }
 
 .hk-myth-body {

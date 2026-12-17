@@ -1,4 +1,4 @@
-/* SDMIM — Doubts & Realities (English Interactive Engine) */
+/* SDMIM — Technical Principles & Facts (English Interactive Engine) */
 (function () {
   "use strict";
 
@@ -7,8 +7,8 @@
       id: "seismic",
       num: "01",
       shortTitle: "Seismic Safety",
-      zan: "“Earthen and adobe houses are like old unreinforced village huts; they collapse in earthquakes.”",
-      lead: "What fails in an earthquake is not earth itself, but unengineered construction lacking structural calculations, ring beams, and foundation integrity.",
+      zan: "Low-rise solid mass, soil-studied engineered foundations, and continuous ring beams designed to dissipate seismic energy.",
+      lead: "Engineered earthen and adobe structures built in low-rise configurations with continuous ring beams and proper foundations deliver cohesive, high seismic safety.",
       points: [
         "SDMIM structures are designed in low-rise configurations (1 or 2 stories) on an engineered foundation suited to the soil study, tied with horizontal and vertical ring beams for homogeneous mass behavior.",
         "Adobe brick masonry (with proper bonding, ring beams, and plastering), rammed earth, alker, and timber-assisted systems exhibit cohesive energy-dissipating behavior rather than brittle fracture.",
@@ -26,7 +26,7 @@
       id: "cost",
       num: "02",
       shortTitle: "Cost & Value",
-      zan: "“An earthen house is either an unaffordable luxury or a cheap-looking temporary dwelling.”",
+      zan: "Initial investment comparable to quality reinforced concrete, paired with low 30-year operating costs and enduring real estate value.",
       lead: "The initial construction cost of an engineered earthen house sits in a comparable band to a well-built reinforced concrete home of equal comfort; the decisive advantage unfolds over 30 years of operation and value retention.",
       points: [
         "Initial budgets remain transparently under the owner's control across our three delivery models (Turnkey, Site Organization, or Consultancy).",
@@ -44,9 +44,9 @@
     {
       id: "climate",
       num: "03",
-      shortTitle: "Rain, Damp & Pests",
-      zan: "“Walls melt in the rain, feel damp in winter, and attract insects or rodents.”",
-      lead: "Earthen architecture relies on two timeless shields: a raised stone plinth ('good boots') and generous roof overhangs ('a good hat'). Structures respecting this rule remain dry and sound for centuries.",
+      shortTitle: "Rain & Climate Protection",
+      zan: "Elevated stone plinths, generous roof overhangs, and breathable plaster layers that keep wall envelopes dry and healthy for centuries.",
+      lead: "Earthen architecture relies on two timeless shields: a raised stone plinth ('good boots') and generous roof overhangs ('a good hat'). Structures respecting this rule remain dry, clean, and sound for centuries.",
       points: [
         "The stone plinth lifts the earthen wall clear of ground moisture; breathable lime or earthen plaster layers on adobe brick walls and stabilized surfaces on rammed earth/alker form a durable protective skin.",
         "The dense, void-free mass of rammed earth and alker walls—alongside properly applied lime or earth plaster on adobe brick walls—leaves no cavities for pests or rodents.",
@@ -64,7 +64,7 @@
       id: "permits",
       num: "04",
       shortTitle: "Permits & Codes",
-      zan: "“Municipalities will not issue building permits or occupancy certificates for earthen houses.”",
+      zan: "Fully permitted, code-compliant, and title-registered residences executed in accordance with zoning and structural regulations.",
       lead: "Building fully permitted earthen, adobe, stone, and timber residences is completely lawful when designed in accordance with zoning and structural codes.",
       points: [
         "Permitting depends on the plot's legal zoning status for construction; building with adobe brick, earth, or timber is not a legal obstacle.",
@@ -83,8 +83,8 @@
       id: "longevity",
       num: "05",
       shortTitle: "Craft, Care & Lifespan",
-      zan: "“Plaster will peel after 5 years and no craftsman will be found to repair it.”",
-      lead: "Thousands of inhabited earthen buildings around the world exceed 300 to 500 years in age. Unlike concrete, maintaining an earthen wall is remarkably simple and local.",
+      zan: "Corrosion-free multi-century structural lifespan, simple local maintenance with matching earth or lime, and on-site craftsmanship.",
+      lead: "Thousands of inhabited earthen buildings around the world exceed 300 to 500 years in age. Maintaining an earthen wall is remarkably simple, economical, and local.",
       points: [
         "Reinforced concrete buildings face steel rebar corrosion that limits service life to 50–70 years; properly detailed earthen and stone walls suffer no rebar corrosion.",
         "Localized surface wear over the years can be seamlessly repaired with matching earth or lime mortar—without synthetic chemicals.",
@@ -102,8 +102,8 @@
       id: "pace",
       num: "06",
       shortTitle: "Construction Pace",
-      zan: "“Concrete finishes quickly, whereas an earthen house takes years to build.”",
-      lead: "Once architectural design and permits are finalized, on-site construction of an earthen home progresses quite swiftly under proper seasonal and site conditions.",
+      zan: "Pre-resolved 2D/3D execution drawings and seasonal scheduling for a fluid, disciplined, and predictable site timeline.",
+      lead: "Once architectural design and permits are finalized, on-site construction of an earthen home progresses swiftly and smoothly under proper seasonal and site conditions.",
       points: [
         "Well-scheduled adobe brick masonry as well as rammed earth and alker construction rise at a steady, fluid pace under disciplined site organization.",
         "Shell construction speed compares competitively with conventional systems; the real schedule drivers are design readiness, municipal permitting, and seasonal weather.",
@@ -122,57 +122,57 @@
   var COMPARE_MODES = {
     seismic: {
       earthTag: "Energy-Dissipating · Low-Rise",
-      concreteTag: "Brittle Risk · High Rigidity",
+      concreteTag: "Frame System · High Rigidity",
       earthVerdict: "With an engineered foundation suited to the soil study, ring beams, and roof bracing, 1–2 story adobe brick or rammed earth walls distribute and dampen seismic loads across a wide section.",
-      concreteVerdict: "Essential for high-rises, yet vulnerable to brittle fracture under workmanship flaws and to gradual rebar corrosion over time.",
+      concreteVerdict: "Reinforced concrete is essential for multi-story frame structures; over long lifespans, it carries high workmanship sensitivity and a service-life horizon governed by steel rebar corrosion.",
       earthMetrics: [
         { label: "Low-Rise Mass Damping", val: 88, text: "High" },
         { label: "Corrosion-Free Structural Lifespan", val: 94, text: "Centuries" }
       ],
       concreteMetrics: [
-        { label: "Sensitivity to Workmanship Flaws", val: 48, text: "Elevated Risk" },
-        { label: "Service Life (Rebar Corrosion)", val: 55, text: "50–70 Years" }
+        { label: "Workmanship Sensitivity", val: 48, text: "High" },
+        { label: "Rebar Service-Life Horizon", val: 55, text: "50–70 Years" }
       ],
       earthOverlay: "Lateral loads dissipate across a wide solid section",
-      concreteOverlay: "Brittle failure risk at weak joints & rebar corrosion"
+      concreteOverlay: "Frame-system behavior suited to multi-story towers"
     },
     thermal: {
       earthTag: "High Thermal Mass",
-      concreteTag: "Foam-Dependent",
+      concreteTag: "External Insulation Assisted",
       earthVerdict: "A 40 cm adobe brick or rammed earth wall provides a 10–12 hour thermal phase shift: keeping daytime heat out, retaining night coolness, and storing winter warmth.",
-      concreteVerdict: "Concrete and hollow brick conduct heat rapidly, relying on petrochemical EPS/XPS facade foam and heavy HVAC usage.",
+      concreteVerdict: "Concrete and hollow brick conduct heat rapidly; seasonal indoor comfort is maintained through external EPS/XPS insulation boards and mechanical HVAC systems.",
       earthMetrics: [
         { label: "Natural Summer Coolness (Phase Shift)", val: 92, text: "10–12 Hours" },
         { label: "Winter Heat Retention", val: 85, text: "Balanced" }
       ],
       concreteMetrics: [
-        { label: "Natural Summer Coolness", val: 38, text: "AC Dependent" },
-        { label: "Synthetic Foam Lifespan", val: 45, text: "10–15 Years" }
+        { label: "Natural Summer Coolness", val: 38, text: "HVAC Assisted" },
+        { label: "External Insulation Lifespan", val: 45, text: "10–15 Years" }
       ],
       earthOverlay: "Daytime heat slows down; interiors stay naturally cool",
-      concreteOverlay: "Heat transfers rapidly; mechanical cooling required"
+      concreteOverlay: "Thermal balance maintained via external foam & HVAC"
     },
     indoor: {
       earthTag: "Breathable · Zero-VOC",
-      concreteTag: "Sealed · Synthetic Envelope",
+      concreteTag: "Low Vapor Permeability",
       earthVerdict: "Clay and lime-based walls absorb excess indoor vapor and release it when dry, with zero petrochemical paints or VOC off-gassing.",
-      concreteVerdict: "Plastic insulation and acrylic coatings block vapor diffusion; without constant ventilation, condensation, mold, and stale air accumulate.",
+      concreteVerdict: "Synthetic facade insulation and acrylic coatings reduce vapor diffusion; indoor humidity balance is maintained through regular ventilation or mechanical air handling.",
       earthMetrics: [
         { label: "Indoor Air Purity (Zero-VOC)", val: 98, text: "Pure" },
         { label: "Passive Humidity Balance (45–55%)", val: 95, text: "Self-Regulating" }
       ],
       concreteMetrics: [
         { label: "Vapor Permeability", val: 28, text: "Low" },
-        { label: "Condensation & Mold Resistance", val: 42, text: "HVAC Dependent" }
+        { label: "Indoor Humidity Balance", val: 42, text: "Ventilation Assisted" }
       ],
-      earthOverlay: "Vapor balances naturally · No trapped damp or mold",
-      concreteOverlay: "Vapor trapped · Condensation & mold risk"
+      earthOverlay: "Vapor balances naturally · Healthy indoor air quality",
+      concreteOverlay: "Regular ventilation needed to balance indoor humidity"
     },
     lifecycle: {
       earthTag: "Low Operating Cost",
-      concreteTag: "Recurring Energy & Facade Cost",
+      concreteTag: "Periodic Energy & Facade Care",
       earthVerdict: "Initial build cost is comparable to quality concrete construction, while 30-year energy savings and zero foam-replacement bills create a clear lifecycle advantage.",
-      concreteVerdict: "Familiar upfront shell cost is followed over 30 years by rising HVAC bills and periodic facade insulation/paint renewals.",
+      concreteVerdict: "A familiar upfront shell budget is accompanied over 30 years by ongoing HVAC energy costs and periodic facade insulation and paint renewals.",
       earthMetrics: [
         { label: "30-Year Operating Savings", val: 86, text: "High" },
         { label: "Facade Renewal Burden", val: 90, text: "Minimal" }
@@ -182,7 +182,7 @@
         { label: "Facade & Foam Renewal", val: 40, text: "Periodic Expense" }
       ],
       earthOverlay: "Initial build + minimal 30-year operating burden",
-      concreteOverlay: "Initial build + ongoing energy & facade renewals"
+      concreteOverlay: "Initial build + periodic energy & facade renewals"
     }
   };
 
@@ -329,7 +329,7 @@
         "• Climate: " + getSelectedText(selClimate) + "\n" +
         "• Stories: " + getSelectedText(selStories) + "\n" +
         "• Plot Status: " + getSelectedText(selPlot) + "\n" +
-        "• Primary Concern: " + getSelectedText(selConcern);
+        "• Primary Priority: " + getSelectedText(selConcern);
       diagWaBtn.href = "https://wa.me/905530648444?text=" + encodeURIComponent(waMsg);
     }
   }

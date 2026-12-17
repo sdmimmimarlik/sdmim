@@ -1,15 +1,15 @@
-/* SDMIM — Tereddütler ve Hakikatler İnteraktif Motoru */
+/* SDMIM — Teknik Esaslar ve Hakikatler İnteraktif Motoru */
 (function () {
   "use strict";
 
-  /* 1. ZAN VE HAKİKAT VERİ HAVUZU */
+  /* 1. ALTI TEMEL İLKE VE HAKİKATLER VERİ HAVUZU */
   var MYTHS = [
     {
       id: "deprem",
       num: "01",
       shortTitle: "Deprem Emniyeti",
-      zan: "“Toprak ve kerpiç yapılar eski köy evleri gibidir, depremde hemen yıkılır.”",
-      lead: "Depremde yıkılan şey toprağın kendisi değil; mühendislik hesabı, hatıl bağı ve temel bütünlüğü olmayan kontrolsüz derme çatma yapılardır.",
+      zan: "Düşük katlı masif kütle, zemin etüdüne uygun temel ve hatıl bütünlüğüyle sarsıntı enerjisini sönümleyen mühendislik nizamı.",
+      lead: "Mühendislik hesabı, yatay-düşey hatıl bağı ve zemin etüdüne uygun temel bütünlüğüyle inşa edilen toprak ve kerpiç yapılar, düşük kat nizamında yüksek deprem emniyeti sunar.",
       points: [
         "SDMIM yapıları düşük kat nizamında (1 veya 2 kat), zemin etüdüne uygun mühendislik temeli üzerinde, yatay ve düşey hatıllarla bağlanmış homojen kütle esaslarına göre projelendirilir.",
         "Kerpiç tuğla (doğru örgü, hatıl ve sıva sistemiyle), sıkıştırılmış toprak (rammed earth), alker ve ahşap destekli sistemler; betonarme gibi gevrek kırılma yerine enerjiyi sönümleyen tok bir davranış sergiler.",
@@ -27,8 +27,8 @@
       id: "maliyet",
       num: "02",
       shortTitle: "Maliyet ve Kıymet",
-      zan: "“Toprak ev ya çok pahalı bir lükstür ya da ucuz görünümlü geçici bir yapıdır.”",
-      lead: "Mühendislik hesabıyla inşa edilen bir toprak yapının ilk inşa bedeli, aynı konfor seviyesindeki nitelikli bir betonarme ev ile benzer banttadır; asıl fark 30 yıllık işletme ve kıymet ömründedir.",
+      zan: "Nitelikli betonarme ile yakın ilk yatırım bandı, 30 yıllık pencerede düşük işletme gideri ve kalıcı emlak kıymeti.",
+      lead: "Mühendislik hesabıyla inşa edilen bir toprak yapının ilk inşa bedeli, aynı konfor seviyesindeki nitelikli bir betonarme ev ile benzer banttadır; asıl kazanç 30 yıllık işletme ve kıymet ömründedir.",
       points: [
         "İlk inşa bütçesi; seçilen çalışma modeline (Anahtar Teslim, Şantiye Organizasyonu veya Danışmanlık) göre şeffaf biçimde mal sahibinin kontrolündedir.",
         "Yüksek termal kütle sayesinde yazın klima, kışın ağır ısınma faturası ciddi nisbette düşer; 10 yılda bir mantolama yenileme masrafı doğmaz.",
@@ -45,9 +45,9 @@
     {
       id: "iklim",
       num: "03",
-      shortTitle: "Yağmur, Rutubet, Haşere",
-      zan: "“Yağmurda duvarlar erir, kışın rutubet yapar, içine böcek veya fare girer.”",
-      lead: "Toprak yapının iki kadim kalkanı vardır: Yüksek taş su basman ('iyi çizme') ve geniş çatı saçağı ('iyi şapka'). Bu kaideye uyulan yapılar asırlarca kuru ve sağlam kalır.",
+      shortTitle: "Yağmur ve İklim Koruması",
+      zan: "Yüksek taş su basman, geniş çatı saçağı ve nefes alan sıva katmanlarıyla asırlarca kuru ve sıhhatli kalan duvar kabuğu.",
+      lead: "Toprak yapının iki kadim kalkanı vardır: Yüksek taş su basman ('iyi çizme') ve geniş çatı saçağı ('iyi şapka'). Bu mimarî kaideyle inşa edilen yapılar asırlarca kuru, temiz ve sağlam kalır.",
       points: [
         "Su basman kotu zemin neminden tamamen koparılır; kerpiç tuğla duvarlarda nefes alan doğru kireç veya toprak sıva katmanları, sıkıştırılmış toprak ve alkerde ise stabilize yüzey dokusu koruyucu kalkan vazifesi görür.",
         "Sıkıştırılmış toprak ve alker duvarların boşluksuz masif bünyesi ile kerpiç tuğla duvarlara tatbik edilen doğru kireç veya toprak sıva katmanları, haşere ve kemirgen yuvalanmasına imkân tanımaz.",
@@ -65,11 +65,11 @@
       id: "ruhsat",
       num: "04",
       shortTitle: "Ruhsat ve Mevzuat",
-      zan: "“Belediye toprak eve ruhsat vermez, iskân ve tapu çıkmaz.”",
+      zan: "3194 sayılı İmar Kanunu ve yürürlükteki yönetmelikler çerçevesinde tam ruhsatlı, iskânlı ve tapulu mesken inşası.",
       lead: "Türkiye'de 3194 sayılı İmar Kanunu ve ilgili yönetmelikler çerçevesinde toprak, kerpiç, taş ve ahşap yapılar için resmî yapı ruhsatı ve iskân alınması tamamen kanunîdir.",
       points: [
         "Ruhsat alınabilmesi için arsanın imar durumunun konut/yapılaşmaya müsait olması şarttır; malzemenin toprak veya ahşap olması kanunî bir engel teşkil etmez.",
-        "SDMIM ana mimarî tasarımı ve teknik esasları belirler; ruhsat safhasındaki statik, mekanik, elektrik projeleri ile belediye veya İl Özel İdaresi takibi ise genellikle inşaatın yapılacağı bölgedeki yerel proje ortakları ve mühendislik bürolarıyla koordinasyon içinde yürütülür.",
+        "SDMIM ana mimarî tasarımı ve teknik esasları belirler; ruhsat safhasındaki statik, mekanik, elektrik projeleri ile belediye veya İl Özel İdaresi takibi ise ekseriyetle inşaatın yapılacağı bölgedeki yerel proje ortakları ve mühendislik bürolarıyla koordinasyon içinde yürütülür.",
         "Ruhsatlı ve iskânlı her yapı gibi elektrik-su abonelikleri, tapu cins tashihi ve sigorta muameleleri eksiksiz yürütülür."
       ],
       ref: "Hukukî Not: Her belediyenin imar notları ve köy yerleşik alan şartları farklılık gösterebilir; bu sebeple işe daima arsa imar tetkiki ile başlanır.",
@@ -83,9 +83,9 @@
     {
       id: "bakim",
       num: "05",
-      shortTitle: "Usta, Bakım ve Ömür",
-      zan: "“5 yıl sonra sıvası dökülür, tamir edecek usta bulunmaz.”",
-      lead: "Dünyada 300–500 yılı aşan ve hâlâ içinde yaşanılan binlerce toprak yapı vardır. Toprak duvarın tamiri, betonarmenin aksine son derece basit ve yereldir.",
+      shortTitle: "Ustalık, Bakım ve Ömür",
+      zan: "Korozyonsuz asırlık yapı ömrü, kendi malzemesiyle kolay yerel onarım ve sahada yetişen ustalık geleneği.",
+      lead: "Dünyada 300–500 yılı aşan ve hâlâ içinde yaşanılan binlerce toprak yapı vardır. Toprak duvarın bakımı son derece sade, iktisadî ve yerel imkânlarla yürütülebilir.",
       points: [
         "Betonarme yapılarda donatı korozyonu (paslanma) yapının ömrünü 50–70 yıl ile sınırlar; doğru detaylandırılmış masif toprak ve taş duvarda korozyon riski yoktur.",
         "Dış cephede yıllar içinde oluşabilecek lokal bir aşınma, sentetik kimyasallar gerektirmeden aynı toprak veya kireç harcıyla iz bırakmadan onarılabilir.",
@@ -103,8 +103,8 @@
       id: "sure",
       num: "06",
       shortTitle: "İnşa Müddeti",
-      zan: "“Betonarme birkaç ayda biter; toprak evin inşaatı yıllarca sürer.”",
-      lead: "Proje ve ruhsat safhası tamamlandıktan sonra, uygun iklim ve şantiye şartlarında bir toprak yapının saha imalatı gayet süratli biçimde ilerler.",
+      zan: "Önceden netleştirilmiş 2B/3B uygulama projeleri ve mevsim planlamasıyla akıcı, disiplinli ve öngörülebilir şantiye takvimi.",
+      lead: "Proje ve ruhsat safhası tamamlandıktan sonra, uygun iklim ve şantiye şartlarında bir toprak yapının saha imalatı gayet süratli ve düzenli biçimde ilerler.",
       points: [
         "Planlı biçimde hazırlanan kerpiç tuğla duvar örgüsü ile sıkıştırılmış toprak ve alker uygulamaları, doğru şantiye organizasyonuyla akıcı ve düzenli bir tempoda yükselir.",
         "Kaba yapı hızı klasik sistemlerle rekabet edebilecek seviyededir; takvimi belirleyen asıl unsurlar proje hazırlığı, resmî ruhsat safhası ve mevsimlik hava şartlarıdır.",
@@ -120,61 +120,61 @@
     }
   ];
 
-  /* 2. BETONARME VS. TOPRAK KIYAS VERİLERİ */
+  /* 2. BETONARME VE TOPRAK KIYAS VERİLERİ */
   var COMPARE_MODES = {
     deprem: {
       earthTag: "Sönümleyici · Düşük Katlı",
-      concreteTag: "Gevrek Risk · Yüksek Rijitlik",
+      concreteTag: "Çerçeve Sistem · Yüksek Rijitlik",
       earthVerdict: "Zemine uygun mühendislik temeli, yatay-düşey hatıl ve çatı kuşaklamasıyla 1–2 katlı kerpiç tuğla veya sıkıştırılmış toprak duvarlar deprem yükünü geniş kesite yayarak sönümler.",
-      concreteVerdict: "Betonarme yüksek yapılarda zaruri olmakla birlikte, işçilik veya malzeme kusuru halinde gevrek kırılma ve zamanla demir korozyonu riski taşır.",
+      concreteVerdict: "Betonarme, yüksek katlı yapılar için elzem bir çerçeve sistemidir; uzun vadede işçilik hassasiyeti ve çelik donatı korozyonu sebebiyle periyodik kontrol ve yapı ömrü sınırı taşır.",
       earthMetrics: [
         { label: "Düşük Katlı Kütle Sönümleme", val: 88, text: "Yüksek" },
         { label: "Korozyonsuz Yapı Ömrü", val: 94, text: "Asırlık" }
       ],
       concreteMetrics: [
-        { label: "İşçilik Hatasına Hassasiyet", val: 48, text: "Yüksek Risk" },
-        { label: "Donatı Korozyonu Sebebiyle Ömür", val: 55, text: "50–70 Yıl" }
+        { label: "Uygulama ve İşçilik Hassasiyeti", val: 48, text: "Yüksek" },
+        { label: "Donatı Ömrü Çerçevesi", val: 55, text: "50–70 Yıl" }
       ],
       earthOverlay: "Yatay yük geniş masif kesitte sönümlenir",
-      concreteOverlay: "Zayıf birleşimlerde gevrek kırılma riski"
+      concreteOverlay: "Yüksek katlı sistemlere uygun çerçeve davranışı"
     },
     isi: {
       earthTag: "Yüksek Termal Kütle",
-      concreteTag: "Dış Mantolamaya Bağımlı",
+      concreteTag: "Dış Mantolama Destekli",
       earthVerdict: "40 cm kalınlığındaki kerpiç tuğla veya sıkıştırılmış toprak duvar 10–12 saatlik faz kayması sağlar: gündüz sıcağını dışarıda tutar, gece serinliğini muhafaza eder; kışın ısıyı içeride hapseder.",
-      concreteVerdict: "Beton ve tuğla ısıyı hızla iletir; konfor için sentetik dış cephe köpüğüne (EPS/XPS) ve yoğun klima/kombi tüketimine bağımlıdır.",
+      concreteVerdict: "Beton ve tuğla yüksek ısı iletkenliğine sahiptir; mevsimlik konfor dengesi dış cephe yalıtım levhaları (EPS/XPS) ve mekanik iklimlendirme desteğiyle sağlanır.",
       earthMetrics: [
         { label: "Yazın Tabiî Serinlik (Faz Kayması)", val: 92, text: "10–12 Saat" },
         { label: "Kışın Isı Muhafazası", val: 85, text: "Dengeli" }
       ],
       concreteMetrics: [
-        { label: "Yazın Tabiî Serinlik", val: 38, text: "Klima Gerekir" },
-        { label: "Mantolama Ömrü", val: 45, text: "10–15 Yıl" }
+        { label: "Yazın Tabiî Serinlik", val: 38, text: "İklimlendirme Destekli" },
+        { label: "Dış Yalıtım Ömrü", val: 45, text: "10–15 Yıl" }
       ],
       earthOverlay: "Gündüz sıcağı yavaşlar, iç mekân serin kalır",
-      concreteOverlay: "Isı hızla geçer, mekanik soğutma gerekir"
+      concreteOverlay: "Isı dengesi dış yalıtım ve iklimlendirme ile sağlanır"
     },
     nem: {
       earthTag: "Nefes Alan · Sıfır-VOC",
-      concreteTag: "Sızdırmaz · Kimyevî Kabuk",
+      concreteTag: "Düşük Buhar Geçirimi",
       earthVerdict: "Kil ve kireç esaslı duvarlar iç mekândaki fazla buharı emer, kuru havada geri salar. Sentetik boya ve petrokimya gazı (VOC) barındırmaz.",
-      concreteVerdict: "Plastik mantolama ve akrilik boya duvarın nefes almasını keser; yeterince havalandırılmayan odalarda yoğuşma, küf ve bayat hava birikir.",
+      concreteVerdict: "Sentetik mantolama ve akrilik dış cephe kaplamaları buhar geçirgenliğini düşürür; iç mekân nem dengesi düzenli havalandırma veya mekanik sistemlerle korunur.",
       earthMetrics: [
         { label: "İç Hava Temizliği (Sıfır-VOC)", val: 98, text: "Tam Temiz" },
         { label: "Tabiî Nem Dengesi (%45–55)", val: 95, text: "Otomatik" }
       ],
       concreteMetrics: [
-        { label: "İç Hava Geçirgenliği", val: 28, text: "Düşük" },
-        { label: "Küf ve Yoğuşma Direnci", val: 42, text: "Mekanik Şartlı" }
+        { label: "Buhar Geçirgenliği", val: 28, text: "Düşük" },
+        { label: "İç Nem Dengesi", val: 42, text: "Havalandırma Destekli" }
       ],
-      earthOverlay: "Buhar dengelenir · Küf ve koku oluşmaz",
-      concreteOverlay: "Buhar hapsolur · Yoğuşma ve küf riski"
+      earthOverlay: "Buhar dengelenir · Tabiî iç hava kalitesi",
+      concreteOverlay: "Nem dengesi için düzenli havalandırma gerekir"
     },
     maliyet: {
       earthTag: "Düşük İşletme Gideri",
-      concreteTag: "Yüksek Bakım & Enerji",
+      concreteTag: "Periyodik Enerji & Cephe Bakımı",
       earthVerdict: "İlk inşa bedeli nitelikli betonarme ile yakın banttadır; 30 yıllık pencerede enerji tasarrufu ve mantolama yenileme giderinin olmamasıyla belirgin avantaj sunar.",
-      concreteVerdict: "İlk kaba yapı tanıdık görünse de 30 yıl boyunca artan ısınma-soğutma faturaları, cephe mantolama ve boya yenilemeleri toplam maliyeti katlar.",
+      concreteVerdict: "İlk kaba yapı alışıldık bir bütçe izlese de 30 yıllık işletme pencerelerinde ısınma-soğutma giderleri ile periyodik cephe mantolama ve boya yenilemeleri toplam maliyete eklenir.",
       earthMetrics: [
         { label: "30 Yıllık Toplam Tasarruf", val: 86, text: "Yüksek" },
         { label: "Cephe Yenileme İhtiyacı", val: 90, text: "Asgari" }
@@ -184,7 +184,7 @@
         { label: "Cephe & Mantolama Yenileme", val: 40, text: "Periyodik Masraf" }
       ],
       earthOverlay: "İlk yatırım + asgari 30 yıllık işletme yükü",
-      concreteOverlay: "İlk yatırım + sürekli enerji & cephe yenileme"
+      concreteOverlay: "İlk yatırım + periyodik enerji ve cephe yenilemeleri"
     }
   };
 
