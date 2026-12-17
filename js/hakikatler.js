@@ -209,7 +209,7 @@
       b.setAttribute("aria-selected", i === index ? "true" : "false");
     });
 
-    panelQuote.textContent = m.zan;
+    if (panelQuote) panelQuote.textContent = m.zan;
     panelLead.textContent = m.lead;
     panelPoints.innerHTML = m.points
       .map(function (pt) {

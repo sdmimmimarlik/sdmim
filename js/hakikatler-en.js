@@ -203,7 +203,7 @@
       b.classList.toggle("is-active", i === index);
       b.setAttribute("aria-selected", i === index ? "true" : "false");
     });
-    panelQuote.textContent = m.zan;
+    if (panelQuote) panelQuote.textContent = m.zan;
     panelLead.textContent = m.lead;
     panelPoints.innerHTML = m.points.map(function (pt) { return "<li>" + pt + "</li>"; }).join("");
     panelRef.textContent = m.ref;
