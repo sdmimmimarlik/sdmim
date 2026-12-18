@@ -2497,3 +2497,368 @@ img,
     overflow: hidden;
   }
 }
+
+/* ============================================================
+   SDMIM Birleşik İlk Adım Şeridi, Çalışma Usulü, Mobil Kademeli
+   Arşiv ve Hafif YouTube Saha Videoları (TR / EN / AR)
+   ============================================================ */
+
+/* 1. Birleşik 4'lü İlk Adım Şeridi */
+.hero-gateway-grid.is-unified {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.hero-gateway-grid.is-unified .hero-gateway-card {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px;
+  border-left: 1px solid var(--line-strong, var(--v-line-strong, #d4cdc2));
+  border-top: 3px solid var(--terracotta, var(--v-terracotta, #b84a27));
+  background: #ffffff;
+}
+[dir="rtl"] .hero-gateway-grid.is-unified .hero-gateway-card {
+  border-right: 1px solid var(--line-strong, var(--v-line-strong, #d4cdc2));
+}
+.hero-gateway-grid.is-unified .hero-gateway-card.is-studio {
+  border-top-color: #7c5236;
+}
+.hero-gateway-grid.is-unified .hero-gateway-card.is-facts {
+  border-top-color: #3f4a54;
+  background: #fbfaf8;
+}
+.hero-gateway-grid.is-unified .hero-gateway-card.is-imc,
+.hero-gateway-grid.is-unified .hero-gateway-card.is-alt {
+  border-top-color: #2b1f17;
+  background: var(--surface, var(--v-surface, #f7f5f2));
+}
+.hero-gateway-grid.is-unified .hero-gateway-kicker {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+}
+.hero-gateway-grid.is-unified .hero-gateway-card.is-studio .hero-gateway-kicker { color: #7c5236; }
+.hero-gateway-grid.is-unified .hero-gateway-card.is-facts .hero-gateway-kicker { color: #3f4a54; }
+.hero-gateway-grid.is-unified .hero-gateway-title {
+  font-size: 18px;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.hero-gateway-grid.is-unified .hero-gateway-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+.hero-gateway-grid.is-unified .hero-gateway-cta {
+  padding: 7px 12px;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.hero-gateway-grid.is-unified .hero-gateway-card.is-studio .hero-gateway-cta { background: #7c5236; }
+.hero-gateway-grid.is-unified .hero-gateway-card.is-studio:hover .hero-gateway-cta { background: #5e3d27; }
+.hero-gateway-grid.is-unified .hero-gateway-card.is-facts .hero-gateway-cta { background: #3f4a54; }
+.hero-gateway-grid.is-unified .hero-gateway-card.is-facts:hover .hero-gateway-cta { background: #2c353d; }
+
+@media (max-width: 1024px) {
+  .hero-gateway-grid.is-unified {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .hero-gateway-grid.is-unified {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .hero-gateway-grid.is-unified .hero-gateway-card {
+    padding: 13px 14px;
+    gap: 8px;
+  }
+  .hero-gateway-grid.is-unified .hero-gateway-title {
+    font-size: 17px;
+  }
+  .hero-gateway-grid.is-unified .hero-gateway-cta {
+    width: auto;
+  }
+}
+
+/* 2. Mobil Kademeli Proje Gösterimi Düğmesi */
+.mobile-archive-more-wrap {
+  display: none;
+  justify-content: center;
+  margin: 24px 0 8px;
+}
+.mobile-archive-more-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+  padding: 12px 20px;
+  background: #ffffff;
+  color: #1a1917;
+  border: 1px solid #c9c0b3;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.mobile-archive-more-btn:hover,
+.mobile-archive-more-btn:active {
+  background: #1a1917;
+  border-color: #1a1917;
+  color: #ffffff;
+}
+
+/* 3. Çalışma Usulü ve Merhaleler Şeridi */
+.sdmim-process-section {
+  margin: 56px 0 12px;
+  padding: 40px 32px;
+  background: #f7f5f2;
+  border: 1px solid #e6e1d9;
+  border-radius: 8px;
+}
+.sdmim-process-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dfd8cd;
+}
+.sdmim-process-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b84a27;
+  margin-bottom: 6px;
+}
+[dir="rtl"] .sdmim-process-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12.5px;
+}
+.sdmim-process-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 600;
+  color: #1a1917;
+  line-height: 1.2;
+  margin: 0;
+}
+[dir="rtl"] .sdmim-process-title {
+  font-family: 'Tajawal', 'Cairo', sans-serif;
+}
+.sdmim-process-sub {
+  font-size: 13.5px;
+  color: #5c5852;
+  max-width: 520px;
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+.sdmim-process-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background: #1a1917;
+  color: #ffffff !important;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.sdmim-process-link:hover {
+  background: #b84a27;
+}
+.sdmim-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.sdmim-process-step {
+  background: #ffffff;
+  border: 1px solid #e6e1d9;
+  border-radius: 6px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sdmim-process-num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  color: #b84a27;
+  letter-spacing: 0.04em;
+}
+.sdmim-process-step h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1917;
+  line-height: 1.35;
+  margin: 2px 0 0;
+}
+.sdmim-process-step p {
+  font-size: 13px;
+  line-height: 1.62;
+  color: #5c5852;
+  margin: 0;
+}
+@media (max-width: 960px) {
+  .sdmim-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .sdmim-process-section {
+    margin: 40px 0 8px;
+    padding: 26px 18px;
+  }
+  .sdmim-process-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .sdmim-process-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* 4. Hafif Tıklamalı YouTube Saha ve Söyleşi Videoları (Facade) */
+.sdmim-yt-section {
+  margin: 44px 0 24px;
+  padding: 32px 28px;
+  background: #faf8f5;
+  border: 1px solid #e6e1d9;
+  border-radius: 8px;
+}
+.sdmim-yt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.sdmim-yt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.yt-facade-card {
+  background: #ffffff;
+  border: 1px solid #e4ddd3;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.yt-facade-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: #181715;
+  cursor: pointer;
+  overflow: hidden;
+}
+.yt-facade-trigger img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.9;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+.yt-facade-trigger:hover img {
+  transform: scale(1.03);
+  opacity: 1;
+}
+.yt-facade-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(26, 25, 23, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.yt-facade-play::after {
+  content: "";
+  display: block;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 8px 0 8px 14px;
+  border-color: transparent transparent transparent #ffffff;
+}
+.yt-facade-trigger:hover .yt-facade-play {
+  background: #b84a27;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.yt-facade-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  background: #000;
+}
+.yt-facade-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.yt-facade-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b84a27;
+}
+.yt-facade-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1a1917;
+  line-height: 1.38;
+  margin: 0;
+}
+.yt-facade-desc {
+  font-size: 12.5px;
+  color: #5c5852;
+  line-height: 1.5;
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .sdmim-yt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .sdmim-yt-section {
+    padding: 22px 16px;
+  }
+  .sdmim-yt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

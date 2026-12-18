@@ -671,4 +671,20 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { passive: true });
     }
   })();
+
+  // Hafif Tıklamalı YouTube Saha ve Söyleşi Videoları (Facade -> Iframe)
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.yt-facade-trigger[data-yt-id]');
+    if (!btn) return;
+    const vid = btn.getAttribute('data-yt-id');
+    const title = btn.getAttribute('data-yt-title') || 'SDMIM Video';
+    if (!vid || !/^[A-Za-z0-9_-]{8,15}$/.test(vid)) return;
+    const iframe = document.createElement('iframe');
+    iframe.className = 'yt-facade-frame';
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0';
+    iframe.title = title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    btn.replaceWith(iframe);
+  });
 });

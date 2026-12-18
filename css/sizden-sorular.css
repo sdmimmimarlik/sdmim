@@ -511,6 +511,30 @@
   font-size: 14px;
 }
 
+/* Daha Fazla Sual Göster */
+.qa-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.qa-more-btn {
+  background: #ffffff;
+  border: 1px solid #d9d2c7;
+  color: #2c2823;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.qa-more-btn:hover {
+  border-color: var(--color-terracotta, #de5021);
+  color: var(--color-terracotta, #de5021);
+}
+
 /* Hukukî ve Teknik Sınır Şerhi */
 .qa-legal-note {
   margin-top: 34px;

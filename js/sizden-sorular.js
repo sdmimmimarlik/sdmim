@@ -16,12 +16,15 @@
   var FALLBACK_FORM_ENDPOINT = 'https://formsubmit.co/ajax/sdmimmimarlik@gmail.com';
   var STORAGE_KEY = 'sdmim_qa_state_v1';
 
+  var PAGE_SIZE = 10;
+
   var state = {
     categories: [],
     questions: [],
     activeCategory: 'all',
     sortBy: 'newest',
     searchQuery: '',
+    visibleCount: PAGE_SIZE,
     liveStats: {}, // { "s-01": { views: +N, qLikes: +N, aLikes: +N } }
     userState: loadUserState()
   };
@@ -260,7 +263,11 @@
       return;
     }
 
-    var out = filtered.map(function (item) {
+    var totalCount = filtered.length;
+    var sliceEnd = q ? totalCount : Math.min(state.visibleCount, totalCount);
+    var visibleItems = filtered.slice(0, sliceEnd);
+
+    var out = visibleItems.map(function (item) {
       var threadHtml = '<div class="qa-thread">' + renderItemHtml(item, false, item.id);
       if (item.followups && item.followups.length) {
         threadHtml += '<div class="qa-followups">';
@@ -272,6 +279,10 @@
       threadHtml += '</div>';
       return threadHtml;
     }).join('');
+
+    if (sliceEnd < totalCount) {
+      out += '<div class="qa-more-wrap"><button type="button" class="qa-more-btn" data-action="load-more">Daha Fazla Sual Göster (' + sliceEnd + ' / ' + totalCount + ')</button></div>';
+    }
 
     listEl.innerHTML = out;
   }
@@ -409,6 +420,7 @@
         var btn = e.target.closest('.qa-cat-btn');
         if (!btn) return;
         state.activeCategory = btn.getAttribute('data-cat') || 'all';
+        state.visibleCount = PAGE_SIZE;
         renderCategories();
         renderList();
       });
@@ -426,6 +438,7 @@
     if (sortEl) {
       sortEl.addEventListener('change', function () {
         state.sortBy = sortEl.value;
+        state.visibleCount = PAGE_SIZE;
         renderList();
       });
     }
@@ -448,6 +461,9 @@
           handleCopyLink(id, btn);
         } else if (action === 'ask-followup') {
           openModal(btn.getAttribute('data-parent-id'), btn.getAttribute('data-parent-q'));
+        } else if (action === 'load-more') {
+          state.visibleCount += PAGE_SIZE;
+          renderList();
         }
       });
     }
@@ -536,6 +552,11 @@
     var hash = (window.location.hash || '').replace(/^#/, '');
     if (!hash) return;
     var el = document.getElementById(hash);
+    if (!el && findItemById(hash)) {
+      state.visibleCount = state.questions.length;
+      renderList();
+      el = document.getElementById(hash);
+    }
     if (el) {
       toggleItem(hash, true);
       setTimeout(function () {
