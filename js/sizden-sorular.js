@@ -175,7 +175,7 @@
       + '      <div class="qa-metrics">'
       + '        <span class="qa-stat" title="Görülme sayısı">' + ICON_EYE + ' <span data-views="' + escapeHtml(item.id) + '">' + views + '</span></span>'
       + '        <button type="button" class="qa-action-btn' + (qLiked ? ' is-liked' : '') + '" data-action="like-q" data-id="' + escapeHtml(item.id) + '" title="Soruyu beğen">' + ICON_HEART + ' <span data-qlikes="' + escapeHtml(item.id) + '">' + qLikes + '</span></button>'
-      + '        <button type="button" class="qa-action-btn" data-action="copy-link" data-id="' + escapeHtml(item.id) + '" title="Bu sorunun adresini kopyala">' + ICON_LINK + ' <span class="qa-copy-lbl">Bağ</span></button>'
+      + '        <button type="button" class="qa-action-btn" data-action="copy-link" data-id="' + escapeHtml(item.id) + '" title="Bu sorunun adresini kopyala">' + ICON_LINK + ' <span class="qa-copy-lbl">Adresi Kopyala</span></button>'
       + (followCount > 0 ? '<span class="qa-stat" title="Bu soru üzerine gelen devam sualleri">&#8627; ' + followCount + ' devam suali</span>' : '')
       + '      </div>'
       + '      <button type="button" class="qa-toggle-hint" data-action="toggle" data-id="' + escapeHtml(item.id) + '">'
@@ -348,7 +348,7 @@
       if (lbl) lbl.textContent = 'Kopyalandı';
       setTimeout(function () {
         btn.classList.remove('is-copied');
-        if (lbl) lbl.textContent = 'Bağ';
+        if (lbl) lbl.textContent = 'Adresi Kopyala';
       }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
