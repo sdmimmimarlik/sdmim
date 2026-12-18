@@ -1,6 +1,7 @@
 /* SDMIM Exact 1:1 Stylesheet */
 
 :root {
+  color-scheme: light only;
   --color-terracotta: #B84A27;
   --color-terracotta-dark: #94391B;
   --color-dark: #1a1a1a;

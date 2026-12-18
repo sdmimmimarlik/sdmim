@@ -10,10 +10,10 @@
   var WA_PHONE = "905530648444";
 
   var ROOM_PRESETS = {
-    "2+1": { living: 36, kitchen: 14, master: 18, beds: [13], baths: 2, bathSqm: 11, hall: 12, scale: 0.88, winCount: 2 },
-    "3+1": { living: 42, kitchen: 16, master: 20, beds: [14, 13], baths: 2, bathSqm: 13, hall: 15, scale: 1.00, winCount: 3 },
-    "4+1": { living: 48, kitchen: 18, master: 22, beds: [14, 14, 13], baths: 3, bathSqm: 18, hall: 19, scale: 1.10, winCount: 4 },
-    "5+1": { living: 56, kitchen: 20, master: 24, beds: [15, 14, 14, 13], baths: 3, bathSqm: 21, hall: 23, scale: 1.20, winCount: 5 }
+    "2+1": { living: 36, kitchen: 14, master: 18, beds: [13], baths: 2, bathSqm: 11, hall: 12, scale: 0.76, winCount: 2 },
+    "3+1": { living: 42, kitchen: 16, master: 20, beds: [14, 13], baths: 2, bathSqm: 13, hall: 15, scale: 0.94, winCount: 3 },
+    "4+1": { living: 48, kitchen: 18, master: 22, beds: [14, 14, 13], baths: 3, bathSqm: 18, hall: 19, scale: 1.09, winCount: 4 },
+    "5+1": { living: 56, kitchen: 20, master: 24, beds: [15, 14, 14, 13], baths: 3, bathSqm: 21, hall: 23, scale: 1.24, winCount: 5 }
   };
 
   var HOUSEHOLD_TO_ROOMS = { "1_2": "2+1", "3_4": "3+1", "5_6": "4+1", "7_plus": "5+1" };
@@ -324,56 +324,134 @@
     return map[ori] != null ? map[ori] : 90;
   }
 
+  function pushBedrooms(rooms, x, y, w, h, beds, bedLbl, layout) {
+    var n = beds.length;
+    if (n <= 1) {
+      rooms.push({ x: x, y: y, w: w, h: h, label: bedLbl + " 1", sub: beds[0] + " m²", fill: "#ffffff" });
+    } else if (layout === "row") {
+      var cw = w / n;
+      for (var i = 0; i < n; i++) {
+        rooms.push({ x: x + i * cw, y: y, w: cw, h: h, label: bedLbl + " " + (i + 1), sub: beds[i] + " m²", fill: "#ffffff" });
+      }
+    } else if (layout === "col") {
+      var ch = h / n;
+      for (var j = 0; j < n; j++) {
+        rooms.push({ x: x, y: y + j * ch, w: w, h: ch, label: bedLbl + " " + (j + 1), sub: beds[j] + " m²", fill: "#ffffff" });
+      }
+    } else {
+      // grid (2x2 for 3-4 beds, 2 cols for 2 beds)
+      var cols = n >= 3 ? 2 : 1;
+      var rowsN = Math.ceil(n / cols);
+      var gw = w / cols, gh = h / rowsN;
+      for (var k = 0; k < n; k++) {
+        var rIdx = Math.floor(k / cols), cIdx = k % cols;
+        var span = (k === n - 1 && n % cols !== 0) ? (cols - cIdx) : 1;
+        rooms.push({ x: x + cIdx * gw, y: y + rIdx * gh, w: gw * span, h: gh, label: bedLbl + " " + (k + 1), sub: beds[k] + " m²", fill: "#ffffff" });
+      }
+    }
+  }
+
   function renderPlanSVG(st, prog, T) {
     var S = T.svgShort;
     var m = st.modules;
+    var preset = ROOM_PRESETS[st.rooms] || ROOM_PRESETS["3+1"];
+    var beds = preset.beds;
+    var nBeds = beds.length; // 1 (2+1), 2 (3+1), 3 (4+1), 4 (5+1)
     var rooms = [];
 
     if (st.typo === "avlulu") {
-      rooms.push({ x: 70, y: 60, w: 195, h: 92, label: S.living, sub: (m.somine ? "+ " + S.somine : ""), fill: "#ffffff" });
-      rooms.push({ x: 265, y: 60, w: 105, h: 92, label: S.kitchen, sub: "", fill: "#fbf9f5" });
-      rooms.push({ x: 70, y: 152, w: 92, h: 118, label: S.master, sub: "", fill: "#ffffff" });
-      rooms.push({ x: 288, y: 152, w: 82, h: 118, label: S.bed + " · " + st.rooms, sub: S.bath, fill: "#ffffff" });
-      rooms.push({ x: 162, y: 152, w: 126, h: 118, label: S.avlu, sub: m.avlu ? "32 m²" : "18 m²", fill: "#eef2eb", dashed: true });
-      if (m.veranda) rooms.push({ x: 162, y: 270, w: 126, h: 34, label: S.veranda, sub: "", fill: "#f4efe6", dashed: true });
-      if (m.kis_bahcesi) rooms.push({ x: 370, y: 74, w: 68, h: 78, label: S.kis_bahcesi, sub: "18 m²", fill: "#e6f2ef" });
-      if (m.misafir) rooms.push({ x: 370, y: 162, w: 72, h: 108, label: S.misafir, sub: "32 m²", fill: "#faf6ef" });
-      if (m.atolye) rooms.push({ x: 70, y: 270, w: 92, h: 46, label: S.atolye, sub: "20 m²", fill: "#f9f7f2" });
-      if (m.kiler) rooms.push({ x: 288, y: 270, w: 82, h: 38, label: S.kiler, sub: "14 m²", fill: "#f2eee6" });
+      var wingH = 92 + nBeds * 16; // 2+1: 108, 3+1: 124, 4+1: 140, 5+1: 156
+      var leftW = 86 + (nBeds >= 3 ? 12 : 0);
+      var rightW = 78 + (nBeds >= 3 ? 16 : 0);
+      var mainW = 286 + (nBeds - 1) * 14;
+      var startX = Math.round(240 - mainW / 2);
+      var avluW = mainW - leftW - rightW;
+
+      rooms.push({ x: startX, y: 54, w: Math.round(mainW * 0.64), h: 82 + nBeds * 4, label: S.living, sub: preset.living + " m²" + (m.somine ? " · " + S.somine : ""), fill: "#ffffff" });
+      rooms.push({ x: startX + Math.round(mainW * 0.64), y: 54, w: mainW - Math.round(mainW * 0.64), h: 82 + nBeds * 4, label: S.kitchen, sub: preset.kitchen + " m²", fill: "#fbf9f5" });
+
+      var topEnd = 54 + 82 + nBeds * 4;
+      if (nBeds <= 2) {
+        rooms.push({ x: startX, y: topEnd, w: leftW, h: wingH, label: S.master, sub: preset.master + " m²", fill: "#ffffff" });
+        pushBedrooms(rooms, startX + leftW + avluW, topEnd, rightW, wingH, beds, S.bed, "col");
+      } else {
+        // 4+1 ve 5+1: Sol kanatta Ebeveyn + 1 yatak odası, sağ kanatta kalan yatak odaları
+        var leftSplit = Math.round(wingH * 0.52);
+        rooms.push({ x: startX, y: topEnd, w: leftW, h: leftSplit, label: S.master, sub: preset.master + " m²", fill: "#ffffff" });
+        rooms.push({ x: startX, y: topEnd + leftSplit, w: leftW, h: wingH - leftSplit, label: S.bed + " 1", sub: beds[0] + " m²", fill: "#ffffff" });
+        pushBedrooms(rooms, startX + leftW + avluW, topEnd, rightW, wingH, beds.slice(1), S.bed, "col");
+        // Oda numaralarını 2,3,4 yap
+        for (var bi = rooms.length - (nBeds - 1); bi < rooms.length; bi++) {
+          rooms[bi].label = S.bed + " " + (bi - (rooms.length - nBeds) + 1);
+        }
+      }
+
+      rooms.push({ x: startX + leftW, y: topEnd, w: avluW, h: wingH, label: S.avlu, sub: m.avlu ? "32 m²" : "18 m²", fill: "#eef2eb", dashed: true });
+      if (m.veranda) rooms.push({ x: startX + leftW, y: topEnd + wingH, w: avluW, h: 30, label: S.veranda, sub: "", fill: "#f4efe6", dashed: true });
+      if (m.kis_bahcesi) rooms.push({ x: startX + mainW, y: 62, w: 58, h: 74, label: S.kis_bahcesi, sub: "18 m²", fill: "#e6f2ef" });
+      if (m.misafir) rooms.push({ x: startX + mainW, y: topEnd + 8, w: 60, h: Math.min(104, wingH - 8), label: S.misafir, sub: "32 m²", fill: "#faf6ef" });
+      if (m.atolye) rooms.push({ x: startX, y: topEnd + wingH, w: leftW, h: 36, label: S.atolye, sub: "20 m²", fill: "#f9f7f2" });
+      if (m.kiler) rooms.push({ x: startX + leftW + avluW, y: topEnd + wingH, w: rightW, h: 32, label: S.kiler, sub: "14 m²", fill: "#f2eee6" });
     } else if (st.typo === "yatay") {
-      rooms.push({ x: 52, y: 90, w: 112, h: 110, label: S.master, sub: S.bath, fill: "#ffffff" });
-      rooms.push({ x: 164, y: 90, w: 146, h: 110, label: S.living, sub: (m.somine ? "+ " + S.somine : ""), fill: "#ffffff" });
-      rooms.push({ x: 310, y: 90, w: 88, h: 60, label: S.kitchen, sub: "", fill: "#fbf9f5" });
-      rooms.push({ x: 310, y: 150, w: 88, h: 50, label: S.bed + " · " + st.rooms, sub: "", fill: "#ffffff" });
-      rooms.push({ x: 52, y: 200, w: 346, h: m.veranda ? 48 : 26, label: S.veranda, sub: m.veranda ? "26 m²" : "", fill: "#f4efe6", dashed: true });
-      if (m.avlu) rooms.push({ x: 164, y: 40, w: 146, h: 50, label: S.avlu, sub: "32 m²", fill: "#eef2eb", dashed: true });
-      if (m.kis_bahcesi) rooms.push({ x: 398, y: 90, w: 60, h: 110, label: S.kis_bahcesi, sub: "18 m²", fill: "#e6f2ef" });
-      if (m.atolye) rooms.push({ x: 52, y: 40, w: 96, h: 50, label: S.atolye, sub: "20 m²", fill: "#f9f7f2" });
-      if (m.kiler) rooms.push({ x: 310, y: 44, w: 88, h: 46, label: S.kiler, sub: "14 m²", fill: "#f2eee6" });
-      if (m.misafir) rooms.push({ x: 164, y: 258, w: 146, h: 52, label: S.misafir, sub: "32 m²", fill: "#faf6ef" });
+      // Yatay uzunluk oda sayısına göre belirgin biçimde büyür (2+1: 280px → 5+1: 394px)
+      var totalW = 246 + nBeds * 37;
+      var sx = Math.round(244 - totalW / 2);
+      var masterW = 84;
+      var livingW = 104 + nBeds * 8;
+      var sleepW = totalW - masterW - livingW;
+      var bodyH = 96 + nBeds * 8;
+
+      rooms.push({ x: sx, y: 86, w: masterW, h: bodyH, label: S.master, sub: preset.master + " m²", fill: "#ffffff" });
+      rooms.push({ x: sx + masterW, y: 86, w: livingW, h: Math.round(bodyH * 0.62), label: S.living, sub: preset.living + " m²" + (m.somine ? " · " + S.somine : ""), fill: "#ffffff" });
+      rooms.push({ x: sx + masterW, y: 86 + Math.round(bodyH * 0.62), w: livingW, h: bodyH - Math.round(bodyH * 0.62), label: S.kitchen, sub: preset.kitchen + " m²", fill: "#fbf9f5" });
+      pushBedrooms(rooms, sx + masterW + livingW, 86, sleepW, bodyH, beds, S.bed, nBeds >= 3 ? "grid" : "col");
+
+      rooms.push({ x: sx, y: 86 + bodyH, w: totalW, h: m.veranda ? 40 : 22, label: S.veranda, sub: m.veranda ? "26 m²" : "", fill: "#f4efe6", dashed: true });
+      if (m.avlu) rooms.push({ x: sx + masterW, y: 38, w: livingW, h: 48, label: S.avlu, sub: "32 m²", fill: "#eef2eb", dashed: true });
+      if (m.kis_bahcesi) rooms.push({ x: sx + totalW, y: 90, w: 50, h: Math.min(104, bodyH - 4), label: S.kis_bahcesi, sub: "18 m²", fill: "#e6f2ef" });
+      if (m.atolye) rooms.push({ x: sx, y: 38, w: masterW, h: 48, label: S.atolye, sub: "20 m²", fill: "#f9f7f2" });
+      if (m.kiler) rooms.push({ x: sx + masterW + livingW, y: 44, w: Math.min(82, sleepW), h: 42, label: S.kiler, sub: "14 m²", fill: "#f2eee6" });
+      if (m.misafir) rooms.push({ x: sx + masterW, y: 86 + bodyH + (m.veranda ? 44 : 26), w: livingW + 24, h: 44, label: S.misafir, sub: "32 m²", fill: "#faf6ef" });
     } else if (st.typo === "terasli") {
-      rooms.push({ x: 64, y: 56, w: 132, h: 86, label: S.master, sub: "+0.00", fill: "#ffffff" });
-      rooms.push({ x: 196, y: 56, w: 148, h: 86, label: S.bed + " · " + st.rooms, sub: S.bath, fill: "#ffffff" });
-      rooms.push({ x: 96, y: 142, w: 178, h: 96, label: S.living, sub: (m.somine ? "-1.50 · " + S.somine : "-1.50"), fill: "#ffffff" });
-      rooms.push({ x: 274, y: 142, w: 102, h: 96, label: S.kitchen, sub: "-1.50", fill: "#fbf9f5" });
-      rooms.push({ x: 96, y: 238, w: 280, h: m.veranda ? 46 : 30, label: S.teras, sub: "-1.50", fill: "#f4efe6", dashed: true });
-      if (m.avlu) rooms.push({ x: 344, y: 56, w: 86, h: 86, label: S.avlu, sub: "32 m²", fill: "#eef2eb", dashed: true });
-      if (m.kis_bahcesi) rooms.push({ x: 376, y: 142, w: 68, h: 96, label: S.kis_bahcesi, sub: "18 m²", fill: "#e6f2ef" });
-      if (m.atolye) rooms.push({ x: 26, y: 142, w: 70, h: 96, label: S.atolye, sub: "20 m²", fill: "#f9f7f2" });
-      if (m.kiler) rooms.push({ x: 26, y: 56, w: 38, h: 86, label: S.kiler, sub: "", fill: "#f2eee6" });
-      if (m.misafir) rooms.push({ x: 140, y: 288, w: 164, h: 40, label: S.misafir, sub: "-3.00 · 32 m²", fill: "#faf6ef" });
+      var upW = 228 + nBeds * 36;
+      var upX = Math.round(238 - upW / 2);
+      var mstW = 92;
+      rooms.push({ x: upX, y: 52, w: mstW, h: 86, label: S.master, sub: preset.master + " m²", fill: "#ffffff" });
+      pushBedrooms(rooms, upX + mstW, 52, upW - mstW, 86, beds, S.bed, nBeds >= 3 ? "grid" : "row");
+
+      var lowW = 216 + nBeds * 24;
+      var lowX = Math.round(252 - lowW / 2);
+      rooms.push({ x: lowX, y: 138, w: Math.round(lowW * 0.65), h: 92, label: S.living, sub: preset.living + " m²" + (m.somine ? " · " + S.somine : ""), fill: "#ffffff" });
+      rooms.push({ x: lowX + Math.round(lowW * 0.65), y: 138, w: lowW - Math.round(lowW * 0.65), h: 92, label: S.kitchen, sub: preset.kitchen + " m²", fill: "#fbf9f5" });
+      rooms.push({ x: lowX, y: 230, w: lowW, h: m.veranda ? 44 : 28, label: S.teras, sub: "-1.50", fill: "#f4efe6", dashed: true });
+      if (m.avlu) rooms.push({ x: upX + upW, y: 52, w: 62, h: 86, label: S.avlu, sub: "32 m²", fill: "#eef2eb", dashed: true });
+      if (m.kis_bahcesi) rooms.push({ x: lowX + lowW, y: 138, w: 56, h: 92, label: S.kis_bahcesi, sub: "18 m²", fill: "#e6f2ef" });
+      if (m.atolye) rooms.push({ x: Math.max(20, lowX - 64), y: 138, w: 64, h: 92, label: S.atolye, sub: "20 m²", fill: "#f9f7f2" });
+      if (m.kiler) rooms.push({ x: Math.max(20, upX - 42), y: 52, w: 42, h: 86, label: S.kiler, sub: "", fill: "#f2eee6" });
+      if (m.misafir) rooms.push({ x: lowX + 36, y: 278, w: 150, h: 38, label: S.misafir, sub: "32 m²", fill: "#faf6ef" });
     } else {
-      rooms.push({ x: 46, y: 74, w: 136, h: 102, label: S.living, sub: (m.somine ? "+ " + S.somine : ""), fill: "#ffffff" });
-      rooms.push({ x: 46, y: 176, w: 136, h: 80, label: S.kitchen, sub: "", fill: "#fbf9f5" });
-      rooms.push({ x: 182, y: 96, w: 94, h: 138, label: S.hall, sub: T.floorsShort[st.floors], fill: "#f7f4ee" });
-      rooms.push({ x: 276, y: 74, w: 138, h: 90, label: S.master, sub: S.bath, fill: "#ffffff" });
-      rooms.push({ x: 276, y: 164, w: 138, h: 92, label: S.bed + " · " + st.rooms, sub: "", fill: "#ffffff" });
-      if (m.avlu) rooms.push({ x: 182, y: 38, w: 94, h: 58, label: S.avlu, sub: "32 m²", fill: "#eef2eb", dashed: true });
-      if (m.veranda) rooms.push({ x: 166, y: 234, w: 126, h: 42, label: S.veranda, sub: "26 m²", fill: "#f4efe6", dashed: true });
-      if (m.misafir) rooms.push({ x: 276, y: 256, w: 138, h: 56, label: S.misafir, sub: "32 m²", fill: "#faf6ef" });
-      if (m.atolye) rooms.push({ x: 46, y: 256, w: 112, h: 56, label: S.atolye, sub: "20 m²", fill: "#f9f7f2" });
-      if (m.kis_bahcesi) rooms.push({ x: 414, y: 90, w: 54, h: 110, label: S.kis_bahcesi, sub: "", fill: "#e6f2ef" });
-      if (m.kiler) rooms.push({ x: 46, y: 34, w: 92, h: 40, label: S.kiler, sub: "14 m²", fill: "#f2eee6" });
+      // Çift Kanatlı Konak: Sol yaşam kanadı + orta sofa + sağ uyuma kanadı (oda sayısına göre büyür ve bölünür)
+      var lW = 114 + nBeds * 6;
+      var hW = 76;
+      var rW = 104 + nBeds * 18;
+      var tot = lW + hW + rW;
+      var kx = Math.round(244 - tot / 2);
+      var kH = 148 + nBeds * 12;
+
+      rooms.push({ x: kx, y: 68, w: lW, h: Math.round(kH * 0.56), label: S.living, sub: preset.living + " m²" + (m.somine ? " · " + S.somine : ""), fill: "#ffffff" });
+      rooms.push({ x: kx, y: 68 + Math.round(kH * 0.56), w: lW, h: kH - Math.round(kH * 0.56), label: S.kitchen, sub: preset.kitchen + " m²", fill: "#fbf9f5" });
+      rooms.push({ x: kx + lW, y: 88, w: hW, h: kH - 40, label: S.hall, sub: T.floorsShort[st.floors], fill: "#f7f4ee" });
+
+      var mstH = Math.round(kH * (nBeds >= 3 ? 0.36 : 0.44));
+      rooms.push({ x: kx + lW + hW, y: 68, w: rW, h: mstH, label: S.master, sub: preset.master + " m²", fill: "#ffffff" });
+      pushBedrooms(rooms, kx + lW + hW, 68 + mstH, rW, kH - mstH, beds, S.bed, nBeds >= 3 ? "grid" : "col");
+
+      if (m.avlu) rooms.push({ x: kx + lW, y: 36, w: hW, h: 52, label: S.avlu, sub: "32 m²", fill: "#eef2eb", dashed: true });
+      if (m.veranda) rooms.push({ x: kx + lW - 12, y: 88 + kH - 40, w: hW + 24, h: 36, label: S.veranda, sub: "26 m²", fill: "#f4efe6", dashed: true });
+      if (m.misafir) rooms.push({ x: kx + lW + hW, y: 68 + kH, w: Math.min(130, rW), h: 46, label: S.misafir, sub: "32 m²", fill: "#faf6ef" });
+      if (m.atolye) rooms.push({ x: kx, y: 68 + kH, w: Math.min(108, lW), h: 46, label: S.atolye, sub: "20 m²", fill: "#f9f7f2" });
+      if (m.kis_bahcesi) rooms.push({ x: kx + tot, y: 84, w: 48, h: 98, label: S.kis_bahcesi, sub: "", fill: "#e6f2ef" });
+      if (m.kiler) rooms.push({ x: kx, y: 32, w: 86, h: 36, label: S.kiler, sub: "14 m²", fill: "#f2eee6" });
     }
 
     var hatchColors = { rammed: "#7c5838", kerpic: "#a65d37", tas: "#5e6266", ahsap: "#754b27", karma: "#2a2621" };
@@ -782,31 +860,44 @@
       }
     }
 
-    var bw = 9.0 * k, cxOff = (9.5 - bw) / 2;
+    var bw = 8.6 * k, cxOff = (9.5 - bw) / 2;
+    var nBedsIso = preset.beds.length; // 1 (2+1) .. 4 (5+1)
     if (st.typo === "avlulu") {
-      drawArchitecturalBox(out, 0.5 + cxOff, 0.6, 0, bw, 3.1, h1, ox, oy, sc, st, { windows: true, winCount: preset.winCount, solarPanels: true });
-      drawArchitecturalBox(out, 0.5 + cxOff, 3.7, 0, 2.8, 4.4 * Math.min(1.12, k), 2.45, ox, oy, sc, st, { windows: true, winCount: 2, noFloors: true });
-      drawArchitecturalBox(out, 0.5 + cxOff + bw - 2.8, 3.7, 0, 2.8, 4.4 * Math.min(1.12, k), 2.45, ox, oy, sc, st, { windows: true, winCount: 2, noFloors: true });
-      var a0 = isoPt(3.4 + cxOff, 3.8, 0.05, ox, oy, sc), a1 = isoPt(0.5 + cxOff + bw - 2.9, 3.8, 0.05, ox, oy, sc);
-      var a2 = isoPt(0.5 + cxOff + bw - 2.9, 8.0, 0.05, ox, oy, sc), a3 = isoPt(3.4 + cxOff, 8.0, 0.05, ox, oy, sc);
+      var sideD = 2.6 + nBedsIso * 0.85; // 2+1: 3.45 -> 5+1: 6.0
+      var sideW = 2.2 + nBedsIso * 0.25;
+      drawArchitecturalBox(out, 0.5 + cxOff, 0.6, 0, bw, 2.8 + nBedsIso * 0.18, h1, ox, oy, sc, st, { windows: true, winCount: preset.winCount, solarPanels: true });
+      drawArchitecturalBox(out, 0.5 + cxOff, 3.4 + nBedsIso * 0.18, 0, sideW, sideD, 2.45, ox, oy, sc, st, { windows: true, winCount: Math.min(4, nBedsIso + 1), noFloors: true });
+      drawArchitecturalBox(out, 0.5 + cxOff + bw - sideW, 3.4 + nBedsIso * 0.18, 0, sideW, sideD, 2.45, ox, oy, sc, st, { windows: true, winCount: Math.min(4, nBedsIso + 1), noFloors: true });
+      var a0 = isoPt(0.5 + cxOff + sideW + 0.1, 3.5 + nBedsIso * 0.18, 0.05, ox, oy, sc), a1 = isoPt(0.5 + cxOff + bw - sideW - 0.1, 3.5 + nBedsIso * 0.18, 0.05, ox, oy, sc);
+      var a2 = isoPt(0.5 + cxOff + bw - sideW - 0.1, 3.4 + nBedsIso * 0.18 + sideD, 0.05, ox, oy, sc), a3 = isoPt(0.5 + cxOff + sideW + 0.1, 3.4 + nBedsIso * 0.18 + sideD, 0.05, ox, oy, sc);
       out.push('<polygon points="' + polyStr([a0, a1, a2, a3]) + '" fill="#d6e2cd" stroke="#6f8068" stroke-width="0.9" stroke-dasharray="3 2"/>');
     } else if (st.typo === "yatay") {
-      drawArchitecturalBox(out, cxOff, 2.2, 0, bw + 1.2, 4.1, h1, ox, oy, sc, st, { windows: true, winCount: preset.winCount + 1, solarPanels: true });
+      var yD = 3.2 + nBedsIso * 0.42; // 2+1: 3.6 -> 5+1: 4.9
+      drawArchitecturalBox(out, cxOff, 2.0, 0, bw + 1.0, yD, h1, ox, oy, sc, st, { windows: true, winCount: preset.winCount + 1, solarPanels: true });
+      if (nBedsIso >= 3) {
+        // 4+1 ve 5+1'de uyuma kanadı L çıkması eklenir
+        drawArchitecturalBox(out, cxOff + bw + 1.0 - 2.6, 2.0 + yD, 0, 2.6, nBedsIso === 4 ? 2.4 : 1.5, 2.4, ox, oy, sc, st, { windows: true, winCount: nBedsIso - 1, noFloors: true });
+      }
       if (m.avlu) {
-        var y0 = isoPt(2.6, -0.6, 0.05, ox, oy, sc), y1 = isoPt(7.8, -0.6, 0.05, ox, oy, sc), y2 = isoPt(7.8, 2.1, 0.05, ox, oy, sc), y3 = isoPt(2.6, 2.1, 0.05, ox, oy, sc);
+        var y0 = isoPt(2.6, -0.6, 0.05, ox, oy, sc), y1 = isoPt(7.8, -0.6, 0.05, ox, oy, sc), y2 = isoPt(7.8, 1.9, 0.05, ox, oy, sc), y3 = isoPt(2.6, 1.9, 0.05, ox, oy, sc);
         out.push('<polygon points="' + polyStr([y0, y1, y2, y3]) + '" fill="#d6e2cd" stroke="#6f8068" stroke-width="0.9" stroke-dasharray="3 2"/>');
       }
     } else if (st.typo === "terasli") {
-      drawArchitecturalBox(out, cxOff - 0.3, 0.4, 0, bw + 0.6, 4.2, 1.0, ox, oy, sc, st, { roof: false, noTexture: true, topFill: "#e4ddd0", leftFill: "#9e9689", rightFill: "#857d71" });
-      drawArchitecturalBox(out, 0.4 + cxOff, 0.7, 1.0, bw - 0.6, 3.5, h1 * 0.88, ox, oy, sc, st, { windows: true, winCount: preset.winCount, solarPanels: true });
-      drawArchitecturalBox(out, 1.4 + cxOff, 4.4, 0, bw - 1.6, 3.4, 2.5, ox, oy, sc, st, { windows: true, winCount: Math.max(2, preset.winCount - 1), noFloors: true });
-      var tr1 = isoPt(1.4 + cxOff, 7.8, 0.25, ox, oy, sc), tr2 = isoPt(1.4 + cxOff + bw - 1.6, 7.8, 0.25, ox, oy, sc);
+      var tD1 = 2.8 + nBedsIso * 0.32;
+      var tD2 = 2.6 + nBedsIso * 0.30;
+      drawArchitecturalBox(out, cxOff - 0.3, 0.4, 0, bw + 0.6, tD1 + 0.6, 1.0, ox, oy, sc, st, { roof: false, noTexture: true, topFill: "#e4ddd0", leftFill: "#9e9689", rightFill: "#857d71" });
+      drawArchitecturalBox(out, 0.4 + cxOff, 0.7, 1.0, bw - 0.6, tD1, h1 * 0.88, ox, oy, sc, st, { windows: true, winCount: preset.winCount, solarPanels: true });
+      drawArchitecturalBox(out, 1.2 + cxOff, 1.0 + tD1, 0, bw - 1.4, tD2, 2.5, ox, oy, sc, st, { windows: true, winCount: Math.max(2, preset.winCount), noFloors: true });
+      var tr1 = isoPt(1.2 + cxOff, 1.0 + tD1 + tD2, 0.25, ox, oy, sc), tr2 = isoPt(1.2 + cxOff + bw - 1.4, 1.0 + tD1 + tD2, 0.25, ox, oy, sc);
       out.push('<line x1="' + tr1[0] + '" y1="' + tr1[1] + '" x2="' + tr2[0] + '" y2="' + tr2[1] + '" stroke="#4a4239" stroke-width="1.2"/>');
     } else {
-      var wingW = 3.8 * Math.min(1.12, k);
-      drawArchitecturalBox(out, 0.2, 1.5, 0, wingW, 5.8, h1, ox, oy, sc, st, { windows: true, winCount: Math.max(2, preset.winCount - 1), solarPanels: true });
-      drawArchitecturalBox(out, 0.2 + wingW, 2.7, 0, 2.6, 3.6, st.floors === 2 ? 3.7 : 2.55, ox, oy, sc, st, { windows: true, winCount: 1 });
-      drawArchitecturalBox(out, 2.8 + wingW, 1.5, 0, wingW, 5.8, h1, ox, oy, sc, st, { windows: true, winCount: Math.max(2, preset.winCount - 1) });
+      var wingW = 2.7 + nBedsIso * 0.55; // 2+1: 3.25 -> 5+1: 4.9
+      var wingD = 4.2 + nBedsIso * 0.65; // 2+1: 4.85 -> 5+1: 6.8
+      var midW = 2.2;
+      var konStartX = (10.0 - (wingW * 2 + midW)) / 2;
+      drawArchitecturalBox(out, konStartX, 1.4, 0, wingW, wingD, h1, ox, oy, sc, st, { windows: true, winCount: Math.max(2, nBedsIso), solarPanels: true });
+      drawArchitecturalBox(out, konStartX + wingW, 2.4, 0, midW, 3.2, st.floors === 2 ? 3.7 : 2.55, ox, oy, sc, st, { windows: true, winCount: 1 });
+      drawArchitecturalBox(out, konStartX + wingW + midW, 1.4, 0, wingW, wingD, h1, ox, oy, sc, st, { windows: true, winCount: Math.max(2, nBedsIso + 1) });
     }
 
     if (st.garden.selsebil) {
@@ -906,6 +997,38 @@
 
     var lang = root.getAttribute("data-lang") || "tr";
     var T = I18N[lang] || I18N.tr;
+
+    // Sayfaya özel mobil açılır-kapanır üst menü + aşağı kaydırınca otomatik kapanma
+    (function initMobileCollapsibleHeader() {
+      var header = document.querySelector(".site-header");
+      var topRow = header && header.querySelector(".header-top");
+      if (!header || !topRow || topRow.querySelector(".studio-mob-menu-btn")) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "studio-mob-menu-btn";
+      var openLbl = lang === "en" ? "Menu ☰" : (lang === "ar" ? "القائمة ☰" : "Menü ☰");
+      var closeLbl = lang === "en" ? "Close ✕" : (lang === "ar" ? "إغلاق ✕" : "Kapat ✕");
+      btn.textContent = openLbl;
+      btn.setAttribute("aria-expanded", "false");
+      topRow.appendChild(btn);
+
+      function setOpen(val) {
+        header.classList.toggle("menu-open", val);
+        btn.textContent = val ? closeLbl : openLbl;
+        btn.setAttribute("aria-expanded", val ? "true" : "false");
+      }
+      btn.addEventListener("click", function () {
+        setOpen(!header.classList.contains("menu-open"));
+      });
+      var lastY = window.scrollY || 0;
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY || 0;
+        if (y > 45 && y > lastY && header.classList.contains("menu-open")) {
+          setOpen(false);
+        }
+        lastY = y;
+      }, { passive: true });
+    })();
 
     var state = {
       step: 1, typo: "avlulu", roof: "kirma", style: "sentez", material: "karma",

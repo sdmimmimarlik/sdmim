@@ -3,6 +3,14 @@
  * Sürekli görünür canlı izometrik/plan sahnesi + mobil yapışkan (sticky split) görünüm + A4 yazdırılabilir ihtiyaç föyü
  */
 
+:root {
+  color-scheme: light only;
+}
+html, body {
+  background-color: #ffffff;
+  color: #1f1f1f;
+}
+
 .studio-shell {
   max-width: 1220px;
   margin: 0 auto;
@@ -392,8 +400,9 @@ html[dir="rtl"] .typo-btn { text-align: right; }
 }
 .view-btn.active { background: #1f1f1f; color: #ffffff; }
 
-/* Mobil Büyüt/Küçült Butonu (masaüstünde gizli) */
-.mobile-stage-toggle {
+/* Mobil Büyüt/Küçült & Menü Butonu (masaüstünde gizli) */
+.mobile-stage-toggle,
+.studio-mob-menu-btn {
   display: none;
   border: 1px solid #cfc8bc;
   background: #ffffff;
@@ -684,6 +693,63 @@ html[dir="rtl"] .typo-btn { text-align: right; }
 /* MOBİL YAPIŞKAN ÜST SAHNE (STICKY SPLIT-SCREEN)            */
 /* ========================================================= */
 @media (max-width: 960px) {
+  body { padding-top: 0 !important; }
+  /* Bu sayfaya özel kompakt açılır-kapanır mobil üst menü (aşağı kaydırınca gizlenir, maket top:0'da sabit kalır) */
+  .site-header {
+    position: static !important;
+    padding: 8px 14px !important;
+    border-bottom: 1px solid #e4dfd5;
+    background: #ffffff;
+  }
+  .site-header .header-top {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 !important;
+    gap: 10px !important;
+  }
+  .site-header .logo-brand {
+    font-size: 20px !important;
+    letter-spacing: 0.18em !important;
+    margin: 0 !important;
+  }
+  .site-header .header-meta,
+  .site-header .header-nav {
+    display: none !important;
+  }
+  .site-header.menu-open .header-meta {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 0 6px;
+    border-top: 1px solid #eeeae2;
+    margin-top: 8px;
+  }
+  .site-header.menu-open .header-nav {
+    display: block !important;
+    padding: 6px 0 4px;
+  }
+  .studio-mob-menu-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid #cfc8bc;
+    border-radius: 6px;
+    background: #faf8f4;
+    color: #1f1f1f;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .site-header.menu-open .studio-mob-menu-btn {
+    background: #1f1f1f;
+    border-color: #1f1f1f;
+    color: #ffffff;
+  }
   .studio-shell { padding: 12px 12px 54px; }
   .studio-hero { padding: 18px 16px 16px; margin-bottom: 14px; }
   .studio-stepper { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
