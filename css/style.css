@@ -2118,3 +2118,341 @@ img,
     padding: 11px 14px !important;
   }
 }
+
+/* =========================================================
+   SDMIM SİTE GENELİ MOBİL ÜST ŞERİT & AÇILIR ÇEKMECE MENÜ
+   ========================================================= */
+.sdmim-mob-menu-btn,
+.sdmim-mob-backdrop,
+.sdmim-mob-drawer {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  header.site-header.sdmim-mob-ready {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e8e3db;
+    transition: transform 0.24s ease, box-shadow 0.24s ease;
+    will-change: transform;
+  }
+  header.site-header.sdmim-mob-ready.is-hidden {
+    transform: translateY(-100%);
+    box-shadow: none;
+  }
+  header.site-header.sdmim-mob-ready .header-inner {
+    padding: 8px 14px !important;
+  }
+  header.site-header.sdmim-mob-ready .header-top {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    padding: 8px 14px !important;
+    margin: 0 auto !important;
+    text-align: left !important;
+  }
+  header.site-header.sdmim-mob-ready .header-inner .header-top {
+    padding: 0 !important;
+  }
+  [dir="rtl"] header.site-header.sdmim-mob-ready .header-top {
+    text-align: right !important;
+  }
+  header.site-header.sdmim-mob-ready .logo-brand {
+    font-size: 22px !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    flex-shrink: 0;
+  }
+  header.site-header.sdmim-mob-ready .brand-block {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  header.site-header.sdmim-mob-ready .brand-mark {
+    font-size: 21px !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1 !important;
+  }
+  header.site-header.sdmim-mob-ready .brand-sub {
+    font-size: 8.5px !important;
+    letter-spacing: 0.06em !important;
+    margin-top: 3px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  header.site-header.sdmim-mob-ready .header-meta {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    flex-shrink: 0;
+  }
+  header.site-header.sdmim-mob-ready .social-strip,
+  header.site-header.sdmim-mob-ready .header-zisofa,
+  header.site-header.sdmim-mob-ready .zisofa-badge,
+  header.site-header.sdmim-mob-ready .header-nav {
+    display: none !important;
+  }
+  header.site-header.sdmim-mob-ready .lang-selector,
+  header.site-header.sdmim-mob-ready .lang-pill {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 7px !important;
+    font-size: 11px !important;
+    line-height: 1.1;
+    border: 1px solid #d7d0c5;
+    border-radius: 5px;
+    background: #ffffff;
+    white-space: nowrap;
+  }
+  .sdmim-mob-menu-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border: 1px solid #cfc8bc;
+    border-radius: 6px;
+    background: #faf8f4;
+    color: #1a1917;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.1;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .sdmim-mob-menu-btn:active,
+  .sdmim-mob-menu-btn[aria-expanded="true"] {
+    background: #1a1917;
+    border-color: #1a1917;
+    color: #ffffff;
+  }
+  @media (max-width: 360px) {
+    header.site-header.sdmim-mob-ready .brand-sub {
+      display: none !important;
+    }
+    .sdmim-mob-menu-btn {
+      padding: 6px 9px;
+      font-size: 12px;
+    }
+  }
+
+  /* Karartma Perdesi (Backdrop) */
+  .sdmim-mob-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    background: rgba(20, 18, 15, 0.42);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.24s ease, visibility 0.24s ease;
+  }
+  .sdmim-mob-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Yan Çekmece (Drawer) */
+  .sdmim-mob-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 85vw);
+    z-index: 99995;
+    background: #ffffff;
+    color: #1a1917;
+    box-shadow: -10px 0 32px rgba(20, 18, 15, 0.18);
+    transform: translateX(104%);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+  }
+  [dir="rtl"] .sdmim-mob-drawer {
+    right: auto;
+    left: 0;
+    box-shadow: 10px 0 32px rgba(20, 18, 15, 0.18);
+    transform: translateX(-104%);
+  }
+  .sdmim-mob-drawer.is-open {
+    transform: translateX(0);
+  }
+
+  .sdmim-mob-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid #ece7df;
+    background: #faf8f4;
+    flex-shrink: 0;
+  }
+  .sdmim-mob-drawer-brand {
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: #1a1917;
+  }
+  .sdmim-mob-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #d8d1c6;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1a1917;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .sdmim-mob-drawer-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 16px 18px;
+  }
+  .sdmim-mob-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sdmim-mob-nav-item {
+    border-bottom: 1px solid #f1ede6;
+  }
+  .sdmim-mob-nav-item:last-child {
+    border-bottom: none;
+  }
+  .sdmim-mob-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 4px;
+    font-size: 14.5px;
+    font-weight: 400;
+    color: #24211e;
+    text-decoration: none;
+  }
+  .sdmim-mob-nav-link.active {
+    color: var(--color-terracotta, #B84A27);
+    font-weight: 600;
+  }
+  .sdmim-mob-nav-group-title {
+    display: block;
+    padding: 12px 4px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #82796e;
+    text-decoration: none;
+  }
+  [dir="rtl"] .sdmim-mob-nav-group-title {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 12.5px;
+  }
+  .sdmim-mob-sublist {
+    list-style: none;
+    margin: 0 0 10px 8px;
+    padding: 0 0 0 12px;
+    border-left: 2px solid #e6dfd4;
+  }
+  [dir="rtl"] .sdmim-mob-sublist {
+    margin: 0 8px 10px 0;
+    padding: 0 12px 0 0;
+    border-left: none;
+    border-right: 2px solid #e6dfd4;
+  }
+  .sdmim-mob-sublist li a {
+    display: block;
+    padding: 8px 4px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1f1d1a;
+    text-decoration: none;
+    line-height: 1.35;
+  }
+  .sdmim-mob-sublist li a.active {
+    color: var(--color-terracotta, #B84A27);
+  }
+  .sdmim-mob-sub-desc {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #776f65;
+    margin-top: 2px;
+  }
+
+  .sdmim-mob-drawer-foot {
+    padding: 14px 18px 18px;
+    border-top: 1px solid #ece7df;
+    background: #faf8f4;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .sdmim-mob-drawer-zisofa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 14px;
+    border: 1px solid #d5cec2;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1a1917;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+  }
+  .sdmim-mob-drawer-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .sdmim-mob-drawer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e6e0d6;
+  }
+  .sdmim-mob-drawer-social img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    opacity: 0.8;
+  }
+  body.sdmim-mob-drawer-open {
+    overflow: hidden;
+  }
+}

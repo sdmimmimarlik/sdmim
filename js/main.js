@@ -442,6 +442,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     dropdowns.forEach((dd) => {
+      if (dd.dataset.sdmimDdBound === '1') return;
+      dd.dataset.sdmimDdBound = '1';
       const trigger = dd.querySelector(':scope > a');
       const menu = dd.querySelector(':scope > .nav-dropdown-menu');
       if (!trigger || !menu) return;
@@ -473,5 +475,190 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeAll(null);
     });
+  })();
+
+  // Site Geneli Mobil Üst Şerit + Kaydırınca Gizlenen Bar + Açılır Çekmece Menü (TR / EN / AR)
+  (() => {
+    const header = document.querySelector('header.site-header');
+    if (!header || header.classList.contains('sdmim-mob-ready')) return;
+    const headerMeta = header.querySelector('.header-meta');
+    const navLinksEl = header.querySelector('.header-nav .nav-links');
+    if (!headerMeta || !navLinksEl) return;
+
+    const htmlLang = (document.documentElement.lang || '').toLowerCase();
+    const pathname = (window.location.pathname || '').toLowerCase();
+    const isAr = htmlLang.startsWith('ar') || document.documentElement.dir === 'rtl' || pathname.includes('/ar-') || pathname.endsWith('/ar.html') || pathname.includes('/projeler-ar/');
+    const isEn = !isAr && (htmlLang.startsWith('en') || pathname.endsWith('/en.html') || pathname.includes('/projeler-en/'));
+    const ui = isAr
+      ? { menu: 'القائمة ☰', close: 'إغلاق', navAria: 'القائمة الرئيسية', zisofa: 'ZISOFA ↗' }
+      : (isEn
+        ? { menu: 'Menu ☰', close: 'Close', navAria: 'Main Navigation', zisofa: 'ZISOFA ↗' }
+        : { menu: 'Menü ☰', close: 'Kapat', navAria: 'Ana Menü', zisofa: 'ZISOFA ↗' });
+
+    // 1) Üst şeride Menü ☰ düğmesini ekle
+    const menuBtn = document.createElement('button');
+    menuBtn.type = 'button';
+    menuBtn.className = 'sdmim-mob-menu-btn';
+    menuBtn.textContent = ui.menu;
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-controls', 'sdmimMobDrawer');
+    headerMeta.appendChild(menuBtn);
+
+    // 2) Karartma perdesi ve yan çekmeceyi oluştur
+    const backdrop = document.createElement('div');
+    backdrop.className = 'sdmim-mob-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+
+    const drawer = document.createElement('aside');
+    drawer.id = 'sdmimMobDrawer';
+    drawer.className = 'sdmim-mob-drawer';
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.setAttribute('aria-label', ui.navAria);
+    drawer.setAttribute('aria-hidden', 'true');
+
+    const head = document.createElement('div');
+    head.className = 'sdmim-mob-drawer-head';
+    head.innerHTML = `<span class="sdmim-mob-drawer-brand">SDMIM</span><button type="button" class="sdmim-mob-drawer-close" aria-label="${ui.close}">&times;</button>`;
+
+    const body = document.createElement('div');
+    body.className = 'sdmim-mob-drawer-body';
+    const list = document.createElement('ul');
+    list.className = 'sdmim-mob-nav-list';
+
+    Array.from(navLinksEl.children).forEach((li) => {
+      if (li.tagName !== 'LI') return;
+      const item = document.createElement('li');
+      item.className = 'sdmim-mob-nav-item';
+
+      const subMenu = li.querySelector(':scope > .nav-dropdown-menu');
+      const mainLink = li.querySelector(':scope > a');
+
+      if (subMenu && mainLink) {
+        // Alt menülü başlık: üst başlık + tek dokunuşluk açık ve girintili alt öğeler
+        const groupTitle = document.createElement('a');
+        groupTitle.className = 'sdmim-mob-nav-group-title';
+        groupTitle.href = mainLink.getAttribute('href') || '#';
+        groupTitle.textContent = mainLink.textContent.trim();
+        item.appendChild(groupTitle);
+
+        const subUl = document.createElement('ul');
+        subUl.className = 'sdmim-mob-sublist';
+        Array.from(subMenu.querySelectorAll('li > a')).forEach((subA) => {
+          const subLi = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = subA.getAttribute('href') || '#';
+          if (subA.classList.contains('active')) a.classList.add('active');
+          const subSpan = subA.querySelector('.nav-dropdown-sub');
+          const descText = subSpan ? subSpan.textContent.trim() : '';
+          const titleClone = subA.cloneNode(true);
+          const cloneSub = titleClone.querySelector('.nav-dropdown-sub');
+          if (cloneSub) cloneSub.remove();
+          const titleText = titleClone.textContent.trim();
+          a.textContent = titleText;
+          if (descText) {
+            const desc = document.createElement('span');
+            desc.className = 'sdmim-mob-sub-desc';
+            desc.textContent = descText;
+            a.appendChild(desc);
+          }
+          subLi.appendChild(a);
+          subUl.appendChild(subLi);
+        });
+        item.appendChild(subUl);
+      } else if (mainLink) {
+        const a = document.createElement('a');
+        a.className = 'sdmim-mob-nav-link';
+        if (mainLink.classList.contains('active')) a.classList.add('active');
+        a.href = mainLink.getAttribute('href') || '#';
+        a.textContent = mainLink.textContent.trim();
+        item.appendChild(a);
+      }
+      list.appendChild(item);
+    });
+    body.appendChild(list);
+
+    // 3) Alt bölüm: ZISOFA ve Sosyal Medya ikonları
+    const foot = document.createElement('div');
+    foot.className = 'sdmim-mob-drawer-foot';
+
+    const origZisofa = header.querySelector('.zisofa-badge, .header-zisofa');
+    if (origZisofa) {
+      const zLink = document.createElement('a');
+      zLink.className = 'sdmim-mob-drawer-zisofa';
+      zLink.href = origZisofa.getAttribute('href') || 'https://www.zisofa.com/';
+      zLink.target = '_blank';
+      zLink.rel = 'noopener noreferrer';
+      zLink.textContent = ui.zisofa;
+      foot.appendChild(zLink);
+    }
+
+    const origSocial = header.querySelector('.social-strip');
+    if (origSocial) {
+      const sWrap = document.createElement('div');
+      sWrap.className = 'sdmim-mob-drawer-social';
+      Array.from(origSocial.querySelectorAll('a')).forEach((sa) => {
+        sWrap.appendChild(sa.cloneNode(true));
+      });
+      foot.appendChild(sWrap);
+    }
+
+    drawer.appendChild(head);
+    drawer.appendChild(body);
+    drawer.appendChild(foot);
+    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
+    header.classList.add('sdmim-mob-ready');
+
+    const closeBtn = head.querySelector('.sdmim-mob-drawer-close');
+    let isOpen = false;
+
+    const setDrawer = (open) => {
+      isOpen = !!open;
+      drawer.classList.toggle('is-open', isOpen);
+      backdrop.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('sdmim-mob-drawer-open', isOpen);
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      backdrop.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      if (isOpen) header.classList.remove('is-hidden');
+    };
+
+    menuBtn.addEventListener('click', () => setDrawer(!isOpen));
+    if (closeBtn) closeBtn.addEventListener('click', () => setDrawer(false));
+    backdrop.addEventListener('click', () => setDrawer(false));
+    drawer.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setDrawer(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) setDrawer(false);
+    });
+
+    // 4) Aşağı kaydırınca üst barı zarifçe gizle, yukarı çıkınca geri getir (Headroom)
+    const isStudioPage = !!document.getElementById('sdmimHomeStudio');
+    if (!isStudioPage) {
+      let lastY = window.scrollY || 0;
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          const y = window.scrollY || 0;
+          if (window.innerWidth <= 960 && !isOpen) {
+            if (y <= 24) {
+              header.classList.remove('is-hidden');
+            } else if (y > 64 && y - lastY > 6) {
+              header.classList.add('is-hidden');
+            } else if (lastY - y > 6) {
+              header.classList.remove('is-hidden');
+            }
+          } else {
+            header.classList.remove('is-hidden');
+          }
+          lastY = y;
+          ticking = false;
+        });
+      }, { passive: true });
+    }
   })();
 });

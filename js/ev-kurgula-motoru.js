@@ -998,38 +998,6 @@
     var lang = root.getAttribute("data-lang") || "tr";
     var T = I18N[lang] || I18N.tr;
 
-    // Sayfaya özel mobil açılır-kapanır üst menü + aşağı kaydırınca otomatik kapanma
-    (function initMobileCollapsibleHeader() {
-      var header = document.querySelector(".site-header");
-      var topRow = header && header.querySelector(".header-top");
-      if (!header || !topRow || topRow.querySelector(".studio-mob-menu-btn")) return;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "studio-mob-menu-btn";
-      var openLbl = lang === "en" ? "Menu ☰" : (lang === "ar" ? "القائمة ☰" : "Menü ☰");
-      var closeLbl = lang === "en" ? "Close ✕" : (lang === "ar" ? "إغلاق ✕" : "Kapat ✕");
-      btn.textContent = openLbl;
-      btn.setAttribute("aria-expanded", "false");
-      topRow.appendChild(btn);
-
-      function setOpen(val) {
-        header.classList.toggle("menu-open", val);
-        btn.textContent = val ? closeLbl : openLbl;
-        btn.setAttribute("aria-expanded", val ? "true" : "false");
-      }
-      btn.addEventListener("click", function () {
-        setOpen(!header.classList.contains("menu-open"));
-      });
-      var lastY = window.scrollY || 0;
-      window.addEventListener("scroll", function () {
-        var y = window.scrollY || 0;
-        if (y > 45 && y > lastY && header.classList.contains("menu-open")) {
-          setOpen(false);
-        }
-        lastY = y;
-      }, { passive: true });
-    })();
-
     var state = {
       step: 1, typo: "avlulu", roof: "kirma", style: "sentez", material: "karma",
       climate: "akdeniz_ege", terrain: "duz", household: "3_4", rooms: "3+1",
