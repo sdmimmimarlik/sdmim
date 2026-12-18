@@ -18,6 +18,13 @@
 
   var HOUSEHOLD_TO_ROOMS = { "1_2": "2+1", "3_4": "3+1", "5_6": "4+1", "7_plus": "5+1" };
 
+  function areaToRooms(sqm) {
+    if (sqm < 105) return "2+1";
+    if (sqm <= 155) return "3+1";
+    if (sqm <= 215) return "4+1";
+    return "5+1";
+  }
+
   var MODULE_DEFS = [
     { id: "avlu", closedSqm: 0, semiSqm: 32 },
     { id: "veranda", closedSqm: 0, semiSqm: 26 },
@@ -254,31 +261,76 @@
   function computeProgram(st, T) {
     var base = ROOM_PRESETS[st.rooms] || ROOM_PRESETS["3+1"];
     var rows = [];
-    rows.push({ name: T.rooms.living, kind: "closed", sqm: base.living });
-    rows.push({ name: T.rooms.kitchen, kind: "closed", sqm: base.kitchen });
-    rows.push({ name: T.rooms.master, kind: "closed", sqm: base.master });
-    base.beds.forEach(function (b, i) { rows.push({ name: T.rooms.bed + " " + (i + 1), kind: "closed", sqm: b }); });
-    rows.push({ name: T.rooms.bath + " (" + base.baths + ")", kind: "closed", sqm: base.bathSqm });
-    rows.push({ name: T.rooms.hall, kind: "closed", sqm: base.hall + (st.floors === 2 ? 12 : 0) });
+    rows.push({ key: "living", name: T.rooms.living, kind: "closed", sqm: base.living });
+    rows.push({ key: "kitchen", name: T.rooms.kitchen, kind: "closed", sqm: base.kitchen });
+    rows.push({ key: "master", name: T.rooms.master, kind: "closed", sqm: base.master });
+    base.beds.forEach(function (b, i) { rows.push({ key: "bed_" + i, name: T.rooms.bed + " " + (i + 1), kind: "closed", sqm: b }); });
+    rows.push({ key: "bath", name: T.rooms.bath + " (" + base.baths + ")", kind: "closed", sqm: base.bathSqm });
+    rows.push({ key: "hall", name: T.rooms.hall, kind: "closed", sqm: base.hall + (st.floors === 2 ? 12 : 0) });
 
     var closedTotal = 0, semiTotal = 0;
     rows.forEach(function (r) { closedTotal += r.sqm; });
 
     MODULE_DEFS.forEach(function (m) {
       if (!st.modules[m.id]) return;
-      if (m.closedSqm > 0) { rows.push({ name: T.rooms[m.id], kind: "closed", sqm: m.closedSqm }); closedTotal += m.closedSqm; }
-      if (m.semiSqm > 0) { rows.push({ name: T.rooms[m.id], kind: "semi", sqm: m.semiSqm }); semiTotal += m.semiSqm; }
+      if (m.closedSqm > 0) { rows.push({ key: m.id, name: T.rooms[m.id], kind: "closed", sqm: m.closedSqm }); closedTotal += m.closedSqm; }
+      if (m.semiSqm > 0) { rows.push({ key: m.id, name: T.rooms[m.id], kind: "semi", sqm: m.semiSqm }); semiTotal += m.semiSqm; }
     });
 
-    return { rows: rows, closedNet: Math.round(closedTotal), grossBuilt: Math.round(closedTotal * 1.15), semiOpen: Math.round(semiTotal) };
+    if (st.areaManuallyPicked && st.targetArea >= 40 && closedTotal > 0) {
+      var target = Math.round(st.targetArea);
+      var ratio = target / closedTotal;
+      var scaledSum = 0;
+      var firstClosed = null;
+      rows.forEach(function (r) {
+        if (r.kind !== "closed") return;
+        if (!firstClosed) firstClosed = r;
+        r.sqm = Math.max(4, Math.round(r.sqm * ratio));
+        scaledSum += r.sqm;
+      });
+      if (firstClosed && scaledSum !== target) {
+        firstClosed.sqm = Math.max(12, firstClosed.sqm + (target - scaledSum));
+      }
+      closedTotal = target;
+    }
+
+    var spLiving = base.living, spKitchen = base.kitchen, spMaster = base.master, spBeds = base.beds.slice();
+    rows.forEach(function (r) {
+      if (r.key === "living") spLiving = r.sqm;
+      else if (r.key === "kitchen") spKitchen = r.sqm;
+      else if (r.key === "master") spMaster = r.sqm;
+      else if (r.key && r.key.indexOf("bed_") === 0) spBeds[Number(r.key.slice(4))] = r.sqm;
+    });
+
+    return {
+      rows: rows,
+      closedNet: Math.round(closedTotal),
+      grossBuilt: Math.round(closedTotal * 1.15),
+      semiOpen: Math.round(semiTotal),
+      scaledPreset: { living: spLiving, kitchen: spKitchen, master: spMaster, beds: spBeds, scale: base.scale, winCount: base.winCount }
+    };
   }
 
   function buildCostUrl(st, prog, T) {
     var siteKey = st.terrain === "dik_yamac" ? "zorlu" : (st.terrain === "hafif_egim" ? "egimli" : "duz");
+    var mods = [];
+    MODULE_DEFS.forEach(function (md) { if (st.modules[md.id]) mods.push(T.rooms[md.id].split(" (")[0]); });
     var extras = [];
     SYSTEM_IDS.forEach(function (id) { if (st.systems[id]) extras.push(T.systems[id]); });
     GARDEN_IDS.forEach(function (id) { if (st.garden[id]) extras.push(T.garden[id]); });
-    var summaryNote = T.typos[st.typo].name + " / " + T.styles[st.style] + " / " + T.materials[st.material] + " / " + T.roofs[st.roof] + " / " + T.households[st.household] + " (" + st.rooms + ")";
+
+    var parts = [
+      T.typos[st.typo].name,
+      T.styles[st.style],
+      T.materials[st.material],
+      T.roofs[st.roof],
+      T.climates[st.climate],
+      T.households[st.household] + " (" + st.rooms + ", " + T.orientations[st.orientation] + ")",
+      T.rhythms[st.rhythm]
+    ];
+    var summaryNote = parts.join(" / ");
+    if (prog.semiOpen > 0) summaryNote += " | " + T.semiWord + ": " + prog.semiOpen + " m²";
+    if (mods.length) summaryNote += " | " + mods.join(", ");
     if (extras.length) summaryNote += " | " + extras.join(", ");
     if (st.note && st.note.trim()) summaryNote += " — " + st.note.trim();
 
@@ -299,13 +351,15 @@
     var mods = MODULE_DEFS.filter(function (m) { return st.modules[m.id]; }).map(function (m) { return m.id; }).join(",");
     var syss = SYSTEM_IDS.filter(function (id) { return st.systems[id]; }).join(",");
     var gars = GARDEN_IDS.filter(function (id) { return st.garden[id]; }).join(",");
-    return base + "?" + [
+    var q = [
       "t=" + encodeURIComponent(st.typo), "c=" + encodeURIComponent(st.roof), "u=" + encodeURIComponent(st.style),
       "m=" + encodeURIComponent(st.material), "i=" + encodeURIComponent(st.climate), "a=" + encodeURIComponent(st.terrain),
       "f=" + encodeURIComponent(st.household), "o=" + encodeURIComponent(st.rooms), "k=" + encodeURIComponent(st.floors),
       "y=" + encodeURIComponent(st.orientation), "r=" + encodeURIComponent(st.rhythm), "l=" + encodeURIComponent(st.level),
       "md=" + encodeURIComponent(mods), "sy=" + encodeURIComponent(syss), "gr=" + encodeURIComponent(gars)
-    ].join("&");
+    ];
+    if (st.areaManuallyPicked && st.targetArea) q.push("al=" + encodeURIComponent(st.targetArea));
+    return base + "?" + q.join("&");
   }
 
   function matchProjects(st) {
@@ -354,7 +408,7 @@
   function renderPlanSVG(st, prog, T) {
     var S = T.svgShort;
     var m = st.modules;
-    var preset = ROOM_PRESETS[st.rooms] || ROOM_PRESETS["3+1"];
+    var preset = prog.scaledPreset || ROOM_PRESETS[st.rooms] || ROOM_PRESETS["3+1"];
     var beds = preset.beds;
     var nBeds = beds.length; // 1 (2+1), 2 (3+1), 3 (4+1), 4 (5+1)
     var rooms = [];
@@ -797,7 +851,9 @@
     var out = [];
     var ox = 250, oy = 116, sc = 12.2;
     var preset = ROOM_PRESETS[st.rooms] || ROOM_PRESETS["3+1"];
-    var k = preset.scale, h1 = st.floors === 2 ? 4.35 : 2.55, m = st.modules;
+    var areaFactor = (st.areaManuallyPicked && st.targetArea) ? Math.max(0.74, Math.min(1.26, Math.sqrt(st.targetArea / 145))) : preset.scale;
+    var k = st.areaManuallyPicked ? (preset.scale * 0.45 + areaFactor * 0.55) : preset.scale;
+    var h1 = st.floors === 2 ? 4.35 : 2.55, m = st.modules;
 
     out.push('<svg viewBox="0 0 500 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric">');
     var sunPosMap = { S: [250, 30], SE: [380, 34], SW: [120, 34], E: [445, 56], W: [55, 56] };
@@ -1001,7 +1057,8 @@
     var state = {
       step: 1, typo: "avlulu", roof: "kirma", style: "sentez", material: "karma",
       climate: "akdeniz_ege", terrain: "duz", household: "3_4", rooms: "3+1",
-      roomsManuallyPicked: false, floors: 1, orientation: "S", rhythm: "daimi",
+      roomsManuallyPicked: false, targetArea: null, areaManuallyPicked: false,
+      floors: 1, orientation: "S", rhythm: "daimi",
       level: "sdmim", viewMode: "iso", note: "", mobileStageMode: "compact",
       modules: { avlu: true, veranda: true, somine: true, kis_bahcesi: false, atolye: false, kiler: false, misafir: false },
       systems: { ges: false, isi_pompasi: false, sarnic: false },
@@ -1019,6 +1076,8 @@
         if (sp.get("a") && T.terrains[sp.get("a")]) state.terrain = sp.get("a");
         if (sp.get("f") && T.households[sp.get("f")]) state.household = sp.get("f");
         if (sp.get("o") && ROOM_PRESETS[sp.get("o")]) { state.rooms = sp.get("o"); state.roomsManuallyPicked = true; }
+        var qAl = Number(sp.get("al"));
+        if (qAl >= 40 && qAl <= 1000) { state.targetArea = Math.round(qAl); state.areaManuallyPicked = true; }
         if (sp.get("k") === "1" || sp.get("k") === "2") state.floors = Number(sp.get("k"));
         if (sp.get("y") && T.orientations[sp.get("y")]) state.orientation = sp.get("y");
         if (sp.get("r") && T.rhythms[sp.get("r")]) state.rhythm = sp.get("r");
@@ -1111,6 +1170,16 @@
       setTxt("stageGrossSqm", prog.grossBuilt + " m²");
       setTxt("stageSemiSqm", prog.semiOpen + " m²");
       setTxt("mobileNetSummary", prog.closedNet + " m² " + T.netWord + " · " + prog.grossBuilt + " m² " + T.grossWord);
+
+      var areaBadgeEl = document.getElementById("studioAreaBadge");
+      if (areaBadgeEl) areaBadgeEl.textContent = prog.closedNet + " m² " + T.netWord;
+      var areaRangeEl = document.getElementById("studioAreaRange");
+      if (areaRangeEl) areaRangeEl.value = Math.min(500, Math.max(50, prog.closedNet));
+      var areaInputEl = document.getElementById("studioAreaInput");
+      if (areaInputEl && document.activeElement !== areaInputEl) areaInputEl.value = prog.closedNet;
+      root.querySelectorAll("[data-area-preset]").forEach(function (b) {
+        b.classList.toggle("active", Number(b.getAttribute("data-area-preset")) === prog.closedNet);
+      });
 
       ["stageToCostLink", "mobileToCostLink", "briefToCostLink"].forEach(function (id) {
         var el = document.getElementById(id); if (el) el.setAttribute("href", costUrl);
@@ -1223,6 +1292,24 @@
     root.querySelectorAll("[data-module]").forEach(function (el) { el.addEventListener("click", function () { var mk = el.getAttribute("data-module"); state.modules[mk] = !state.modules[mk]; renderAll(); showToast((state.modules[mk] ? "+ " : "− ") + T.rooms[mk].split(" (")[0]); }); });
     root.querySelectorAll("[data-system]").forEach(function (el) { el.addEventListener("click", function () { var sk = el.getAttribute("data-system"); state.systems[sk] = !state.systems[sk]; renderAll(); showToast((state.systems[sk] ? "+ " : "− ") + T.systems[sk]); }); });
     root.querySelectorAll("[data-garden]").forEach(function (el) { el.addEventListener("click", function () { var gk = el.getAttribute("data-garden"); state.garden[gk] = !state.garden[gk]; renderAll(); showToast((state.garden[gk] ? "+ " : "− ") + T.garden[gk].split(" (")[0]); }); });
+
+    function setTargetArea(val, showToastFlag) {
+      var n = Math.max(40, Math.min(1000, Math.round(Number(val) || 145)));
+      state.targetArea = n;
+      state.areaManuallyPicked = true;
+      if (!state.roomsManuallyPicked) state.rooms = areaToRooms(n);
+      renderAll();
+      if (showToastFlag) showToast(n + " m² " + T.netWord);
+    }
+    root.querySelectorAll("[data-area-preset]").forEach(function (b) {
+      b.addEventListener("click", function () { setTargetArea(b.getAttribute("data-area-preset"), true); });
+    });
+    var stAreaRange = document.getElementById("studioAreaRange");
+    if (stAreaRange) stAreaRange.addEventListener("input", function () { setTargetArea(this.value, false); });
+    var stAreaInput = document.getElementById("studioAreaInput");
+    if (stAreaInput) {
+      stAreaInput.addEventListener("change", function () { setTargetArea(this.value, true); });
+    }
 
     var stageShareBtn = document.getElementById("stageShareBtn");
     if (stageShareBtn) stageShareBtn.addEventListener("click", function () { copyShareLink(stageShareBtn); });

@@ -181,6 +181,55 @@ html[dir="rtl"] .studio-step-btn { text-align: right; }
   color: #787166;
 }
 
+/* Hedef Net Alan (m²) Kontrolü */
+.studio-area-presets {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.studio-area-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.studio-area-range {
+  flex: 1;
+  accent-color: var(--color-terracotta, #de5021);
+  cursor: pointer;
+  height: 6px;
+}
+.studio-area-num-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: #faf8f4;
+  border: 1px solid #d4cdc0;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2b2926;
+}
+.studio-area-num {
+  width: 58px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1c1b19;
+  text-align: right;
+  outline: none;
+}
+html[dir="rtl"] .studio-area-num { text-align: left; }
+.studio-area-hint {
+  font-size: 0.74rem;
+  line-height: 1.44;
+  color: #6b645a;
+}
+
 /* Seçim Butonları */
 .choice-grid {
   display: grid;

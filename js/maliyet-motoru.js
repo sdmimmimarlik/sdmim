@@ -838,6 +838,9 @@
       if (dualMode) {
         summaryParts.push("Esas Kur: " + rateShortInfo);
       }
+      if (state.prefNote && state.prefNote.trim()) {
+        summaryParts.push(T.waPref + ": " + state.prefNote.trim());
+      }
       if (state.referralSource) {
         summaryParts.push((lang === "en" ? "Referral Source: " : (lang === "ar" ? "مصدر الزيارة: " : "Geliş Kaynağı: ")) + state.referralSource);
       }
@@ -1342,6 +1345,7 @@
           state.area = Math.round(qAlan);
           if (areaRange) areaRange.value = Math.min(500, Math.max(50, state.area));
           if (areaInput) areaInput.value = state.area;
+          if (areaPill) areaPill.textContent = state.area + " m²";
         }
         var qKat = Number(sp.get("kat"));
         if (qKat === 1 || qKat === 2) {

@@ -22,8 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://sdmim.com/images/sdmim-share-logo.jpg">
 
-  <link rel="stylesheet" href="css/style.css?v=20261218b">
-  <link rel="stylesheet" href="css/ev-kurgula.css?v=20261218b">
+  <link rel="stylesheet" href="css/style.css?v=20261218c">
+  <link rel="stylesheet" href="css/ev-kurgula.css?v=20261218c">
   <style>
     .studio-email-card { margin-top: 22px; padding: 20px 20px 18px; background: #faf8f4; border: 1px solid #e2dcd1; border-radius: 9px; }
     .studio-email-card h3 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 600; color: #1c1b19; }
@@ -164,7 +164,29 @@
 
           <div class="studio-card">
             <div class="studio-card-head">
-              <h2>4. Material Emphasis</h2>
+              <h2>4. Target Net Floor Area (m²)</h2>
+              <span class="studio-card-badge" id="studioAreaBadge">145 m² net</span>
+            </div>
+            <div class="studio-area-presets">
+              <button type="button" class="seg-btn" data-area-preset="80">80 m²</button>
+              <button type="button" class="seg-btn" data-area-preset="120">120 m²</button>
+              <button type="button" class="seg-btn" data-area-preset="160">160 m²</button>
+              <button type="button" class="seg-btn" data-area-preset="220">220 m²</button>
+              <button type="button" class="seg-btn" data-area-preset="300">300 m²</button>
+            </div>
+            <div class="studio-area-slider-row">
+              <input type="range" id="studioAreaRange" class="studio-area-range" min="50" max="500" step="5" value="145" aria-label="Target Net Floor Area (m²)">
+              <div class="studio-area-num-wrap">
+                <input type="number" id="studioAreaInput" class="studio-area-num" min="40" max="1000" step="5" value="145" aria-label="Net m²">
+                <span>m²</span>
+              </div>
+            </div>
+            <div class="studio-area-hint" id="studioAreaHint">Your chosen net area scales room proportions and transfers directly to the Preliminary Cost Estimator.</div>
+          </div>
+
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <h2>5. Material Emphasis</h2>
               <span class="studio-card-badge">Wall Texture</span>
             </div>
             <div class="choice-grid">
@@ -178,7 +200,7 @@
 
           <div class="studio-card">
             <div class="studio-card-head">
-              <h2>5. Climate Zone</h2>
+              <h2>6. Climate Zone</h2>
               <span class="studio-card-badge">Landscape &amp; Microclimate</span>
             </div>
             <div class="choice-grid">
@@ -191,7 +213,7 @@
 
           <div class="studio-card">
             <div class="studio-card-head">
-              <h2>6. Site &amp; Surroundings</h2>
+              <h2>7. Site &amp; Surroundings</h2>
               <span class="studio-card-badge">Urban / Rural / Slope</span>
             </div>
             <div class="choice-grid">
@@ -455,7 +477,7 @@
     <div class="footer-inner"><p>&copy;2026 by SDMIM</p></div>
     <div class="footer-ecosystem-bar" style="margin-top:12px;font-size:0.85rem;opacity:0.85;text-align:center;"><a href="https://serkanduman.com/" target="_blank" rel="noopener">Dr. Architect Serkan Duman</a> · <a href="https://www.zisofa.com/en/" target="_blank" rel="noopener">ZISOFA Quiet Luxury</a> · <a href="https://sdmim.com/en.html">SDMIM Architecture</a></div>
   </footer>
-  <script src="js/main.js?v=20261218b"></script>
-  <script src="js/ev-kurgula-motoru.js?v=20261218b"></script>
+  <script src="js/main.js?v=20261218c"></script>
+  <script src="js/ev-kurgula-motoru.js?v=20261218c"></script>
 </body>
 </html>
