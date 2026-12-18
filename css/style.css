@@ -2104,6 +2104,33 @@ img,
   background: #c84419;
   transform: translateY(-1px);
 }
+.hk-bridge-strip--light {
+  background: linear-gradient(135deg, #faf6f0 0%, #f3ebe0 100%);
+  border: 1px solid #dfd3c3;
+  border-left: 4px solid var(--color-terracotta, #b84a27);
+  color: #1f1b18;
+}
+.hk-bridge-strip--light[dir="rtl"] {
+  border-left: 1px solid #dfd3c3;
+  border-right: 4px solid var(--color-terracotta, #b84a27);
+}
+.hk-bridge-strip--light .hk-bridge-kicker {
+  color: #a83f1d;
+}
+.hk-bridge-strip--light .hk-bridge-title {
+  color: #1f1b18;
+  font-weight: 600;
+}
+.hk-bridge-strip--light .hk-bridge-desc {
+  color: #4a4139;
+}
+.hk-bridge-strip--light .hk-bridge-cta {
+  background: #b84a27;
+  color: #ffffff !important;
+}
+.hk-bridge-strip--light .hk-bridge-cta:hover {
+  background: #9c3b1c;
+}
 @media print {
   .hk-bridge-strip { display: none !important; }
 }
