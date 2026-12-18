@@ -12,7 +12,7 @@
 
   // Birleşik Google Apps Script Web App adresi (kurulduğunda buraya yazılır; boşken formsubmit.co + yerel sayaç çalışır)
   var BACKEND_URL = '';
-  var DATA_URL = 'data/sorular.json?v=20261218b';
+  var DATA_URL = 'data/sorular.json?v=20261218c';
   var FALLBACK_FORM_ENDPOINT = 'https://formsubmit.co/ajax/sdmimmimarlik@gmail.com';
   var STORAGE_KEY = 'sdmim_qa_state_v1';
 
