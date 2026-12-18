@@ -424,6 +424,175 @@
       .report-kunye { grid-template-columns: 1fr; }
       .report-gallery-grid { grid-template-columns: 1fr; }
     }
+      /* SDMIM-CITATION-CSS-START */
+    .report-cite-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: -10px 0 24px 0;
+      padding: 12px 16px;
+      background: #fdfbf8;
+      border: 1px solid #e6ddd2;
+      border-left: 3px solid var(--color-terracotta, #de5021);
+      border-radius: 6px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #3a3530;
+    }
+    html[dir="rtl"] .report-cite-banner {
+      border-left: 1px solid #e6ddd2;
+      border-right: 3px solid var(--color-terracotta, #de5021);
+    }
+    .report-cite-banner-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-terracotta, #de5021);
+      margin-right: 8px;
+    }
+    html[dir="rtl"] .report-cite-banner-badge { margin-right: 0; margin-left: 8px; }
+    .report-cite-banner-link {
+      display: inline-block;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--color-terracotta, #de5021);
+      color: var(--color-terracotta, #de5021);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .report-cite-banner-link:hover {
+      background: var(--color-terracotta, #de5021);
+      color: #fff;
+    }
+    .report-cite-box {
+      margin: 36px 0 24px 0;
+      padding: 24px 26px;
+      background: #faf8f5;
+      border: 1px solid #e4ddd3;
+      border-top: 3px solid var(--color-terracotta, #de5021);
+      border-radius: 8px;
+    }
+    .report-cite-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--color-terracotta, #de5021);
+      margin-bottom: 6px;
+    }
+    .report-cite-title {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1c1917;
+    }
+    .report-cite-desc {
+      margin: 0 0 16px 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #44403c;
+    }
+    .report-cite-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .report-cite-tab {
+      background: #fff;
+      border: 1px solid #d6cfc5;
+      color: #44403c;
+      padding: 6px 14px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .report-cite-tab:hover {
+      border-color: var(--color-terracotta, #de5021);
+      color: var(--color-terracotta, #de5021);
+    }
+    .report-cite-tab.active {
+      background: var(--color-terracotta, #de5021);
+      border-color: var(--color-terracotta, #de5021);
+      color: #fff;
+    }
+    .report-cite-code {
+      margin: 0 0 14px 0;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid #e2dbd0;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.8px;
+      line-height: 1.6;
+      color: #292524;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+      direction: ltr;
+      text-align: left;
+    }
+    html[dir="rtl"] .report-cite-code.rtl-cite {
+      direction: rtl;
+      text-align: right;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .report-cite-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .report-cite-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1c1917;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .report-cite-copy-btn:hover { background: var(--color-terracotta, #de5021); }
+    .report-cite-copy-btn.copied { background: #1f6f43; }
+    .report-cite-legal {
+      font-size: 11.5px;
+      color: #78716c;
+      line-height: 1.45;
+    }
+    .sdmim-cite-toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #1c1917;
+      color: #faf8f5;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      z-index: 9998;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .sdmim-cite-toast.show { opacity: 1; transform: translateY(0); }
+    /* SDMIM-CITATION-CSS-END */
   </style>
   <!-- Image Right-Click & Drag Protection -->
   <script>
@@ -446,6 +615,14 @@
   <!-- SDMIM-IMAGE-SEO-START -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ImageGallery","name":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II) — Dr. Architect Serkan Duman, SDMIM","url":"https://sdmim.com/post-en/deprem-raporu-2.html","inLanguage":"en","associatedMedia":[{"@type":"ImageObject","contentUrl":"https://sdmim.com/images/zisofa.png","url":"https://sdmim.com/images/zisofa.png","name":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II) — Earthen architecture and urban theory essay illustration (View 1/9) | Dr. Architect Serkan Duman, SDMIM","caption":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II) — Earthen architecture and urban theory essay illustration (View 1/9) | Dr. Architect Serkan Duman, SDMIM","description":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II) — Earthen architecture and urban theory essay illustration (View 1/9) | Dr. Architect Serkan Duman, SDMIM","creditText":"Dr. Architect Serkan Duman, SDMIM","creator":{"@type":"Person","name":"Dr. Mimar Serkan Duman"},"copyrightHolder":{"@type":"Organization","name":"SDMIM"},"inLanguage":"en"},{"@type":"ImageObject","contentUrl":"https://sdmim.com/images/blog/rapor2/kapak-en.jpg","url":"https://sdmim.com/images/blog/rapor2/kapak-en.jpg","name":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II)","caption":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II)","description":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II)","creditText":"Dr. Architect Serkan Duman, SDMIM","creator":{"@type":"Person","name":"Dr. Mimar Serkan Duman"},"copyrightHolder":{"@type":"Organization","name":"SDMIM"},"inLanguage":"en"},{"@type":"ImageObject","contentUrl":"https://sdmim.com/images/blog/rapor2/image107.jpg","url":"https://sdmim.com/images/blog/rapor2/image107.jpg","name":"Formation stages of the 42 m² Hybrid Steel-Earth Emergency Disaster House","caption":"Formation stages of the 42 m² Hybrid Steel-Earth Emergency Disaster House","description":"Formation stages of the 42 m² Hybrid Steel-Earth Emergency Disaster House","creditText":"Dr. Architect Serkan Duman, SDMIM","creator":{"@type":"Person","name":"Dr. Mimar Serkan Duman"},"copyrightHolder":{"@type":"Organization","name":"SDMIM"},"inLanguage":"en"},{"@type":"ImageObject","contentUrl":"https://sdmim.com/images/blog/rapor2/image47.jpg","url":"https://sdmim.com/images/blog/rapor2/image47.jpg","name":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II) — Earthen architecture and urban theory essay illustration (View 4/9) | Dr. Architect Serkan Duman, SDMIM","caption":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II) — Earthen architecture and urban theory essay illustration (View 4/9) | Dr. Architect Serkan Duman, SDMIM","description":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II) — Earthen architecture and urban theory essay illustration (View 4/9) | Dr. Architect Serkan Duman, SDMIM","creditText":"Dr. Architect Serkan Duman, SDMIM","creator":{"@type":"Person","name":"Dr. Mimar Serkan Duman"},"copyrightHolder":{"@type":"Organization","name":"SDMIM"},"inLanguage":"en"},{"@type":"ImageObject","contentUrl":"https://sdmim.com/images/blog/rapor2/image26.jpg","url":"https://sdmim.com/images/blog/rapor2/image26.jpg","name":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II) — Earthen architecture and urban theory essay illustration (View 5/9) | Dr. Architect Serkan Duman, SDMIM","caption":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II) — Earthen architecture and urban theory essay illustration (View 5/9) | Dr. Architect Serkan Duman, SDMIM","description":"An Alternative Dwelling Model for Disaster Survivors - 2 (Report II) — Earthen architecture and urban theory essay illustration (View 5/9) | Dr. Architect Serkan Duman, SDMIM","creditText":"Dr. Architect Serkan Duman, SDMIM","creator":{"@type":"Person","name":"Dr. Mimar Serkan Duman"},"copyrightHolder":{"@type":"Organization","name":"SDMIM"},"inLanguage":"en"},{"@type":"ImageObject","contentUrl":"https://sdmim.com/images/blog/rapor2/image91.jpg","url":"https://sdmim.com/images/blog/rapor2/image91.jpg","name":"Interior perspective of the hybrid earthen emergency dwelling","caption":"Interior perspective of the hybrid earthen emergency dwelling","description":"Interior perspective of the hybrid earthen emergency dwelling","creditText":"Dr. Architect Serkan Duman, SDMIM","creator":{"@type":"Person","name":"Dr. Mimar Serkan Duman"},"copyrightHolder":{"@type":"Organization","name":"SDMIM"},"inLanguage":"en"},{"@type":"ImageObject","contentUrl":"https://sdmim.com/images/blog/rapor2/image62.jpg","url":"https://sdmim.com/images/blog/rapor2/image62.jpg","name":"Eurostat comparative housing typology chart across European countries","caption":"Eurostat comparative housing typology chart across European countries","description":"Eurostat comparative housing typology chart across European countries","creditText":"Dr. Architect Serkan Duman, SDMIM","creator":{"@type":"Person","name":"Dr. Mimar Serkan Duman"},"copyrightHolder":{"@type":"Organization","name":"SDMIM"},"inLanguage":"en"},{"@type":"ImageObject","contentUrl":"https://sdmim.com/images/blog/rapor2/image59.jpg","url":"https://sdmim.com/images/blog/rapor2/image59.jpg","name":"Report II architectural cover composition","caption":"Report II architectural cover composition","description":"Report II architectural cover composition","creditText":"Dr. Architect Serkan Duman, SDMIM","creator":{"@type":"Person","name":"Dr. Mimar Serkan Duman"},"copyrightHolder":{"@type":"Organization","name":"SDMIM"},"inLanguage":"en"}]}</script>
   <!-- SDMIM-IMAGE-SEO-END -->
+  <!-- SDMIM-CITATION-META-START -->
+  <meta name="citation_title" content="An Alternative Dwelling Model for Disaster Survivors - 2: A New Vision for Urbanism (Report II)">
+  <meta name="citation_author" content="Duman, Serkan">
+  <meta name="citation_publication_date" content="2023/02/25">
+  <meta name="citation_technical_report_institution" content="SDMIM Architecture (Technical Report Submitted to Ministry of Environment, Urbanisation &amp; AFAD)">
+  <meta name="citation_public_url" content="https://sdmim.com/post-en/deprem-raporu-2.html">
+  <meta name="citation_language" content="en">
+  <!-- SDMIM-CITATION-META-END -->
 </head>
 <body>
   <div id="progress-bar"></div>
@@ -514,6 +691,13 @@
         </div>
       </div>
 
+      <!-- SDMIM-CITATION-BANNER-START -->
+      <div class="report-cite-banner">
+        <div><span class="report-cite-banner-badge">OPEN ACADEMIC CITATION</span>This technical report may be freely quoted in scholarly papers, theses, public policy studies, and media <strong>with proper attribution</strong>.</div>
+        <a href="#atif-kunyesi" class="report-cite-banner-link">Get Citation &darr;</a>
+      </div>
+      <!-- SDMIM-CITATION-BANNER-END -->
+
       <div class="report-tr-cta">
         <div style="font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-terracotta, #de5021); margin-bottom:6px;">Complete Official Turkish Expanded Report (112 Figures)</div>
         <p style="margin:0 0 12px; font-size:14.5px; color:#333;">This page presents the executive architectural summary and key visuals in English. To inspect the complete unabridged expanded report submitted to the Ministry and AFAD with all 112 drawings, comparative urban density tables, and Appendix-1, open the full Turkish edition:</p>
@@ -561,6 +745,24 @@
         </figure>
         </div>
       </div>
+
+      <!-- SDMIM-CITATION-BOX-START -->
+      <section id="atif-kunyesi" class="report-cite-box" aria-labelledby="cite-box-heading">
+        <div class="report-cite-eyebrow">ACADEMIC CITATION & ATTRIBUTION</div>
+        <h2 id="cite-box-heading" class="report-cite-title">Cite This Technical Report</h2>
+        <p class="report-cite-desc">To support research and public awareness on post-disaster earthen architecture, passages and technical data from this report may be freely cited in academic publications, theses, institutional studies, and journalism <strong>provided full author and URL attribution is given</strong>.</p>
+        <div class="report-cite-tabs" role="tablist">
+          <button type="button" class="report-cite-tab active" data-cite-fmt="apa" role="tab" aria-selected="true">APA 7</button>
+          <button type="button" class="report-cite-tab" data-cite-fmt="chicago" role="tab" aria-selected="false">Chicago</button>
+          <button type="button" class="report-cite-tab" data-cite-fmt="bibtex" role="tab" aria-selected="false">BibTeX</button>
+        </div>
+        <pre id="report-cite-output" class="report-cite-code">Duman, S., &amp; Working Group. (2023, February 25). An Alternative Dwelling Model for Disaster Survivors - 2: A New Vision for Urbanism (Report II) [Technical Report]. SDMIM Architecture. https://sdmim.com/post-en/deprem-raporu-2.html</pre>
+        <div class="report-cite-actions">
+          <button type="button" id="report-cite-copy-btn" class="report-cite-copy-btn">Copy Citation</button>
+          <span class="report-cite-legal" data-nosnippet>Note: Unattributed reproduction or unauthorized commercial use remains prohibited under copyright law (Law No. 5846).</span>
+        </div>
+      </section>
+      <!-- SDMIM-CITATION-BOX-END -->
 
       <div class="report-next-box">
         <div>
@@ -622,5 +824,80 @@
     })();
   </script>
   <script src="../js/main.js?v=20261218b"></script>
+  <!-- SDMIM-CITATION-SCRIPT-START -->
+  <script>
+    (function() {
+      var CITE_DATA = {"apa":"Duman, S., \u0026 Working Group. (2023, February 25). An Alternative Dwelling Model for Disaster Survivors - 2: A New Vision for Urbanism (Report II) [Technical Report]. SDMIM Architecture. https://sdmim.com/post-en/deprem-raporu-2.html","chicago":"Serkan Duman et al., An Alternative Dwelling Model for Disaster Survivors - 2: A New Vision for Urbanism (Report II), Technical Report (Istanbul: SDMIM Architecture, February 25, 2023), https://sdmim.com/post-en/deprem-raporu-2.html.","bibtex":"@techreport{duman2023dwelling2,\n  author      = {Duman, Serkan},\n  title       = {An Alternative Dwelling Model for Disaster Survivors - 2: A New Vision for Urbanism (Report II)},\n  institution = {SDMIM Architecture},\n  year        = {2023},\n  month       = {feb},\n  url         = {https://sdmim.com/post-en/deprem-raporu-2.html}\n}","shortCite":"Source: Duman, S. et al. (2023). An Alternative Dwelling Model for Disaster Survivors - 2 (Report II). SDMIM Architecture. https://sdmim.com/post-en/deprem-raporu-2.html","copyLabel":"Copy Citation","copiedLabel":"Copied ✓","toastCopy":"Excerpt copied with source attribution.","isRtl":false};
+      var currentFmt = 'apa';
+      var outputEl = document.getElementById('report-cite-output');
+      var copyBtn = document.getElementById('report-cite-copy-btn');
+      var tabs = document.querySelectorAll('.report-cite-tab');
+      function showToast(msg) {
+        var toast = document.getElementById('sdmim-cite-toast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'sdmim-cite-toast';
+          toast.className = 'sdmim-cite-toast';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function() { toast.classList.remove('show'); }, 2600);
+      }
+      tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          currentFmt = tab.getAttribute('data-cite-fmt') || 'apa';
+          tabs.forEach(function(b) {
+            var act = (b === tab);
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-selected', act ? 'true' : 'false');
+          });
+          if (outputEl) {
+            outputEl.textContent = CITE_DATA[currentFmt] || '';
+            if (CITE_DATA.isRtl) {
+              outputEl.classList.toggle('rtl-cite', currentFmt !== 'bibtex');
+            }
+          }
+        });
+      });
+      if (copyBtn && outputEl) {
+        copyBtn.addEventListener('click', function() {
+          var text = CITE_DATA[currentFmt] || outputEl.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function() {
+              copyBtn.textContent = CITE_DATA.copiedLabel;
+              copyBtn.classList.add('copied');
+              setTimeout(function() {
+                copyBtn.textContent = CITE_DATA.copyLabel;
+                copyBtn.classList.remove('copied');
+              }, 2000);
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            copyBtn.textContent = CITE_DATA.copiedLabel;
+            setTimeout(function() { copyBtn.textContent = CITE_DATA.copyLabel; }, 2000);
+          }
+        });
+      }
+      var reportBody = document.querySelector('.report-body');
+      if (reportBody) {
+        reportBody.addEventListener('copy', function(e) {
+          var sel = window.getSelection ? window.getSelection().toString().trim() : '';
+          if (sel.length >= 60 && e.clipboardData) {
+            e.preventDefault();
+            e.clipboardData.setData('text/plain', sel + '\n\n— ' + CITE_DATA.shortCite);
+            showToast(CITE_DATA.toastCopy);
+          }
+        });
+      }
+    })();
+  </script>
+  <!-- SDMIM-CITATION-SCRIPT-END -->
 </body>
 </html>
