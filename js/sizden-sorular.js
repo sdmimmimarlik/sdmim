@@ -10,10 +10,10 @@
 (function () {
   'use strict';
 
-  // Merkezi canlı sayaç API adresi (Cloudflare Worker veya Google Apps Script yayına alındığında buraya yazılır)
-  var STATS_API_URL = '';
-  var DATA_URL = 'data/sorular.json?v=20261218a';
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/sdmimmimarlik@gmail.com';
+  // Birleşik Google Apps Script Web App adresi (kurulduğunda buraya yazılır; boşken formsubmit.co + yerel sayaç çalışır)
+  var BACKEND_URL = '';
+  var DATA_URL = 'data/sorular.json?v=20261218b';
+  var FALLBACK_FORM_ENDPOINT = 'https://formsubmit.co/ajax/sdmimmimarlik@gmail.com';
   var STORAGE_KEY = 'sdmim_qa_state_v1';
 
   var state = {
@@ -50,7 +50,7 @@
 
   function getDelta(id) {
     var api = state.liveStats[id] || { views: 0, qLikes: 0, aLikes: 0 };
-    if (STATS_API_URL) {
+    if (BACKEND_URL) {
       return api;
     }
     var loc = state.userState.localDelta[id] || { views: 0, qLikes: 0, aLikes: 0 };
@@ -67,7 +67,7 @@
   }
 
   function sendStatEvent(id, metric, delta) {
-    if (!STATS_API_URL) {
+    if (!BACKEND_URL) {
       if (!state.userState.localDelta[id]) {
         state.userState.localDelta[id] = { views: 0, qLikes: 0, aLikes: 0 };
       }
@@ -75,16 +75,15 @@
       saveUserState();
       return;
     }
-    // Merkezi API bağlıysa anlık güncelle
     if (!state.liveStats[id]) {
       state.liveStats[id] = { views: 0, qLikes: 0, aLikes: 0 };
     }
     state.liveStats[id][metric] = Math.max(0, (state.liveStats[id][metric] || 0) + delta);
 
-    fetch(STATS_API_URL, {
+    fetch(BACKEND_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: id, metric: metric, delta: delta })
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'stat', id: id, metric: metric, delta: delta })
     }).catch(function () {});
   }
 
@@ -488,18 +487,37 @@
         var payload = {};
         formData.forEach(function (v, k) { payload[k] = v; });
 
-        fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        })
-          .then(function (resp) {
+        var reqPromise;
+        if (BACKEND_URL) {
+          payload.action = 'submit';
+          reqPromise = fetch(BACKEND_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).then(function (resp) {
             if (!resp.ok) throw new Error('HTTP ' + resp.status);
             return resp.json();
-          })
-          .then(function () {
+          });
+        } else {
+          reqPromise = fetch(FALLBACK_FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(function (resp) {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.json();
+          });
+        }
+
+        reqPromise
+          .then(function (res) {
+            if (res && res.ok === false && res.error) {
+              throw new Error(res.error);
+            }
             statusEl.className = 'qa-form-status is-ok';
-            statusEl.textContent = 'Sualiniz ofisimize ulaştı. Editoryal değerlendirme ve cevabın hazırlanmasının ardından bu sayfada yayımlanacaktır.';
+            statusEl.textContent = (res && res.message)
+              ? res.message
+              : 'Sualiniz ofisimize ulaştı. Editoryal değerlendirme ve cevabın hazırlanmasının ardından bu sayfada yayımlanacaktır.';
             form.reset();
             submitBtn.disabled = false;
             submitBtn.textContent = 'Sualimi Gönder';
@@ -529,8 +547,8 @@
   function init() {
     bindEvents();
     var dataPromise = fetch(DATA_URL).then(function (r) { return r.json(); });
-    var statsPromise = STATS_API_URL
-      ? fetch(STATS_API_URL).then(function (r) { return r.json(); }).catch(function () { return {}; })
+    var statsPromise = BACKEND_URL
+      ? fetch(BACKEND_URL + '?action=stats&t=' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return {}; })
       : Promise.resolve({});
 
     Promise.all([dataPromise, statsPromise])
