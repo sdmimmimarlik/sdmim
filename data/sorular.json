@@ -1,0 +1,130 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-18",
+  "categories": [
+    { "id": "ruhsat-deprem", "label": "Ruhsat & Deprem" },
+    { "id": "iklim-nem", "label": "Yağmur, Nem & İklim" },
+    { "id": "maliyet-sure", "label": "Maliyet & Müddet" },
+    { "id": "teknik-malzeme", "label": "Toprak & Yapı Tekniği" }
+  ],
+  "questions": [
+    {
+      "id": "s-01",
+      "category": "ruhsat-deprem",
+      "author": "Mehmet K.",
+      "city": "Bursa",
+      "date": "2026-12-10",
+      "question": "Köy yerleşik alanındaki imarlı arsamıza sıkıştırılmış toprak ya da kerpiç bir ev yapmak istiyoruz. Belediye buna gerçekten ruhsat veriyor mu, deprem yönetmeliğinden geçiyor mu?",
+      "answer": "Evet, imarlı arsalarda 3194 sayılı İmar Kanunu ve yürürlükteki Türk Deprem Yönetmeliği esaslarına riayet edilerek sıkıştırılmış toprak, kerpiç (Alker) ve taş-ahşap yapılar için resmî yapı ruhsatı ve iskân alınabilir. Mesele malzemenin toprak olması değil, mühendislik hesabının doğru yapılmasıdır.\n\nSDMIM bünyesinde her yapı, zemin etüdüne uygun radye temel, yatay ve düşey taşıyıcı hatıl bütünlüğü ve yönetmelik şartlarını karşılayan statik proje ile hazırlanır. Dolayısıyla kağıt üzerinde de sahada da tamamen kanunî, ruhsatlı ve emniyetli bir mesken inşa edilir.",
+      "views": 184,
+      "questionLikes": 29,
+      "answerLikes": 41,
+      "videoUrl": "",
+      "relatedLink": {
+        "label": "Teknik Esaslar ve Hakikatler: Deprem & Ruhsat",
+        "href": "hakikatler.html#zan-hakikat"
+      },
+      "followups": [
+        {
+          "id": "s-01-1",
+          "author": "Hakan T.",
+          "city": "Sakarya",
+          "date": "2026-12-13",
+          "question": "Peki ruhsatlı yapıldığında içine mutlaka betonarme kolon koymak mecburi mi, yoksa taşıyıcı toprak duvarla da ruhsat alınabiliyor mu?",
+          "answer": "Deprem bölgesinin şiddetine, kat adedine ve belediyenin inceleme teamülüne göre iki yol tatbik edilir: Birincisi yönetmelikte tanımlı yığma taşıyıcı sistem esaslarıyla (donatılı hatıl ve kâgir bütünlüğüyle) tek katlı çözümler; ikincisi ise yüksek deprem tehlikesi bulunan mıntıkalarda taşıyıcı iskeleti masif ahşap veya gizli çerçeve ile çözüp 45–50 cm nefes alan toprak duvar kabuğu örmektir. Her iki usulde de iç mekânda nefes alan, toksinsiz toprak kabuk muhafaza edilir.",
+          "views": 96,
+          "questionLikes": 18,
+          "answerLikes": 24,
+          "videoUrl": "",
+          "relatedLink": null
+        }
+      ]
+    },
+    {
+      "id": "s-02",
+      "category": "iklim-nem",
+      "author": "Zeynep A.",
+      "city": "Ordu",
+      "date": "2026-12-11",
+      "question": "Toprak ev yağmurda, karda ya da Karadeniz gibi çok yağış alan nemli bir iklimde zamanla erimez mi? Dış cephesine her yıl sıva bakımı mı yapmak gerekiyor?",
+      "answer": "Toprağın düşmanı yağmurun kendisi değil, suyun duvarın dibinde göllenmesi ve duvarın tepesinden akmasıdır. Bu sebeple fıtrî mimarîde kadim bir kaide vardır: 'İyi bir çizme ve iyi bir şapka.'\n\nYerden en az 50–70 cm yükseltilmiş taş su basman (çizme) zeminden sıçrayan ve yükselen suyu keser; geniş tutulan kırma ahşap çatı saçağı (şapka) ise cepheyi doğrudan yağmurdan muhafaza eder. Sıkıştırılmış toprak ve kireç esaslı nefes alan sıva birlikte uygulandığında duvar yağışta erimez, her yıl bakım istemez. Karadeniz veya Avrupa'nın çok yağışlı mıntıkalarında asırlardır ayakta duran toprak ve ahşap-kerpiç yapılar bu detay sayesinde yaşamaktadır.",
+      "views": 162,
+      "questionLikes": 25,
+      "answerLikes": 37,
+      "videoUrl": "",
+      "relatedLink": {
+        "label": "Nefes Alan Yapı Kabuğu ve Fıtrat Karnesi",
+        "href": "yeni-bir-hayat.html"
+      },
+      "followups": []
+    },
+    {
+      "id": "s-03",
+      "category": "maliyet-sure",
+      "author": "E. D.",
+      "city": "İzmir",
+      "date": "2026-12-12",
+      "question": "Toprak zaten ayağımızın altında diye betonarmeden çok daha ucuz olur sanıyordum ama araştırınca öyle olmadığını gördüm. Niçin betonarmeye yakın ya da bazen biraz üzerinde çıkıyor?",
+      "answer": "İnşaatta parayı belirleyen şey toprağın ham fiyatı değil; nitelikli el işçiliği, kalıp ve sıkıştırma mesaisi, 45–50 cm kalınlığındaki masif duvar kesiti ve nefes alan sıhhatli malzemelerin (masif ahşap, kireç sıva, kaliteli doğrama) tedarikidir.\n\nBasit bir sıradan betonarme yapıyla değil, aynı konfor ve yalıtım seviyesindeki nitelikli bir betonarme villayla mukayese edildiğinde anahtar teslim bütçe benzer bir bantta seyreder. Asıl fark evi yaptıktan sonra ortaya çıkar: yüksek termal kütle sayesinde yaz-kış ısıtma/soğutma giderleri ciddi oranda düşer ve sentetik mantolama gibi 10–15 yılda yenileme masrafı doğurmaz.",
+      "views": 219,
+      "questionLikes": 34,
+      "answerLikes": 46,
+      "videoUrl": "",
+      "relatedLink": {
+        "label": "Kendi Evinizin Ön Maliyetini Hesaplayın",
+        "href": "maliyet.html"
+      },
+      "followups": [
+        {
+          "id": "s-03-1",
+          "author": "Burak S.",
+          "city": "Muğla",
+          "date": "2026-12-14",
+          "question": "Kaba yapıyı kendi bulduğumuz yerel ustalarla yürütsek, SDMIM yalnız mimarî proje ve şantiye müşavirliği verse maliyet düşer mi?",
+          "answer": "Doğru yönetilirse düşebilir; ancak burada ince bir eşik vardır: Toprak karışımının tane dağılımını, nem nispetini ve sıkıştırma tekniğini bilmeyen bir ekibin yapacağı hata, sonradan telafisi çok daha pahalı meseleler doğurur. SDMIM olarak proje ve kontrollük hizmeti verdiğimiz şantiyelerde, yerel ekibin ilk merhalede mutlaka şantiye eğitimi almasını ve numune/karışım testlerinin onayımızdan geçmesini şart koşuyoruz.",
+          "views": 114,
+          "questionLikes": 21,
+          "answerLikes": 28,
+          "videoUrl": "",
+          "relatedLink": null
+        }
+      ]
+    },
+    {
+      "id": "s-04",
+      "category": "iklim-nem",
+      "author": "Selim Y.",
+      "city": "Ankara",
+      "date": "2026-12-15",
+      "question": "50 santim toprak duvar İç Anadolu kışında gerçekten sıcak tutuyor mu, dışına ayrıca taşyünü veya mantolama yaptırmak gerekir mi? Bir de içeride rutubet kokusu olur mu?",
+      "answer": "İki hususu ayırmak icap eder: Toprak duvarın asıl gücü ısıyı tutma kapasitesi (termal kütle) ve ısıyı içeriye 10–12 saat gecikmeyle aktarmasıdır (faz kayması). Ankara gibi kışın çok sert ve uzun geçtiği iklimlerde, nefes alma kabiliyetini bozmayan fıtrî yalıtım katmanları (ahşap yünü levha, perlitli/kenevirli kireç sıva veya çift cidarlı detay) ile desteklendiğinde son derece yüksek ısınma konforu elde edilir; plastik esaslı köpük (EPS/XPS) mantolama ise duvarı boğduğu için kesinlikle kullanılmaz.\n\nRutubet kokusuna gelince: Tam aksine, kil minerali havadaki fazla nemi sünger gibi içine çekip kuru havalarda geri vererek iç mekân nemini insan sıhhati için en münasip %45–55 bandında dengeler. Nefes alan toprak bir evde rutubet ve küf kokusu oluşmaz.",
+      "views": 147,
+      "questionLikes": 22,
+      "answerLikes": 33,
+      "videoUrl": "",
+      "relatedLink": {
+        "label": "Doğal Yapı Rehberi: Malzeme ve Isı Dengesi",
+        "href": "dogal-yapilar.html"
+      },
+      "followups": []
+    },
+    {
+      "id": "s-05",
+      "category": "teknik-malzeme",
+      "author": "Fatma N.",
+      "city": "Balıkesir",
+      "date": "2026-12-16",
+      "question": "Kendi arsamızın temel kazısından çıkan hafriyat toprağıyla evi yapabilir miyiz yoksa dışarıdan özel toprak mı getiriliyor? Bir de 120 m² tek katlı bir ev kaç ayda oturulacak hale gelir?",
+      "answer": "Bunun cevabı basit bir saha ve laboratuvar toprak testiyle birkaç günde netleşir. Temel kazısından çıkan verimli üst toprak tabakasının (humuslu kısım) altındaki kil-kum-çakıl karışımı uygunsa doğrudan kendi arsanızın toprağı kullanılır; kil oranı çok yüksek veya çok düşükse yakındaki ocaktan yalnız eksik olan kum/çakıl ilavesiyle dengelenir.\n\nİnşa müddetine gelince: Ruhsat ve proje safhası tamamlandıktan sonra, yağışsız çalışma mevsimine denk getirilen 120 m² tek katlı bir toprak evin kaba yapısı ortalama 2–3 ayda yükselir; ince işçilik, ahşap doğrama, tesisat ve kuruma payıyla birlikte toplamda 6–8 ay içinde oturulacak hale gelir.",
+      "views": 138,
+      "questionLikes": 19,
+      "answerLikes": 27,
+      "videoUrl": "",
+      "relatedLink": {
+        "label": "Gerçekleşmiş Toprak Yapı Örneği: Gül Evi",
+        "href": "projeler/gul-evi.html"
+      },
+      "followups": []
+    }
+  ]
+}
