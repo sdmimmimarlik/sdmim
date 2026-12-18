@@ -495,13 +495,14 @@ document.addEventListener('DOMContentLoaded', () => {
         ? { menu: 'Menu ☰', close: 'Close', navAria: 'Main Navigation', zisofa: 'ZISOFA ↗' }
         : { menu: 'Menü ☰', close: 'Kapat', navAria: 'Ana Menü', zisofa: 'ZISOFA ↗' });
 
-    // 1) Üst şeride Menü ☰ düğmesini ekle
+    // 1) Üst şeride yalnız 3 çizgili menü simgesini ekle (metinsiz)
     const menuBtn = document.createElement('button');
     menuBtn.type = 'button';
     menuBtn.className = 'sdmim-mob-menu-btn';
-    menuBtn.textContent = ui.menu;
+    menuBtn.setAttribute('aria-label', ui.navAria);
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-controls', 'sdmimMobDrawer');
+    menuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
     headerMeta.appendChild(menuBtn);
 
     // 2) Karartma perdesi ve yan çekmeceyi oluştur
@@ -520,6 +521,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const head = document.createElement('div');
     head.className = 'sdmim-mob-drawer-head';
     head.innerHTML = `<span class="sdmim-mob-drawer-brand">SDMIM</span><button type="button" class="sdmim-mob-drawer-close" aria-label="${ui.close}">&times;</button>`;
+
+    const origLang = header.querySelector('.lang-selector, .lang-pill');
+    let langBar = null;
+    if (origLang) {
+      langBar = document.createElement('div');
+      langBar.className = 'sdmim-mob-drawer-lang';
+      langBar.innerHTML = origLang.innerHTML;
+    }
 
     const body = document.createElement('div');
     body.className = 'sdmim-mob-drawer-body';
@@ -604,6 +613,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     drawer.appendChild(head);
+    if (langBar) drawer.appendChild(langBar);
     drawer.appendChild(body);
     drawer.appendChild(foot);
     document.body.appendChild(backdrop);

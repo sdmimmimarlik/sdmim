@@ -2129,6 +2129,7 @@ img,
 }
 
 @media (max-width: 960px) {
+  header.site-header,
   header.site-header.sdmim-mob-ready {
     position: sticky;
     top: 0;
@@ -2144,95 +2145,96 @@ img,
     transform: translateY(-100%);
     box-shadow: none;
   }
+  header.site-header .header-inner,
   header.site-header.sdmim-mob-ready .header-inner {
-    padding: 8px 14px !important;
+    padding: 8px 16px !important;
   }
+  header.site-header .header-top,
   header.site-header.sdmim-mob-ready .header-top {
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: space-between !important;
     flex-wrap: nowrap !important;
-    gap: 8px !important;
-    padding: 8px 14px !important;
+    gap: 10px !important;
+    padding: 8px 16px !important;
     margin: 0 auto !important;
     text-align: left !important;
   }
+  header.site-header .header-inner .header-top,
   header.site-header.sdmim-mob-ready .header-inner .header-top {
     padding: 0 !important;
   }
+  [dir="rtl"] header.site-header .header-top,
   [dir="rtl"] header.site-header.sdmim-mob-ready .header-top {
     text-align: right !important;
   }
+  header.site-header .logo-brand,
   header.site-header.sdmim-mob-ready .logo-brand {
-    font-size: 22px !important;
-    letter-spacing: 0.16em !important;
+    font-size: 24px !important;
+    letter-spacing: 0.18em !important;
     line-height: 1 !important;
     margin: 0 !important;
     flex-shrink: 0;
   }
+  header.site-header .brand-block,
   header.site-header.sdmim-mob-ready .brand-block {
     min-width: 0;
-    flex-shrink: 1;
+    flex-shrink: 0;
   }
+  header.site-header .brand-mark,
   header.site-header.sdmim-mob-ready .brand-mark {
-    font-size: 21px !important;
-    letter-spacing: 0.16em !important;
+    font-size: 23px !important;
+    letter-spacing: 0.18em !important;
     line-height: 1 !important;
   }
+  header.site-header .brand-sub,
   header.site-header.sdmim-mob-ready .brand-sub {
-    font-size: 8.5px !important;
-    letter-spacing: 0.06em !important;
-    margin-top: 3px !important;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    display: none !important;
   }
+  header.site-header .header-meta,
   header.site-header.sdmim-mob-ready .header-meta {
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    gap: 8px !important;
+    gap: 0 !important;
     flex-shrink: 0;
   }
+  header.site-header .social-strip,
+  header.site-header .header-zisofa,
+  header.site-header .zisofa-badge,
+  header.site-header .lang-selector,
+  header.site-header .lang-pill,
+  header.site-header .header-nav,
   header.site-header.sdmim-mob-ready .social-strip,
   header.site-header.sdmim-mob-ready .header-zisofa,
   header.site-header.sdmim-mob-ready .zisofa-badge,
+  header.site-header.sdmim-mob-ready .lang-selector,
+  header.site-header.sdmim-mob-ready .lang-pill,
   header.site-header.sdmim-mob-ready .header-nav {
     display: none !important;
-  }
-  header.site-header.sdmim-mob-ready .lang-selector,
-  header.site-header.sdmim-mob-ready .lang-pill {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 7px !important;
-    font-size: 11px !important;
-    line-height: 1.1;
-    border: 1px solid #d7d0c5;
-    border-radius: 5px;
-    background: #ffffff;
-    white-space: nowrap;
   }
   .sdmim-mob-menu-btn {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 6px 11px;
-    border: 1px solid #cfc8bc;
+    width: 40px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #d7d0c5;
     border-radius: 6px;
     background: #faf8f4;
     color: #1a1917;
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.1;
     cursor: pointer;
-    white-space: nowrap;
     flex-shrink: 0;
     transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .sdmim-mob-menu-btn svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    stroke: currentColor;
   }
   .sdmim-mob-menu-btn:active,
   .sdmim-mob-menu-btn[aria-expanded="true"] {
@@ -2240,14 +2242,26 @@ img,
     border-color: #1a1917;
     color: #ffffff;
   }
-  @media (max-width: 360px) {
-    header.site-header.sdmim-mob-ready .brand-sub {
-      display: none !important;
-    }
-    .sdmim-mob-menu-btn {
-      padding: 6px 9px;
-      font-size: 12px;
-    }
+  .sdmim-mob-drawer-lang {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #ece7df;
+    background: #ffffff;
+    font-size: 12.5px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .sdmim-mob-drawer-lang a {
+    color: #5c5852;
+    text-decoration: none;
+    padding: 2px 6px;
+  }
+  .sdmim-mob-drawer-lang strong {
+    color: var(--color-terracotta, #B84A27);
+    padding: 2px 6px;
   }
 
   /* Karartma Perdesi (Backdrop) */
