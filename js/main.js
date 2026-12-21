@@ -284,10 +284,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // FAQ Accordion Toggle
   document.querySelectorAll('.faq-question').forEach(function(btn) {
+    var initItem = btn.closest('.faq-item');
+    btn.setAttribute('aria-expanded', initItem && initItem.classList.contains('active') ? 'true' : 'false');
     btn.addEventListener('click', function() {
       var item = this.closest('.faq-item');
       if (item) {
-        item.classList.toggle('active');
+        var isOpen = item.classList.toggle('active');
+        this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       }
     });
   });
