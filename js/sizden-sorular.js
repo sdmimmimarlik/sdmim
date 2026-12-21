@@ -12,7 +12,7 @@
 
   // Birleşik Google Apps Script Web App adresi (SDMIM_SIZDEN_SORULAR_MOTORU)
   var BACKEND_URL = 'https://script.google.com/macros/s/AKfycbznb6jkzycWOFDw03jWWA3Bd2imhZ8_vifD7kt5EAkWUFLd_U6rNXj5RCpk2vxAZpFcwg/exec';
-  var DATA_URL = 'data/sorular.json?v=20261218c';
+  var DATA_URL = 'data/sorular.json';
   var FALLBACK_FORM_ENDPOINT = 'https://formsubmit.co/ajax/sdmimmimarlik@gmail.com';
   var STORAGE_KEY = 'sdmim_qa_state_v1';
 
@@ -567,7 +567,7 @@
 
   function init() {
     bindEvents();
-    var dataPromise = fetch(DATA_URL).then(function (r) { return r.json(); });
+    var dataPromise = fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); });
     var statsPromise = BACKEND_URL
       ? fetch(BACKEND_URL + '?action=stats&t=' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return {}; })
       : Promise.resolve({});
