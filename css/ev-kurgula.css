@@ -449,9 +449,8 @@ html[dir="rtl"] .typo-btn { text-align: right; }
 }
 .view-btn.active { background: #1f1f1f; color: #ffffff; }
 
-/* Mobil Büyüt/Küçült & Menü Butonu (masaüstünde gizli) */
-.mobile-stage-toggle,
-.studio-mob-menu-btn {
+/* Mobil Büyüt/Küçült Butonu (masaüstünde gizli) */
+.mobile-stage-toggle {
   display: none;
   border: 1px solid #cfc8bc;
   background: #ffffff;
