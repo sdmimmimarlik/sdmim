@@ -660,12 +660,13 @@
       margin-bottom: 5px;
       color: #334e68;
     }
-    .map-popup-btn {
+    .map-popup-btn,
+    .leaflet-container a.map-popup-btn {
       display: block;
       width: 100%;
       text-align: center;
       background: #102a43;
-      color: #fff;
+      color: #ffffff;
       text-decoration: none;
       padding: 8px 0;
       border-radius: 4px;
@@ -675,8 +676,10 @@
       letter-spacing: 0.5px;
       transition: background 0.2s;
     }
-    .map-popup-btn:hover {
+    .map-popup-btn:hover,
+    .leaflet-container a.map-popup-btn:hover {
       background: #243b53;
+      color: #ffffff;
     }
 
     /* Doğrulama Modal / Başarı Ekranı */
@@ -1461,8 +1464,8 @@
         <form id="imece-form" onsubmit="handleFormSubmit(event)">
           <!-- Görünmez Bot Tuzağı (Honeypot) -->
           <div class="hp-trap" aria-hidden="true">
-            <label for="hp_website">Web Siteniz</label>
-            <input type="text" id="hp_website" name="hp_website" tabindex="-1" autocomplete="off" value="">
+            <label for="hp_website">Boş Bırakınız</label>
+            <input type="text" id="hp_website" name="imc_trap_field" tabindex="-1" autocomplete="new-password" value="">
           </div>
           
           <!-- Şahsî İrtibat Bilgileri (Şifreli Kasada Mahfuz) -->
@@ -2591,7 +2594,7 @@
     let imcFormLoadedAt = Date.now();
     let imcHumanExpected = 0;
 
-    function initHumanCheck() {
+    function initHumanCheck(resetTimer = false) {
       const a = Math.floor(Math.random() * 8) + 2; // 2..9
       const b = Math.floor(Math.random() * 7) + 1; // 1..7
       imcHumanExpected = a + b;
@@ -2599,11 +2602,13 @@
       const iEl = document.getElementById('humanCheckInput');
       if (qEl) qEl.textContent = `${a} + ${b} = ?`;
       if (iEl) iEl.value = '';
-      imcFormLoadedAt = Date.now();
+      if (resetTimer) {
+        imcFormLoadedAt = Date.now();
+      }
     }
-    initHumanCheck();
+    initHumanCheck(true);
 
-    function handleFormSubmit(e) {
+    async function handleFormSubmit(e) {
       e.preventDefault();
 
       // 1. Görünmez Tuzak (Honeypot) Kontrolü
@@ -2624,7 +2629,7 @@
       const userVal = humanInput ? parseInt(humanInput.value.trim(), 10) : NaN;
       if (isNaN(userVal) || userVal !== imcHumanExpected) {
         alert("Emniyet teyidi cevabı hatalı. Lütfen işlemin neticesini doğru giriniz.");
-        initHumanCheck();
+        initHumanCheck(false);
         if (humanInput) humanInput.focus();
         return;
       }
@@ -2701,25 +2706,49 @@
         elapsedMs: elapsedMs
       };
 
-      try { localStorage.setItem('imc_last_submit_ts', String(Date.now())); } catch (err) {}
-
-      // Arka Plana Gönderim
-      if (IMC_BACKEND_URL && IMC_BACKEND_URL.startsWith("http")) {
-        fetch(IMC_BACKEND_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }).catch(err => console.log("Gönderim kaydedildi:", err));
+      const submitBtn = e.target ? e.target.querySelector('button[type="submit"]') : null;
+      const origBtnText = submitBtn ? submitBtn.textContent : 'İMC Haritasında Yerimi Al';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Kaydınız Alınıyor...';
       }
 
-      document.getElementById('modal-msg').innerHTML = `
-        Sayın <strong>${rumuz}</strong>,<br><br>
-        <strong>${email}</strong> adresinize tek tıkla onay bağı ve kabul ettiğiniz Komşuluk Ahitnamesi iletildi.<br>
-        E-postanızı onayladığınızda rumuzunuz haritada otomatik olarak parlayacaktır.
-      `;
+      // Sunucuya Gerçek Cevaplı Gönderim (CORS-uyumlu text/plain)
+      if (IMC_BACKEND_URL && IMC_BACKEND_URL.startsWith("http")) {
+        try {
+          const res = await fetch(IMC_BACKEND_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
 
-      document.getElementById('success-modal').style.display = 'flex';
+          const result = await res.json();
+          if (result && result.success) {
+            try { localStorage.setItem('imc_last_submit_ts', String(Date.now())); } catch (err) {}
+            document.getElementById('modal-msg').innerHTML = `
+              Sayın <strong>${escapePopupHtml(rumuz)}</strong>,<br><br>
+              <strong>${escapePopupHtml(email)}</strong> adresinize tek tıkla onay bağı ve kabul ettiğiniz Komşuluk Ahitnamesi iletildi.<br>
+              E-postanızı onayladığınızda rumuzunuz haritada otomatik olarak parlayacaktır.
+            `;
+            document.getElementById('success-modal').style.display = 'flex';
+          } else {
+            alert((result && result.message) ? result.message : "Kayıt işlemi tamamlanamadı. Lütfen bilgilerinizi kontrol edip tekrar deneyiniz.");
+          }
+        } catch (err) {
+          alert("Sunucuyla irtibat kurulamadı. Lütfen internet erişiminizi kontrol edip birkaç saniye sonra tekrar deneyiniz.");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origBtnText;
+          }
+        }
+      } else {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText;
+        }
+        alert("Kayıt sunucusu şu an yapılandırılmamış.");
+      }
     }
 
     function closeModal() {
@@ -2731,7 +2760,7 @@
       if (kText) { kText.style.display = 'none'; kText.value = ''; }
       const eText = document.getElementById('enerjiDigerText');
       if (eText) { eText.style.display = 'none'; eText.value = ''; }
-      initHumanCheck();
+      initHumanCheck(true);
     }
 
     // KVKK Modal İşlemleri
@@ -2772,27 +2801,36 @@
       if (IMC_BACKEND_URL && IMC_BACKEND_URL.startsWith("http")) {
         fetch(IMC_BACKEND_URL, {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
-        }).then(() => {
-          btn.disabled = false;
-          btn.innerText = "Silme Onay Bağı Gönder";
-          document.getElementById('delete-form').style.display = 'none';
-          msgBox.style.display = 'block';
-          msgBox.style.background = '#eaf5ea';
-          msgBox.style.color = '#1b5e20';
-          msgBox.style.border = '1px solid #c8e6c9';
-          msgBox.innerHTML = `<strong>Talebiniz Alındı:</strong><br><strong>${email}</strong> adresinize kaydınızı ve şahsî verilerinizi kasadan kalıcı olarak silecek tek tıkla tasfiye bağlantısı gönderildi. Lütfen e-postanızı kontrol ediniz.`;
-        }).catch(() => {
-          btn.disabled = false;
-          btn.innerText = "Silme Onay Bağı Gönder";
-          document.getElementById('delete-form').style.display = 'none';
-          msgBox.style.display = 'block';
-          msgBox.style.background = '#eaf5ea';
-          msgBox.style.color = '#1b5e20';
-          msgBox.innerHTML = `<strong>Talebiniz Alındı:</strong><br><strong>${email}</strong> adresinize tek tıkla silme bağlantısı sevk edilmiştir.`;
-        });
+        })
+          .then(res => res.json())
+          .then(data => {
+            btn.disabled = false;
+            btn.innerText = "Silme Onay Bağı Gönder";
+            msgBox.style.display = 'block';
+            if (data && data.success) {
+              document.getElementById('delete-form').style.display = 'none';
+              msgBox.style.background = '#eaf5ea';
+              msgBox.style.color = '#1b5e20';
+              msgBox.style.border = '1px solid #c8e6c9';
+              msgBox.innerHTML = `<strong>Talebiniz Alındı:</strong><br><strong>${escapePopupHtml(email)}</strong> adresinize kaydınızı ve şahsî verilerinizi kasadan kalıcı olarak silecek tek tıkla tasfiye bağlantısı gönderildi. Lütfen e-postanızı kontrol ediniz.`;
+            } else {
+              msgBox.style.background = '#fff5f5';
+              msgBox.style.color = '#742a2a';
+              msgBox.style.border = '1px solid #feb2b2';
+              msgBox.innerHTML = `<strong>Bilgilendirme:</strong> ${escapePopupHtml((data && data.message) || 'İşlem tamamlanamadı.')}`;
+            }
+          })
+          .catch(() => {
+            btn.disabled = false;
+            btn.innerText = "Silme Onay Bağı Gönder";
+            msgBox.style.display = 'block';
+            msgBox.style.background = '#fff5f5';
+            msgBox.style.color = '#742a2a';
+            msgBox.style.border = '1px solid #feb2b2';
+            msgBox.innerHTML = `<strong>İrtibat Hatası:</strong> Sunucuya ulaşılamadı. Lütfen internet erişiminizi kontrol edip tekrar deneyiniz.`;
+          });
       } else {
         // Backend URL henüz girilmediyse
         setTimeout(() => {
